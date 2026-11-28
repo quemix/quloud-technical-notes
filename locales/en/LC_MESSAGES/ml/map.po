@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:19+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,46 +24,78 @@ msgid "MAP推定と正則化最小二乗法"
 msgstr "MAP Estimation and Regularized Least Squares"
 
 #: ../../ml/map.rst:7
-msgid ""
-"MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後確率」と呼ばれる。 "
-"すなわちMAP推定は、実測データが得られた事後の確率分布を考える、\\ :ref:`ベイズの定理<bayes_theorem>`\\ "
-"を応用した手法となる。"
+msgid "観測データだけでは複数の重みが同程度によく当てはまることがある。MAP推定では、重みの事前密度と観測データの尤度を掛け合わせ、事後の確率密度が最大となる重みを選ぶ。"
 msgstr ""
-"MAP is an acronym for *maximum a posteriori*, that is, the maximum of the"
-" posterior probability. MAP estimation uses \\ :ref:`Bayes' theorem "
-"<bayes_theorem>`\\  to work with the posterior probability distribution "
-"given the observed data."
+"When we consider the observed data alone, several sets of weights can fit"
+" about equally well. MAP estimation multiplies the prior density of the "
+"weights by the likelihood of the observed data and selects the weights "
+"that maximize the posterior density."
 
-#: ../../ml/map.rst:10
-msgid "いま、回帰関数 :eq:`pgp1`"
-msgstr "Consider the regression function in Equation :eq:`pgp1`."
-
-#: ../../ml/map.rst:12
-#, python-brace-format
-msgid ""
-"y(\\boldsymbol{x},\\boldsymbol{w})\n"
-"=\n"
-"\\boldsymbol{w}^\\top \\boldsymbol{\\phi}(\\boldsymbol{x})\n"
-"\n"
+#: ../../ml/map.rst:9
+msgid "**前提知識**: :ref:`likelihood`、条件付き確率とベイズの定理。"
 msgstr ""
-"y(\\boldsymbol{x},\\boldsymbol{w})\n"
-"=\n"
-"\\boldsymbol{w}^\\top \\boldsymbol{\\phi}(\\boldsymbol{x})\n"
-"\n"
+"**Prerequisites**: :ref:`likelihood`, conditional probability, and Bayes'"
+" theorem."
+
+#: ../../ml/map.rst:11
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../ml/map.rst:13
+msgid "平均ゼロの等方的なガウス事前分布からリッジ回帰の正則化項を導き、その係数を二つの分散で表す。"
+msgstr ""
+"Derive the regularization term in ridge regression from a zero-mean "
+"isotropic Gaussian prior distribution and express its coefficient in "
+"terms of the two variances."
+
+#: ../../ml/map.rst:15
+msgid ""
+"MAPは *maximum a posteriori* （最大事後確率）の略である。 "
+"重みに関する事前知識を確率分布で表すと、観測データの尤度から\\ :ref:`ベイズの定理<bayes_theorem>`\\ "
+"によって事後分布が求まる。"
+msgstr ""
+"MAP stands for *maximum a posteriori*. When a probability distribution "
+"represents prior knowledge about the weights, we can use the likelihood "
+"of the observed data and \\ :ref:`Bayes' theorem <bayes_theorem>`\\  to "
+"obtain the posterior distribution."
 
 #: ../../ml/map.rst:18
 #, python-brace-format
 msgid ""
-"のパラメータ :math:`\\boldsymbol{w}` に関して何らかの事前知識があり、それを確率分布の形で表せるという状況を考える。 "
-"とりあえずの出発点として、\\ :ref:`ガウス分布<gaussian_dist>`\\ に従うとしておくのは一つの常套手段である "
-"[#map1]_"
+"重み\\ :math:`\\boldsymbol{w}`\\ が\\ :math:`M`\\ 成分の線形回帰モデル（式\\ "
+":eq:`pgp1`）を考える。"
 msgstr ""
-"Suppose we have some prior knowledge about its parameters "
-":math:`\\boldsymbol{w}` and can express that knowledge as a probability "
-"distribution. As a first step, a common choice is the \\ :ref:`Gaussian "
-"distribution <gaussian_dist>`\\  below [#map1]_."
+"Consider a linear regression model whose weight vector \\ "
+":math:`\\boldsymbol{w}`\\  has \\ :math:`M`\\  components (Equation \\ "
+":eq:`pgp1`)."
 
-#: ../../ml/map.rst:21
+#: ../../ml/map.rst:20
+#, python-brace-format
+msgid ""
+"y(\\boldsymbol{x},\\boldsymbol{w})\n"
+"=\n"
+"\\boldsymbol{w}^\\top \\boldsymbol{\\phi}(\\boldsymbol{x})\n"
+"\n"
+msgstr ""
+"y(\\boldsymbol{x},\\boldsymbol{w})\n"
+"=\n"
+"\\boldsymbol{w}^\\top \\boldsymbol{\\phi}(\\boldsymbol{x})\n"
+"\n"
+
+#: ../../ml/map.rst:26
+#, python-brace-format
+msgid ""
+"ここでは、重みベクトルの長さが大きいほど事前の確率密度が低いと仮定する。 この仮定を、平均ゼロ、各成分の分散が\\ "
+":math:`\\sigma_\\boldsymbol{w}^2`\\ の等方的な\\ :ref:`ガウス分布<gaussian_dist>`\\"
+" で表す [#map1]_\\ 。"
+msgstr ""
+"We assume that longer weight vectors have lower prior density. To "
+"represent this assumption, we use mean zero and variance \\ "
+":math:`\\sigma_\\boldsymbol{w}^2`\\  for each component of an isotropic "
+"\\ :ref:`Gaussian distribution <gaussian_dist>`\\  over the weights "
+"[#map1]_\\ ."
+
+#: ../../ml/map.rst:29
 msgid ""
 "p(\\boldsymbol{w})\n"
 "=\n"
@@ -85,19 +117,20 @@ msgstr ""
 " .\n"
 "\n"
 
-#: ../../ml/map.rst:30
+#: ../../ml/map.rst:38
 #, python-brace-format
 msgid ""
-"\\ :math:`\\boldsymbol{w}`\\ （と入力\\ :math:`\\boldsymbol{X}`\\ "
-"）が与えられたときに出力 :math:`\\boldsymbol{t}` を得る確率のモデル（\\ "
-":ref:`尤度関数<likelihood_function>`\\ ）として、式 :eq:`ml3`"
+"一方、入力\\ :math:`\\boldsymbol{X}`\\ と重みを与えたときの観測値\\ "
+":math:`\\boldsymbol{t}`\\ の密度には、式\\ :eq:`ml3`\\ の\\ "
+":ref:`尤度関数<likelihood_function>`\\ を用いる。"
 msgstr ""
-"Given \\ :math:`\\boldsymbol{w}`\\  (and the inputs \\ "
-":math:`\\boldsymbol{X}`\\ ), we model the probability of obtaining the "
-"outputs :math:`\\boldsymbol{t}` using the \\ :ref:`likelihood function "
-"<likelihood_function>`\\  in Equation :eq:`ml3`."
+"For the data, in turn, we condition on the inputs \\ "
+":math:`\\boldsymbol{X}`\\  and the weights. The resulting density of the "
+"observations \\ :math:`\\boldsymbol{t}`\\  is given by Equation \\ "
+":eq:`ml3`\\ , which serves as the \\ :ref:`likelihood function "
+"<likelihood_function>`\\ ."
 
-#: ../../ml/map.rst:33
+#: ../../ml/map.rst:40
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
 "=\n"
@@ -119,16 +152,14 @@ msgstr ""
 "\\right)}\n"
 "\n"
 
-#: ../../ml/map.rst:43
-#, python-brace-format
-msgid ""
-"を採用する。このとき、 :math:`\\boldsymbol{w}` の事後確率分布は\\ "
-":ref:`ベイズの定理<bayes_theorem>`\\ より次のようになる"
+#: ../../ml/map.rst:50
+msgid "尤度と事前密度を掛け、重みに関する積分が1になるように定数\\ :math:`C`\\ で割ると、重みの事後密度が得られる。"
 msgstr ""
-"With this model, \\ :ref:`Bayes' theorem <bayes_theorem>`\\  gives the "
-"posterior distribution of :math:`\\boldsymbol{w}` as follows."
+"The posterior density of the weights is proportional to the likelihood "
+"times the prior density. Dividing this product by a constant \\ "
+":math:`C`\\  makes its integral over the weights equal to 1."
 
-#: ../../ml/map.rst:45
+#: ../../ml/map.rst:52
 msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}, \\boldsymbol{t})\n"
 "= \\frac{\n"
@@ -144,7 +175,7 @@ msgstr ""
 "}{C} ,\n"
 "\n"
 
-#: ../../ml/map.rst:53
+#: ../../ml/map.rst:60
 #, python-brace-format
 msgid ""
 "C\n"
@@ -163,11 +194,14 @@ msgstr ""
 "p(\\boldsymbol{w})d\\boldsymbol{w} .\n"
 "\n"
 
-#: ../../ml/map.rst:62
-msgid "式 :eq:`map2` の対数をとる"
-msgstr "Taking the logarithm of Equation :eq:`map2` gives"
+#: ../../ml/map.rst:69
+msgid "式\\ :eq:`map2`\\ の対数をとると、尤度に由来する残差二乗和と、事前分布に由来する重みの二乗和が別々の項に現れる。"
+msgstr ""
+"In the logarithm of Equation \\ :eq:`map2`\\ , the sum of squared "
+"residuals from the likelihood and the sum of squared weights from the "
+"prior distribution appear in separate terms."
 
-#: ../../ml/map.rst:64
+#: ../../ml/map.rst:71
 msgid ""
 "\\ln{p(\\boldsymbol{w} | \\boldsymbol{X}, \\boldsymbol{t})}\n"
 "=\n"
@@ -193,14 +227,17 @@ msgstr ""
 "- \\ln{C} .\n"
 "\n"
 
-#: ../../ml/map.rst:75
-#, python-brace-format
-msgid "上式右辺を最大化するには、次式を :math:`\\boldsymbol{w}` について最小化すればよい"
+#: ../../ml/map.rst:82
+msgid ""
+"二つの分散を固定すれば、規格化定数\\ :math:`C`\\ も重みに依存しない。式\\ :eq:`map4`\\ "
+"を最大にする重みは、重みを含む二項の符号を反転した次の関数を最小にする。"
 msgstr ""
-"To maximize the right-hand side of the equation above, minimize the "
-"following function with respect to :math:`\\boldsymbol{w}`."
+"With both variances fixed, the normalization constant \\ :math:`C`\\  is "
+"also independent of the weights. The weights that maximize Equation \\ "
+":eq:`map4`\\  minimize the following function, obtained by reversing the "
+"signs of the two terms that contain the weights."
 
-#: ../../ml/map.rst:77
+#: ../../ml/map.rst:84
 msgid ""
 "L(\\boldsymbol{w})\n"
 "=\n"
@@ -230,18 +267,83 @@ msgstr ""
 "\\frac{\\sigma_\\varepsilon^2}{\\sigma_\\boldsymbol{w}^2} .\n"
 "\n"
 
-#: ../../ml/map.rst:91
+#: ../../ml/map.rst:98
 msgid ""
-"これは、二次正則化項付きの最小二乗法（リッジ回帰）に他ならない。 また、式 :eq:`map4` に対しても、\\ "
-":ref:`hyp_opt`\\ を実行することが可能である。"
+"これは二次正則化項付きの最小二乗法（リッジ回帰）である。 ノイズ分散が同じなら、事前分布の分散が小さいほど\\ "
+":math:`\\lambda`\\ が大きくなり、重みの二乗和に課す罰則が強くなる。"
 msgstr ""
-"This is precisely least squares with a quadratic regularization term "
-"(ridge regression). For Equation :eq:`map4`, we can also carry out \\ "
-":ref:`maximum likelihood estimation of the hyperparameters <hyp_opt>`\\ ."
+"This is least squares with a quadratic regularization term (ridge "
+"regression). At fixed noise variance, a smaller variance for the prior "
+"distribution gives a larger \\ :math:`\\lambda`\\  and a stronger penalty"
+" on the sum of squared weights."
 
-#: ../../ml/map.rst:94
-msgid "データ数 :math:`N` とパラメータ数 :math:`M` の違いに注意する。"
+#: ../../ml/map.rst:101
+msgid ""
+"分散もデータから推定する場合には、\\ :ref:`hyp_opt`\\ のように分散を変数として扱う。式\\ :eq:`map4`\\ "
+"で重みについては定数だった項も、分散には依存する。"
 msgstr ""
-"Note the distinction between the number of data points :math:`N` and the "
-"number of parameters :math:`M`."
+"When we also estimate the variances from the data, we treat them as "
+"variables, as in \\ :ref:`hyp_opt`\\ . Even the terms in Equation \\ "
+":eq:`map4`\\  that are constant with respect to the weights depend on the"
+" variances."
+
+#: ../../ml/map.rst:103
+msgid "事前分布の規格化係数に現れる\\ :math:`M`\\ は重みの個数、尤度に現れる\\ :math:`N`\\ は観測データの個数である。"
+msgstr ""
+"In the normalization factor of the prior distribution, \\ :math:`M`\\  is"
+" the number of weights. In the likelihood, \\ :math:`N`\\  is the number "
+"of observations."
+
+#~ msgid "いま、回帰関数 :eq:`pgp1`"
+#~ msgstr "Consider the regression function in Equation :eq:`pgp1`."
+
+#~ msgid ""
+#~ "のパラメータ :math:`\\boldsymbol{w}` "
+#~ "に関して何らかの事前知識があり、それを確率分布の形で表せるという状況を考える。 とりあえずの出発点として、\\ "
+#~ ":ref:`ガウス分布<gaussian_dist>`\\ に従うとしておくのは一つの常套手段である "
+#~ "[#map1]_"
+#~ msgstr ""
+#~ "Suppose we have some prior knowledge "
+#~ "about its parameters :math:`\\boldsymbol{w}` "
+#~ "and can express that knowledge as "
+#~ "a probability distribution. As a first"
+#~ " step, a common choice is the "
+#~ "\\ :ref:`Gaussian distribution <gaussian_dist>`\\"
+#~ "  below [#map1]_."
+
+#~ msgid ""
+#~ "を採用する。このとき、 :math:`\\boldsymbol{w}` の事後確率分布は\\ "
+#~ ":ref:`ベイズの定理<bayes_theorem>`\\ より次のようになる"
+#~ msgstr ""
+#~ "With this model, \\ :ref:`Bayes' theorem"
+#~ " <bayes_theorem>`\\  gives the posterior "
+#~ "distribution of :math:`\\boldsymbol{w}` as "
+#~ "follows."
+
+#~ msgid "式 :eq:`map2` の対数をとる"
+#~ msgstr "Taking the logarithm of Equation :eq:`map2` gives"
+
+#~ msgid "上式右辺を最大化するには、次式を :math:`\\boldsymbol{w}` について最小化すればよい"
+#~ msgstr ""
+#~ "To maximize the right-hand side of"
+#~ " the equation above, minimize the "
+#~ "following function with respect to "
+#~ ":math:`\\boldsymbol{w}`."
+
+#~ msgid ""
+#~ "これは、二次正則化項付きの最小二乗法（リッジ回帰）に他ならない。 また、式 :eq:`map4` "
+#~ "に対しても、\\ :ref:`hyp_opt`\\ を実行することが可能である。"
+#~ msgstr ""
+#~ "This is precisely least squares with "
+#~ "a quadratic regularization term (ridge "
+#~ "regression). For Equation :eq:`map4`, we "
+#~ "can also carry out \\ :ref:`maximum "
+#~ "likelihood estimation of the hyperparameters"
+#~ " <hyp_opt>`\\ ."
+
+#~ msgid "データ数 :math:`N` とパラメータ数 :math:`M` の違いに注意する。"
+#~ msgstr ""
+#~ "Note the distinction between the number"
+#~ " of data points :math:`N` and the "
+#~ "number of parameters :math:`M`."
 

@@ -681,8 +681,8 @@ msgstr ""
 "Reduction to irreducible points regroups the sum over the original mesh "
 "without making the integration approximation coarser. Convergence with "
 "respect to mesh density must be checked separately. We do not cover the "
-"effects of translations on the wave-function phase or the classification "
-"of states by space group."
+"effects of the translation parts of the operations on the wave-function "
+"phase or the classification of states by space group."
 
 #: ../../solid/irreducible_kpoints.rst:287
 msgid "|time-reversal-and-magnetism|"

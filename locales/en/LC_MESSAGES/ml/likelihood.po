@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:30+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -23,46 +23,85 @@ msgstr ""
 msgid "最尤推定と最小二乗法"
 msgstr "Maximum Likelihood Estimation and Least Squares"
 
+#: ../../ml/likelihood.rst:7
+msgid "線形回帰で観測値と予測値の残差を二乗して足すのはなぜか。独立で分散の等しいガウスノイズを仮定すると、その和を最小にする重みが観測データの尤度を最大にする。"
+msgstr ""
+"Why does linear regression use the sum of squared differences between "
+"observed and predicted values? Under the assumption of independent "
+"Gaussian noise with equal variance, the weights that minimize this sum "
+"maximize the likelihood of the observed data."
+
 #: ../../ml/likelihood.rst:9
+msgid "**前提知識**: 線形回帰の\\ :ref:`尤度関数<likelihood_function>`、対数と微分。"
+msgstr ""
+"**Prerequisites**: The \\ :ref:`likelihood function "
+"<likelihood_function>` for linear regression, logarithms, and "
+"differentiation."
+
+#: ../../ml/likelihood.rst:11
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../ml/likelihood.rst:13
+msgid "対数尤度から最小二乗法を導き、残差からノイズ分散の最尤推定値を求める。"
+msgstr ""
+"Derive least squares from the log likelihood and use maximum likelihood "
+"estimation to obtain the noise variance from the residuals."
+
+#: ../../ml/likelihood.rst:17
 msgid "最尤推定法と最小二乗法の等価性"
 msgstr "Equivalence of Maximum Likelihood Estimation and Least Squares"
 
-#: ../../ml/likelihood.rst:11
-msgid "出力データの生成モデル（\\ :ref:`尤度関数<likelihood_function>`\\ ）として、式 :eq:`ml3`"
-msgstr ""
-"For the model that generates the output data (\\ :ref:`likelihood "
-"function <likelihood_function>`\\ ), use Equation :eq:`ml3`."
-
-#: ../../ml/likelihood.rst:13
+#: ../../ml/likelihood.rst:19
+#, python-brace-format
 msgid ""
-"p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
-"=\n"
-"\\frac{1}{\\sqrt{(2\\pi)^N(\\sigma_\\varepsilon^2)^N}}\n"
-"\\exp{\\left(\n"
-"-\\frac{1}{2\\sigma_\\varepsilon^2}\n"
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top "
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})\n"
-"\\right)}\n"
-"\n"
+"観測した\\ :math:`N`\\ 個の出力を列ベクトル\\ :math:`\\boldsymbol{t}`、各入力での予測値を\\ "
+":math:`\\boldsymbol{\\Phi}\\boldsymbol{w}`\\ と書く。 分散\\ "
+":math:`\\sigma_\\varepsilon^2`\\ の独立なガウスノイズを仮定すると、観測データの\\ "
+":ref:`尤度関数<likelihood_function>`\\ は式\\ :eq:`ml3`\\ で与えられる。"
 msgstr ""
-"p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
-"=\n"
-"\\frac{1}{\\sqrt{(2\\pi)^N(\\sigma_\\varepsilon^2)^N}}\n"
-"\\exp{\\left(\n"
-"-\\frac{1}{2\\sigma_\\varepsilon^2}\n"
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top "
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})\n"
-"\\right)}\n"
-"\n"
+"Collect the \\ :math:`N`\\  observed outputs in a column vector \\ "
+":math:`\\boldsymbol{t}` and denote the predictions at the inputs by \\ "
+":math:`\\boldsymbol{\\Phi}\\boldsymbol{w}`\\ . Under the assumption of "
+"independent Gaussian noise with variance \\ "
+":math:`\\sigma_\\varepsilon^2`\\ , the \\ :ref:`likelihood function "
+"<likelihood_function>`\\  for the observed data is given by Equation \\ "
+":eq:`ml3`\\ ."
 
 #: ../../ml/likelihood.rst:22
-msgid "を採用し、実測データの発生確率を上げるように分布関数の未知パラメータを決める最尤推定を実行しよう。 上式の対数をとる"
+msgid ""
+"p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
+"=\n"
+"\\frac{1}{\\sqrt{(2\\pi)^N(\\sigma_\\varepsilon^2)^N}}\n"
+"\\exp{\\left(\n"
+"-\\frac{1}{2\\sigma_\\varepsilon^2}\n"
+"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top "
+"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})\n"
+"\\right)}\n"
+"\n"
 msgstr ""
-"To perform maximum likelihood estimation, we choose the unknown "
-"parameters of this distribution to make the observed data as probable as "
-"possible. Taking the logarithm of this likelihood function gives"
+"p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
+"=\n"
+"\\frac{1}{\\sqrt{(2\\pi)^N(\\sigma_\\varepsilon^2)^N}}\n"
+"\\exp{\\left(\n"
+"-\\frac{1}{2\\sigma_\\varepsilon^2}\n"
+"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top "
+"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})\n"
+"\\right)}\n"
+"\n"
 
-#: ../../ml/likelihood.rst:25
+#: ../../ml/likelihood.rst:31
+#, python-brace-format
+msgid ""
+"最尤推定では、この尤度が最大になる重み\\ :math:`\\boldsymbol{w}`\\ "
+"を選ぶ。対数は単調に増加するので、対数をとっても最大になる位置は変わらない。"
+msgstr ""
+"Maximum likelihood estimation selects the weights \\ "
+":math:`\\boldsymbol{w}`\\  that maximize this likelihood. Taking the "
+"logarithm preserves the location of the maximum because the logarithm is "
+"strictly increasing."
+
+#: ../../ml/likelihood.rst:33
 msgid ""
 "\\ln{p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})}\n"
 "=\n"
@@ -78,14 +117,17 @@ msgstr ""
 "y(\\boldsymbol{x_n},\\boldsymbol{w}) )^2 .\n"
 "\n"
 
-#: ../../ml/likelihood.rst:32
-#, python-brace-format
-msgid "これを最大化するには、次式を :math:`\\boldsymbol{w}` について最小化すればよい"
+#: ../../ml/likelihood.rst:40
+msgid ""
+"ノイズ分散を固定すると、式\\ :eq:`ml4`\\ "
+"の最初の二項は定数である。残差二乗和の係数は負なので、対数尤度を最大にするには、次の損失関数を重みについて最小にすればよい。"
 msgstr ""
-"To maximize this expression, minimize the following function with respect"
-" to :math:`\\boldsymbol{w}`."
+"With the noise variance fixed, the first two terms in Equation \\ "
+":eq:`ml4`\\  are constant. The sum of squared residuals has a negative "
+"coefficient, so maximizing the log likelihood amounts to minimizing the "
+"following loss function over the weights."
 
-#: ../../ml/likelihood.rst:34
+#: ../../ml/likelihood.rst:42
 #, python-brace-format
 msgid ""
 "L(\\boldsymbol{w}) = \\frac{1}{2} \\sum_{n=1}^N (t_n - "
@@ -95,25 +137,28 @@ msgstr ""
 "L(\\boldsymbol{w}) = \\frac{1}{2} \\sum_{n=1}^N (t_n - "
 "y(\\boldsymbol{x_n},\\boldsymbol{w}) )^2 .\n"
 "\n"
-
-#: ../../ml/likelihood.rst:38
-msgid "これは最小二乗問題に他ならない。"
-msgstr "This is precisely a least-squares problem."
-
-#: ../../ml/likelihood.rst:44
-msgid "ハイパーパラメータについての最尤推定"
-msgstr "Maximum Likelihood Estimation of Hyperparameters"
 
 #: ../../ml/likelihood.rst:46
-msgid ""
-"式 :eq:`ml4` において、 :math:`\\sigma_\\varepsilon^2` "
-"についての最大化を考えることもできる。微分してゼロとおくと"
+msgid "このモデルでは最尤推定と最小二乗法が同じ重みを与える。"
 msgstr ""
-"We can also maximize Equation :eq:`ml4` with respect to "
-":math:`\\sigma_\\varepsilon^2`. Setting the derivative with respect to "
-"this variance to zero gives"
+"In this model, maximum likelihood estimation and least squares give the "
+"same weights."
 
-#: ../../ml/likelihood.rst:48
+#: ../../ml/likelihood.rst:52
+msgid "ノイズ分散の最尤推定"
+msgstr "Maximum Likelihood Estimation of the Noise Variance"
+
+#: ../../ml/likelihood.rst:54
+msgid ""
+"ノイズ分散\\ :math:`\\sigma_\\varepsilon^2`\\ は、観測値の散らばりを定めるハイパーパラメータである。 "
+"今度は重みを固定し、式\\ :eq:`ml4`\\ を分散で微分してゼロとおく。"
+msgstr ""
+"The noise variance \\ :math:`\\sigma_\\varepsilon^2`\\  is a "
+"hyperparameter that determines the spread of the observations. This time,"
+" hold the weights fixed, differentiate Equation \\ :eq:`ml4`\\  with "
+"respect to the variance, and set the derivative to zero."
+
+#: ../../ml/likelihood.rst:57
 #, python-brace-format
 msgid ""
 "- \\frac{N}{2\\sigma_\\varepsilon^2}\n"
@@ -126,7 +171,7 @@ msgstr ""
 "= 0\n"
 "\n"
 
-#: ../../ml/likelihood.rst:53
+#: ../../ml/likelihood.rst:62
 msgid ""
 "\\therefore\n"
 "\\sigma_\\varepsilon^2\n"
@@ -140,7 +185,46 @@ msgstr ""
 "\\frac{2 L(\\boldsymbol{w})}{N}\n"
 "\n"
 
-#: ../../ml/likelihood.rst:60
-msgid "が得られる。"
-msgstr "This is the maximum likelihood estimate of the noise variance."
+#: ../../ml/likelihood.rst:69
+msgid ""
+"残差二乗和が正のとき、最小二乗法で求めた重みを式\\ :eq:`ml5`\\ に入れると、ノイズ分散の最尤推定値は残差二乗和をデータ数\\ "
+":math:`N`\\ で割った値になる。"
+msgstr ""
+"Suppose the sum of squared residuals is positive. When we substitute the "
+"least squares weights into Equation \\ :eq:`ml5`\\ , maximum likelihood "
+"estimation gives the noise variance as the sum of squared residuals "
+"divided by the number of observations \\ :math:`N`\\ ."
+
+#~ msgid "を採用し、実測データの発生確率を上げるように分布関数の未知パラメータを決める最尤推定を実行しよう。 上式の対数をとる"
+#~ msgstr ""
+#~ "To perform maximum likelihood estimation, "
+#~ "we choose the unknown parameters of "
+#~ "this distribution to make the observed"
+#~ " data as probable as possible. Taking"
+#~ " the logarithm of this likelihood "
+#~ "function gives"
+
+#~ msgid "これを最大化するには、次式を :math:`\\boldsymbol{w}` について最小化すればよい"
+#~ msgstr ""
+#~ "To maximize this expression, minimize "
+#~ "the following function with respect to"
+#~ " :math:`\\boldsymbol{w}`."
+
+#~ msgid "これは最小二乗問題に他ならない。"
+#~ msgstr "This is precisely a least-squares problem."
+
+#~ msgid "ハイパーパラメータについての最尤推定"
+#~ msgstr "Maximum Likelihood Estimation of Hyperparameters"
+
+#~ msgid ""
+#~ "式 :eq:`ml4` において、 :math:`\\sigma_\\varepsilon^2` "
+#~ "についての最大化を考えることもできる。微分してゼロとおくと"
+#~ msgstr ""
+#~ "We can also maximize Equation :eq:`ml4`"
+#~ " with respect to :math:`\\sigma_\\varepsilon^2`."
+#~ " Setting the derivative with respect "
+#~ "to this variance to zero gives"
+
+#~ msgid "が得られる。"
+#~ msgstr "This is the maximum likelihood estimate of the noise variance."
 

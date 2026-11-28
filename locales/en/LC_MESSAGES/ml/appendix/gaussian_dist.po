@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:30+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -20,30 +20,71 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../ml/appendix/gaussian_dist.rst:5
-msgid "ガウス分布関数"
-msgstr "Gaussian Distribution Function"
+msgid "ガウス分布の確率密度"
+msgstr "Probability Density of a Gaussian Distribution"
 
 #: ../../ml/appendix/gaussian_dist.rst:7
-msgid "一次元"
-msgstr "One dimension"
+msgid "ガウス分布では、平均が分布の中心を、分散がその広がりを表す。複数の変数を同時に扱うときは、各変数の分散と変数間の共分散を一つの行列にまとめる。"
+msgstr ""
+"In a Gaussian distribution, the mean gives the center of the distribution"
+" and the variance describes its spread. When several variables are "
+"considered together, a single matrix collects their variances and the "
+"covariances between them."
 
 #: ../../ml/appendix/gaussian_dist.rst:9
-msgid ""
-"\\mathcal{N}(x|\\mu, \\sigma^2)\n"
-"= \\frac{1}{\\sqrt{2\\pi\\sigma^2}}\n"
-"\\exp{\\left( -\\frac{(x-\\mu)^2}{2\\sigma^2} \\right)}\n"
-"\n"
+msgid "**前提知識**: 確率密度、ベクトル、逆行列と行列式。"
 msgstr ""
-"\\mathcal{N}(x|\\mu, \\sigma^2)\n"
-"= \\frac{1}{\\sqrt{2\\pi\\sigma^2}}\n"
-"\\exp{\\left( -\\frac{(x-\\mu)^2}{2\\sigma^2} \\right)}\n"
-"\n"
+"**Prerequisites**: Probability density, vectors, inverse matrices, and "
+"determinants."
+
+#: ../../ml/appendix/gaussian_dist.rst:11
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../ml/appendix/gaussian_dist.rst:13
+msgid "一次元と多次元のガウス分布の密度式から、平均、分散または共分散行列、規格化係数を読み取る。"
+msgstr ""
+"Identify the mean, the variance or covariance matrix, and the "
+"normalization factor in the density formulas for one-dimensional and "
+"multivariate Gaussian distributions."
 
 #: ../../ml/appendix/gaussian_dist.rst:15
-msgid "N次元"
-msgstr "N dimensions"
+msgid ""
+"一次元では、変数\\ :math:`x`\\ の平均を\\ :math:`\\mu`、分散を\\ :math:`\\sigma^2>0`\\ "
+"と書く。 次式は各点での確率密度であり、全実数上での積分が1になる。"
+msgstr ""
+"In one dimension, a variable \\ :math:`x`\\  has mean \\ :math:`\\mu` and"
+" variance \\ :math:`\\sigma^2>0`\\ . The following formula gives the "
+"probability density at each point. Its integral over the real line is 1."
 
-#: ../../ml/appendix/gaussian_dist.rst:17
+#: ../../ml/appendix/gaussian_dist.rst:18
+msgid ""
+"\\mathcal{N}(x|\\mu, \\sigma^2)\n"
+"= \\frac{1}{\\sqrt{2\\pi\\sigma^2}}\n"
+"\\exp{\\left( -\\frac{(x-\\mu)^2}{2\\sigma^2} \\right)}\n"
+"\n"
+msgstr ""
+"\\mathcal{N}(x|\\mu, \\sigma^2)\n"
+"= \\frac{1}{\\sqrt{2\\pi\\sigma^2}}\n"
+"\\exp{\\left( -\\frac{(x-\\mu)^2}{2\\sigma^2} \\right)}\n"
+"\n"
+
+#: ../../ml/appendix/gaussian_dist.rst:24
+#, python-brace-format
+msgid ""
+"実数成分をもつ\\ :math:`N`\\ 次元の列ベクトル\\ :math:`\\boldsymbol{x}`\\ では、平均もベクトル\\ "
+":math:`\\boldsymbol{\\mu}`\\ になる。 共分散行列\\ :math:`\\boldsymbol{\\Sigma}`\\"
+" の対角成分は各変数の分散、非対角成分は異なる変数間の共分散である。 次式は共分散行列が正定値の場合の密度を表す。"
+msgstr ""
+"For a real \\ :math:`N`\\ -dimensional column vector \\ "
+":math:`\\boldsymbol{x}`\\ , the mean is also a vector, \\ "
+":math:`\\boldsymbol{\\mu}`\\ . The diagonal entries of the covariance "
+"matrix \\ :math:`\\boldsymbol{\\Sigma}`\\  are the variances of the "
+"variables, and the off-diagonal entries are the covariances between "
+"different variables. The following formula gives the density when the "
+"covariance matrix is positive definite."
+
+#: ../../ml/appendix/gaussian_dist.rst:28
 msgid ""
 "\\mathcal{N}(\\boldsymbol{x}|\\boldsymbol{\\mu}, \\boldsymbol{\\Sigma})\n"
 "=\n"
@@ -64,4 +105,28 @@ msgstr ""
 "(\\boldsymbol{x}-\\boldsymbol{\\mu})\n"
 "\\right)}\n"
 "\n"
+
+#: ../../ml/appendix/gaussian_dist.rst:39
+#, python-brace-format
+msgid ""
+"指数では、平均からのずれに逆行列\\ :math:`\\boldsymbol{\\Sigma}^{-1}`\\ が作用する。 手前の係数にある\\"
+" :math:`|\\boldsymbol{\\Sigma}|`\\ は行列式で、密度の規格化に必要な因子である。 \\ "
+":math:`N=1`\\ とすれば、行列の唯一の成分は\\ :math:`\\sigma^2`\\ となり、式\\ :eq:`gd1`\\ "
+"に戻る。"
+msgstr ""
+"In the exponent, the inverse matrix \\ "
+":math:`\\boldsymbol{\\Sigma}^{-1}`\\  acts on the deviation from the "
+"mean. In the prefactor, \\ :math:`|\\boldsymbol{\\Sigma}|`\\  is the "
+"determinant needed to normalize the density. When \\ :math:`N=1`\\ , the "
+"only entry of the covariance matrix is \\ :math:`\\sigma^2`\\ , and the "
+"formula reduces to Equation \\ :eq:`gd1`\\ ."
+
+#~ msgid "ガウス分布関数"
+#~ msgstr "Gaussian Distribution Function"
+
+#~ msgid "一次元"
+#~ msgstr "One dimension"
+
+#~ msgid "N次元"
+#~ msgstr "N dimensions"
 

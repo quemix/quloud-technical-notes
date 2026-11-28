@@ -4,11 +4,19 @@
 ベイズ推定
 ------------------------------------
 
+線形回帰の重みには、観測後にも不確かさが残る。重みの事後分布を保持しておくと、追加のデータで推定を更新でき、新しい入力での観測値も分布として予測できる。
+
+**前提知識**: :ref:`map`、多変量ガウス分布、平方完成と行列の積。
+
+**学習目標**:
+
+* 重みの事後分布を求め、逐次学習とバッチ学習の等価性を示し、新しい出力の予測平均と共分散を読み取る。
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 パラメータの事後分布
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-パラメータに対する事前分布として、つぎの\ :ref:`ガウス分布<gaussian_dist>`\ を考える
+線形回帰の\ :math:`M`\ 個の重み\ :math:`\boldsymbol{w}`\ に、平均\ :math:`\boldsymbol{m}_0`、共分散行列\ :math:`\boldsymbol{S}_0`\ の\ :ref:`ガウス事前分布<gaussian_dist>`\ を置く。
 
 .. math::
     p(\boldsymbol{w})
@@ -24,8 +32,9 @@
     \right)} .
     :label: bayes1
 
-\ :math:`\boldsymbol{w}`\ （と入力\ :math:`\boldsymbol{X}`\ ）が与えられたときの
-\ :math:`\boldsymbol{t}` の分布（\ :ref:`尤度関数<likelihood_function>`\ ）は、式 :eq:`ml3`
+入力\ :math:`\boldsymbol{X}`\ と重みを固定すると、各観測値の平均を並べたベクトルは計画行列\ :math:`\boldsymbol{\Phi}`\ と重みの積で与えられる。
+ノイズはすべての観測点で独立とし、分散\ :math:`\sigma_\varepsilon^2`\ を共通にとる。
+このときの\ :ref:`尤度関数<likelihood_function>`\ は式\ :eq:`ml3`\ である。
 
 .. math::
   p(\boldsymbol{t} | \boldsymbol{X}, \boldsymbol{w})
@@ -37,7 +46,7 @@
   (\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})
   \right)}
 
-でモデル化する。このときの :math:`\boldsymbol{w}` の事後分布を計算する
+ベイズの定理によれば、重みの事後密度は尤度と事前密度の積に比例する。分母はその積をすべての重みについて積分した規格化定数である。
 
 .. math::
     p(\boldsymbol{w} | \boldsymbol{X}, \boldsymbol{t})
@@ -54,8 +63,8 @@
     p(\boldsymbol{w})d\boldsymbol{w} .
     :label: bayes3
 
-式 :eq:`bayes2` の分子を書き下すと次のようになる
-（\ :math:`\beta \equiv \sigma^{-2}_\varepsilon` とおく）
+ノイズ分散の逆数（精度）を\ :math:`\beta=\sigma_\varepsilon^{-2}`\ と書く。
+式\ :eq:`bayes2`\ の分子に尤度と事前密度を代入すると、指数にはどちらからも重みの二次式が現れる。
 
 
 .. math::
@@ -76,7 +85,8 @@
     \right)} .
     :label: bayes4
 
-これを :math:`\boldsymbol{w}` について整理する
+二つの二次式を展開すると、重みの二次項には\ :math:`\boldsymbol{S}_0^{-1}+\beta\boldsymbol{\Phi}^\top\boldsymbol{\Phi}`、一次項には\ :math:`\boldsymbol{S}_0^{-1}\boldsymbol{m}_0+\beta\boldsymbol{\Phi}^\top\boldsymbol{t}`\ が現れる。
+重みについて平方完成すると、次の形になる。
 
 .. math::
     p(\boldsymbol{t} | \boldsymbol{X}, \boldsymbol{w})
@@ -90,7 +100,7 @@
     \right)} .
     :label: bayes5
 
-ここで、
+平方完成後の二次項の行列を\ :math:`\boldsymbol{S}_1^{-1}`、二次式の中心を\ :math:`\boldsymbol{m}_1`\ と書くと、各係数から次の二式が得られる。
 
 .. math::
     \boldsymbol{S}_1^{-1}
@@ -110,8 +120,8 @@
     \right)
     :label: bayes7
 
-とおいた。係数や\ :math:`\boldsymbol{w}` を含まない項は分母と打ち消し合うので、
-結局 :eq:`bayes2` は、つぎの\ :ref:`ガウス分布<gaussian_dist>`\ となる
+重みに依存しない因子は、分子とその積分である分母に共通なので打ち消し合う。
+したがって、式\ :eq:`bayes2`\ は平均\ :math:`\boldsymbol{m}_1`、共分散\ :math:`\boldsymbol{S}_1`\ のガウス分布となる。
 
 .. math::
     p(\boldsymbol{w} | \boldsymbol{X}, \boldsymbol{t})
@@ -131,8 +141,8 @@
 逐次学習
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-式 :eq:`pgp3` の :math:`N` 個のデータに加え、新たに :math:`N_2`
-個のデータを得たという状況を考える
+追加の観測を得たときには、それまでの重みの事後分布を事前分布として更新できる。
+式\ :eq:`pgp3`\ の\ :math:`N`\ 組に続いて、新たに\ :math:`N_2`\ 組のデータを観測したとする。
 
 .. math::
     \boldsymbol{D}_2
@@ -141,7 +151,8 @@
     \; \dots \; (\boldsymbol{x}_{N+N_2}, t_{N+N_2}) \} .
     :label: bayes9
 
-また、式 :eq:`pgp6` に対応する次式を定義しておく
+追加分の入力を\ :math:`\boldsymbol{X}_2`、観測値を\ :math:`\boldsymbol{t}_2`\ とする。
+計画行列\ :math:`\boldsymbol{\Phi}_2`\ には、式\ :eq:`pgp6`\ と同じ基底関数の値を追加の入力について並べる。
 
 .. math::
   \boldsymbol{\Phi}_2
@@ -153,8 +164,7 @@
   \phi_0(\boldsymbol{x}_{N+N_2}) & \cdots & \phi_{M-1}(\boldsymbol{x}_{N+N_2}) \\
   \end{pmatrix} .
 
-この状況で、今度は :eq:`bayes8` を事前分布として、
-パラメータ :math:`\boldsymbol{w}` の事後分布を考える
+追加分の尤度に、それまでの事後密度（式\ :eq:`bayes8`）を掛けて規格化する。
 
 .. math::
     p(\boldsymbol{w} | \boldsymbol{X}_2, \boldsymbol{t}_2, \boldsymbol{X}, \boldsymbol{t})
@@ -164,8 +174,8 @@
     }{p(\boldsymbol{t}_2 | \boldsymbol{X}_2, \boldsymbol{X}, \boldsymbol{t})} .
     :label: bayes10
 
-\ :math:`p(\boldsymbol{t}_2 | \boldsymbol{X}_2, \boldsymbol{w})` として再び :eq:`ml3` を用いるならば、
-この事後分布の計算は、 :eq:`bayes8` を求めたときと全く同じになる。すなわち
+追加分も同じノイズモデルに従うので、平方完成の計算は最初の更新と同じである。
+式\ :eq:`bayes6`、\ :eq:`bayes7`\ の事前平均と共分散を更新済みの値に置き換え、追加分のデータを入れる。
 
 .. math::
     \boldsymbol{S}_2^{-1}
@@ -185,7 +195,7 @@
     \right) .
     :label: bayes12
 
-を定義すれば、 :eq:`bayes10` は以下のように書ける
+式\ :eq:`bayes10`\ の事後分布は、この平均と共分散で次のように書ける。
 
 .. math::
     p(\boldsymbol{w} | \boldsymbol{X}_2, \boldsymbol{t}_2, \boldsymbol{X}, \boldsymbol{t})
@@ -201,15 +211,13 @@
     \right)} .
     :label: bayes13
 
-結局、常に\ :ref:`ガウス分布<gaussian_dist>`\ に戻るので、
-明らかにこのプロセスは何度でも繰り返すことができる。
+更新後も事後分布はガウス分布なので、その平均と共分散を次の更新に引き継げる。追加の観測があるたびに同じ計算を繰り返せる。
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 逐次学習とバッチ学習の等価性
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-今度は :math:`N+N_2` 個のデータが最初からあるという状況で、 :eq:`bayes1` 
-の事前分布に戻ってパラメータ :math:`\boldsymbol{w}` の事後分布
+同じ\ :math:`N+N_2`\ 組を一度に使うバッチ学習では、最初の事前分布（式\ :eq:`bayes1`）に全データの尤度を掛ける。
 
 .. math::
     p(\boldsymbol{w} | \boldsymbol{X}, \boldsymbol{X}_2, \boldsymbol{t}, \boldsymbol{t}_2)
@@ -219,7 +227,7 @@
     }{p(\boldsymbol{t}, \boldsymbol{t}_2 | \boldsymbol{X}, \boldsymbol{X}_2)}
     :label: bayes14
 
-の計算を行う。\ :eq:`bayes6` および :eq:`bayes7` に対応する式は、
+二組のデータの寄与を足すと、バッチ学習で得た精度行列\ :math:`\tilde{\boldsymbol{S}}_1^{-1}`\ と平均\ :math:`\tilde{\boldsymbol{m}}_1`\ を逐次学習の値で表せる。
 
 .. math::
     \tilde{\boldsymbol{S}}_1^{-1}
@@ -256,10 +264,8 @@
     \boldsymbol{m}_2
     :label: bayes7b
 
-となるので、事後分布は :eq:`bayes13` と全く同じものになることがわかる。このことは、
-データを大量に用意して一度に学習させても（バッチ学習）、
-小分けにして少しずつ学習させても（逐次学習）、結果は変わらないことを示している。
-そこまでの学習の成果は次式に集約されることになる
+精度行列と平均がともに一致するので、同じモデルとデータなら、逐次学習でもバッチ学習でも同じ事後分布（式\ :eq:`bayes13`）が得られる。
+以下では、学習に使った全\ :math:`N`\ 組の入力と出力を\ :math:`\boldsymbol{X}_N,\boldsymbol{t}_N`、その事後分布の平均と共分散を\ :math:`\boldsymbol{m}_N,\boldsymbol{S}_N`\ と書く。
 
 .. math::
     p(\boldsymbol{w} | \boldsymbol{X}_N, \boldsymbol{t}_N)
@@ -279,8 +285,8 @@
 出力データの予測分布
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-パラメータの事前分布として式 :eq:`bayes15` が得られているという状況で、新たな入力 :math:`\boldsymbol{X}_{\rm new}`
-に対する :math:`\boldsymbol{t}_{\rm new}` の予測分布を考える。これは次式で計算される
+学習済みの事後分布を使って、新しい\ :math:`N_{\rm new}`\ 個の入力\ :math:`\boldsymbol{X}_{\rm new}`\ での観測値\ :math:`\boldsymbol{t}_{\rm new}`\ を予測する。
+重みごとの出力の条件付き密度を、その重みの事後密度で重み付けして積分したものが予測密度である。
 
 .. math::
     p(\boldsymbol{t}_{\rm new} | \boldsymbol{X}_{\rm new}, \boldsymbol{X}_N, \boldsymbol{t}_N)
@@ -289,7 +295,8 @@
     p(\boldsymbol{w} |  \boldsymbol{X}_N, \boldsymbol{t}_N) d\boldsymbol{w} .
     :label: bayes16
 
-上式の被積分関数は :eq:`bayes4` と同じ形
+新しい入力での計画行列を\ :math:`\boldsymbol{\Phi}_{\rm new}`\ とする。
+式\ :eq:`bayes16`\ の被積分関数のうち、指数関数の部分は次の形である。
 
 .. math::
     \exp{\left(
@@ -302,8 +309,7 @@
     \left( \boldsymbol{w} - \boldsymbol{m}_N \right)
     \right)}
 
-であるが、今度は分子／分母で積分に関係しない項が打ち消しあうということは使えない。そこで、見通しよく計算を進めるために、
-まず :math:`\boldsymbol{w}` と :math:`\boldsymbol{t}_{\rm new}` の同時分布を考える。上式の指数の中身を整理する
+今回は積分後に予測密度そのものが必要なので、規格化係数も求める。まず重みと新しい出力の同時分布を考え、この二つを縦に並べたベクトルについて指数を平方完成する。
 
 .. math::
     -\frac{1}{2}
@@ -356,7 +362,7 @@
     \boldsymbol{m}_N^\top\boldsymbol{S}_N^{-1}\boldsymbol{m}_N .
     :label: bayes18
 
-ここで、
+この平方完成で使った精度行列\ :math:`\boldsymbol{R}^{-1}`\ は、同時分布の二次項の係数である。
 
 .. math::
     \boldsymbol{R}^{-1}
@@ -369,7 +375,7 @@
     \end{pmatrix}
     :label: bayes19
 
-とおいた。\ :math:`\boldsymbol{R}` は\ :ref:`ブロック行列の逆行列の公式<matform_block>`\ より
+同時分布の共分散行列\ :math:`\boldsymbol{R}`\ は、\ :ref:`ブロック行列の逆行列の公式<matform_block>`\ で求まる。
 
 .. math::
     \boldsymbol{R}
@@ -382,7 +388,7 @@
     \end{pmatrix}
     :label: bayes20
 
-となる。これから、
+一次項の係数にこの共分散行列を掛けると、重みと出力の平均が順に現れる。
 
 .. math::
     \boldsymbol{R}
@@ -397,7 +403,8 @@
     \end{pmatrix}
     :label: bayes21
 
-と計算されるので、 :eq:`bayes18` は、右辺第2項と第3項が打ち消し合い、最終的に次のようになる
+式\ :eq:`bayes21`\ を代入すると、式\ :eq:`bayes18`\ の右辺第2項と第3項は打ち消し合う。
+残った二次式を重みについてもう一度平方完成し、重みを含む項と出力だけの項に分ける。
 
 .. math::
     -\frac{1}{2}
@@ -434,7 +441,8 @@
     \boldsymbol{A}_{N+1}^{-1}
     \left( \boldsymbol{t}_{\rm new} - \boldsymbol{\Phi}_{\rm new}\boldsymbol{m}_N \right)
 
-ここで
+ここで使う\ :math:`\boldsymbol{S}_{N+1}^{-1}`\ は重みの二次項の係数、\ :math:`\boldsymbol{A}_{N+1}^{-1}`\ は重みについて平方完成した後に残る出力の二次項の係数である。
+添字\ :math:`N+1`\ は新しい入力をまとめて用いる更新を表し、その組に含まれる予測点数は\ :math:`N_{\rm new}`\ である。
 
 .. math::
     \boldsymbol{S}_{N+1}^{-1}
@@ -467,8 +475,8 @@
     \right) ,
     :label: bayes26
 
-とおいた。式 :eq:`bayes22` の最後の等式は、\ :ref:`matform1`\ を用いて導ける。
-\ :eq:`bayes16` に戻って、 :math:`\boldsymbol{w}` についての\ :ref:`ガウス積分<gaussian_intg>`\ を実行すると
+式\ :eq:`bayes22`\ で重みの中心を\ :math:`\boldsymbol{m}_{N+1}`\ とまとめるには、\ :ref:`matform1`\ を使う。
+式\ :eq:`bayes16`\ に戻ると、重みを含む項だけを\ :ref:`ガウス積分<gaussian_intg>`\ すればよい。
 
 .. math::
     \int d\boldsymbol{w}
@@ -481,13 +489,13 @@
     =
     \sqrt{ \left( 2\pi \right)^M \left| \boldsymbol{S}_{N+1} \right| }
 
-なので、
+この積分値に、もとの尤度と事後分布の規格化係数および出力だけの指数関数を掛けると、予測密度が得られる。
 
 .. math::
     p(\boldsymbol{t}_{\rm new} | \boldsymbol{X}_{\rm new}, \boldsymbol{X}_N, \boldsymbol{t}_N)
     =
     \frac{\sqrt{(2\pi)^M\left| \boldsymbol{S}_{N+1} \right|}}
-    {\sqrt{(2\pi)^N\beta^{-N}} \sqrt{(2\pi)^M\left| \boldsymbol{S}_N \right|}}
+    {\sqrt{(2\pi)^{N_{\rm new}}\beta^{-N_{\rm new}}} \sqrt{(2\pi)^M\left| \boldsymbol{S}_N \right|}}
     \exp{\left(
     -\frac{1}{2}
     \left( \boldsymbol{t}_{\rm new} - \boldsymbol{\Phi}_{\rm new}\boldsymbol{m}_N \right)^\top
@@ -495,13 +503,12 @@
     \left( \boldsymbol{t}_{\rm new} - \boldsymbol{\Phi}_{\rm new}\boldsymbol{m}_N \right)
     \right)}
 
-となるが、\ :ref:`行列式の公式<matform_blockdet>`\ を用いて係数を整理すると、
-最終的に出力データの予測分布は以下のようになる
+最後に\ :ref:`ブロック行列の行列式の公式<matform_blockdet>`\ で係数を整理すると、予測密度は次のガウス分布となる。
 
 .. math::
     p(\boldsymbol{t}_{\rm new} | \boldsymbol{X}_{\rm new}, \boldsymbol{X}_N, \boldsymbol{t}_N)
     =
-    \frac{1}{\sqrt{(2\pi)^N \left| \boldsymbol{A}_{N+1} \right|}}
+    \frac{1}{\sqrt{(2\pi)^{N_{\rm new}} \left| \boldsymbol{A}_{N+1} \right|}}
     \exp{\left(
     -\frac{1}{2}
     \left( \boldsymbol{t}_{\rm new} - \boldsymbol{\Phi}_{\rm new}\boldsymbol{m}_N \right)^\top
@@ -509,3 +516,7 @@
     \left( \boldsymbol{t}_{\rm new} - \boldsymbol{\Phi}_{\rm new}\boldsymbol{m}_N \right)
     \right)} .
     :label: bayes30
+
+予測平均\ :math:`\boldsymbol{\Phi}_{\rm new}\boldsymbol{m}_N`\ は、重みの事後平均を線形回帰モデルに入れた値である。
+予測共分散\ :math:`\boldsymbol{A}_{N+1}`\ は式\ :eq:`bayes20`\ の右下ブロックである。
+そこには観測ノイズの共分散\ :math:`\beta^{-1}\boldsymbol{I}`\ と、重みの不確かさが出力に伝わる分\ :math:`\boldsymbol{\Phi}_{\rm new}\boldsymbol{S}_N\boldsymbol{\Phi}_{\rm new}^\top`\ が足し合わされている。

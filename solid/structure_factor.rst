@@ -24,10 +24,13 @@ F中心・I中心の反射条件を導く。この条件は、\ :ref:`中心並�
 原子ごとの散乱波と構造因子
 --------------------------
 
-単位胞の格子行列を :math:`A`、その辺の双対行列を :math:`B=2\pi A^{-\mathsf T}` とする。:math:`A` が基本単位胞なら :math:`B` は逆格子の基本並進ベクトルの組である。中心並進のある慣用単位胞では、:math:`B` の整数結合のうち一部だけが逆格子ベクトルになる（\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`）。
-反射指数 :math:`\boldsymbol h=(h,k,l)^{\mathsf T}`\ （\ :ref:`共通因子で約分しない<index-common-factor>`）の散乱ベクトルを
-:math:`\boldsymbol g=B\boldsymbol h` とし、原子 :math:`j` の分率座標を
-:math:`\boldsymbol s_j` とする。原点と比べた散乱波の位相は
+単位胞の格子行列を :math:`A`、その辺の双対行列を :math:`B=2\pi A^{-\mathsf T}` とする。
+基本単位胞では :math:`B` の列が逆格子の基本並進ベクトルになる。
+中心並進のある慣用単位胞では、列の整数結合のうち一部だけが逆格子ベクトルになる（:ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`）。
+
+反射指数 :math:`\boldsymbol h=(h,k,l)^{\mathsf T}` は\ :ref:`共通因子で約分せず<index-common-factor>`、
+散乱ベクトルを :math:`\boldsymbol g=B\boldsymbol h` とする。
+分率座標 :math:`\boldsymbol s_j` にある原子 :math:`j` からの散乱波は、原点からの波に対して位相が
 :math:`\boldsymbol g\cdot A\boldsymbol s_j=2\pi\boldsymbol h^{\mathsf T}\boldsymbol s_j`
 だけずれる。この位相で各原子の散乱因子 :math:`f_j(\boldsymbol g)` を足すと、
 単位胞の **構造因子** が得られる。
@@ -42,9 +45,9 @@ F中心・I中心の反射条件を導く。この条件は、\ :ref:`中心並�
 幾何学的な補正などを除いて :math:`|F_{hkl}|^2` に比例する。例えば、散乱因子が
 等しい二つの原子からの波の位相が :math:`\pi` だけずれると、振幅の和はゼロになる。
 
-:numref:`fig-structure-factor-phase-sum`\ では、二つの散乱振幅を矢印として足し、
-同じ大きさでも位相によって和が変わることを示す。F中心の四つの位相因子についても、
-:numref:`fig-f-centering-phase-sum` で同じ考え方を使う。
+:numref:`fig-structure-factor-phase-sum`\ の左右では、各原子の散乱振幅の大きさは同じである。
+同位相なら和の大きさは2倍になり、逆位相なら和はゼロになる。
+F中心の四つの位相因子も同じように足し合わせる（:numref:`fig-f-centering-phase-sum`）。
 
 .. figure:: images/structure_factor_phase_sum.svg
    :name: fig-structure-factor-phase-sum
@@ -60,11 +63,12 @@ F中心・I中心の反射条件を導く。この条件は、\ :ref:`中心並�
 中心並進による打ち消し
 ----------------------
 
-中心並進がある慣用単位胞では、同じ単位構造が複数の格子点に置かれている。
-原点を含めた中心並進の分率座標の集合を :math:`T` とする。単位構造内の原子の
-座標 :math:`\boldsymbol s_j` に :math:`\boldsymbol t\in T` を足すたびに、
-:eq:`structure-factor-sum` の各項に同じ位相因子が掛かる。そこで和を
-中心並進の因子 :math:`S_T` と単位構造の因子 :math:`F^{\rm motif}_{hkl}` に分けられる。
+中心並進がある慣用単位胞では、各格子点に同じ単位構造がある。
+原点の格子点に置いた単位構造の散乱振幅を :math:`F^{\rm motif}_{hkl}` とする。
+単位構造全体を分率座標で :math:`\boldsymbol t` だけ並進すると、各原子の座標 :math:`\boldsymbol s_j` は
+:math:`\boldsymbol s_j+\boldsymbol t` になる。式\ :eq:`structure-factor-sum`\ の各項に
+同じ位相因子 :math:`e^{2\pi i\,\boldsymbol h^{\mathsf T}\boldsymbol t}` が掛かるので、この因子は原子についての和の外に出せる。
+ゼロを含む胞内の中心並進の集合を :math:`T` とすると、慣用単位胞の構造因子は次の積になる。
 
 .. math::
    :label: structure-factor-centring
@@ -73,18 +77,19 @@ F中心・I中心の反射条件を導く。この条件は、\ :ref:`中心並�
    S_T(hkl)=\sum_{\boldsymbol t\in T}
    e^{2\pi i\,\boldsymbol h^{\mathsf T}\boldsymbol t}
 
-中心並進どうしを足すと、整数の差を除いてまた :math:`T` の要素になる。そのため、ある
-:math:`\boldsymbol t_0\in T` を各 :math:`\boldsymbol t` に足しても :math:`T` の要素が並べ替わるだけで、
+中心並進の因子 :math:`S_T` がゼロになる条件は、和を取る順番を変えると分かる。
+一つの中心並進 :math:`\boldsymbol t_0\in T` をすべての :math:`\boldsymbol t\in T` に足し、胞内に戻すと、
+元の格子点が並べ替わるだけである。胞内に戻す整数並進は位相因子を変えないので、
 :math:`S_T(hkl)\,e^{2\pi i\,\boldsymbol h^{\mathsf T}\boldsymbol t_0}=S_T(hkl)` が成り立つ。
-:math:`\boldsymbol h^{\mathsf T}\boldsymbol t_0` が整数でない :math:`\boldsymbol t_0` が一つでもあれば
-位相因子は1でないので :math:`S_T=0`、すべての :math:`\boldsymbol t` で整数なら :math:`S_T` は
-:math:`T` の要素数に等しい。後者は、\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ の条件
-:eq:`centred-reciprocal-condition` そのものである。逆格子の側から見ると、条件を満たさない指数は逆格子ベクトルに
-対応せず、散乱波の側から見ると、中心並進で移り合う原子の散乱波が打ち消し合う。
 
-:math:`S_T=0` なら、単位構造によらず反射が消える。これを中心並進による
-系統消滅と呼ぶ。:math:`S_T\ne 0` の指数でも、:math:`F^{\rm motif}_{hkl}` が
-ゼロになると反射は消える。
+:math:`\boldsymbol h^{\mathsf T}\boldsymbol t_0` が整数でない中心並進が一つでもあれば、左辺で :math:`S_T` に掛かる因子は1と異なる。
+この等式が成り立つには :math:`S_T=0` でなければならない。逆に、すべての中心並進で整数なら、和の各項が1となり、
+:math:`S_T` は :math:`T` の要素数に等しい。この整数条件は、\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ で得た
+条件\ :eq:`centred-reciprocal-condition`\ と一致する。
+
+整数条件を満たさない指数は逆格子ベクトルに対応しない。散乱波で見ると、中心並進で移り合う原子の波が打ち消し合い、
+単位構造によらず反射が消える。これを中心並進による系統消滅と呼ぶ。
+条件を満たす指数でも、単位構造の散乱振幅 :math:`F^{\rm motif}_{hkl}` がゼロなら反射は消える。
 
 .. _sf-f-centering:
 
@@ -99,7 +104,7 @@ F中心の慣用単位胞では、原点のほかに :math:`(0,1/2,1/2)`、:math
 
    S_{\rm F}=1+(-1)^{k+l}+(-1)^{h+l}+(-1)^{h+k}
 
-となる。:math:`h,k,l` がすべて偶数かすべて奇数なら4項とも正で、:math:`S_{\rm F}=4`
+となる。:math:`h,k,l` がすべて偶数かすべて奇数なら、どの2指数の和も偶数なので4項とも正で、:math:`S_{\rm F}=4`
 になる。奇数と偶数が混ざると正と負が2項ずつになり、:math:`S_{\rm F}=0` になる。
 例えば :math:`(100)` は消滅し、:math:`(200)` はF中心の反射条件を満たす。
 これは条件 :eq:`centred-reciprocal-condition` をF中心の :math:`T` に当てはめた結果と同じである。
@@ -120,8 +125,8 @@ F中心の慣用単位胞では、原点のほかに :math:`(0,1/2,1/2)`、:math
 I中心の反射条件
 ----------------
 
-I中心の慣用単位胞には原点と :math:`(1/2,1/2,1/2)` の二つの位置がある。
-同様に和を取ると、
+I中心の慣用単位胞では、原点の格子点の位相因子は1、体心 :math:`(1/2,1/2,1/2)` の格子点の
+位相因子は :math:`e^{\pi i(h+k+l)}` である。この二つを足すと、
 
 .. math::
 
@@ -130,8 +135,8 @@ I中心の慣用単位胞には原点と :math:`(1/2,1/2,1/2)` の二つの位�
 となる。:math:`h+k+l` が奇数なら消滅し、偶数ならI中心の反射条件を満たす。
 例えば :math:`(111)` はI中心では消滅するがF中心の条件を満たし、
 :math:`(110)` はI中心の条件を満たすがF中心では消滅する。
-実際に観測される反射の有無や強度を解釈するときは、
-:ref:`らせん・映進操作<screw-and-glide>`\ による反射条件や、単位構造の散乱振幅も考慮する。
+中心並進の条件を満たしても、\ :ref:`らせん・映進操作<screw-and-glide>`\ による消滅がありうる。
+実際にどの反射がどの強度で現れるかは、これらの反射条件と単位構造の散乱振幅に依存する。
 
 参考文献
 --------

@@ -4,11 +4,22 @@
 行列および行列式の公式
 ------------------------------------
 
+ガウス分布の共分散や規格化係数は、行列をブロックに分けると計算できる。最小二乗法では、長方形の計画行列にも使える一般化逆行列が解を与える。
+
+**前提知識**: 行列の積、転置、逆行列、行列式と階数。
+
+**学習目標**:
+
+* 正則なブロックに応じて逆行列・行列式の公式を使い、列が線形独立な場合の最小二乗解を一般化逆行列で表す。
+
 .. _matform1:
 
-=========================
-逆行列の公式（１）
-=========================
+==========================================
+行列の和の逆行列を含む恒等式
+==========================================
+
+同じ大きさの正方行列\ :math:`\boldsymbol{A},\boldsymbol{B}`\ について、その和が正則だとする。
+単位行列\ :math:`\boldsymbol{I}`\ を「和の逆行列と和の積」と書けば、左から共通因子をくくれる。
 
 .. math::
   \boldsymbol{I} - \left( \boldsymbol{A} + \boldsymbol{B} \right)^{-1} \boldsymbol{A}
@@ -24,8 +35,8 @@
 ブロック行列の逆行列
 ==============================
 
-:math:`\boldsymbol{D}` と、次の式の :math:`\boldsymbol{M}^{-1}=\boldsymbol{A} - \boldsymbol{BD}^{-1}\boldsymbol{C}` が正則であれば、
-ブロック行列の逆行列は次のように書ける [#mf1]_\ 。
+右下の正方ブロック\ :math:`\boldsymbol{D}`\ と、\ :math:`\boldsymbol{D}`\ を使って消去した後に残る\ :math:`\boldsymbol{A}-\boldsymbol{B}\boldsymbol{D}^{-1}\boldsymbol{C}`\ がともに正則なら、ブロック行列全体の逆行列が求まる。
+後者の逆行列を\ :math:`\boldsymbol{M}`\ と書く [#mf1]_\ 。
 
 .. math::
     \begin{pmatrix}
@@ -44,7 +55,9 @@
     \left( \boldsymbol{A} - \boldsymbol{BD}^{-1}\boldsymbol{C}
     \right)^{-1}
 
-上記の公式を用いて、ガウス分布の共分散行列の計算で現れるケースを示しておく
+ガウス分布の計算では、次の形の行列\ :math:`\boldsymbol{R}`\ が現れる。
+右下の\ :math:`\boldsymbol{L}`\ を使って消去すると、左上の\ :math:`\boldsymbol{A}^\top\boldsymbol{L}\boldsymbol{A}`\ が打ち消され、\ :math:`\boldsymbol{\Lambda}`\ が残る。
+このため逆行列の左上は\ :math:`\boldsymbol{\Lambda}^{-1}`\ となる。
 
 .. math::
     \boldsymbol{R}
@@ -75,8 +88,8 @@
 ブロック行列の行列式
 ==============================
 
-:math:`\boldsymbol{A}, \boldsymbol{D}` を正方行列とする。このとき、 :math:`\boldsymbol{A}`
-が正則であれば
+対角ブロック\ :math:`\boldsymbol{A},\boldsymbol{D}`\ を正方行列とする。
+左上の\ :math:`\boldsymbol{A}`\ が正則なら、全体の行列式は、\ :math:`\boldsymbol{A}`\ の行列式と消去後の右下ブロックの行列式との積に分かれる。
 
 .. math::
     \begin{vmatrix}
@@ -91,7 +104,7 @@
     \boldsymbol{D-CA^{-1}B}
     \end{vmatrix}
 
-:math:`\boldsymbol{D}` が正則であれば
+右下の\ :math:`\boldsymbol{D}`\ が正則なら、今度は\ :math:`\boldsymbol{D}`\ と消去後の左上ブロックの行列式の積になる。
 
 .. math::
     \begin{vmatrix}
@@ -106,9 +119,8 @@
     \boldsymbol{A-BD^{-1}C}
     \end{vmatrix}
 
-となる。
-
-ガウス分布の周辺分布の計算で現れる以下のケースを示しておく。
+ガウス分布を周辺化するときには、同じ行列式をこの二通りに分解できる。
+ノイズの精度を\ :math:`\beta`、\ :math:`N`\ 行の計画行列を\ :math:`\boldsymbol{\Phi}`\ とし、更新前後の重みの共分散を\ :math:`\boldsymbol{S}_0,\boldsymbol{S}_1`\ と書く。
 
 .. math::
     \begin{vmatrix}
@@ -136,14 +148,14 @@
     \boldsymbol{S}^{-1}_0
     \end{vmatrix}
 
-ここで
+右下ブロックを使って消去するとき、更新で加わった項が次の関係によって打ち消される。
 
 .. math::
     \boldsymbol{S}^{-1}_{1}
     =
     \boldsymbol{S}^{-1}_0 + \beta\boldsymbol{\Phi}^\top\boldsymbol{\Phi}
 
-である。
+したがって、行列式には右下ブロックからノイズ精度の\ :math:`N`\ 乗、左上から更新前の精度行列の行列式が残る。
 
 
 .. _matform_penrose:
@@ -164,7 +176,7 @@
 
 :math:`\boldsymbol{A}` が正方で正則なら :math:`\boldsymbol{A}^{+} = \boldsymbol{A}^{-1}` である。
 :math:`\boldsymbol{A}` の列が線形独立（:math:`\mathrm{rank}\,\boldsymbol{A} = n`）なら
-:math:`\boldsymbol{A}^\top\boldsymbol{A}` は正則で、
+:math:`\boldsymbol{A}^\top\boldsymbol{A}`\ は正則であり、次の式で一般化逆行列を表せる。
 
 .. math::
     \boldsymbol{A}^{+}
@@ -172,18 +184,18 @@
     \left( \boldsymbol{A}^\top\boldsymbol{A} \right)^{-1} \boldsymbol{A}^\top
     :label: mat_pinv
 
-となる。:math:`\boldsymbol{A}^{+}\boldsymbol{A} = \boldsymbol{I}` であることと、
+この式では\ :math:`\boldsymbol{A}^{+}\boldsymbol{A} = \boldsymbol{I}` であることと、
 :math:`\boldsymbol{A}\boldsymbol{A}^{+} = \boldsymbol{A}\left( \boldsymbol{A}^\top\boldsymbol{A} \right)^{-1}\boldsymbol{A}^\top` が対称であることから、
-式 :eq:`mat_penrose` の4つの条件を確かめられる（たとえば :math:`\boldsymbol{A}\boldsymbol{A}^{+}\boldsymbol{A} = \boldsymbol{A}\boldsymbol{I} = \boldsymbol{A}`）。
+式\ :eq:`mat_penrose`\ の4条件が従う（たとえば :math:`\boldsymbol{A}\boldsymbol{A}^{+}\boldsymbol{A} = \boldsymbol{A}\boldsymbol{I} = \boldsymbol{A}`）。
 
-一般化逆行列は最小二乗法の解を与える。\ :ref:`最尤推定と最小二乗法<likelihood>`\ の
-:math:`L(\boldsymbol{w}) = \frac{1}{2} (\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})^\top (\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})`
-を :math:`\boldsymbol{w}` で微分してゼロとおくと
+最小二乗法では、一般化逆行列によって残差二乗和を最小にする重みが求まる。
+\ :ref:`最尤推定と最小二乗法<likelihood>`\ で用いた損失\ :math:`L(\boldsymbol{w})=\frac12(\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})^\top(\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})`\ を重みで微分し、ゼロとおくと次の正規方程式を得る。
 
 .. math::
     \boldsymbol{\Phi}^\top\boldsymbol{\Phi}\boldsymbol{w} = \boldsymbol{\Phi}^\top\boldsymbol{t}
 
-が得られる（正規方程式）。\ :math:`\boldsymbol{\Phi}` の列が線形独立なら、式 :eq:`mat_pinv` より
+計画行列の列が線形独立なら、\ :math:`\boldsymbol{\Phi}^\top\boldsymbol{\Phi}`\ は正則である。
+式\ :eq:`mat_pinv`\ を使うと解は次の形になる。
 
 .. math::
     \boldsymbol{w}
@@ -192,5 +204,5 @@
     =
     \boldsymbol{\Phi}^{+} \boldsymbol{t}
 
-となる。\ :math:`\boldsymbol{\Phi}` が正方で正則なら :math:`\boldsymbol{\Phi}^{+} = \boldsymbol{\Phi}^{-1}` で、
-\ :ref:`ガウス過程回帰<gaussian_process>`\ の式 :eq:`gp2` に一致する。
+さらに計画行列が正方で正則なら、一般化逆行列は通常の逆行列となる。
+観測値を厳密に再現するこの解は、\ :ref:`ガウス過程回帰<gaussian_process>`\ の式\ :eq:`gp2`\ で関数値から重みを求めた形に一致する。

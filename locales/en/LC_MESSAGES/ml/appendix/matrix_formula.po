@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:21+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -23,11 +23,47 @@ msgstr ""
 msgid "行列および行列式の公式"
 msgstr "Matrix and Determinant Identities"
 
+#: ../../ml/appendix/matrix_formula.rst:7
+msgid "ガウス分布の共分散や規格化係数は、行列をブロックに分けると計算できる。最小二乗法では、長方形の計画行列にも使える一般化逆行列が解を与える。"
+msgstr ""
+"Partitioning a matrix into blocks lets us calculate the covariance and "
+"normalization factor of a Gaussian distribution. In least squares, the "
+"generalized inverse gives a solution even for a rectangular design "
+"matrix."
+
+#: ../../ml/appendix/matrix_formula.rst:9
+msgid "**前提知識**: 行列の積、転置、逆行列、行列式と階数。"
+msgstr ""
+"**Prerequisites**: Matrix products, transposes, inverse matrices, "
+"determinants, and rank."
+
 #: ../../ml/appendix/matrix_formula.rst:11
-msgid "逆行列の公式（１）"
-msgstr "Inverse Matrix Formula (1)"
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
 
 #: ../../ml/appendix/matrix_formula.rst:13
+msgid "正則なブロックに応じて逆行列・行列式の公式を使い、列が線形独立な場合の最小二乗解を一般化逆行列で表す。"
+msgstr ""
+"Choose the inverse matrix and determinant formulas according to which "
+"block is invertible, and use the generalized inverse to express the least"
+" squares solution when the columns are linearly independent."
+
+#: ../../ml/appendix/matrix_formula.rst:19
+msgid "行列の和の逆行列を含む恒等式"
+msgstr "An Identity Involving the Inverse of a Matrix Sum"
+
+#: ../../ml/appendix/matrix_formula.rst:21
+#, python-brace-format
+msgid ""
+"同じ大きさの正方行列\\ :math:`\\boldsymbol{A},\\boldsymbol{B}`\\ について、その和が正則だとする。 "
+"単位行列\\ :math:`\\boldsymbol{I}`\\ を「和の逆行列と和の積」と書けば、左から共通因子をくくれる。"
+msgstr ""
+"Suppose the square matrices \\ :math:`\\boldsymbol{A},\\boldsymbol{B}`\\"
+"  have the same size and their sum is invertible. Writing the identity "
+"matrix \\ :math:`\\boldsymbol{I}`\\  as the product of the inverse of the"
+" sum and the sum itself lets us factor out a common term on the left."
+
+#: ../../ml/appendix/matrix_formula.rst:24
 #, python-brace-format
 msgid ""
 "\\boldsymbol{I} - \\left( \\boldsymbol{A} + \\boldsymbol{B} \\right)^{-1}"
@@ -46,54 +82,57 @@ msgstr ""
 "\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:25
+#: ../../ml/appendix/matrix_formula.rst:36
 msgid "ブロック行列の逆行列"
 msgstr "Inverse of a Block Matrix"
 
-#: ../../ml/appendix/matrix_formula.rst:27
+#: ../../ml/appendix/matrix_formula.rst:38
 #, python-brace-format
 msgid ""
-":math:`\\boldsymbol{D}` と、次の式の "
-":math:`\\boldsymbol{M}^{-1}=\\boldsymbol{A} - "
-"\\boldsymbol{BD}^{-1}\\boldsymbol{C}` が正則であれば、 ブロック行列の逆行列は次のように書ける "
+"右下の正方ブロック\\ :math:`\\boldsymbol{D}`\\ と、\\ :math:`\\boldsymbol{D}`\\ "
+"を使って消去した後に残る\\ "
+":math:`\\boldsymbol{A}-\\boldsymbol{B}\\boldsymbol{D}^{-1}\\boldsymbol{C}`\\"
+" がともに正則なら、ブロック行列全体の逆行列が求まる。 後者の逆行列を\\ :math:`\\boldsymbol{M}`\\ と書く "
 "[#mf1]_\\ 。"
 msgstr ""
-"If :math:`\\boldsymbol{D}` and "
-":math:`\\boldsymbol{M}^{-1}=\\boldsymbol{A} - "
-"\\boldsymbol{BD}^{-1}\\boldsymbol{C}` in the second equation below are "
-"invertible, the inverse of a block matrix can be written as follows "
+"Suppose the lower-right square block \\ :math:`\\boldsymbol{D}`\\  is "
+"invertible. If elimination using \\ :math:`\\boldsymbol{D}`\\  leaves an "
+"invertible block \\ "
+":math:`\\boldsymbol{A}-\\boldsymbol{B}\\boldsymbol{D}^{-1}\\boldsymbol{C}`\\"
+" , we can find the inverse of the entire block matrix. Let \\ "
+":math:`\\boldsymbol{M}`\\  denote the inverse of the remaining block "
 "[#mf1]_\\ ."
-
-#: ../../ml/appendix/matrix_formula.rst:30
-#, python-brace-format
-msgid ""
-"\\begin{pmatrix}\n"
-"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
-"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
-"\\end{pmatrix}^{-1}\n"
-"=\n"
-"\\begin{pmatrix}\n"
-"\\boldsymbol{M} & -\\boldsymbol{MBD}^{-1} \\\\\n"
-"\\boldsymbol{-D}^{-1}\\boldsymbol{CM} & "
-"\\boldsymbol{D}^{-1}+\\boldsymbol{D}^{-1}\\boldsymbol{CMBD}^{-1} \\\\\n"
-"\\end{pmatrix}\n"
-"\n"
-msgstr ""
-"\\begin{pmatrix}\n"
-"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
-"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
-"\\end{pmatrix}^{-1}\n"
-"=\n"
-"\\begin{pmatrix}\n"
-"\\boldsymbol{M} & -\\boldsymbol{MBD}^{-1} \\\\\n"
-"\\boldsymbol{-D}^{-1}\\boldsymbol{CM} & "
-"\\boldsymbol{D}^{-1}+\\boldsymbol{D}^{-1}\\boldsymbol{CMBD}^{-1} \\\\\n"
-"\\end{pmatrix}\n"
-"\n"
 
 #: ../../ml/appendix/matrix_formula.rst:41
 #, python-brace-format
 msgid ""
+"\\begin{pmatrix}\n"
+"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
+"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
+"\\end{pmatrix}^{-1}\n"
+"=\n"
+"\\begin{pmatrix}\n"
+"\\boldsymbol{M} & -\\boldsymbol{MBD}^{-1} \\\\\n"
+"\\boldsymbol{-D}^{-1}\\boldsymbol{CM} & "
+"\\boldsymbol{D}^{-1}+\\boldsymbol{D}^{-1}\\boldsymbol{CMBD}^{-1} \\\\\n"
+"\\end{pmatrix}\n"
+"\n"
+msgstr ""
+"\\begin{pmatrix}\n"
+"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
+"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
+"\\end{pmatrix}^{-1}\n"
+"=\n"
+"\\begin{pmatrix}\n"
+"\\boldsymbol{M} & -\\boldsymbol{MBD}^{-1} \\\\\n"
+"\\boldsymbol{-D}^{-1}\\boldsymbol{CM} & "
+"\\boldsymbol{D}^{-1}+\\boldsymbol{D}^{-1}\\boldsymbol{CMBD}^{-1} \\\\\n"
+"\\end{pmatrix}\n"
+"\n"
+
+#: ../../ml/appendix/matrix_formula.rst:52
+#, python-brace-format
+msgid ""
 "\\boldsymbol{M}\n"
 "=\n"
 "\\left( \\boldsymbol{A} - \\boldsymbol{BD}^{-1}\\boldsymbol{C}\n"
@@ -106,13 +145,24 @@ msgstr ""
 "\\right)^{-1}\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:47
-msgid "上記の公式を用いて、ガウス分布の共分散行列の計算で現れるケースを示しておく"
+#: ../../ml/appendix/matrix_formula.rst:58
+#, python-brace-format
+msgid ""
+"ガウス分布の計算では、次の形の行列\\ :math:`\\boldsymbol{R}`\\ が現れる。 右下の\\ "
+":math:`\\boldsymbol{L}`\\ を使って消去すると、左上の\\ "
+":math:`\\boldsymbol{A}^\\top\\boldsymbol{L}\\boldsymbol{A}`\\ が打ち消され、\\ "
+":math:`\\boldsymbol{\\Lambda}`\\ が残る。 このため逆行列の左上は\\ "
+":math:`\\boldsymbol{\\Lambda}^{-1}`\\ となる。"
 msgstr ""
-"The formulas above give the following result, which arises in "
-"calculations involving the covariance matrix of a Gaussian distribution."
+"Calculations with Gaussian distributions give a matrix \\ "
+":math:`\\boldsymbol{R}`\\  of the following form. Elimination using the "
+"lower-right block \\ :math:`\\boldsymbol{L}`\\  cancels \\ "
+":math:`\\boldsymbol{A}^\\top\\boldsymbol{L}\\boldsymbol{A}`\\  in the "
+"upper-left block, leaving \\ :math:`\\boldsymbol{\\Lambda}`\\ . The "
+"upper-left block of the inverse matrix is therefore \\ "
+":math:`\\boldsymbol{\\Lambda}^{-1}`\\ ."
 
-#: ../../ml/appendix/matrix_formula.rst:49
+#: ../../ml/appendix/matrix_formula.rst:62
 #, python-brace-format
 msgid ""
 "\\boldsymbol{R}\n"
@@ -135,7 +185,7 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:59
+#: ../../ml/appendix/matrix_formula.rst:72
 #, python-brace-format
 msgid ""
 "\\boldsymbol{R}^{-1}\n"
@@ -160,62 +210,30 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:69
+#: ../../ml/appendix/matrix_formula.rst:82
 msgid "C\\. M\\. ビショップ, パターン認識と機械学習, 丸善出版 2012."
 msgstr ""
 "C\\. M\\. Bishop, `Pattern Recognition and Machine Learning`, Springer, "
 "2006."
 
-#: ../../ml/appendix/matrix_formula.rst:76
+#: ../../ml/appendix/matrix_formula.rst:89
 msgid "ブロック行列の行列式"
 msgstr "Determinant of a Block Matrix"
 
-#: ../../ml/appendix/matrix_formula.rst:78
+#: ../../ml/appendix/matrix_formula.rst:91
 #, python-brace-format
 msgid ""
-":math:`\\boldsymbol{A}, \\boldsymbol{D}` を正方行列とする。このとき、 "
-":math:`\\boldsymbol{A}` が正則であれば"
+"対角ブロック\\ :math:`\\boldsymbol{A},\\boldsymbol{D}`\\ を正方行列とする。 左上の\\ "
+":math:`\\boldsymbol{A}`\\ が正則なら、全体の行列式は、\\ :math:`\\boldsymbol{A}`\\ "
+"の行列式と消去後の右下ブロックの行列式との積に分かれる。"
 msgstr ""
-"Let :math:`\\boldsymbol{A}, \\boldsymbol{D}` be square matrices. If "
-":math:`\\boldsymbol{A}` is invertible, the determinant is given by the "
-"following expression."
-
-#: ../../ml/appendix/matrix_formula.rst:81
-msgid ""
-"\\begin{vmatrix}\n"
-"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
-"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
-"\\end{vmatrix}\n"
-"=\n"
-"\\begin{vmatrix}\n"
-"\\boldsymbol{A}\n"
-"\\end{vmatrix}\n"
-"\\begin{vmatrix}\n"
-"\\boldsymbol{D-CA^{-1}B}\n"
-"\\end{vmatrix}\n"
-"\n"
-msgstr ""
-"\\begin{vmatrix}\n"
-"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
-"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
-"\\end{vmatrix}\n"
-"=\n"
-"\\begin{vmatrix}\n"
-"\\boldsymbol{A}\n"
-"\\end{vmatrix}\n"
-"\\begin{vmatrix}\n"
-"\\boldsymbol{D-CA^{-1}B}\n"
-"\\end{vmatrix}\n"
-"\n"
+"Let the diagonal blocks \\ :math:`\\boldsymbol{A},\\boldsymbol{D}`\\  be "
+"square. If the upper-left block \\ :math:`\\boldsymbol{A}`\\  is "
+"invertible, the determinant of the whole matrix is the product of the "
+"determinant of \\ :math:`\\boldsymbol{A}`\\  and the determinant of the "
+"lower-right block left after elimination."
 
 #: ../../ml/appendix/matrix_formula.rst:94
-#, python-brace-format
-msgid ":math:`\\boldsymbol{D}` が正則であれば"
-msgstr ""
-"If :math:`\\boldsymbol{D}` is invertible, the determinant is given by the"
-" expression below."
-
-#: ../../ml/appendix/matrix_formula.rst:96
 msgid ""
 "\\begin{vmatrix}\n"
 "\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
@@ -223,10 +241,10 @@ msgid ""
 "\\end{vmatrix}\n"
 "=\n"
 "\\begin{vmatrix}\n"
-"\\boldsymbol{D}\n"
+"\\boldsymbol{A}\n"
 "\\end{vmatrix}\n"
 "\\begin{vmatrix}\n"
-"\\boldsymbol{A-BD^{-1}C}\n"
+"\\boldsymbol{D-CA^{-1}B}\n"
 "\\end{vmatrix}\n"
 "\n"
 msgstr ""
@@ -236,24 +254,67 @@ msgstr ""
 "\\end{vmatrix}\n"
 "=\n"
 "\\begin{vmatrix}\n"
-"\\boldsymbol{D}\n"
+"\\boldsymbol{A}\n"
 "\\end{vmatrix}\n"
 "\\begin{vmatrix}\n"
-"\\boldsymbol{A-BD^{-1}C}\n"
+"\\boldsymbol{D-CA^{-1}B}\n"
 "\\end{vmatrix}\n"
 "\n"
+
+#: ../../ml/appendix/matrix_formula.rst:107
+#, python-brace-format
+msgid ""
+"右下の\\ :math:`\\boldsymbol{D}`\\ が正則なら、今度は\\ :math:`\\boldsymbol{D}`\\ "
+"と消去後の左上ブロックの行列式の積になる。"
+msgstr ""
+"If the lower-right block \\ :math:`\\boldsymbol{D}`\\  is invertible, the"
+" determinant instead factors into the determinant of \\ "
+":math:`\\boldsymbol{D}`\\  and that of the upper-left block remaining "
+"after elimination."
 
 #: ../../ml/appendix/matrix_formula.rst:109
-msgid "となる。"
-msgstr "This gives the second formula for the determinant."
-
-#: ../../ml/appendix/matrix_formula.rst:111
-msgid "ガウス分布の周辺分布の計算で現れる以下のケースを示しておく。"
+msgid ""
+"\\begin{vmatrix}\n"
+"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
+"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
+"\\end{vmatrix}\n"
+"=\n"
+"\\begin{vmatrix}\n"
+"\\boldsymbol{D}\n"
+"\\end{vmatrix}\n"
+"\\begin{vmatrix}\n"
+"\\boldsymbol{A-BD^{-1}C}\n"
+"\\end{vmatrix}\n"
+"\n"
 msgstr ""
-"The following case arises when calculating the marginal distribution of a"
-" Gaussian distribution."
+"\\begin{vmatrix}\n"
+"\\boldsymbol{A} & \\boldsymbol{B} \\\\\n"
+"\\boldsymbol{C} & \\boldsymbol{D} \\\\\n"
+"\\end{vmatrix}\n"
+"=\n"
+"\\begin{vmatrix}\n"
+"\\boldsymbol{D}\n"
+"\\end{vmatrix}\n"
+"\\begin{vmatrix}\n"
+"\\boldsymbol{A-BD^{-1}C}\n"
+"\\end{vmatrix}\n"
+"\n"
 
-#: ../../ml/appendix/matrix_formula.rst:113
+#: ../../ml/appendix/matrix_formula.rst:122
+#, python-brace-format
+msgid ""
+"ガウス分布を周辺化するときには、同じ行列式をこの二通りに分解できる。 ノイズの精度を\\ :math:`\\beta`、\\ "
+":math:`N`\\ 行の計画行列を\\ :math:`\\boldsymbol{\\Phi}`\\ とし、更新前後の重みの共分散を\\ "
+":math:`\\boldsymbol{S}_0,\\boldsymbol{S}_1`\\ と書く。"
+msgstr ""
+"When marginalizing a Gaussian distribution, we can factor the same "
+"determinant in both ways. Denote the noise precision by \\ :math:`\\beta`"
+" and the design matrix with \\ :math:`N`\\  rows by \\ "
+":math:`\\boldsymbol{\\Phi}`\\ . Write the weight covariances before and "
+"after the update as \\ :math:`\\boldsymbol{S}_0,\\boldsymbol{S}_1`\\ , "
+"respectively."
+
+#: ../../ml/appendix/matrix_formula.rst:125
 #, python-brace-format
 msgid ""
 "\\begin{vmatrix}\n"
@@ -312,34 +373,40 @@ msgstr ""
 "\\end{vmatrix}\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:139
-msgid "ここで"
-msgstr "Here the following equation"
-
-#: ../../ml/appendix/matrix_formula.rst:141
-#, python-brace-format
-msgid ""
-"\\boldsymbol{S}^{-1}_{1}\n"
-"=\n"
-"\\boldsymbol{S}^{-1}_0 + "
-"\\beta\\boldsymbol{\\Phi}^\\top\\boldsymbol{\\Phi}\n"
-"\n"
+#: ../../ml/appendix/matrix_formula.rst:151
+msgid "右下ブロックを使って消去するとき、更新で加わった項が次の関係によって打ち消される。"
 msgstr ""
-"\\boldsymbol{S}^{-1}_{1}\n"
-"=\n"
-"\\boldsymbol{S}^{-1}_0 + "
-"\\beta\\boldsymbol{\\Phi}^\\top\\boldsymbol{\\Phi}\n"
-"\n"
-
-#: ../../ml/appendix/matrix_formula.rst:146
-msgid "である。"
-msgstr "defines the matrix used in the calculation above."
+"When we eliminate using the lower-right block, the following relation "
+"shows why the term added by the update cancels."
 
 #: ../../ml/appendix/matrix_formula.rst:153
+#, python-brace-format
+msgid ""
+"\\boldsymbol{S}^{-1}_{1}\n"
+"=\n"
+"\\boldsymbol{S}^{-1}_0 + "
+"\\beta\\boldsymbol{\\Phi}^\\top\\boldsymbol{\\Phi}\n"
+"\n"
+msgstr ""
+"\\boldsymbol{S}^{-1}_{1}\n"
+"=\n"
+"\\boldsymbol{S}^{-1}_0 + "
+"\\beta\\boldsymbol{\\Phi}^\\top\\boldsymbol{\\Phi}\n"
+"\n"
+
+#: ../../ml/appendix/matrix_formula.rst:158
+msgid "したがって、行列式には右下ブロックからノイズ精度の\\ :math:`N`\\ 乗、左上から更新前の精度行列の行列式が残る。"
+msgstr ""
+"The determinant therefore has two factors. The lower-right block "
+"contributes the noise precision raised to the power \\ :math:`N`\\ , and "
+"the upper-left block contributes the determinant of the precision matrix "
+"before the update."
+
+#: ../../ml/appendix/matrix_formula.rst:165
 msgid "一般化逆行列"
 msgstr "Generalized Inverse"
 
-#: ../../ml/appendix/matrix_formula.rst:155
+#: ../../ml/appendix/matrix_formula.rst:167
 #, python-brace-format
 msgid ""
 ":math:`m \\times n` 行列 :math:`\\boldsymbol{A}` に対して、次の4つの条件をすべて満たす "
@@ -351,7 +418,7 @@ msgstr ""
 "satisfies all four of the following conditions. It is called the "
 "Moore–Penrose generalized inverse, or pseudoinverse."
 
-#: ../../ml/appendix/matrix_formula.rst:158
+#: ../../ml/appendix/matrix_formula.rst:170
 #, python-brace-format
 msgid ""
 "&\\boldsymbol{A}\\boldsymbol{A}^{+}\\boldsymbol{A} = \\boldsymbol{A} , "
@@ -374,21 +441,22 @@ msgstr ""
 "\\boldsymbol{A}^{+}\\boldsymbol{A}\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:165
+#: ../../ml/appendix/matrix_formula.rst:177
 #, python-brace-format
 msgid ""
 ":math:`\\boldsymbol{A}` が正方で正則なら :math:`\\boldsymbol{A}^{+} = "
 "\\boldsymbol{A}^{-1}` である。 :math:`\\boldsymbol{A}` "
 "の列が線形独立（:math:`\\mathrm{rank}\\,\\boldsymbol{A} = n`）なら "
-":math:`\\boldsymbol{A}^\\top\\boldsymbol{A}` は正則で、"
+":math:`\\boldsymbol{A}^\\top\\boldsymbol{A}`\\ は正則であり、次の式で一般化逆行列を表せる。"
 msgstr ""
 "If :math:`\\boldsymbol{A}` is square and invertible, then "
 ":math:`\\boldsymbol{A}^{+} = \\boldsymbol{A}^{-1}`. If the columns of "
 ":math:`\\boldsymbol{A}` are linearly independent "
 "(:math:`\\mathrm{rank}\\,\\boldsymbol{A} = n`), then "
-":math:`\\boldsymbol{A}^\\top\\boldsymbol{A}` is invertible and"
+":math:`\\boldsymbol{A}^\\top\\boldsymbol{A}`\\  is invertible, and the "
+"following formula gives the generalized inverse."
 
-#: ../../ml/appendix/matrix_formula.rst:169
+#: ../../ml/appendix/matrix_formula.rst:181
 #, python-brace-format
 msgid ""
 "\\boldsymbol{A}^{+}\n"
@@ -403,41 +471,41 @@ msgstr ""
 "\\boldsymbol{A}^\\top\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:175
+#: ../../ml/appendix/matrix_formula.rst:187
 #, python-brace-format
 msgid ""
-"となる。:math:`\\boldsymbol{A}^{+}\\boldsymbol{A} = \\boldsymbol{I}` であることと、 "
-":math:`\\boldsymbol{A}\\boldsymbol{A}^{+} = \\boldsymbol{A}\\left( "
-"\\boldsymbol{A}^\\top\\boldsymbol{A} \\right)^{-1}\\boldsymbol{A}^\\top` "
-"が対称であることから、 式 :eq:`mat_penrose` の4つの条件を確かめられる（たとえば "
-":math:`\\boldsymbol{A}\\boldsymbol{A}^{+}\\boldsymbol{A} = "
+"この式では\\ :math:`\\boldsymbol{A}^{+}\\boldsymbol{A} = \\boldsymbol{I}` "
+"であることと、 :math:`\\boldsymbol{A}\\boldsymbol{A}^{+} = "
+"\\boldsymbol{A}\\left( \\boldsymbol{A}^\\top\\boldsymbol{A} "
+"\\right)^{-1}\\boldsymbol{A}^\\top` が対称であることから、 式\\ :eq:`mat_penrose`\\ "
+"の4条件が従う（たとえば :math:`\\boldsymbol{A}\\boldsymbol{A}^{+}\\boldsymbol{A} = "
 "\\boldsymbol{A}\\boldsymbol{I} = \\boldsymbol{A}`）。"
 msgstr ""
-"Since :math:`\\boldsymbol{A}^{+}\\boldsymbol{A} = \\boldsymbol{I}` and "
-":math:`\\boldsymbol{A}\\boldsymbol{A}^{+} = \\boldsymbol{A}\\left( "
-"\\boldsymbol{A}^\\top\\boldsymbol{A} \\right)^{-1}\\boldsymbol{A}^\\top` "
-"is symmetric, the four conditions in Equation :eq:`mat_penrose` can be "
-"checked directly (for example, "
-":math:`\\boldsymbol{A}\\boldsymbol{A}^{+}\\boldsymbol{A} = "
-"\\boldsymbol{A}\\boldsymbol{I} = \\boldsymbol{A}`)."
+"With this formula, \\ :math:`\\boldsymbol{A}^{+}\\boldsymbol{A} = "
+"\\boldsymbol{I}`, and :math:`\\boldsymbol{A}\\boldsymbol{A}^{+} = "
+"\\boldsymbol{A}\\left( \\boldsymbol{A}^\\top\\boldsymbol{A} "
+"\\right)^{-1}\\boldsymbol{A}^\\top` is symmetric. These two properties "
+"imply the four conditions in Equation \\ :eq:`mat_penrose`\\ . For "
+"example, :math:`\\boldsymbol{A}\\boldsymbol{A}^{+}\\boldsymbol{A} = "
+"\\boldsymbol{A}\\boldsymbol{I} = \\boldsymbol{A}`."
 
-#: ../../ml/appendix/matrix_formula.rst:179
+#: ../../ml/appendix/matrix_formula.rst:191
 #, python-brace-format
 msgid ""
-"一般化逆行列は最小二乗法の解を与える。\\ :ref:`最尤推定と最小二乗法<likelihood>`\\ の "
-":math:`L(\\boldsymbol{w}) = \\frac{1}{2} "
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top "
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})` を "
-":math:`\\boldsymbol{w}` で微分してゼロとおくと"
+"最小二乗法では、一般化逆行列によって残差二乗和を最小にする重みが求まる。 \\ :ref:`最尤推定と最小二乗法<likelihood>`\\ "
+"で用いた損失\\ "
+":math:`L(\\boldsymbol{w})=\\frac12(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})`\\"
+" を重みで微分し、ゼロとおくと次の正規方程式を得る。"
 msgstr ""
-"The generalized inverse gives the solution of least squares. Setting the "
-"derivative of :math:`L(\\boldsymbol{w}) = \\frac{1}{2} "
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top "
-"(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})` in \\ :ref:`Maximum"
-" Likelihood Estimation and Least Squares <likelihood>`\\  with respect to"
-" :math:`\\boldsymbol{w}` to zero gives"
+"In least squares, the generalized inverse gives the weights that minimize"
+" the sum of squared residuals. We use the loss from the discussion of \\ "
+":ref:`maximum likelihood estimation and least squares <likelihood>`\\ , "
+"namely \\ "
+":math:`L(\\boldsymbol{w})=\\frac12(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})^\\top(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})`\\"
+" . Differentiating it with respect to the weights and setting the "
+"derivative to zero gives the following normal equations."
 
-#: ../../ml/appendix/matrix_formula.rst:183
+#: ../../ml/appendix/matrix_formula.rst:194
 #, python-brace-format
 msgid ""
 "\\boldsymbol{\\Phi}^\\top\\boldsymbol{\\Phi}\\boldsymbol{w} = "
@@ -448,15 +516,18 @@ msgstr ""
 "\\boldsymbol{\\Phi}^\\top\\boldsymbol{t}\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:186
+#: ../../ml/appendix/matrix_formula.rst:197
 #, python-brace-format
-msgid "が得られる（正規方程式）。\\ :math:`\\boldsymbol{\\Phi}` の列が線形独立なら、式 :eq:`mat_pinv` より"
+msgid ""
+"計画行列の列が線形独立なら、\\ :math:`\\boldsymbol{\\Phi}^\\top\\boldsymbol{\\Phi}`\\ "
+"は正則である。 式\\ :eq:`mat_pinv`\\ を使うと解は次の形になる。"
 msgstr ""
-"which are called the normal equations. If the columns of \\ "
-":math:`\\boldsymbol{\\Phi}` are linearly independent, Equation "
-":eq:`mat_pinv` gives"
+"If the columns of the design matrix are linearly independent, \\ "
+":math:`\\boldsymbol{\\Phi}^\\top\\boldsymbol{\\Phi}`\\  is invertible. "
+"Equation \\ :eq:`mat_pinv`\\  then gives the solution in the following "
+"form."
 
-#: ../../ml/appendix/matrix_formula.rst:188
+#: ../../ml/appendix/matrix_formula.rst:200
 #, python-brace-format
 msgid ""
 "\\boldsymbol{w}\n"
@@ -475,18 +546,84 @@ msgstr ""
 "\\boldsymbol{\\Phi}^{+} \\boldsymbol{t}\n"
 "\n"
 
-#: ../../ml/appendix/matrix_formula.rst:195
-#, python-brace-format
+#: ../../ml/appendix/matrix_formula.rst:207
 msgid ""
-"となる。\\ :math:`\\boldsymbol{\\Phi}` が正方で正則なら "
-":math:`\\boldsymbol{\\Phi}^{+} = \\boldsymbol{\\Phi}^{-1}` で、 \\ "
-":ref:`ガウス過程回帰<gaussian_process>`\\ の式 :eq:`gp2` に一致する。"
+"さらに計画行列が正方で正則なら、一般化逆行列は通常の逆行列となる。 観測値を厳密に再現するこの解は、\\ "
+":ref:`ガウス過程回帰<gaussian_process>`\\ の式\\ :eq:`gp2`\\ で関数値から重みを求めた形に一致する。"
 msgstr ""
-"If \\ :math:`\\boldsymbol{\\Phi}` is square and invertible, then "
-":math:`\\boldsymbol{\\Phi}^{+} = \\boldsymbol{\\Phi}^{-1}`, and this "
-"solution agrees with Equation :eq:`gp2` in \\ :ref:`Gaussian Process "
-"Regression <gaussian_process>`\\ ."
+"If the design matrix is also square and invertible, the generalized "
+"inverse is the ordinary inverse matrix. This solution reproduces the "
+"observations exactly. It has the same form as the expression for the "
+"weights in terms of the function values in \\ :ref:`Gaussian process "
+"regression <gaussian_process>`\\ , Equation \\ :eq:`gp2`\\ ."
 
 #~ msgid "ブロック行列の逆行列 [#mf1]_"
 #~ msgstr "Inverse of a Block Matrix [#mf1]_"
+
+#~ msgid "逆行列の公式（１）"
+#~ msgstr "Inverse Matrix Formula (1)"
+
+#~ msgid ""
+#~ ":math:`\\boldsymbol{D}` と、次の式の "
+#~ ":math:`\\boldsymbol{M}^{-1}=\\boldsymbol{A} - "
+#~ "\\boldsymbol{BD}^{-1}\\boldsymbol{C}` が正則であれば、 "
+#~ "ブロック行列の逆行列は次のように書ける [#mf1]_\\ 。"
+#~ msgstr ""
+#~ "If :math:`\\boldsymbol{D}` and "
+#~ ":math:`\\boldsymbol{M}^{-1}=\\boldsymbol{A} - "
+#~ "\\boldsymbol{BD}^{-1}\\boldsymbol{C}` in the second"
+#~ " equation below are invertible, the "
+#~ "inverse of a block matrix can be"
+#~ " written as follows [#mf1]_\\ ."
+
+#~ msgid "上記の公式を用いて、ガウス分布の共分散行列の計算で現れるケースを示しておく"
+#~ msgstr ""
+#~ "The formulas above give the following"
+#~ " result, which arises in calculations "
+#~ "involving the covariance matrix of a "
+#~ "Gaussian distribution."
+
+#~ msgid ":math:`\\boldsymbol{D}` が正則であれば"
+#~ msgstr ""
+#~ "If :math:`\\boldsymbol{D}` is invertible, the"
+#~ " determinant is given by the "
+#~ "expression below."
+
+#~ msgid "となる。"
+#~ msgstr "This gives the second formula for the determinant."
+
+#~ msgid "ガウス分布の周辺分布の計算で現れる以下のケースを示しておく。"
+#~ msgstr ""
+#~ "The following case arises when "
+#~ "calculating the marginal distribution of "
+#~ "a Gaussian distribution."
+
+#~ msgid "ここで"
+#~ msgstr "Here the following equation"
+
+#~ msgid "である。"
+#~ msgstr "defines the matrix used in the calculation above."
+
+#~ msgid ""
+#~ "が得られる（正規方程式）。\\ :math:`\\boldsymbol{\\Phi}` の列が線形独立なら、式"
+#~ " :eq:`mat_pinv` より"
+#~ msgstr ""
+#~ "which are called the normal equations."
+#~ " If the columns of \\ "
+#~ ":math:`\\boldsymbol{\\Phi}` are linearly "
+#~ "independent, Equation :eq:`mat_pinv` gives"
+
+#~ msgid ""
+#~ "となる。\\ :math:`\\boldsymbol{\\Phi}` が正方で正則なら "
+#~ ":math:`\\boldsymbol{\\Phi}^{+} = \\boldsymbol{\\Phi}^{-1}`"
+#~ " で、 \\ :ref:`ガウス過程回帰<gaussian_process>`\\ の式 "
+#~ ":eq:`gp2` に一致する。"
+#~ msgstr ""
+#~ "If \\ :math:`\\boldsymbol{\\Phi}` is square"
+#~ " and invertible, then "
+#~ ":math:`\\boldsymbol{\\Phi}^{+} = "
+#~ "\\boldsymbol{\\Phi}^{-1}`, and this solution "
+#~ "agrees with Equation :eq:`gp2` in \\ "
+#~ ":ref:`Gaussian Process Regression "
+#~ "<gaussian_process>`\\ ."
 

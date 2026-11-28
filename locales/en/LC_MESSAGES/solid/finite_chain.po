@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 10:30+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,32 +25,33 @@ msgstr "Finite-Chain Levels and the Finite-Size Gap"
 
 #: ../../solid/finite_chain.rst:6
 msgid ""
-"分子や有限の長さの鎖を計算すると、準位は離散的で、最高被占有軌道（HOMO）と "
-"最低空軌道（LUMO）の間に隙間（HOMO–LUMOギャップ）が開く。この隙間が結晶のバンドギャップに "
-"対応するのか、原子数が有限であるために生じたものなのかは、ギャップの大きさだけでは決まらない。 本稿では、\\ "
-":ref:`タイト・バインディング近似<tightbinding>`\\ の1次元鎖を両端が開いた境界条件で解き、 "
-"離散準位が周期鎖のバンドとどう対応するか、ギャップが原子数と境界条件でどう変わるかを確かめる。"
+"分子や有限の長さの鎖では、電子のエネルギー準位は離散的である。最高被占有軌道（HOMO）と最低空軌道（LUMO）のエネルギー差をHOMO–LUMOギャップと呼ぶ。"
+" 有限鎖にギャップが現れたとき、無限に長い結晶にもバンドギャップが残るかどうかは、一つの鎖のギャップの大きさだけでは決まらない。"
 msgstr ""
-"Calculations for molecules and finite chains give discrete levels, with a"
-" gap between the highest occupied molecular orbital (HOMO) and the lowest"
-" unoccupied molecular orbital (LUMO). The size of this HOMO–LUMO gap "
-"alone cannot tell us whether it corresponds to a crystal's band gap or "
-"arises from the finite number of atoms. We solve the one-dimensional "
-"chain in the \\ :ref:`tight-binding approximation <tightbinding>`\\  with"
-" both ends open and examine how its discrete levels correspond to the "
-"periodic-chain band and how the gap depends on the number of atoms and "
-"the boundary conditions."
+"In molecules and finite chains, the electronic energy levels are "
+"discrete. The difference in energy between the highest occupied molecular"
+" orbital (HOMO) and the lowest unoccupied molecular orbital (LUMO) is the"
+" HOMO–LUMO gap. When a finite chain has a gap, its size for that one "
+"chain alone cannot tell us whether a band gap persists in the infinitely "
+"long crystal."
+
+#: ../../solid/finite_chain.rst:9
+msgid ""
+"ここでは\\ :ref:`タイト・バインディング近似<tightbinding>`\\ の1次元鎖で、両端が開いた :math:`N` "
+"原子の鎖を\\ **開放端の鎖**、両端をつないで周期境界条件を課した :math:`N` 原子の環を\\ **有限の周期鎖**\\ "
+"と呼ぶ。両者を合わせて有限鎖と呼ぶ。 "
+"開放端の離散準位を周期鎖のバンドと対応づけ、半充填でギャップがどう変わるかを、原子数、境界条件、端の結合の違いから説明する。"
+msgstr ""
+"Consider a one-dimensional chain in the \\ :ref:`tight-binding "
+"approximation <tightbinding>`\\ . We call a chain of :math:`N` atoms with"
+" two open ends an \\ **open-ended chain** and a ring of :math:`N` atoms "
+"with the ends joined under periodic boundary conditions a \\ **finite "
+"periodic chain**\\ . Both are finite chains. We relate the discrete "
+"levels of the open-ended chain to the band of the periodic chain and "
+"explain how the gap at half filling depends on the number of atoms, the "
+"boundary conditions, and the bonds at the ends."
 
 #: ../../solid/finite_chain.rst:12
-msgid ""
-"本稿では、両端が開いた :math:`N` 原子の鎖を **開放端の鎖**、:math:`N` 原子に周期境界条件を 課した鎖（環）を "
-"**有限の周期鎖** と呼ぶ。両者を合わせて有限鎖と呼ぶ。"
-msgstr ""
-"We call a chain of :math:`N` atoms with both ends open an **open-ended "
-"chain**, and a chain of :math:`N` atoms with periodic boundary conditions"
-" (a ring) a **finite periodic chain**. We refer to both as finite chains."
-
-#: ../../solid/finite_chain.rst:15
 msgid ""
 "**前提知識**: :ref:`タイト・バインディング近似<tightbinding>`\\ の模型（式 :eq:`tb-"
 "recursion`、:eq:`tb-band`）、 :ref:`半充填<half-filling>`、:ref:`SSH模型<tb-ssh>`。"
@@ -59,78 +60,87 @@ msgstr ""
 "<tightbinding>`\\  (Equations :eq:`tb-recursion` and :eq:`tb-band`), "
 ":ref:`half filling <half-filling>`, and the :ref:`SSH model <tb-ssh>`."
 
-#: ../../solid/finite_chain.rst:18
+#: ../../solid/finite_chain.rst:15
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/finite_chain.rst:20
+#: ../../solid/finite_chain.rst:17
 msgid "開放端の鎖の固有状態を求め、擬似波数の意味を説明する。"
 msgstr ""
 "Find the eigenstates of an open-ended chain and explain what "
 "pseudowavenumbers represent."
 
-#: ../../solid/finite_chain.rst:21
-msgid "半充填の開放端の鎖のHOMO–LUMOギャップが、原子数が大きいとき、およそ原子数に反比例して閉じることを示す。"
+#: ../../solid/finite_chain.rst:18
+msgid "ホッピングが一様で原子数が偶数の開放端の鎖では、半充填のHOMO–LUMOギャップが、大きな原子数でおよそ原子数に反比例することを示す。"
 msgstr ""
-"Show that the HOMO–LUMO gap of a half-filled open-ended chain closes "
-"approximately in inverse proportion to the number of atoms when the "
-"number of atoms is large."
+"Show that for an open-ended chain with uniform hopping and an even number"
+" of atoms, the HOMO–LUMO gap at half filling scales approximately as the "
+"inverse of the number of atoms when that number is large."
 
-#: ../../solid/finite_chain.rst:22
+#: ../../solid/finite_chain.rst:19
 msgid "計算で得たギャップが、有限サイズによるものか、無限鎖でも残るものかを、原子数と境界条件への依存から判断する。"
 msgstr ""
 "Use the dependence on the number of atoms and the boundary conditions to "
 "determine whether a calculated gap arises from finite size or persists in"
 " the infinite chain."
 
-#: ../../solid/finite_chain.rst:27
+#: ../../solid/finite_chain.rst:24
 msgid "開放端の境界条件"
 msgstr "Open Boundary Conditions"
 
-#: ../../solid/finite_chain.rst:29
+#: ../../solid/finite_chain.rst:26
 msgid ""
-"開放端の鎖では、:math:`n=1` と :math:`n=N` の原子は片側に しか隣接原子をもたない。これは、仮想的な "
-":math:`n=0` と :math:`n=N+1` の位置に 係数0の軌道を置き、"
+"まず、間隔 :math:`a` で並ぶ各原子に1軌道を置き、軌道エネルギーを "
+":math:`\\varepsilon_0`、隣り合う軌道間の行列要素を一様に :math:`-t`\\ （:math:`t>0`）とする。 "
+"開放端では、端の原子 :math:`n=1,N` は片側にしか隣接原子をもたない。 各軌道での波動関数の係数を :math:`c_n` "
+"と書くと、鎖の外の仮想的な位置で"
 msgstr ""
-"In an open-ended chain, the atoms at :math:`n=1` and :math:`n=N` have a "
-"neighbor on only one side. This is equivalent to placing orbitals with "
-"zero coefficients at the fictitious positions :math:`n=0` and "
-":math:`n=N+1` and imposing the boundary condition"
+"Place one orbital on each atom of a chain with spacing :math:`a`. Let the"
+" orbital energy be :math:`\\varepsilon_0` and the matrix element between "
+"neighboring orbitals be uniformly :math:`-t`\\  (:math:`t>0`). With open "
+"ends, the terminal atoms :math:`n=1,N` have a neighbor on only one side. "
+"Let :math:`c_n` denote the wave function coefficient on each orbital. At "
+"fictitious sites outside the chain, set"
 
-#: ../../solid/finite_chain.rst:33
+#: ../../solid/finite_chain.rst:30
 #, python-brace-format
 msgid "c_0=c_{N+1}=0"
 msgstr "c_0=c_{N+1}=0"
 
-#: ../../solid/finite_chain.rst:38
+#: ../../solid/finite_chain.rst:35
 #, python-brace-format
 msgid ""
-"という境界条件で\\ :ref:`タイト・バインディング近似<tightbinding>`\\ の連立方程式 :eq:`tb-recursion`"
-" を解くことと同じである。 これを **開放境界条件** と呼ぶ。周期境界条件 :math:`c_{n+N}=c_n` と違い、並進 "
-":math:`n\\to n+1` は 鎖を自分自身に重ねないので、ブロッホ和は固有状態にならない。"
+"と置けば、\\ :ref:`タイト・バインディング近似<tightbinding>`\\ の連立方程式\\ :eq:`tb-"
+"recursion`\\ から鎖の外とのホッピングの項が消える。これが\\ **開放境界条件**\\ である。 周期境界条件 "
+":math:`c_{n+N}=c_n` "
+"を課した環では、原子一つ分の並進で鎖は元に重なる。開放端の鎖はこの並進対称性をもたないので、ブロッホ和は固有状態にならない。"
 msgstr ""
-"when solving the system of equations in the \\ :ref:`tight-binding "
-"approximation <tightbinding>`\\ , Equation :eq:`tb-recursion`. These are "
-"called **open boundary conditions**. With the periodic boundary condition"
-" :math:`c_{n+N}=c_n` the chain maps onto itself under translation, but "
-"with open boundaries the translation :math:`n\\to n+1` does not. Thus "
-"Bloch sums are not eigenstates of the open-ended chain."
+"This removes hopping to sites outside the chain from the coupled "
+"equations of the \\ :ref:`tight-binding approximation <tightbinding>`\\  "
+"(Equation \\ :eq:`tb-recursion`\\ ). These are the \\ **open boundary "
+"conditions**\\ . In a ring with periodic boundary conditions "
+":math:`c_{n+N}=c_n`, a translation by one atomic spacing maps the chain "
+"onto itself. An open-ended chain lacks this translational symmetry, so "
+"Bloch sums are not eigenstates."
 
-#: ../../solid/finite_chain.rst:45
+#: ../../solid/finite_chain.rst:41
 msgid "定在波と擬似波数"
 msgstr "Standing Waves and Pseudowavenumbers"
 
-#: ../../solid/finite_chain.rst:47
+#: ../../solid/finite_chain.rst:43
 #, python-brace-format
 msgid ""
-"周期鎖の進行波 :math:`e^{\\pm ikna}` を重ね合わせた定在波 :math:`c_n=\\sin(n\\theta)` を "
-"試すと、"
+"左端の条件 :math:`c_0=0` を満たす解として、逆向きの進行波 :math:`e^{\\pm ikna}` を重ね合わせた定在波 "
+":math:`c_n=\\sin(n\\theta)` を考える。 :math:`\\theta=ka` "
+"は隣り合う原子の間での進行波の位相差である。隣接原子の係数の和は"
 msgstr ""
-"With the periodic chain’s traveling waves :math:`e^{\\pm ikna}` "
-"superposed into the trial standing wave :math:`c_n=\\sin(n\\theta)`, the "
-"identity"
+"The left boundary condition :math:`c_0=0` admits a superposition of "
+"counterpropagating waves :math:`e^{\\pm ikna}` that forms the standing "
+"wave :math:`c_n=\\sin(n\\theta)`. The phase difference of a traveling "
+"wave between neighboring atoms is :math:`\\theta=ka`. The coefficients on"
+" the neighboring atoms sum to"
 
-#: ../../solid/finite_chain.rst:50
+#: ../../solid/finite_chain.rst:46
 #, python-brace-format
 msgid ""
 "c_{n+1}+c_{n-1}=\\sin\\bigl((n+1)\\theta\\bigr)+\\sin\\bigl((n-1)\\theta\\bigr)"
@@ -141,24 +151,24 @@ msgstr ""
 "\n"
 "=2\\cos\\theta\\,\\sin(n\\theta)"
 
-#: ../../solid/finite_chain.rst:55
+#: ../../solid/finite_chain.rst:51
 #, python-brace-format
 msgid ""
-"より :math:`E=\\varepsilon_0-2t\\cos\\theta` を得る。:math:`c_0=0` は自動的に "
-"満たされ、:math:`c_{N+1}=\\sin\\bigl((N+1)\\theta\\bigr)=0` から :math:`\\theta`"
-" は"
+"となるので、連立方程式に代入すると :math:`E=\\varepsilon_0-2t\\cos\\theta` が得られる。 右端の条件 "
+":math:`c_{N+1}=\\sin\\bigl((N+1)\\theta\\bigr)=0` を課すと、独立な定在波の "
+":math:`\\theta` は"
 msgstr ""
-"gives :math:`E=\\varepsilon_0-2t\\cos\\theta`. The condition "
-":math:`c_0=0` is automatic, and "
-":math:`c_{N+1}=\\sin\\bigl((N+1)\\theta\\bigr)=0` quantizes "
-":math:`\\theta` according to"
+"Substituting this sum into the coupled equations gives "
+":math:`E=\\varepsilon_0-2t\\cos\\theta`. Imposing the right boundary "
+"condition :math:`c_{N+1}=\\sin\\bigl((N+1)\\theta\\bigr)=0` restricts the"
+" values of :math:`\\theta` for the independent standing waves to"
 
-#: ../../solid/finite_chain.rst:58
+#: ../../solid/finite_chain.rst:54
 #, python-brace-format
 msgid "\\theta_j=\\frac{j\\pi}{N+1},\\qquad j=1,\\ldots,N"
 msgstr "\\theta_j=\\frac{j\\pi}{N+1},\\qquad j=1,\\ldots,N"
 
-#: ../../solid/finite_chain.rst:62
+#: ../../solid/finite_chain.rst:58
 #, python-brace-format
 msgid ""
 "に量子化される。:math:`\\sum_{n=1}^{N}\\sin^2(n\\theta_j)=(N+1)/2` を使って "
@@ -167,11 +177,11 @@ msgstr ""
 "Normalizing with :math:`\\sum_{n=1}^{N}\\sin^2(n\\theta_j)=(N+1)/2` gives"
 " the eigenvectors and eigenvalues"
 
-#: ../../solid/finite_chain.rst:65
+#: ../../solid/finite_chain.rst:61
 msgid "\\phi_j(n)=\\sqrt{\\frac{2}{N+1}}\\sin\\left(\\frac{nj\\pi}{N+1}\\right),"
 msgstr "\\phi_j(n)=\\sqrt{\\frac{2}{N+1}}\\sin\\left(\\frac{nj\\pi}{N+1}\\right),"
 
-#: ../../solid/finite_chain.rst:70
+#: ../../solid/finite_chain.rst:66
 #, python-brace-format
 msgid ""
 "E_j=\\varepsilon_0-2t\\cos\\left(\\frac{j\\pi}{N+1}\\right),\\qquad "
@@ -180,29 +190,32 @@ msgstr ""
 "E_j=\\varepsilon_0-2t\\cos\\left(\\frac{j\\pi}{N+1}\\right),\\qquad "
 "j=1,\\ldots,N"
 
-#: ../../solid/finite_chain.rst:75
+#: ../../solid/finite_chain.rst:71
 msgid "となる。"
 msgstr "respectively."
 
-#: ../../solid/finite_chain.rst:79
+#: ../../solid/finite_chain.rst:75
 msgid ""
 ":eq:`tb-open-levels` は、周期鎖の分散 :eq:`tb-band` に :math:`k_ja=j\\pi/(N+1)` "
-"を代入した形をしている。この :math:`k_j` を開放端の鎖の **擬似波数** と呼ぶ。開放端の鎖は並進対称性をもたないので "
-":math:`k_j` は厳密な 量子数ではないが、:eq:`tb-open-vec` が示すように、:math:`j` 番目の固有状態は 波数 "
-":math:`k_j` で空間的に振動する定在波である。:math:`N` を増やすと :math:`k_j` は "
-":math:`0<ka<\\pi` を細かく埋め、準位の集合は周期鎖のバンドに 近づく。"
+"を代入した形をしている。この :math:`k_j` を開放端の鎖の **擬似波数**\\ "
+"と呼ぶ。開放端の鎖は並進対称性をもたないので、:math:`k_j` を並進の固有値から定めることはできない。 その意味は定在波の形（式\\ "
+":eq:`tb-open-vec`）に表れる。:math:`j` 番目の固有状態は波数 :math:`k_j` で空間的に振動する。 "
+":math:`N` を増やすと、無次元の波数 :math:`k_j a` が0と :math:`\\pi` "
+"の間を細かく埋め、準位の集合は周期鎖のバンドに近づく。"
 msgstr ""
 "Equation :eq:`tb-open-levels` has the form of the periodic-chain "
-"dispersion in Equation :eq:`tb-band` with :math:`k_ja=j\\pi/(N+1)` "
-"substituted. We call :math:`k_j` the **pseudowavenumber** of the open-"
-"ended chain. The open-ended chain lacks translational symmetry, so "
-":math:`k_j` is not an exact quantum number. But as Equation :eq:`tb-open-"
-"vec` shows, eigenstate number :math:`j` is a standing wave that "
-"oscillates in space with wave number :math:`k_j`. As :math:`N` increases,"
-" the values of :math:`k_j` fill :math:`0<ka<\\pi` more densely, and the "
-"set of levels approaches the periodic-chain band."
+"dispersion in Equation :eq:`tb-band` evaluated at "
+":math:`k_ja=j\\pi/(N+1)`. We call :math:`k_j` the **pseudowavenumber**\\"
+"  of the open-ended chain. Because the chain lacks translational "
+"symmetry, :math:`k_j` cannot be defined from a translation eigenvalue. "
+"Its meaning follows from the standing wave in Equation \\ :eq:`tb-open-"
+"vec`. The eigenstate with index :math:`j` oscillates in space with wave "
+"number :math:`k_j`. As :math:`N` increases, the dimensionless wave "
+"numbers :math:`k_j a` fill the interval between zero and :math:`\\pi` "
+"ever more densely, and the set of levels approaches the band of the "
+"periodic chain."
 
-#: ../../solid/finite_chain.rst:87
+#: ../../solid/finite_chain.rst:81
 msgid ""
 "定在波は :math:`+k` と :math:`-k` の進行波を重ねた形をしている。 :math:`k_j` "
 "の符号を反転すると定在波全体の符号が変わるので、独立な状態には 正の擬似波数だけを割り当てればよい。開放端で許される擬似波数は "
@@ -215,11 +228,11 @@ msgstr ""
 " chain correspond to :math:`j=1,\\ldots,N`, so there are :math:`N` "
 "eigenstates, the same number as in the periodic chain."
 
-#: ../../solid/finite_chain.rst:95
+#: ../../solid/finite_chain.rst:89
 msgid "開放端の鎖のHOMO–LUMOギャップ"
 msgstr "HOMO–LUMO Gap of an Open-Ended Chain"
 
-#: ../../solid/finite_chain.rst:97
+#: ../../solid/finite_chain.rst:91
 msgid ""
 "開放端の鎖で :math:`N` が偶数、半充填のとき、:math:`j=1,\\ldots,N/2` の準位が占有される。 HOMOは "
 ":math:`j=N/2`、LUMOは :math:`j=N/2+1` なので、その差は"
@@ -228,7 +241,7 @@ msgstr ""
 ":math:`j=1,\\ldots,N/2` are occupied. The HOMO is :math:`j=N/2` and the "
 "LUMO is :math:`j=N/2+1`, so their difference is"
 
-#: ../../solid/finite_chain.rst:101
+#: ../../solid/finite_chain.rst:95
 #, python-brace-format
 msgid ""
 "\\Delta_N=E_{N/2+1}-E_{N/2}\n"
@@ -237,7 +250,7 @@ msgstr ""
 "\\Delta_N=E_{N/2+1}-E_{N/2}\n"
 "=2t\\left[\\cos\\frac{N\\pi}{2(N+1)}-\\cos\\frac{(N+2)\\pi}{2(N+1)}\\right]"
 
-#: ../../solid/finite_chain.rst:106
+#: ../../solid/finite_chain.rst:100
 #, python-brace-format
 msgid ""
 "である。和積公式 :math:`\\cos A-\\cos B=2\\sin\\frac{A+B}{2}\\sin\\frac{B-A}{2}` "
@@ -247,7 +260,7 @@ msgstr ""
 "B=2\\sin\\frac{A+B}{2}\\sin\\frac{B-A}{2}` with :math:`A+B=\\pi` and "
 ":math:`B-A=\\pi/(N+1)` gives"
 
-#: ../../solid/finite_chain.rst:109
+#: ../../solid/finite_chain.rst:103
 #, python-brace-format
 msgid ""
 "\\Delta_N=4t\\sin\\left(\\frac{\\pi}{2(N+1)}\\right)\n"
@@ -256,7 +269,7 @@ msgstr ""
 "\\Delta_N=4t\\sin\\left(\\frac{\\pi}{2(N+1)}\\right)\n"
 "\\simeq\\frac{2\\pi t}{N+1}\\qquad(N\\gg1)"
 
-#: ../../solid/finite_chain.rst:115
+#: ../../solid/finite_chain.rst:109
 msgid ""
 "を得る。開放端の等間隔鎖では、有限の長さで準位が離散的になるため、HOMOとLUMOの間に 隙間が生じる。この **有限サイズギャップ** "
 "は大きな :math:`N` でおよそ :math:`1/N` に比例し、 無限鎖の極限でゼロになる。"
@@ -266,7 +279,7 @@ msgstr ""
 "gap** scales, for large :math:`N`, approximately as :math:`1/N` and "
 "vanishes in the infinite-chain limit."
 
-#: ../../solid/finite_chain.rst:119
+#: ../../solid/finite_chain.rst:113
 msgid ""
 "開放端の鎖の準位全体の幅は :math:`E_N-E_1=4t\\cos\\bigl(\\pi/(N+1)\\bigr)` であり、 "
 ":math:`N\\to\\infty` で\\ :ref:`バンド幅<band-width>` :math:`4t` に近づく。:eq:`tb-"
@@ -278,33 +291,35 @@ msgstr ""
 ":eq:`tb-finite-gap` and the spread of the levels can help estimate the "
 "effective hopping :math:`t` from calculated finite-chain levels."
 
-#: ../../solid/finite_chain.rst:127
+#: ../../solid/finite_chain.rst:121
 msgid "有限の周期鎖との比較"
 msgstr "Comparison with a Finite Periodic Chain"
 
-#: ../../solid/finite_chain.rst:129
+#: ../../solid/finite_chain.rst:123
 msgid ""
 "有限の周期鎖の準位は :eq:`tb-band` の離散的な点 :math:`k=2\\pi m/(Na)` に乗る。 "
-"半充填では、:math:`N` を4で割った余りによってギャップが変わる。 :math:`N=4n+2` の場合、無限鎖の正の\\ "
-":ref:`フェルミ波数<fermi-wavenumber>` :math:`\\pi/(2a)` の両隣の波数は "
-":math:`\\pi/(2a)\\pm\\pi/(Na)` である。式 :eq:`tb-band` に代入すると、 "
-"最高被占有準位と最低空準位の差は :math:`\\Delta_N=4t\\sin(\\pi/N)` となる。 例えば :math:`N=6` で"
-" :math:`2t` になる。大きな :math:`N` では :math:`\\Delta_N\\simeq4\\pi t/N` "
-"で、同じ原子数の開放端のギャップの約2倍である。"
+"偶数個の原子をもつ半充填の周期鎖では、フェルミ波数が許される波数に含まれるかどうかでギャップが決まる。 場合分けの目安は :math:`N` "
+"を4で割った余りである。 :math:`N=4n+2` の場合、無限鎖の正の\\ :ref:`フェルミ波数<fermi-wavenumber>` "
+":math:`\\pi/(2a)` の両隣の波数は :math:`\\pi/(2a)\\pm\\pi/(Na)` である。式 :eq:`tb-"
+"band` に代入すると、 最高被占有準位と最低空準位の差は :math:`\\Delta_N=4t\\sin(\\pi/N)` となる。 例えば"
+" :math:`N=6` で :math:`2t` になる。大きな :math:`N` では "
+":math:`\\Delta_N\\simeq4\\pi t/N` で、同じ原子数の開放端のギャップの約2倍である。"
 msgstr ""
-"The levels of a finite periodic chain lie at discrete points of Equation "
-":eq:`tb-band` with :math:`k=2\\pi m/(Na)`. At half filling, the gap "
-"depends on the remainder when :math:`N` is divided by four. If "
-":math:`N=4n+2`, the wave vectors on either side of the positive \\ "
+"The levels of a finite periodic chain lie on the dispersion in Equation "
+":eq:`tb-band` at the discrete points :math:`k=2\\pi m/(Na)`. For a half-"
+"filled periodic chain with an even number of atoms, the gap depends on "
+"whether the Fermi wave number is allowed. The remainder on dividing "
+":math:`N` by four provides a guide to the two cases. For :math:`N=4n+2`, "
+"the nearest allowed wave numbers on either side of the positive \\ "
 ":ref:`Fermi wave number <fermi-wavenumber>` :math:`\\pi/(2a)` of the "
-"infinite chain are :math:`\\pi/(2a)\\pm\\pi/(Na)`. Substituting these "
-"into Equation :eq:`tb-band` gives :math:`\\Delta_N=4t\\sin(\\pi/N)` for "
-"the difference between the highest occupied and lowest unoccupied levels."
-" For example, :math:`N=6` gives :math:`2t`. For large :math:`N`, "
-":math:`\\Delta_N\\simeq4\\pi t/N`, about twice the gap of an open-ended "
-"chain with the same number of atoms."
+"infinite chain are :math:`\\pi/(2a)\\pm\\pi/(Na)`. Substituting them into"
+" Equation :eq:`tb-band` gives :math:`\\Delta_N=4t\\sin(\\pi/N)` for the "
+"difference between the highest occupied and lowest unoccupied levels. For"
+" example, when :math:`N=6` the gap is :math:`2t`. For large :math:`N`, "
+"the gap is :math:`\\Delta_N\\simeq4\\pi t/N`, about twice that of an "
+"open-ended chain with the same number of atoms."
 
-#: ../../solid/finite_chain.rst:137
+#: ../../solid/finite_chain.rst:132
 msgid ""
 ":math:`N=4n` の場合は :math:`k=\\pm\\pi/(2a)` が許される。この二つの縮退した準位には、 "
 "スピンを含む4状態のうち2個分だけ電子が入るため、同じエネルギーに空状態が残り、 ギャップはゼロである。"
@@ -314,7 +329,7 @@ msgstr ""
 "these two degenerate levels, counting spin. Empty states thus remain at "
 "the same energy and the gap is zero."
 
-#: ../../solid/finite_chain.rst:141
+#: ../../solid/finite_chain.rst:136
 msgid ""
 ":numref:`fig-tightbinding-finite-chain-gaps`\\ では、開放端と、周期境界でギャップが開く場合の "
 "点列がどちらもゼロへ近づく。周期境界では、原子数によってギャップが最初からゼロの点もある。 同じ等間隔の鎖でも、ギャップの大きさから "
@@ -327,48 +342,52 @@ msgstr ""
 "equation for estimating :math:`t` from the gap depends on the boundary "
 "conditions and the number of atoms."
 
-#: ../../solid/finite_chain.rst:145
+#: ../../solid/finite_chain.rst:140
 msgid "原子数に対するギャップのグラフ。開放端とNが4n+2の周期鎖ではギャップが減少し、Nが4nの周期鎖ではすべてゼロ。"
 msgstr ""
 "Gap versus number of atoms. The gap decreases for open-ended chains and "
 "for periodic chains with N = 4n + 2. It is zero for every periodic chain "
 "with N = 4n."
 
-#: ../../solid/finite_chain.rst:151
+#: ../../solid/finite_chain.rst:146
 msgid ""
-"等間隔・半充填で原子数が偶数の鎖。丸は開放端（式 :eq:`tb-finite-gap`）、四角は :math:`N=4n+2` の周期鎖、三角は"
-" :math:`N=4n` の周期鎖を表す。 線は同じ条件の点を結ぶ目安で、原子数は離散値を取る。"
+"等間隔・半充填で原子数が偶数の鎖。横軸は原子数 :math:`N`、縦軸はギャップをホッピングの大きさ :math:`t` "
+"で割った値である。丸は開放端（式\\ :eq:`tb-finite-gap`）、四角は :math:`N=4n+2` の周期鎖、三角は "
+":math:`N=4n` の周期鎖を表す。 線は同じ条件の点を結ぶ目安で、原子数は離散値を取る。"
 msgstr ""
-"Equally spaced, half-filled chains with an even number of atoms. Circles "
-"represent open-ended chains (Equation :eq:`tb-finite-gap`), squares "
-"represent periodic chains with :math:`N=4n+2`, and triangles represent "
-"periodic chains with :math:`N=4n`. The lines are only guides connecting "
-"points for the same conditions. The number of atoms takes discrete "
+"Each chain has an even number of equally spaced atoms and is half-filled."
+" The horizontal axis gives the number of atoms :math:`N`, and the "
+"vertical axis gives the gap divided by the hopping magnitude :math:`t`. "
+"Circles represent open-ended chains (Equation \\ :eq:`tb-finite-gap`), "
+"squares periodic chains with :math:`N=4n+2`, and triangles periodic "
+"chains with :math:`N=4n`. The lines connect points for the same "
+"conditions as a guide to the eye. The atom count takes only discrete "
 "values."
 
-#: ../../solid/finite_chain.rst:158
+#: ../../solid/finite_chain.rst:153
 msgid "ホッピングが交替する開放端の鎖"
 msgstr "Open-Ended Chain with Alternating Hopping"
 
-#: ../../solid/finite_chain.rst:160
+#: ../../solid/finite_chain.rst:155
 msgid ""
 "\\ :ref:`SSH模型<tb-ssh>`\\ のように隣接する結合の強さが :math:`t_1`、:math:`t_2` と交替すると、 "
 "無限鎖でもバンドギャップ :math:`\\Delta_{\\mathrm{SSH}}=2|t_1-t_2|`\\ （式 :eq:`tb-ssh-"
-"gap`）が残る。 鎖の内部の周期構造で決まるこのギャップを、端の影響と区別して **バルクのギャップ** と呼ぶ。 原子数 :math:`N` "
-"が偶数の開放端の鎖では、両端の結合はどちらも胞内の :math:`t_1` になる。 "
-"半充填のHOMO–LUMOギャップは、この端の結合が強いか弱いかで振る舞いが変わる。"
+"gap`）が残る。 鎖の内部の周期構造で決まるこのギャップを、端の影響と区別して **バルクのギャップ** と呼ぶ。 ここでは胞内の結合を "
+":math:`t_1` とし、単位胞を丸ごと並べた偶数原子の開放端の鎖を考える。すると、鎖の左端と右端に残る結合はともに :math:`t_1` "
+"である。 半充填のHOMO–LUMOギャップは、この端の結合が強いか弱いかで振る舞いが変わる。"
 msgstr ""
-"When neighboring bond strengths alternate as in the \\ :ref:`SSH model "
-"<tb-ssh>`\\ , taking the values :math:`t_1` and :math:`t_2`, the band gap"
-" :math:`\\Delta_{\\mathrm{SSH}}=2|t_1-t_2|`\\  (Equation :eq:`tb-ssh-"
-"gap`) persists even in an infinite chain. This gap is set by the periodic"
-" structure inside the chain and is called the **bulk gap** to distinguish"
-" it from end effects. In an open-ended chain with an even number of atoms"
-" :math:`N`, both end bonds are intracell bonds of strength :math:`t_1`. "
-"At half filling, the behavior of the HOMO–LUMO gap depends on whether "
-"these end bonds are strong or weak."
+"If adjacent bond strengths alternate between two values, as in the \\ "
+":ref:`SSH model <tb-ssh>`\\  with hoppings :math:`t_1` and :math:`t_2`, a"
+" band gap :math:`\\Delta_{\\mathrm{SSH}}=2|t_1-t_2|`\\  (Equation :eq"
+":`tb-ssh-gap`) persists even in the infinite chain. This gap, determined "
+"by the periodic structure in the interior, is called the **bulk gap** to "
+"distinguish it from end effects. Let the bond within a cell have strength"
+" :math:`t_1`, and form an open-ended chain with an even number of atoms "
+"by joining whole unit cells. The bonds at both ends of the chain then "
+"have strength :math:`t_1`. The behavior of the HOMO–LUMO gap at half "
+"filling depends on whether these end bonds are strong or weak."
 
-#: ../../solid/finite_chain.rst:166
+#: ../../solid/finite_chain.rst:161
 msgid ""
 "**端の結合が強い**\\ （:math:`t_1>t_2`）: 準位はバルクのバンドに対応するものだけで、HOMO–LUMOギャップは "
 "鎖を長くすると上から :math:`2|t_1-t_2|` に近づく。"
@@ -377,7 +396,7 @@ msgstr ""
 "the bulk bands are present, and the HOMO–LUMO gap approaches "
 ":math:`2|t_1-t_2|` from above as the chain grows longer."
 
-#: ../../solid/finite_chain.rst:168
+#: ../../solid/finite_chain.rst:163
 msgid ""
 "**端の結合が弱い**\\ （:math:`t_1<t_2`）: 十分に長い鎖では、バルクのギャップの中央 "
 ":math:`\\varepsilon_0` 付近に、 両端に局在する二つの準位が現れる。HOMO–LUMOギャップはこの二準位の間隔であり、 "
@@ -390,7 +409,7 @@ msgstr ""
 ":math:`t_1/t_2` times its previous value, so it approaches zero "
 "exponentially as the chain grows longer."
 
-#: ../../solid/finite_chain.rst:172
+#: ../../solid/finite_chain.rst:167
 #, python-brace-format
 msgid ""
 "例えば :math:`t_1=1.2t,\\ t_2=0.8t` の40原子の鎖ではHOMO–LUMOギャップは約 :math:`0.84t` "
@@ -408,11 +427,11 @@ msgstr ""
 "gap, end levels, and a bulk gap, check whether the gap closes as "
 ":math:`1/N` or exponentially, or approaches a nonzero constant."
 
-#: ../../solid/finite_chain.rst:181
+#: ../../solid/finite_chain.rst:176
 msgid "説明用の事例：水素原子鎖"
 msgstr "Worked Example: Hydrogen Atom Chain"
 
-#: ../../solid/finite_chain.rst:183
+#: ../../solid/finite_chain.rst:178
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_ では、原子間隔1.8 "
@@ -431,65 +450,65 @@ msgstr ""
 "having one orbital per atom and half filling. :numref:`tbl-fc-hydrogen-"
 "gaps` gives the HOMO–LUMO gaps as the number of atoms doubles."
 
-#: ../../solid/finite_chain.rst:189
+#: ../../solid/finite_chain.rst:184
 msgid "水素原子鎖のHOMO–LUMO軌道ギャップ（eV、計算事例の表から抜粋）"
 msgstr ""
 "HOMO–LUMO orbital gaps of a hydrogen atom chain (eV, excerpted from the "
 "table in the calculation example)"
 
-#: ../../solid/finite_chain.rst:194
+#: ../../solid/finite_chain.rst:189
 msgid ":math:`N`"
 msgstr ":math:`N`"
 
-#: ../../solid/finite_chain.rst:195
+#: ../../solid/finite_chain.rst:190
 msgid "RKS-PBE"
 msgstr "RKS-PBE"
 
-#: ../../solid/finite_chain.rst:196
-msgid ":math:`11.75/(N+1)`"
-msgstr ":math:`11.75/(N+1)`"
+#: ../../solid/finite_chain.rst:191
+msgid "比較式 :math:`11.75/(N+1)`"
+msgstr "Comparison formula :math:`11.75/(N+1)`"
 
-#: ../../solid/finite_chain.rst:197
+#: ../../solid/finite_chain.rst:192
 msgid "RHF"
 msgstr "RHF"
 
-#: ../../solid/finite_chain.rst:198
+#: ../../solid/finite_chain.rst:193
 msgid "16"
 msgstr "16"
 
-#: ../../solid/finite_chain.rst:199 ../../solid/finite_chain.rst:200
+#: ../../solid/finite_chain.rst:194 ../../solid/finite_chain.rst:195
 msgid "0.691"
 msgstr "0.691"
 
-#: ../../solid/finite_chain.rst:201
+#: ../../solid/finite_chain.rst:196
 msgid "5.679"
 msgstr "5.679"
 
-#: ../../solid/finite_chain.rst:202
+#: ../../solid/finite_chain.rst:197
 msgid "32"
 msgstr "32"
 
-#: ../../solid/finite_chain.rst:203 ../../solid/finite_chain.rst:204
+#: ../../solid/finite_chain.rst:198 ../../solid/finite_chain.rst:199
 msgid "0.356"
 msgstr "0.356"
 
-#: ../../solid/finite_chain.rst:205
+#: ../../solid/finite_chain.rst:200
 msgid "5.007"
 msgstr "5.007"
 
-#: ../../solid/finite_chain.rst:206
+#: ../../solid/finite_chain.rst:201
 msgid "64"
 msgstr "64"
 
-#: ../../solid/finite_chain.rst:207 ../../solid/finite_chain.rst:208
+#: ../../solid/finite_chain.rst:202 ../../solid/finite_chain.rst:203
 msgid "0.181"
 msgstr "0.181"
 
-#: ../../solid/finite_chain.rst:209
+#: ../../solid/finite_chain.rst:204
 msgid "4.764"
 msgstr "4.764"
 
-#: ../../solid/finite_chain.rst:211
+#: ../../solid/finite_chain.rst:206
 #, python-brace-format
 msgid ""
 "スピン制限のKohn–Sham計算（RKS-PBE）では、原子数を2倍にするとギャップはほぼ半分になり、 :math:`11.75\\ "
@@ -515,33 +534,36 @@ msgstr ""
 "dispersion that includes orbital overlap in Equation :eq:`tb-band-"
 "overlap` suggest possible reasons."
 
-#: ../../solid/finite_chain.rst:220
+#: ../../solid/finite_chain.rst:215
 msgid ""
 "一方、スピン制限のHartree–Fock計算（RHF）では、原子数を2倍にしてもギャップは約12%（16→32）、 "
 "約5%（32→64）しか減らず、:math:`N=64` でも約4.8 eVが残る。調べた範囲で :eq:`tb-finite-gap` の "
 ":math:`1/N` 則に従わない。 "
-"このときRHFの電子状態では、隣接原子間の結合次数が鎖に沿って強・弱と交替しており、SSH模型の描像と整合する。 "
-"前の節の区別に当てはめると、RKSのギャップは有限サイズギャップとして振る舞い、RHFのギャップは 有限サイズギャップでは説明できない。 "
-"これらの数値は上記の計算条件（STO-3G、原子間隔1.8 Å、有限鎖）に対するものであり、 水素鎖の真の基底状態の性質を決めるものではない。"
+"このときRHFの電子状態では、隣接原子間の結合次数が鎖に沿って強・弱と交替しており、SSH模型の描像と整合する。 したがって"
+"、この計算範囲ではRKS-"
+"PBEのギャップは一様な鎖の有限サイズギャップとして振る舞う。一方、RHFのギャップの大きさと原子数依存性は、その有限サイズ効果だけでは説明できない。"
+" これらの数値は上記の計算条件（STO-3G、原子間隔1.8 Å、有限鎖）に対するものであり、 水素鎖の真の基底状態の性質を決めるものではない。"
 msgstr ""
-"By contrast, in the spin-restricted Hartree–Fock calculation (RHF), "
-"doubling the number of atoms reduces the gap by only about 12% (16→32) "
-"and 5% (32→64), and about 4.8 eV remains even at :math:`N=64`. Over the "
-"range examined, the RHF gap does not follow the scaling in Equation :eq"
-":`tb-finite-gap`, which is proportional to :math:`1/N`. In the RHF "
-"electronic state, bond orders between neighboring atoms alternate between"
-" strong and weak along the chain, consistent with the picture given by "
-"the SSH model. By the distinction in the previous section, the RKS gap "
-"behaves as a finite-size gap, but a finite-size gap cannot account for "
-"the RHF gap. These numbers are specific to the calculation conditions "
-"above (STO-3G, 1.8 Å spacing, finite chains) and do not determine the "
-"nature of the true ground state of a hydrogen chain."
+"By contrast, in the spin-restricted Hartree–Fock (RHF) calculation, "
+"doubling the number of atoms reduces the gap by only about 12% (16 to 32 "
+"atoms) and about 5% (32 to 64 atoms). Even at :math:`N=64`, a gap of "
+"about 4.8 eV remains. Over the range studied, the gap does not follow the"
+" large-chain scaling predicted by Equation :eq:`tb-finite-gap`, namely "
+":math:`1/N`. In the RHF electronic state, the bond orders between "
+"neighboring atoms alternate between larger and smaller values along the "
+"chain, consistent with the SSH model. Thus, over this range the RKS-PBE "
+"gap behaves like the finite-size gap of a uniform chain. By contrast, "
+"this finite-size effect alone cannot explain the magnitude of the RHF gap"
+" or its dependence on the number of atoms. These values apply to the "
+"calculation conditions given above (STO-3G, 1.8 Å atomic spacing, finite "
+"chains) and do not establish the properties of the true ground state of "
+"the hydrogen chain."
 
-#: ../../solid/finite_chain.rst:231
+#: ../../solid/finite_chain.rst:225
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../solid/finite_chain.rst:233
+#: ../../solid/finite_chain.rst:227
 msgid ""
 "本稿の式は、\\ :ref:`タイト・バインディング近似<tb-interpretation-limits>`\\ と同じ単純化 "
 "（直交基底、1原子1軌道、最近接ホッピング、電子間相互作用なし）に基づく。 "
@@ -555,7 +577,7 @@ msgstr ""
 "changing the positions of end levels and the coefficient of the finite-"
 "size gap."
 
-#: ../../solid/finite_chain.rst:238
+#: ../../solid/finite_chain.rst:232
 msgid ""
 "第一原理計算の軌道エネルギーに :eq:`tb-band` や :eq:`tb-finite-gap` を当てはめて 得た :math:`t` "
 "は、その計算の準位の並びを再現する有効パラメータである。異なる手法 "
@@ -569,31 +591,31 @@ msgstr ""
 "Hartree–Fock and Kohn–Sham methods, are different physical quantities, so"
 " the fitted values of :math:`t` cannot be compared directly."
 
-#: ../../solid/finite_chain.rst:246
+#: ../../solid/finite_chain.rst:240
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../solid/finite_chain.rst:248
+#: ../../solid/finite_chain.rst:242
 msgid ":ref:`tightbinding`"
 msgstr ":ref:`tightbinding`"
 
-#: ../../solid/finite_chain.rst:249
+#: ../../solid/finite_chain.rst:243
 msgid ":ref:`bandstructure`"
 msgstr ":ref:`bandstructure`"
 
-#: ../../solid/finite_chain.rst:250
+#: ../../solid/finite_chain.rst:244
 msgid ":ref:`bond_order`"
 msgstr ":ref:`bond_order`"
 
-#: ../../solid/finite_chain.rst:251
+#: ../../solid/finite_chain.rst:245
 msgid ":ref:`projected-dos`"
 msgstr ":ref:`projected-dos`"
 
-#: ../../solid/finite_chain.rst:252
+#: ../../solid/finite_chain.rst:246
 msgid ":ref:`peierls-instability`"
 msgstr ":ref:`peierls-instability`"
 
-#: ../../solid/finite_chain.rst:253
+#: ../../solid/finite_chain.rst:247
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_"
@@ -601,15 +623,74 @@ msgstr ""
 "`Do Electronic Bands Form in a Hydrogen Atom Chain? <https://example"
 ".quloud-platform.quemix.com/hydrogen_chain/band_formation.html>`_"
 
-#: ../../solid/finite_chain.rst:258
+#: ../../solid/finite_chain.rst:252
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/finite_chain.rst:260
+#: ../../solid/finite_chain.rst:254
 msgid ""
 "J\\. K\\. Asbóth, L. Oroszlány, and A. Pályi, `A Short Course on "
 "Topological Insulators <https://arxiv.org/abs/1509.02295>`_, Chap. 1."
 msgstr ""
 "J\\. K\\. Asbóth, L. Oroszlány, and A. Pályi, `A Short Course on "
 "Topological Insulators <https://arxiv.org/abs/1509.02295>`_, Chap. 1."
+
+#~ msgid ""
+#~ "分子や有限の長さの鎖を計算すると、準位は離散的で、最高被占有軌道（HOMO）と "
+#~ "最低空軌道（LUMO）の間に隙間（HOMO–LUMOギャップ）が開く。この隙間が結晶のバンドギャップに "
+#~ "対応するのか、原子数が有限であるために生じたものなのかは、ギャップの大きさだけでは決まらない。 本稿では、\\ "
+#~ ":ref:`タイト・バインディング近似<tightbinding>`\\ の1次元鎖を両端が開いた境界条件で解き、 "
+#~ "離散準位が周期鎖のバンドとどう対応するか、ギャップが原子数と境界条件でどう変わるかを確かめる。"
+#~ msgstr ""
+#~ "Calculations for molecules and finite "
+#~ "chains give discrete levels, with a "
+#~ "gap between the highest occupied "
+#~ "molecular orbital (HOMO) and the lowest"
+#~ " unoccupied molecular orbital (LUMO). The"
+#~ " size of this HOMO–LUMO gap alone "
+#~ "cannot tell us whether it corresponds"
+#~ " to a crystal's band gap or "
+#~ "arises from the finite number of "
+#~ "atoms. We solve the one-dimensional "
+#~ "chain in the \\ :ref:`tight-binding "
+#~ "approximation <tightbinding>`\\  with both "
+#~ "ends open and examine how its "
+#~ "discrete levels correspond to the "
+#~ "periodic-chain band and how the gap"
+#~ " depends on the number of atoms "
+#~ "and the boundary conditions."
+
+#~ msgid ""
+#~ "本稿では、両端が開いた :math:`N` 原子の鎖を **開放端の鎖**、:math:`N` "
+#~ "原子に周期境界条件を 課した鎖（環）を **有限の周期鎖** と呼ぶ。両者を合わせて有限鎖と呼ぶ。"
+#~ msgstr ""
+#~ "We call a chain of :math:`N` atoms"
+#~ " with both ends open an **open-"
+#~ "ended chain**, and a chain of "
+#~ ":math:`N` atoms with periodic boundary "
+#~ "conditions (a ring) a **finite periodic"
+#~ " chain**. We refer to both as "
+#~ "finite chains."
+
+#~ msgid ""
+#~ "開放端の鎖では、:math:`n=1` と :math:`n=N` の原子は片側に "
+#~ "しか隣接原子をもたない。これは、仮想的な :math:`n=0` と :math:`n=N+1` "
+#~ "の位置に 係数0の軌道を置き、"
+#~ msgstr ""
+#~ "In an open-ended chain, the atoms"
+#~ " at :math:`n=1` and :math:`n=N` have "
+#~ "a neighbor on only one side. This"
+#~ " is equivalent to placing orbitals "
+#~ "with zero coefficients at the fictitious"
+#~ " positions :math:`n=0` and :math:`n=N+1` "
+#~ "and imposing the boundary condition"
+
+#~ msgid ""
+#~ "周期鎖の進行波 :math:`e^{\\pm ikna}` を重ね合わせた定在波 "
+#~ ":math:`c_n=\\sin(n\\theta)` を 試すと、"
+#~ msgstr ""
+#~ "With the periodic chain’s traveling "
+#~ "waves :math:`e^{\\pm ikna}` superposed into"
+#~ " the trial standing wave "
+#~ ":math:`c_n=\\sin(n\\theta)`, the identity"
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:30+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,27 +24,62 @@ msgid "ベイズの定理"
 msgstr "Bayes’ Theorem"
 
 #: ../../ml/appendix/bayes_theorem.rst:7
-msgid "説明のために以下のような絵を考える。"
-msgstr "To explain the theorem, consider the figure below."
+msgid "条件を入れ替えると、同じ二つの事象についても条件付き確率の分母に数える観測が変わる。二つの事象の起きた回数を並べた図から、入れ替える前後の確率を結ぶベイズの定理を導く。"
+msgstr ""
+"For the same two events, switching which event we condition on changes "
+"which observations count toward the denominator of the conditional "
+"probability. We use a diagram of event counts to derive Bayes' theorem, "
+"which relates the probabilities before and after this switch."
 
-#: ../../ml/appendix/bayes_theorem.rst:16
+#: ../../ml/appendix/bayes_theorem.rst:9
+msgid "**前提知識**: 割合と確率。"
+msgstr "**Prerequisites**: Proportions and probability."
+
+#: ../../ml/appendix/bayes_theorem.rst:11
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../ml/appendix/bayes_theorem.rst:13
+msgid "図の交点、列の合計、行の合計を使って、二通りの条件付き確率を結び付ける。"
+msgstr ""
+"Use the count at the intersection and the column and row totals in the "
+"diagram to relate the conditional probability given one event to the "
+"conditional probability given the other."
+
+#: ../../ml/appendix/bayes_theorem.rst:15
 #, python-brace-format
 msgid ""
-"上図のマス内にある :math:`N_{ij}` は、「\\ :math:`X=i` かつ :math:`Y=j`\\ "
-"」という事象が起きた回数を表すものとする。\\ 青く色が付いた部分の和を取れば「\\ :math:`X=3`\\ "
-"」という事象が起きた回数になり、\\ オレンジ色の部分の和を取れば「\\ :math:`Y=2`\\ 」という事象が起きた回数となる。\\ "
-"いま、全てのマスの総和を :math:`N` と表すと、「\\ :math:`X=i` かつ :math:`Y=j`\\ "
-"」という事象が起こる確率は、\\"
+"図は、観測を二つの値\\ :math:`X=i`\\ と\\ :math:`Y=j`\\ で分類した度数表である。 横に\\ "
+":math:`X`\\ の値、縦に\\ :math:`Y`\\ の値をとり、各マスにその組が現れた回数\\ :math:`N_{ij}`\\ "
+"を記した。"
 msgstr ""
-"Let the number :math:`N_{ij}` in each cell of the figure above count how "
-"often the event “\\ :math:`X=i` and :math:`Y=j`\\ ” occurred.\\  Summing "
-"the blue cells gives the number of times “\\ :math:`X=3`\\ ” occurred.\\"
-"  Summing the orange cells gives the number of times “\\ :math:`Y=2`\\ ” "
-"occurred.\\  If we denote the sum over all cells by :math:`N`, the "
-"probability of the event “\\ :math:`X=i` and :math:`Y=j`\\ ” is given by "
-"the formula below.\\"
+"The diagram is a frequency table that groups observations by the two "
+"values \\ :math:`X=i`\\  and \\ :math:`Y=j`\\ . Each column represents a "
+"value of \\ :math:`X`\\ , and each row a value of \\ :math:`Y`\\ . The "
+"count in each cell, \\ :math:`N_{ij}`\\ , is the number of times that "
+"pair occurred."
 
-#: ../../ml/appendix/bayes_theorem.rst:21
+#: ../../ml/appendix/bayes_theorem.rst:19
+msgid "Xが3の列とYが2の行を色で示した度数表。列と行の交点はN₃₂。"
+msgstr ""
+"The frequency table highlights the column for X = 3 and the row for Y = 2"
+" in color. The count at their intersection is N₃₂."
+
+#: ../../ml/appendix/bayes_theorem.rst:25
+#, python-brace-format
+msgid ""
+"青の列は\\ :math:`X=3`、オレンジの行は\\ :math:`Y=2`\\ の観測を集めたもので、交点の度数は\\ "
+":math:`N_{32}`\\ である。 全マスの合計を\\ :math:`N`\\ とする。 "
+"これらの観測から一つを等確率に選ぶと、同時確率は対応するマスの度数を全体の度数で割った値になる。"
+msgstr ""
+"The blue column contains the observations with \\ :math:`X=3`, and the "
+"orange row contains those with \\ :math:`Y=2`\\ . The count at their "
+"intersection is \\ :math:`N_{32}`\\ . Let \\ :math:`N`\\  be the total "
+"count across all cells. If each observation is equally likely to be "
+"selected, the joint probability is the count in the corresponding cell "
+"divided by the total count."
+
+#: ../../ml/appendix/bayes_theorem.rst:29
 msgid ""
 "P(X=i, Y=j) = \\frac{N_{ij}}{N}\n"
 "\n"
@@ -52,29 +87,34 @@ msgstr ""
 "P(X=i, Y=j) = \\frac{N_{ij}}{N}\n"
 "\n"
 
-#: ../../ml/appendix/bayes_theorem.rst:24
-msgid ""
-"と計算できる事になる。以上を踏まえ、つぎに条件付き確率を考える。\\ :math:`X=3` が起こったと知っているとき、\\ "
-":math:`Y=2` が起こる条件付き確率 :math:`P(Y=2|X=3)` は、上図より"
-msgstr ""
-"Next, consider conditional probability. When \\ :math:`X=3` is known to "
-"have occurred, the figure above gives the conditional probability that \\"
-" :math:`Y=2` occurred, denoted by :math:`P(Y=2|X=3)`."
-
-#: ../../ml/appendix/bayes_theorem.rst:27
-msgid ""
-"P(Y=2|X=3) = \\frac{N_{32}}{N_{X=3}}\n"
-"\n"
-msgstr ""
-"P(Y=2|X=3) = \\frac{N_{32}}{N_{X=3}}\n"
-"\n"
-
-#: ../../ml/appendix/bayes_theorem.rst:31
+#: ../../ml/appendix/bayes_theorem.rst:32
 #, python-brace-format
-msgid "と計算できることがわかる。ここで :math:`N_{X=3}` は、上図の青い部分の和"
-msgstr "Here :math:`N_{X=3}` is the sum of the blue cells in the figure above."
+msgid ""
+"条件\\ :math:`X=3`\\ を付けると、選ぶ範囲は青の列に限られる。 このうち\\ :math:`Y=2`\\ "
+"でもある観測は交点にあるので、条件付き確率の分母は列の合計\\ :math:`N_{X=3}`、分子は\\ :math:`N_{32}`\\ "
+"になる。"
+msgstr ""
+"Conditioning on \\ :math:`X=3`\\  restricts the choice to the blue "
+"column. Within it, the observations that also satisfy \\ :math:`Y=2`\\  "
+"lie at the intersection. The denominator of the conditional probability "
+"is therefore the column total \\ :math:`N_{X=3}`, and its numerator is \\"
+" :math:`N_{32}`\\ ."
 
-#: ../../ml/appendix/bayes_theorem.rst:33
+#: ../../ml/appendix/bayes_theorem.rst:35
+msgid ""
+"P(Y=2|X=3) = \\frac{N_{32}}{N_{X=3}}\n"
+"\n"
+msgstr ""
+"P(Y=2|X=3) = \\frac{N_{32}}{N_{X=3}}\n"
+"\n"
+
+#: ../../ml/appendix/bayes_theorem.rst:39
+msgid "交点を含む青の列には四つのマスがある。分母はそれらの度数の和である。"
+msgstr ""
+"The blue column containing the intersection has four cells. The "
+"denominator is the sum of their counts."
+
+#: ../../ml/appendix/bayes_theorem.rst:41
 #, python-brace-format
 msgid ""
 "N_{X=3} = \\sum_{j=1}^4 N_{3j}\n"
@@ -83,11 +123,16 @@ msgstr ""
 "N_{X=3} = \\sum_{j=1}^4 N_{3j}\n"
 "\n"
 
-#: ../../ml/appendix/bayes_theorem.rst:36
-msgid "である。\\ :eq:`app-bayes1` を少し変形していく"
-msgstr "We can now rearrange Equation \\ :eq:`app-bayes1` as follows."
+#: ../../ml/appendix/bayes_theorem.rst:44
+msgid ""
+"式\\ :eq:`app-bayes1`\\ の分子と分母をともに\\ :math:`N`\\ "
+"で割ると、度数の比を同時確率と周辺確率の比に書き換えられる。"
+msgstr ""
+"Dividing both the numerator and the denominator of Equation \\ :eq:`app-"
+"bayes1`\\  by \\ :math:`N`\\  expresses the ratio of counts as the ratio "
+"of a joint probability to a marginal probability."
 
-#: ../../ml/appendix/bayes_theorem.rst:38
+#: ../../ml/appendix/bayes_theorem.rst:46
 msgid ""
 "P(Y=2|X=3)\n"
 "= \\frac{N_{32}}{N_{X=3}}\n"
@@ -101,44 +146,52 @@ msgstr ""
 "= \\frac{P(X=3, Y=2)}{P(X=3)} .\n"
 "\n"
 
-#: ../../ml/appendix/bayes_theorem.rst:45
-msgid "ここで、上図のオレンジ部分の和"
+#: ../../ml/appendix/bayes_theorem.rst:53
+msgid "条件を\\ :math:`Y=2`\\ に入れ替えると、分母はオレンジの行にある六つのマスの度数の和になる。"
 msgstr ""
-"The following expression gives the sum of the orange cells in the figure "
-"above."
+"Switching the condition to \\ :math:`Y=2`\\  makes the denominator the "
+"sum of the counts in the six cells of the orange row."
 
-#: ../../ml/appendix/bayes_theorem.rst:47
+#: ../../ml/appendix/bayes_theorem.rst:55
 #, python-brace-format
 msgid ""
 "N_{Y=2} = \\sum_{i=1}^6 N_{i2}\n"
 "\n"
 msgstr ""
 "N_{Y=2} = \\sum_{i=1}^6 N_{i2}\n"
-"\n"
-
-#: ../../ml/appendix/bayes_theorem.rst:50
-msgid "を用いて :eq:`app-bayes2` をさらに変形する。"
-msgstr "Using this sum, we rearrange Equation :eq:`app-bayes2` further."
-
-#: ../../ml/appendix/bayes_theorem.rst:52
-msgid ""
-"P(Y=2|X=3)\n"
-"= \\frac{N_{32}/N}{N_{X=3}/N}\n"
-"= \\frac{(N_{32}/N_{Y=2})(N_{Y=2}/N)}{N_{X=3}/N}\n"
-"= \\frac{P(X=3|Y=2) P(Y=2)}{P(X=3)}\n"
-"\n"
-msgstr ""
-"P(Y=2|X=3)\n"
-"= \\frac{N_{32}/N}{N_{X=3}/N}\n"
-"= \\frac{(N_{32}/N_{Y=2})(N_{Y=2}/N)}{N_{X=3}/N}\n"
-"= \\frac{P(X=3|Y=2) P(Y=2)}{P(X=3)}\n"
 "\n"
 
 #: ../../ml/appendix/bayes_theorem.rst:58
-msgid "したがって、"
-msgstr "Therefore, we obtain the following relationship."
+msgid ""
+"行を分母にした条件付き確率に、その行を選ぶ確率を掛けると、再び交点の同時確率を得る。式\\ :eq:`app-bayes2`\\ "
+"の分子をこの積で置き換える。"
+msgstr ""
+"Multiplying the conditional probability based on the row total by the "
+"probability of selecting that row gives the joint probability at the "
+"intersection again. Substitute this product for the numerator in Equation"
+" \\ :eq:`app-bayes2`\\ ."
 
 #: ../../ml/appendix/bayes_theorem.rst:60
+msgid ""
+"P(Y=2|X=3)\n"
+"= \\frac{N_{32}/N}{N_{X=3}/N}\n"
+"= \\frac{(N_{32}/N_{Y=2})(N_{Y=2}/N)}{N_{X=3}/N}\n"
+"= \\frac{P(X=3|Y=2) P(Y=2)}{P(X=3)}\n"
+"\n"
+msgstr ""
+"P(Y=2|X=3)\n"
+"= \\frac{N_{32}/N}{N_{X=3}/N}\n"
+"= \\frac{(N_{32}/N_{Y=2})(N_{Y=2}/N)}{N_{X=3}/N}\n"
+"= \\frac{P(X=3|Y=2) P(Y=2)}{P(X=3)}\n"
+"\n"
+
+#: ../../ml/appendix/bayes_theorem.rst:66
+msgid "同じ交点の確率を二通りに表した結果、次の関係が成り立つ。"
+msgstr ""
+"The two expressions for the probability of the same intersection give the"
+" following relation."
+
+#: ../../ml/appendix/bayes_theorem.rst:68
 #, python-brace-format
 msgid ""
 "P(Y=2|X=3)\n"
@@ -149,7 +202,70 @@ msgstr ""
 "= \\frac{P(X=3|Y=2) P(Y=2)}{P(X=3)}\n"
 "\n"
 
-#: ../../ml/appendix/bayes_theorem.rst:64
-msgid "という関係が成り立つことがわかる。これがベイズの定理である。"
-msgstr "This is Bayes' theorem."
+#: ../../ml/appendix/bayes_theorem.rst:72
+msgid ""
+"これがベイズの定理である。図では、条件を入れ替えても分子に数える交点は同じであり、列と行の合計の違いを周辺確率の比\\ "
+":math:`P(Y=2)/P(X=3)`\\ が補っている。"
+msgstr ""
+"This is Bayes' theorem. In the diagram, switching the condition leaves "
+"the count at the intersection in the numerator. The ratio of marginal "
+"probabilities \\ :math:`P(Y=2)/P(X=3)`\\  accounts for the difference "
+"between the column and row totals."
+
+#~ msgid "説明のために以下のような絵を考える。"
+#~ msgstr "To explain the theorem, consider the figure below."
+
+#~ msgid ""
+#~ "上図のマス内にある :math:`N_{ij}` は、「\\ :math:`X=i` かつ"
+#~ " :math:`Y=j`\\ 」という事象が起きた回数を表すものとする。\\ "
+#~ "青く色が付いた部分の和を取れば「\\ :math:`X=3`\\ 」という事象が起きた回数になり、\\ "
+#~ "オレンジ色の部分の和を取れば「\\ :math:`Y=2`\\ 」という事象が起きた回数となる。\\ "
+#~ "いま、全てのマスの総和を :math:`N` と表すと、「\\ :math:`X=i` かつ"
+#~ " :math:`Y=j`\\ 」という事象が起こる確率は、\\"
+#~ msgstr ""
+#~ "Let the number :math:`N_{ij}` in each"
+#~ " cell of the figure above count "
+#~ "how often the event “\\ :math:`X=i` "
+#~ "and :math:`Y=j`\\ ” occurred.\\  Summing "
+#~ "the blue cells gives the number of"
+#~ " times “\\ :math:`X=3`\\ ” occurred.\\  "
+#~ "Summing the orange cells gives the "
+#~ "number of times “\\ :math:`Y=2`\\ ” "
+#~ "occurred.\\  If we denote the sum "
+#~ "over all cells by :math:`N`, the "
+#~ "probability of the event “\\ :math:`X=i`"
+#~ " and :math:`Y=j`\\ ” is given by "
+#~ "the formula below.\\"
+
+#~ msgid ""
+#~ "と計算できる事になる。以上を踏まえ、つぎに条件付き確率を考える。\\ :math:`X=3` "
+#~ "が起こったと知っているとき、\\ :math:`Y=2` が起こる条件付き確率 "
+#~ ":math:`P(Y=2|X=3)` は、上図より"
+#~ msgstr ""
+#~ "Next, consider conditional probability. When"
+#~ " \\ :math:`X=3` is known to have "
+#~ "occurred, the figure above gives the "
+#~ "conditional probability that \\ :math:`Y=2`"
+#~ " occurred, denoted by :math:`P(Y=2|X=3)`."
+
+#~ msgid "と計算できることがわかる。ここで :math:`N_{X=3}` は、上図の青い部分の和"
+#~ msgstr "Here :math:`N_{X=3}` is the sum of the blue cells in the figure above."
+
+#~ msgid "である。\\ :eq:`app-bayes1` を少し変形していく"
+#~ msgstr "We can now rearrange Equation \\ :eq:`app-bayes1` as follows."
+
+#~ msgid "ここで、上図のオレンジ部分の和"
+#~ msgstr ""
+#~ "The following expression gives the sum"
+#~ " of the orange cells in the "
+#~ "figure above."
+
+#~ msgid "を用いて :eq:`app-bayes2` をさらに変形する。"
+#~ msgstr "Using this sum, we rearrange Equation :eq:`app-bayes2` further."
+
+#~ msgid "したがって、"
+#~ msgstr "Therefore, we obtain the following relationship."
+
+#~ msgid "という関係が成り立つことがわかる。これがベイズの定理である。"
+#~ msgstr "This is Bayes' theorem."
 

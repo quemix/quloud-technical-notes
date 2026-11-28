@@ -4,10 +4,9 @@
 ペロブスカイトの擬立方格子
 ==========================
 
-:ref:`単位胞の取り直し<lt-cell-transform>`\ と\ :ref:`胞の形とブラベー格子型<lt-cell-shape-bravais>`\ では、同じ格子を別の胞で表す例を見た。ここでは、少しだけ歪んだ結晶を、
-歪む前の高対称な結晶の軸で表す方法を扱う。この軸を使うと、相ごとに空間群の胞が違っても、格子定数や
-方向の指数を共通の軸で比べられる。BaTiO\ :sub:`3`\ を例に、擬立方胞と各相の慣用単位胞の関係、直方晶相での
-格子定数の換算、擬立方表記で表せないことを順に見る。
+BaTiO\ :sub:`3`\ の立方晶相と直方晶相では、慣用単位胞の軸の向きも長さも異なる。
+立方相の3辺が歪んだ相のどの格子ベクトルに対応するかをたどれば、相をまたいで格子定数を比べ、分極のある相ではその向きも共通の軸で表せる。
+この対応を使うのが擬立方表記である。直方晶相の実測値を換算して胞の歪みを読み取り、同じ擬立方表記でも結晶の対称性が相ごとにどう異なるかを見る。
 
 **前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`方向と面の指数の変換<lt-index-transform>`、
 :ref:`等価な方向と面の族<equivalent-directions>`、:ref:`空間群<crystal-space-group>`、
@@ -24,14 +23,20 @@
 擬立方胞と各相の胞
 ------------------
 
-理想的なペロブスカイト型構造ABO\ :sub:`3`\ は空間群 :math:`Pm\bar3m` をとり、単純立方格子の胞に1化学式単位を含む（BaTiO\ :sub:`3`\ では胞の一辺が約4 Å）。BaTiO\ :sub:`3`\ の正方晶・直方（斜方）晶・菱面体晶の相は、この構造から原子がわずかに変位し、格子が少し歪んだものである [`Kwei 1993 <https://doi.org/10.1021/j100112a043>`__]。空間群の慣用単位胞の軸は相ごとに向きも大きさも異なる。一方、これらの相では原子の変位で並進周期が変わらないので、どの相でも、立方胞の3辺から連続的に変形した3本の格子ベクトルを選べる。この3本を辺とする胞を\ **擬立方胞**\ （pseudocubic cell）と呼び、格子行列を :math:`A_{\rm pc}=(\boldsymbol a_{\rm pc},\boldsymbol b_{\rm pc},\boldsymbol c_{\rm pc})` と書く。添字pcを付けた方向・面の指数は、この胞の基底での係数を表す。各相の胞は、\ :ref:`基底変換<lt-primitive-basis>`\ の行列 :math:`P` を使って
+理想的なペロブスカイト型構造ABO\ :sub:`3`\ は空間群 :math:`Pm\bar3m` をとり、単純立方格子の胞に1化学式単位を含む（BaTiO\ :sub:`3`\ では胞の一辺が約4 Å）。
+BaTiO\ :sub:`3`\ の正方晶・直方（斜方）晶・菱面体晶の相は、この構造から原子がわずかに変位し、格子が少し歪んだものである [`Kwei 1993 <https://doi.org/10.1021/j100112a043>`__]。
+これらの相では原子が変位した後も、立方相の1胞に対応する原子の並びが繰り返しの単位になる。そのため立方胞の3辺から連続的に変形した3本の格子ベクトルを選べる。
+
+この3本を辺とする胞を\ **擬立方胞**\ （pseudocubic cell）と呼び、格子行列を :math:`A_{\rm pc}=(\boldsymbol a_{\rm pc},\boldsymbol b_{\rm pc},\boldsymbol c_{\rm pc})` と書く。
+方向・面の指数に付ける添字pcは、この胞を基準に指数を付けたことを表す。
+擬立方胞から各相の胞への\ :ref:`基底変換<lt-primitive-basis>`\ を :math:`P` とすると、格子行列 :math:`A` と体積 :math:`V` は
 
 .. math::
    :label: pseudocubic-transform
 
    A=A_{\rm pc}P,\qquad V=|\det P|\,V_{\rm pc}
 
-と表せる。:numref:`lt-batio3-pseudocubic-table` に各相の胞と擬立方胞の関係をまとめる。分極の向きの列は、等価な方向の族から1つを選んで書いた。
+と表せる。:numref:`lt-batio3-pseudocubic-table`\ の :math:`|\det P|` は、選んだ胞の体積が擬立方胞の何倍かを示す。分極の向きには、等価な方向の族から一つを選んだ。
 
 .. list-table:: BaTiO\ :sub:`3`\ の各相の胞と擬立方胞
    :name: lt-batio3-pseudocubic-table
@@ -41,8 +46,8 @@
    * - 相
      - 空間群
      - 擬立方胞との関係
-     - :math:`|\det P|`
-     - 分極の向き
+     - 体積比 :math:`|\det P|`
+     - 分極の向き（擬立方表記）
    * - 立方晶
      - :math:`Pm\bar3m`
      - 同じ胞。:math:`a=b=c`、角は90°
@@ -79,14 +84,16 @@
    \begin{aligned}
    \boldsymbol a_{\rm orth}&=\boldsymbol a_{\rm pc},\\
    \boldsymbol b_{\rm orth}&=\boldsymbol b_{\rm pc}-\boldsymbol c_{\rm pc},\\
-   \boldsymbol c_{\rm orth}&=\boldsymbol b_{\rm pc}+\boldsymbol c_{\rm pc},
-   \end{aligned}
-   \qquad
-   P_{\rm pc,orth}=\begin{pmatrix}
+   \boldsymbol c_{\rm orth}&=\boldsymbol b_{\rm pc}+\boldsymbol c_{\rm pc},\\
+   P_{\rm pc,orth}&=\begin{pmatrix}
    1&0&0\\0&1&1\\0&-1&1
-   \end{pmatrix},\qquad \det P_{\rm pc,orth}=2
+   \end{pmatrix},\qquad \det P_{\rm pc,orth}=2.
+   \end{aligned}
 
-と取る（:numref:`fig-pseudocubic-orthorhombic-cell`）。直方晶の胞の体積は擬立方胞の2倍で、格子点を2個含む。A中心並進の分率座標を擬立方胞の基底へ移すと :math:`P_{\rm pc,orth}(0,1/2,1/2)^{\mathsf T}=(0,1,0)^{\mathsf T}` で、:math:`\boldsymbol b_{\rm pc}` という格子並進になる。:ref:`FCCの基本単位胞<lt-fcc-cell>`\ への変換（:math:`\det P_{\rm F}=1/4`）とは逆向きに、基本単位胞から中心化した慣用単位胞へ移る変換である。
+と取る（:numref:`fig-pseudocubic-orthorhombic-cell`）。行列式が2なので、直方晶の胞の体積は擬立方胞の2倍で、格子点を2個含む。
+図の白抜きの丸は、直方晶の胞では面の中心、擬立方胞では :math:`\boldsymbol b_{\rm pc}` の先端である。
+実際、A中心並進の分率座標を擬立方胞の基底に戻すと :math:`P_{\rm pc,orth}(0,1/2,1/2)^{\mathsf T}=(0,1,0)^{\mathsf T}` となる。
+ここでは基本単位胞から中心化した慣用単位胞へ移っており、\ :ref:`FCCの基本単位胞<lt-fcc-cell>`\ への変換（:math:`\det P_{\rm F}=1/4`）とは向きが逆である。
 
 .. figure:: images/pseudocubic_orthorhombic_cell.svg
    :name: fig-pseudocubic-orthorhombic-cell
@@ -97,7 +104,7 @@
    :math:`\boldsymbol a_{\rm pc}` に垂直な面への投影。黒丸は格子点、青い矢印と破線のひし形は擬立方胞の
    :math:`\boldsymbol b_{\rm pc}`、:math:`\boldsymbol c_{\rm pc}`、オレンジの矢印と長方形は直方晶の胞の
    :math:`\boldsymbol b_{\rm orth}`、:math:`\boldsymbol c_{\rm orth}` を示す。白抜きの丸はA中心並進による格子点。
-   見やすさのため :math:`\alpha_{\rm pc}` を76°に誇張した（BaTiO\ :sub:`3`\ では約89.9°）。
+   ひし形の2辺がなす角 :math:`\alpha_{\rm pc}` は、歪みが見えるように76°に誇張した（BaTiO\ :sub:`3`\ では約89.9°）。
 
 直方晶の胞の辺は互いに直交するので、計量行列 :math:`G_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}G_{\rm pc}P_{\rm pc,orth}` は対角になる。:math:`G_{\rm pc}=P_{\rm pc,orth}^{-\mathsf T}G_{\rm orth}P_{\rm pc,orth}^{-1}` を計算すると、擬立方胞は :math:`b_{\rm pc}=c_{\rm pc}`、:math:`\beta_{\rm pc}=\gamma_{\rm pc}=90^\circ` で、:math:`\alpha_{\rm pc}` だけが90°からずれる。胞の形は単斜だが、結晶の対称性は直方のままである。このとき
 
@@ -122,23 +129,39 @@
 
 :math:`\alpha_{\rm pc}=90^\circ` なら :math:`b_{\rm orth}=c_{\rm orth}=\sqrt2\,b_{\rm pc}` である。擬立方の格子定数を :math:`\sqrt2` 倍して直方晶の胞の :math:`b`、:math:`c` とする換算は、この極限で成り立つ。:math:`b_{\rm orth}` と :math:`c_{\rm orth}` の差は :math:`\alpha_{\rm pc}` の90°からのずれに表れるので、長さを :math:`\sqrt2` 倍するだけでは再現できない。
 
-実測の格子定数で差の大きさを見積もる。Shiraneらの中性子回折による263 Kの構造は :math:`a_{\rm orth}=3.990` Å、:math:`b_{\rm orth}=5.669` Å、:math:`c_{\rm orth}=5.682` Å [`Shirane 1957 <https://doi.org/10.1103/PhysRev.105.856>`__]（値は\ `AFLOWの結晶構造プロトタイプ <https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__\ の記録から引用）。式 :eq:`pseudocubic-orthorhombic-lengths` から :math:`a_{\rm pc}=3.990` Å、:math:`b_{\rm pc}=c_{\rm pc}=4.013` Å、:math:`\cos\alpha_{\rm pc}=0.00229`、:math:`\alpha_{\rm pc}=89.87^\circ` を得る。:math:`\sqrt2\,b_{\rm pc}=5.6755` Å は :math:`b_{\rm orth}` より0.0065 Å長く、:math:`c_{\rm orth}` より0.0065 Å短い。擬立方の値 :math:`b_{\rm pc}=c_{\rm pc}` だけを :math:`\sqrt2` 倍して戻すと、約0.2%ある :math:`b` と :math:`c` の差が消える。
+263 Kでの実測値を換算すると、直方晶の2辺の長さの差が擬立方胞の角度にどう表れるかが分かる。
+Shiraneらの中性子回折による格子定数は :math:`a_{\rm orth}=3.990` Å、:math:`b_{\rm orth}=5.669` Å、:math:`c_{\rm orth}=5.682` Åである [`Shirane 1957 <https://doi.org/10.1103/PhysRev.105.856>`__]（値は\ `AFLOWの結晶構造プロトタイプ <https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__\ の記録から引用）。
+式\ :eq:`pseudocubic-orthorhombic-lengths`\ と :math:`a_{\rm pc}=a_{\rm orth}` から、:math:`a_{\rm pc}=3.990` Å、:math:`b_{\rm pc}=c_{\rm pc}=4.013` Å、:math:`\cos\alpha_{\rm pc}=0.00229`、:math:`\alpha_{\rm pc}=89.87^\circ` を得る。
 
-方向と面の指数は、:ref:`方向と面の指数の変換則<lt-index-transform>`\ どおり :math:`\boldsymbol u_{\rm orth}=P_{\rm pc,orth}^{-1}\boldsymbol u_{\rm pc}`、:math:`\boldsymbol h_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}\boldsymbol h_{\rm pc}` で移る。極性軸 :math:`[011]_{\rm pc}` は :math:`[001]_{\rm orth}`、:math:`[01\bar1]_{\rm pc}` は :math:`[010]_{\rm orth}` である。面 :math:`(011)_{\rm pc}` は :math:`(002)_{\rm orth}` になり、同じ逆格子ベクトルを表す。逆に :math:`(001)_{\rm orth}` は :math:`\boldsymbol h_{\rm pc}=(0,1/2,1/2)` で整数にならず、逆格子点ではない。これは :math:`k+l` が奇数の反射が消えるA中心の反射条件にあたり、\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ の条件 :eq:`centred-reciprocal-condition` を :math:`T=\{(0,0,0),(0,1/2,1/2)\}` に当てはめたものである。
+この角度のずれを無視し、辺の長さだけを :math:`\sqrt2` 倍して戻すと、:math:`\sqrt2\,b_{\rm pc}=5.6755` Å は :math:`b_{\rm orth}` より0.0065 Å長く、:math:`c_{\rm orth}` より0.0065 Å短い。実測値では約0.2%ある2辺の長さの差が、この換算では消えてしまう。
+
+同じ方向を二つの胞で表すには、\ :ref:`方向指数の変換則<lt-index-transform>`\ に従い、:math:`\boldsymbol u_{\rm orth}=P_{\rm pc,orth}^{-1}\boldsymbol u_{\rm pc}` を使う。
+極性軸 :math:`[011]_{\rm pc}` は直方晶の :math:`[001]_{\rm orth}`、対角線 :math:`[01\bar1]_{\rm pc}` は :math:`[010]_{\rm orth}` である。
+
+同じ逆格子ベクトルを表す面の指数は :math:`\boldsymbol h_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}\boldsymbol h_{\rm pc}` で移る。
+:math:`(011)_{\rm pc}` は :math:`(002)_{\rm orth}` に対応する。これを約分した :math:`(001)_{\rm orth}` を擬立方の指数に戻すと、成分は :math:`(0,1/2,1/2)` となり、逆格子点を表さない。
+A中心並進で :math:`k+l` が奇数の反射が消えることが、ここでも読み取れる。これは\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ の条件\ :eq:`centred-reciprocal-condition`\ を :math:`T=\{(0,0,0),(0,1/2,1/2)\}` に当てはめた結果である。
 
 .. _pseudocubic-settings:
 
 空間群の設定による軸の名前の違い
 --------------------------------
 
-上の :math:`P_{\rm pc,orth}` は :math:`Amm2` の標準の設定を前提にしている。同じ空間群型（No. 38）は、軸の名前の付け方によって :math:`Amm2`、:math:`Bmm2`、:math:`B2mm`、:math:`C2mm`、:math:`Cm2m`、:math:`Am2m` とも書ける（International Tables for Crystallography, Vol. A (2006), `Table 4.3.2.1 <https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__）。例えば :math:`C2mm` の設定では極性軸が :math:`a` 軸、擬立方胞の辺と同じ長さの軸が :math:`c` 軸になり、:math:`P` の列が入れ替わる。文献や構造ファイルの「:math:`b`」「:math:`c`」がどの物理的な方向の長さかは設定で変わるので、設定の違う文献の :math:`b` どうしを並べると、別の方向の長さを比べることになりうる。空間群の記号から擬立方胞との対応 :math:`P` を決めれば、同じ物理的な方向どうしを対応づけられる。
+変換行列 :math:`P_{\rm pc,orth}` は、直方晶の極性軸を :math:`c` 軸に取る :math:`Amm2` の標準設定に対応する。
+同じ空間群型（No. 38）でも、軸の取り方に応じて :math:`Amm2`、:math:`Bmm2`、:math:`B2mm`、:math:`C2mm`、:math:`Cm2m`、:math:`Am2m` の6通りの記号がある（International Tables for Crystallography, Vol. A (2006), `Table 4.3.2.1 <https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__）。
+
+例えば :math:`C2mm` の設定では、極性軸が :math:`a` 軸、擬立方胞の辺と同じ長さの軸が :math:`c` 軸になり、変換行列の列が入れ替わる。
+このため、設定の違う文献の :math:`b` どうしを比べると、別の方向の長さを比べることがある。各文献の設定で、どの軸が擬立方胞のどの方向に対応するかを :math:`P` で表せば、同じ方向の長さを比較できる。
 
 .. _pseudocubic-limits:
 
 擬立方表記で表せないこと
 ------------------------
 
-擬立方の指数は、歪んだ相の方向を高温相の立方胞の軸で名付ける。:ref:`等価な方向の族<equivalent-directions>`\ は低温相の点群で決まるので、擬立方表記の族は厳密な等価性を表さない。例えば「擬立方の :math:`\langle100\rangle`」は、立方晶の点群 :math:`m\bar3m` で等価だった6方向の名前である。正方晶相（点群 :math:`4mm`）では、6方向は極性軸の向き :math:`[001]_{\rm pc}`、その逆向き :math:`[00\bar1]_{\rm pc}`、残りの4方向という3つの族に分かれる。強誘電体の分極が「擬立方の :math:`\langle100\rangle` を向く」とは、6方向のうち1つが選ばれた状態をいう。分極の向きがそろった領域を\ :ref:`分域<ferroelectric-domains>`\ （ドメイン）といい、隣り合う分域では6方向のうち別の方向が選ばれている。
+擬立方の指数で複数の方向を一つの族として書くとき、その等価性の基準は高温の立方相にある。低温相で実際に\ :ref:`等価な方向の族<equivalent-directions>`\ を決めるのは、その相の点群である。
+
+例えば「擬立方の :math:`\langle100\rangle`」は立方晶の点群 :math:`m\bar3m` で等価だった6方向を表す。正方晶相（点群 :math:`4mm`）では、極性軸の向き :math:`[001]_{\rm pc}`、その逆向き :math:`[00\bar1]_{\rm pc}`、残りの4方向がそれぞれ別の族になる。
+分極の向きがそろった領域を\ :ref:`分域<ferroelectric-domains>`\ （ドメイン）という。正方晶相の分極が「擬立方の :math:`\langle100\rangle` を向く」とは、一つの分域で6方向のうち1方向が選ばれるという意味であり、隣り合う分域では別の方向が選ばれている。
 
 直方晶相（点群 :math:`mm2`）では、立方晶で :math:`\langle110\rangle` だった12方向が5つの族に分かれる。極性軸 :math:`[011]_{\rm pc}` とその逆向き :math:`[0\bar1\bar1]_{\rm pc}` はそれぞれ単独の族で、:math:`\pm[01\bar1]_{\rm pc}` が1つの族、残りの8方向が4方向ずつ2つの族になる。「分極は擬立方の :math:`\langle110\rangle` を向く」は、この12方向のうち1つが極性軸として選ばれたことを表す。
 

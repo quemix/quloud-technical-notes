@@ -3,9 +3,9 @@
 FCCで見る単位胞の取り直し
 =========================
 
-FCCの慣用単位胞と基本単位胞を例に、単位胞を取り直したときに原子位置、結晶方向、
-反射指数がどう変わるかを確認し、NumPyで検算する。同じ指数の方向と面法線が基底によっては平行でなくなることも見る。
-胞の形だけではブラベー格子型が決まらない例は、次の「\ :ref:`lt-cell-shape-bravais`\ 」で扱う。
+面心立方（FCC）格子の面心は、慣用単位胞では原点とは別の位置にあるが、基本単位胞では原点の周期像になる。
+ここでは二つの胞を結ぶ行列を使い、原子の分率座標・方向指数・反射指数を変換する。同じ指数をもつ方向と面法線が平行かどうかも、基底ごとに調べる。
+最後にNumPyで変換結果を検算する。胞の形とブラベー格子型の関係は「\ :ref:`lt-cell-shape-bravais`\ 」で扱う。
 
 **前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`超胞<lt-supercell>`、
 :ref:`逆格子の変換則<lt-reciprocal-transform>`、
@@ -23,7 +23,8 @@ FCCの慣用単位胞と基本単位胞を例に、単位胞を取り直した�
 FCCの慣用単位胞と基本単位胞
 ---------------------------------------
 
-一辺 :math:`a` の立方慣用単位胞をCartesian軸に沿って置くと :math:`A_{\rm c}=aI` である。FCC（F中心立方）格子の基本並進ベクトルの組の一例は
+立方慣用単位胞の一辺を :math:`a` とし、各辺をCartesian軸に沿って置く。慣用単位胞の格子行列は :math:`A_{\rm c}=aI` である。
+基本単位胞の格子行列を :math:`A_{\rm p}` とする。二つの胞を結ぶ変換行列 :math:`P_{\rm F}` は、例えば次のように選べる。
 
 .. math::
 
@@ -35,9 +36,15 @@ FCCの慣用単位胞と基本単位胞
    1&1&0
    \end{pmatrix}.
 
-この列はそれぞれ :math:`\frac a2(0,1,1)`、:math:`\frac a2(1,0,1)`、:math:`\frac a2(1,1,0)` である。:math:`\det P_{\rm F}=1/4` なので :math:`V_{\rm c}=a^3`、:math:`V_{\rm p}=a^3/4`。3本の基本並進ベクトルの長さは :math:`a/\sqrt2`、相互の角度は :math:`60^\circ` である。
+ここで :math:`A_{\rm p}` の3列は、原点から三つの面心に向かうベクトル
+:math:`\frac a2(0,1,1)`、:math:`\frac a2(1,0,1)`、:math:`\frac a2(1,1,0)` である。
+いずれも長さは :math:`a/\sqrt2` で、相互の角度は :math:`60^\circ` である。
+:math:`\det P_{\rm F}=1/4` なので、慣用単位胞の体積 :math:`V_{\rm c}=a^3` に対し、基本単位胞の体積は :math:`V_{\rm p}=a^3/4` となる。
 
-F中心慣用単位胞には、原点に加えて分率座標 :math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)` の格子点がある（\ :ref:`中心並進<centring-translation>`）。単原子FCCでは慣用単位胞に4格子点、基本単位胞に1格子点が含まれる。
+この体積比は、同じ格子をどの大きさの胞で繰り返すかを表している。
+慣用単位胞内の格子点は、原点と、\ :ref:`中心並進<centring-translation>`\ で移った
+分率座標 :math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)` の計4点である。
+基本単位胞には格子点が1点入る。各格子点に1原子を置いたFCCでは、胞内の原子数もそれぞれ4個と1個になる。
 
 .. figure:: images/fcc_conventional_primitive.svg
    :name: lt-fcc-cell-figure
@@ -52,7 +59,8 @@ F中心慣用単位胞には、原点に加えて分率座標 :math:`(0,1/2,1/2)
 |fcc-positions-and-directions|
 ------------------------------
 
-慣用単位胞の面心位置を基本単位胞座標へ移す例では
+同じ原子位置を基本単位胞の分率座標で表すには、慣用単位胞の分率座標に :math:`P_{\rm F}^{-1}` を作用させる。
+例えば、最初の基本並進ベクトルの先にある面心では、
 
 .. math::
 
@@ -70,7 +78,9 @@ F中心慣用単位胞には、原点に加えて分率座標 :math:`(0,1/2,1/2)
    \boldsymbol u_{\rm p}=P_{\rm F}^{-1}\boldsymbol u_{\rm c}
    =(1,1,-1)^{\mathsf T}.
 
-すなわち :math:`[001]_{\rm c}` は :math:`[11\bar{1}]_{\rm p}` である。これは方向そのものが変わったのではなく、同じ方向ベクトルを異なる格子基底の係数で書いた結果である。Cartesian :math:`z` 軸と慣用軸が揃うこの例では :math:`[001]_{\rm c}` は :math:`z_{\rm Cartesian}` に平行だが、基本並進ベクトルの組の :math:`[001]_{\rm p}` とは平行でない。
+したがって、慣用基底の :math:`[001]_{\rm c}` と基本基底の :math:`[11\bar{1}]_{\rm p}` は、同じCartesian :math:`z` 方向を表す。
+一方、両方の基底で指数を :math:`[001]` に固定すると、方向が変わる。図の青い矢印は慣用単位胞の第3軸、
+赤い矢印は基本単位胞の第3軸に沿っており、二つは平行でない（:numref:`lt-fcc-direction-figure`）。
 
 .. figure:: images/fcc_directions.svg
    :name: lt-fcc-direction-figure
@@ -90,24 +100,33 @@ F中心慣用単位胞には、原点に加えて分率座標 :math:`(0,1/2,1/2)
 FCCの反射指数と基本単位胞
 --------------------------
 
-:ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ では、FCCの慣用指数 :math:`\boldsymbol h_{\rm c}` が逆格子ベクトルに対応する条件を、面心並進の分率座標から導いた。基本並進ベクトルの組へ移すと、同じ条件が指数の整数性として現れる。\ :ref:`逆格子の変換則<lt-reciprocal-transform>` :math:`B'=BP^{-\mathsf T}` から
+原子位置や方向を基本基底で表すときは :math:`P_{\rm F}^{-1}` を使った。反射指数は逆格子基底の係数なので、変換が異なる。
+慣用基底と基本基底で同じ散乱ベクトルを表す条件を、\ :ref:`逆格子の変換則<lt-reciprocal-transform>` :math:`B'=BP^{-\mathsf T}` で書くと、
 
 .. math::
 
    \boldsymbol h_{\rm p}=P_{\rm F}^{\mathsf T}\boldsymbol h_{\rm c},
    \qquad B_{\rm c}\boldsymbol h_{\rm c}=B_{\rm p}\boldsymbol h_{\rm p}.
 
-:math:`B_{\rm p}` の整数結合が逆格子なので、:math:`B_{\rm c}\boldsymbol h_{\rm c}` が逆格子ベクトルとなるのは :math:`\boldsymbol h_{\rm p}` が整数のとき、すなわち慣用指数 :math:`(hkl)` がすべて偶数またはすべて奇数のときで、条件 :eq:`centred-reciprocal-condition` と一致する。例えば :math:`(100)_{\rm c}` は :math:`\boldsymbol h_{\rm p}=(0,1/2,1/2)` で条件を満たさず、:math:`(200)_{\rm c}` は :math:`\boldsymbol h_{\rm p}=(0,1,1)` で条件を満たす。
+となる。基本単位胞では、:math:`B_{\rm p}` の列の整数結合が逆格子ベクトルである。
+慣用指数 :math:`(hkl)` に :math:`P_{\rm F}^{\mathsf T}` を掛けると、各成分は
+:math:`(k+l)/2`、:math:`(h+l)/2`、:math:`(h+k)/2` になる。したがって、3成分がすべて整数になるのは、
+:math:`h,k,l` がすべて偶数かすべて奇数のときである。これは\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ で
+面心並進から導いた条件\ :eq:`centred-reciprocal-condition`\ と一致する。
 
+例えば :math:`(100)_{\rm c}` は :math:`\boldsymbol h_{\rm p}=(0,1/2,1/2)` となり、逆格子ベクトルに対応しない。
+:math:`(200)_{\rm c}` は :math:`\boldsymbol h_{\rm p}=(0,1,1)` となり、逆格子ベクトルに対応する。
 
-.. |numerical-check| replace:: 数値での確認
+.. |numerical-check| replace:: FCCの単位胞変換と超胞の検算
 
 .. _lt-numerical-check:
 
 |numerical-check|
 -----------------
 
-次の短いNumPy例は、FCC変換、回転、超胞と、逆格子が\ :ref:`双対基底<reciprocal-basis>`\ になっていることをまとめて検算する。格子ベクトルは基底変換の式と同様に\ **列**\ で保持し、原子座標も列ベクトルとする。格子ベクトルを行に並べるAPIへ渡すときは、\ :ref:`配列規約<lt-array-conventions>`\ のとおり転置する。
+NumPyの例では、FCCの胞を取り直したときの体積と座標、回転の前後の計量行列、逆格子との双対関係、超胞内の周期像と原子間距離を検算する。
+式と同じく格子ベクトルを行列の\ **列**\ に並べ、原子座標も列ベクトルとして扱う。
+格子ベクトルを行に並べるAPIへ渡す場合は、\ :ref:`配列規約<lt-array-conventions>`\ に合わせて転置する。
 
 .. code-block:: python
 
@@ -158,9 +177,21 @@ FCCの反射指数と基本単位胞
                if not (i == j and n == (0, 0, 0)))
    assert np.isclose(d_min, 2 * np.sqrt(2))
 
-行列式から慣用単位胞 :math:`64\,\mathrm{\mathring{A}}^3`、基本単位胞 :math:`16\,\mathrm{\mathring{A}}^3`、超胞 :math:`192\,\mathrm{\mathring{A}}^3` を得る。FCC基本並進ベクトル長は :math:`4/\sqrt2=2\sqrt2\,\mathrm{\mathring{A}}`、相互の角度は :math:`60^\circ`、面心点は基本単位胞の分率座標 :math:`(1,0,0)`、方向は :math:`(1,1,-1)` となる。任意角（例では :math:`\theta=0.37` rad）の回転で計量行列は変わらず、逆格子は :math:`A_{\rm p}^{\mathsf T}B_{\rm p}=2\pi I` を満たす。:math:`[11\bar1]_{\rm p}` と :math:`(11\bar1)_{\rm p}` の法線のなす角の余弦は :math:`3/\sqrt{11}` である。12個の周期像を作ると原子数が12倍になり、超胞周期境界も含めた最短原子間距離は :math:`2\sqrt2\,\mathrm{\mathring{A}}` で元のFCC最近接距離と一致する。
+一辺 :math:`a=4\,\mathrm{\mathring{A}}` の例では、慣用単位胞と基本単位胞の体積はそれぞれ
+:math:`64\,\mathrm{\mathring{A}}^3`、:math:`16\,\mathrm{\mathring{A}}^3` である。
+基本並進ベクトルの長さは :math:`4/\sqrt2=2\sqrt2\,\mathrm{\mathring{A}}`、相互の角度は :math:`60^\circ` になる。
+基本基底で表すと、面心の分率座標は :math:`(1,0,0)`、:math:`[001]_{\rm c}` 方向の指数は :math:`(1,1,-1)` になる。
 
-この例は代数恒等式を検算するものであり、特定の計算コードのファイル読込や、任意の非対角超胞での周期像列挙までは検証しない。実計算に接続するときは、原子種・占有率・単位・境界条件も含む構造全体で照合する。
+回転で基底の向きを変えても、計量行列は保たれる（例では :math:`\theta=0.37` rad）。
+また、逆格子との双対関係 :math:`A_{\rm p}^{\mathsf T}B_{\rm p}=2\pi I` が成り立ち、
+:math:`[11\bar1]_{\rm p}` 方向と :math:`(11\bar1)_{\rm p}` の法線のなす角の余弦は :math:`3/\sqrt{11}` である。
+
+基本単位胞を :math:`2\times3\times2` 個並べた超胞では、体積は :math:`192\,\mathrm{\mathring{A}}^3`、原子数は12倍となる。
+12個の周期像を入れ、超胞境界をまたぐ原子対も含めて求めた最短距離は :math:`2\sqrt2\,\mathrm{\mathring{A}}` であり、元のFCC格子の最近接距離に一致する。
+
+この検算が対象とするのは基底変換の代数関係と対角行列で作った超胞である。
+非対角の超胞での周期像の列挙や、特定の計算コードで読み込んだ構造には別途検証が要る。
+実際の入力構造が同じ結晶を表すには、格子・座標に加えて原子種・占有率・単位・境界条件も整合している必要がある。
 
 .. _lt-cell-related:
 

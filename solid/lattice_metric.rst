@@ -4,17 +4,15 @@
 格子定数と計量
 ==============
 
-単位胞の形と大きさは、3本の辺の長さと3つの角で決まる。ここでは、これらの格子定数から
-原子間の距離、角度、胞の体積を求める計量行列を導入する。続いて、格子ベクトルの9成分のうち
-胞の形を決めるのは6つで、残りの3つは空間での向きであることを示す。最後に、格子定数から
-直交座標の格子ベクトルを組み立てる。
+単位胞の3辺の長さと3つの角が分かれば、結晶が空間でどちらを向いていても、分率座標から原子間の距離や結合角を求められる。
+この6つの格子定数を内積の形でまとめたものが計量行列である。ここでは、計量行列から距離・角度・体積を求め、さらに胞の向きを一つ選んで格子ベクトルを直交座標で表す。
 
 **前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`分率座標<coordinates>`。
 
 **学習目標**:
 
-* 格子定数から計量行列を作り、分率座標の差から距離・角度と胞の体積を求める。
-* 格子ベクトルの9成分のうち、胞の形を決める6つと空間での向きを決める3つを区別する。
+* 格子定数から計量行列を作り、その行列を使って分率座標で表した変位の長さと変位どうしの角度を求める。胞の体積を計量行列の行列式から求める。
+* 格子ベクトルの9つの直交座標成分に含まれる自由度を、胞の形と大きさを決める6自由度と、空間での向きを決める3自由度に分けて説明する。
 * 格子定数から直交座標の格子ベクトルを組み立てる。
 
 .. _lattice-metric:
@@ -24,28 +22,38 @@
 
 単位胞の辺の長さ :math:`a,b,c` と辺のなす角 :math:`\alpha,\beta,\gamma` を格子定数と呼ぶ。角は :math:`\alpha=\angle(\boldsymbol a_2,\boldsymbol a_3)`、:math:`\beta=\angle(\boldsymbol a_3,\boldsymbol a_1)`、:math:`\gamma=\angle(\boldsymbol a_1,\boldsymbol a_2)` と定める。
 
-原子の位置を分率座標で表したとき、2点の分率座標の差 :math:`\Delta\boldsymbol s` から距離 :math:`d` を求めると
+分率座標の差 :math:`\Delta\boldsymbol s` は、直交座標では変位 :math:`A\Delta\boldsymbol s` に当たる。
+この変位の長さが2点間の距離 :math:`d` である。その2乗を内積で書くと、
 
 .. math::
   d^2=|A\Delta\boldsymbol s|^2=\Delta\boldsymbol s^\top A^\top A\,\Delta\boldsymbol s
   =\Delta\boldsymbol s^\top G\,\Delta\boldsymbol s
 
-となり、格子ベクトルどうしの内積を並べた行列
+となる。ここで :math:`G` は格子ベクトルどうしの内積を並べた計量行列（metric tensor）である。
+単位胞の体積を :math:`V` とすると、
 
 .. math::
   G=A^\top A,\qquad G_{ij}=\boldsymbol a_i\cdot\boldsymbol a_j,
   \qquad V=|\det A|=\sqrt{\det G}
   :label: lattice-metric-volume
 
-だけで決まる。この :math:`G` を計量行列（metric tensor）と呼ぶ。対角成分は辺の長さの2乗、非対角成分は辺どうしの角度を表し、単位胞の体積 :math:`V` も :math:`G` から求まる。:math:`A` に慣用単位胞の辺を使えば、:math:`V` は慣用単位胞の体積であり、基本単位胞の体積ではない。
+である。対角成分は各辺の長さの2乗であり、非対角成分は2辺の長さとその間の角の余弦の積である。
+一般に、分率座標で表した二つの変位 :math:`\boldsymbol u,\boldsymbol v` の内積は
+:math:`(A\boldsymbol u)\cdot(A\boldsymbol v)=\boldsymbol u^\top G\boldsymbol v` になる。
+どちらの変位も長さがゼロでなければ、この内積を両者の長さの積で割ると、なす角の余弦が得られる。
+
+体積の式は :math:`\det G=\det(A^\top A)=(\det A)^2` から従う。
+どの胞の体積が得られるかは :math:`A` の選び方で決まり、慣用単位胞の辺を使えば慣用単位胞の体積が得られる。
 
 .. _lattice-dof:
 
 格子ベクトルの独立な成分
 ------------------------
 
-式 :eq:`avec` は9つの成分を持っているが、単位胞の形と大きさを指定するだけなら6つの値で足りる。残りの3つは、格子全体を空間でどの向きに置くかという回転の自由度である。原点の移動は格子ベクトルの成分を変えないので、自由度を減らさない。
-例えば結晶構造データの国際的なフォーマットであるCIF（Crystallographic Information File）では
+3本の格子ベクトル（式\ :eq:`avec`）には合わせて9つの直交座標成分があるが、胞の形と大きさは6つの格子定数で決まる。
+残りの3自由度は、格子全体を空間でどの向きに置くかを表す。原点を移しても辺のベクトルは変わらないので、原点の位置はこの9成分に含まれない。
+
+結晶構造データの国際的な形式であるCIF（Crystallographic Information File）は、次のように6つの格子定数を記録する。
 
 .. code-block::
 
@@ -56,7 +64,7 @@
   _cell_angle_beta    60.00000
   _cell_angle_gamma   60.00000
 
-のように、格子ベクトルの長さと、それぞれのベクトルのなす角度を記録する。この6項目から、胞の形と大きさが分かる。式 :eq:`avec` との対応を明示すれば
+最初の3項目は辺の長さ、後の3項目は辺どうしの角度である。格子ベクトルの成分（式\ :eq:`avec`）を使って書けば、
 
 .. math::
   a = \|\boldsymbol{a}_1\|
@@ -66,11 +74,11 @@
   c = \|\boldsymbol{a}_3\|
 
 .. math::
-  \alpha = \arccos\left(\frac{\boldsymbol{a}_2\cdot\boldsymbol{a}_3}{\|\boldsymbol{a}_2\|\|\boldsymbol{a}_3\|}\right)
-  , \quad
-  \beta = \arccos\left(\frac{\boldsymbol{a}_3\cdot\boldsymbol{a}_1}{\|\boldsymbol{a}_3\|\|\boldsymbol{a}_1\|}\right)
-  , \quad
-  \gamma = \arccos\left(\frac{\boldsymbol{a}_1\cdot\boldsymbol{a}_2}{\|\boldsymbol{a}_1\|\|\boldsymbol{a}_2\|}\right)
+  \begin{aligned}
+  \alpha &= \arccos\left(\frac{\boldsymbol{a}_2\cdot\boldsymbol{a}_3}{\|\boldsymbol{a}_2\|\|\boldsymbol{a}_3\|}\right),\\
+  \beta &= \arccos\left(\frac{\boldsymbol{a}_3\cdot\boldsymbol{a}_1}{\|\boldsymbol{a}_3\|\|\boldsymbol{a}_1\|}\right),\\
+  \gamma &= \arccos\left(\frac{\boldsymbol{a}_1\cdot\boldsymbol{a}_2}{\|\boldsymbol{a}_1\|\|\boldsymbol{a}_2\|}\right).
+  \end{aligned}
   :label: len_and_ang
 
 となる。逆に6つの格子定数から、計量行列 :eq:`lattice-metric-volume` は
@@ -90,7 +98,8 @@
 格子定数から格子ベクトルを求める
 --------------------------------
 
-直交座標での向きは自由に選べるので、右手系の配置を一つ決める。:math:`\boldsymbol a=\boldsymbol a_1` を :math:`x` 軸に、:math:`\boldsymbol b=\boldsymbol a_2` を :math:`xy` 面に置き、:math:`\boldsymbol c=\boldsymbol a_3` の :math:`z` 成分を正にとれば
+格子定数から直交座標の成分を求めるには、まず軸の向きを選ぶ。:math:`\boldsymbol a=\boldsymbol a_1` を正の :math:`x` 軸に沿わせ、
+:math:`\boldsymbol b=\boldsymbol a_2` を :math:`xy` 面の :math:`y>0` の側に置く。右手系になるように :math:`\boldsymbol c=\boldsymbol a_3` の :math:`z` 成分を正にとると、各成分は次のように表せる。
 
 .. math::
 
@@ -103,4 +112,7 @@
    c_z=\sqrt{c^2-c_x^2-c_y^2}>0.
    \end{aligned}
 
-これは非退化な計量と :math:`\sin\gamma\ne0` を仮定した座標選択であり、測定された絶対方位ではない。
+ここで :math:`c_x` は :math:`\boldsymbol a\cdot\boldsymbol c=ac\cos\beta` から決まる。
+:math:`\boldsymbol b\cdot\boldsymbol c=b\cos\gamma\,c_x+b\sin\gamma\,c_y=bc\cos\alpha` にこの値を入れると
+:math:`c_y` が求まり、辺の長さ :math:`c` と右手系の条件で :math:`c_z` が決まる。
+この座標の取り方は、体積がゼロでなく :math:`\sin\gamma\ne0` であることを仮定する。得られるのは格子定数と両立する一つの配置であり、結晶の絶対方位を知るには格子定数だけでは足りない。

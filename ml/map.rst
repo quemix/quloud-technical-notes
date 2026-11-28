@@ -4,10 +4,18 @@
 MAP推定と正則化最小二乗法
 ---------------------------------------------
 
-MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後確率」と呼ばれる。
-すなわちMAP推定は、実測データが得られた事後の確率分布を考える、\ :ref:`ベイズの定理<bayes_theorem>`\ を応用した手法となる。
+観測データだけでは複数の重みが同程度によく当てはまることがある。MAP推定では、重みの事前密度と観測データの尤度を掛け合わせ、事後の確率密度が最大となる重みを選ぶ。
 
-いま、回帰関数 :eq:`pgp1`
+**前提知識**: :ref:`likelihood`、条件付き確率とベイズの定理。
+
+**学習目標**:
+
+* 平均ゼロの等方的なガウス事前分布からリッジ回帰の正則化項を導き、その係数を二つの分散で表す。
+
+MAPは *maximum a posteriori* （最大事後確率）の略である。
+重みに関する事前知識を確率分布で表すと、観測データの尤度から\ :ref:`ベイズの定理<bayes_theorem>`\ によって事後分布が求まる。
+
+重み\ :math:`\boldsymbol{w}`\ が\ :math:`M`\ 成分の線形回帰モデル（式\ :eq:`pgp1`）を考える。
 
 .. math::
   y(\boldsymbol{x},\boldsymbol{w})
@@ -15,8 +23,8 @@ MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後�
   \boldsymbol{w}^\top \boldsymbol{\phi}(\boldsymbol{x})
 
 
-のパラメータ :math:`\boldsymbol{w}` に関して何らかの事前知識があり、それを確率分布の形で表せるという状況を考える。
-とりあえずの出発点として、\ :ref:`ガウス分布<gaussian_dist>`\ に従うとしておくのは一つの常套手段である [#map1]_
+ここでは、重みベクトルの長さが大きいほど事前の確率密度が低いと仮定する。
+この仮定を、平均ゼロ、各成分の分散が\ :math:`\sigma_\boldsymbol{w}^2`\ の等方的な\ :ref:`ガウス分布<gaussian_dist>`\ で表す [#map1]_\ 。
 
 .. math::
     p(\boldsymbol{w})
@@ -27,8 +35,7 @@ MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後�
     \exp{\left(-\frac{\boldsymbol{w}^\top\boldsymbol{w}}{2\sigma_\boldsymbol{w}^2}\right)} .
     :label: map1
 
-\ :math:`\boldsymbol{w}`\ （と入力\ :math:`\boldsymbol{X}`\ ）が与えられたときに出力
-:math:`\boldsymbol{t}` を得る確率のモデル（\ :ref:`尤度関数<likelihood_function>`\ ）として、式 :eq:`ml3`
+一方、入力\ :math:`\boldsymbol{X}`\ と重みを与えたときの観測値\ :math:`\boldsymbol{t}`\ の密度には、式\ :eq:`ml3`\ の\ :ref:`尤度関数<likelihood_function>`\ を用いる。
 
 .. math::
   p(\boldsymbol{t} | \boldsymbol{X}, \boldsymbol{w})
@@ -40,7 +47,7 @@ MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後�
   \right)}
 
 
-を採用する。このとき、 :math:`\boldsymbol{w}` の事後確率分布は\ :ref:`ベイズの定理<bayes_theorem>`\ より次のようになる
+尤度と事前密度を掛け、重みに関する積分が1になるように定数\ :math:`C`\ で割ると、重みの事後密度が得られる。
 
 .. math::
     p(\boldsymbol{w} | \boldsymbol{X}, \boldsymbol{t})
@@ -59,7 +66,7 @@ MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後�
   p(\boldsymbol{w})d\boldsymbol{w} .
   :label: map3
 
-式 :eq:`map2` の対数をとる
+式\ :eq:`map2`\ の対数をとると、尤度に由来する残差二乗和と、事前分布に由来する重みの二乗和が別々の項に現れる。
 
 .. math::
     \ln{p(\boldsymbol{w} | \boldsymbol{X}, \boldsymbol{t})}
@@ -72,7 +79,7 @@ MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後�
     - \ln{C} .
     :label: map4
 
-上式右辺を最大化するには、次式を :math:`\boldsymbol{w}` について最小化すればよい
+二つの分散を固定すれば、規格化定数\ :math:`C`\ も重みに依存しない。式\ :eq:`map4`\ を最大にする重みは、重みを含む二項の符号を反転した次の関数を最小にする。
 
 .. math::
     L(\boldsymbol{w})
@@ -88,7 +95,9 @@ MAP は *Maximum A Posteriori* の頭字語で、日本語では「最大事後�
     \frac{\sigma_\varepsilon^2}{\sigma_\boldsymbol{w}^2} .
     :label: map5
 
-これは、二次正則化項付きの最小二乗法（リッジ回帰）に他ならない。
-また、式 :eq:`map4` に対しても、\ :ref:`hyp_opt`\ を実行することが可能である。
+これは二次正則化項付きの最小二乗法（リッジ回帰）である。
+ノイズ分散が同じなら、事前分布の分散が小さいほど\ :math:`\lambda`\ が大きくなり、重みの二乗和に課す罰則が強くなる。
 
-.. [#map1] データ数 :math:`N` とパラメータ数 :math:`M` の違いに注意する。
+分散もデータから推定する場合には、\ :ref:`hyp_opt`\ のように分散を変数として扱う。式\ :eq:`map4`\ で重みについては定数だった項も、分散には依存する。
+
+.. [#map1] 事前分布の規格化係数に現れる\ :math:`M`\ は重みの個数、尤度に現れる\ :math:`N`\ は観測データの個数である。

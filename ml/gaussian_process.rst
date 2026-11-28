@@ -4,12 +4,21 @@
 ガウス過程回帰
 ------------------------------------
 
+異なる入力での関数値がどう一緒に変動するかをカーネルで表すと、観測済みの出力から新しい入力での予測分布が求まる。
+線形回帰の重みに置いた事前分布から出発し、関数値の同時分布を条件付けるところまでを導く。
+
+**前提知識**: :ref:`bayes`、共分散行列と条件付き確率。
+
+**学習目標**:
+
+* 重みの分布からカーネルを導き、ノイズが共分散に加える項と、既知の出力を条件とした予測平均・共分散を求める。
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-動機付け
+線形回帰から関数値の共分散へ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-式 :eq:`pgp6` において、データ数とパラメータ数が等しい、すなわち :math:`\boldsymbol{\Phi}`
-が正方行列となるケースを考える
+重みの分布から、入力点での関数値\ :math:`\boldsymbol{y}`\ の分布を導く。
+出発点として、式\ :eq:`pgp6`\ でデータ数と基底関数の数がともに\ :math:`N`\ であり、計画行列\ :math:`\boldsymbol{\Phi}`\ が正方行列になる場合を考える。
 
 .. math::
   \boldsymbol{y}
@@ -37,14 +46,14 @@
   \boldsymbol{\Phi}\boldsymbol{w} .
   :label: gp1
 
-さらに :math:`\boldsymbol{\Phi}` が正則であるとして、上式を :math:`\boldsymbol{w}` について解く
+さらに計画行列が正則であれば、関数値から重みが一意に定まる。
 
 .. math::
   \boldsymbol{w}
   = \boldsymbol{\Phi}^{-1} \boldsymbol{y} .
   :label: gp2
 
-パラメータ :math:`\boldsymbol{w}` に対する事前分布として、平均 0、分散 :math:`\alpha^{-1}` の等方的なガウス分布
+重み\ :math:`\boldsymbol{w}`\ には、平均ゼロ、各成分の分散\ :math:`\alpha^{-1}`\ の等方的なガウス事前分布を置く。
 
 .. math::
     p(\boldsymbol{w})
@@ -52,7 +61,7 @@
     \exp{\left(-\frac{\alpha}{2}\boldsymbol{w}^\top\boldsymbol{w}\right)}
     :label: gp3
 
-を考え、ここに式 :eq:`gp2` を代入すると次式が得られる
+式\ :eq:`gp2`\ を使うと、指数の二次形式を関数値で書き直せる。
 
 .. math::
     \exp{\left(-\frac{\alpha}{2}\boldsymbol{w}^\top\boldsymbol{w}\right)}
@@ -63,8 +72,9 @@
     \left(\boldsymbol{\Phi}\boldsymbol{\Phi}^\top\right)^{-1}\boldsymbol{y}\right)} .
     :label: gp4
 
-上式はパラメータ :math:`\boldsymbol{w}` が消去され、代わりに :math:`\boldsymbol{y}`
-に対する事前分布を与えた式となっている。式 :eq:`gp1` から
+変数変換のヤコビアンは一定なので、式\ :eq:`gp4`\ は関数値の事前密度の形を定める。
+共分散行列は\ :math:`\alpha^{-1}\boldsymbol{\Phi}\boldsymbol{\Phi}^\top`\ である。
+その各要素がどの入力に依存するかは、次の行列積から読み取れる。
 
 .. math::
   \boldsymbol{\Phi}\boldsymbol{\Phi}^\top
@@ -83,7 +93,8 @@
   \end{pmatrix}
   :label: gpmp
 
-であり、
+共分散行列の\ :math:`(i,j)`\ 要素は、二つの入力での基底関数の値の内積に\ :math:`\alpha^{-1}`\ を掛けたものである。
+この二つの入力の関数をカーネルと呼び、次のように書く。
 
 .. math::
   k(\boldsymbol{x}_i, \boldsymbol{x}_j)
@@ -91,7 +102,7 @@
   \alpha^{-1}\sum_{n=0}^{N-1} \phi_n(\boldsymbol{x}_i) \phi_n(\boldsymbol{x}_j)
   :label: gp_k
 
-という関数を定義して、これを要素とする行列を
+すべての入力対についてカーネルを並べた行列を\ :math:`\boldsymbol{K}`\ とする。
 
 .. math::
   \boldsymbol{K}
@@ -104,7 +115,7 @@
   \end{pmatrix}
   :label: gp_kmat
 
-と置くと、\ :math:`\boldsymbol{y}` の事前分布は次のように書ける
+入力を固定したときの関数値の事前分布は、平均ゼロ、共分散\ :math:`\boldsymbol{K}`\ のガウス分布となる。
 
 .. math::
   p(\boldsymbol{y})
@@ -116,37 +127,36 @@
   \right)} .
   :label: gp5
 
-以上より、パラメータ\ :math:`\boldsymbol{w}` を経由することなく、
-\ :math:`\boldsymbol{y}` についての確率分布を直接的に扱う定式化の可能性が示唆される。\
+カーネルの値が与えられれば、各重みを陽に求めずに入力点での関数値の分布を扱える。
 そうすることで、基底関数やパラメータの数の増大で計算が困難になる、いわゆる「次元の呪い」から解放される事になる。
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ガウス過程との関係
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-いま、多数の（あるいは連続的な）データから、任意に :math:`N` 個のデータを取り出すことを考える
+ガウス過程で分布を与える対象は関数である。任意の有限個の入力を選び、そこでの関数値を並べる。
 
 .. math::
     \{y_1, y_2, \dots, y_N\} .
   :label: gp_ndat
 
-この\ :math:`N` 個のデータの同時分布が、式 :eq:`gp5` のような多変量ガウス分布であるとき、\
-これは「ガウス過程」と呼ばれる確率過程の定義そのものになっている。\
-もちろん今はデータのラベルに時間の意味はないが、この対応から、式 :eq:`gp5`
-の確率分布を利用した回帰は「ガウス過程回帰」と呼ばれる。
+どのように有限個の入力を選んでも、対応する関数値の同時分布が多変量ガウス分布になる確率過程をガウス過程という。
+入力は時間に限らない。
+ガウス過程回帰では、この同時分布を観測値で条件付けて、新しい入力での出力を予測する。
 
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 出力にノイズがある場合
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-出力データにノイズがあり、次のような形でデータが生成される場合を考える
+潜在的な関数値\ :math:`\boldsymbol{y}`\ に観測ノイズ\ :math:`\boldsymbol{\varepsilon}`\ が加わった値を\ :math:`\boldsymbol{t}`\ とする。
 
 .. math::
   \boldsymbol{t} = \boldsymbol{y} + \boldsymbol{\varepsilon} .
   :label: gp_t
 
-\ :math:`\boldsymbol{y}` が与えられた時の :math:`\boldsymbol{t}` の分布を
+各観測のノイズが互いに独立で、平均ゼロ、共通の分散\ :math:`\sigma_\varepsilon^2`\ のガウス分布に従うとする。
+関数値を与えたときの観測値の条件付き密度は次式である。
 
 .. math::
   p(\boldsymbol{t} | \boldsymbol{y})
@@ -158,7 +168,7 @@
   \right)}
   :label: gp6
 
-でモデル化するとき、\ :math:`\boldsymbol{t}` の周辺分布は
+関数値は直接観測されないので、その事前密度で条件付き密度を重み付けして積分する。これが観測値の周辺密度である。
 
 .. math::
   p(\boldsymbol{t})
@@ -169,7 +179,7 @@
   d\boldsymbol{y}
   :label: gp_merge
 
-と計算される。これを :eq:`gp5` および :eq:`gp6` を用いて計算すると（\ :math:`\beta \equiv \sigma^{-2}_\varepsilon` とおく）
+式\ :eq:`gp5`\ と式\ :eq:`gp6`\ を代入し、ノイズ分散の逆数を\ :math:`\beta=\sigma_\varepsilon^{-2}`\ と書くと、次式を得る。
 
 .. math::
   p(\boldsymbol{t})
@@ -183,19 +193,19 @@
   \right)}
   :label: gp_pt
 
-が得られる。これは、共分散行列を
+観測値の周辺分布も平均ゼロのガウス分布であり、関数値の分布から変わるのは共分散である。
 
 .. math::
   \boldsymbol{K} \longrightarrow \boldsymbol{K} + \beta^{-1}\boldsymbol{I}
   :label: gp_kmat2
 
-と置き換えれば :eq:`gp5` と本質的には同じものであることがわかる。
+独立なノイズは各観測点の分散に\ :math:`\beta^{-1}`\ を加える。異なる点の間の共分散はもとのカーネルの値である。
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-予測分布
+既知の出力を条件とする予測分布
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-いま、\ :math:`N_1` 個の入出力データのセットがあるとして、新たな :math:`N` 個の入力と対応する出力を
+予測したい\ :math:`N`\ 点を先に、すでに出力を知っている\ :math:`N_1`\ 点を後に並べる。先頭の\ :math:`N`\ 点の入力と未知の出力を次のように書く。
 
 .. math::
   \boldsymbol{X}
@@ -203,10 +213,10 @@
   \{\boldsymbol{x}_{1}, \boldsymbol{x}_{2}, \dots, \boldsymbol{x}_{N}\} ,\\\\
   \boldsymbol{t}
   &\equiv
-  \{t_{1}, t_{2}, \dots, t_{N}\}
+  (t_{1}, t_{2}, \dots, t_{N})^\top
   :label: gp_x
 
-と表し、入出力がそろっている :math:`N_1` 個の（既知の）データを
+続く観測済みの入力と出力を次のように書く。
 
 .. math::
   \boldsymbol{X}_{N_1}
@@ -214,11 +224,12 @@
   \{\boldsymbol{x}_{N+1}, \boldsymbol{x}_{N+2}, \dots, \boldsymbol{x}_{N+N_1}\} ,\\\\
   \boldsymbol{t}_{N_1}
   &\equiv
-  \{t_{N+1}, t_{N+2}, \dots, t_{N+N_1}\} \\
+  (t_{N+1}, t_{N+2}, \dots, t_{N+N_1})^\top \\
   :label: gp_t1
 
-と表すことにする。関数 :math:`k(\boldsymbol{x}, \boldsymbol{x}')` の形も与えられているとして、
-共分散行列をブロック行列の形で以下のように定義する
+この順序でカーネルを並べると、予測点どうし、予測点と既知点、既知点どうしの共分散が四つのブロックに分かれる。
+次式は関数値の共分散である。
+ノイズを含む観測値の同時分布には、式\ :eq:`gp_kmat2`\ に従って対角ブロックにノイズ分散を加えた共分散を用いる。
 
 .. math::
   \begin{pmatrix}
@@ -235,7 +246,8 @@
   \end{pmatrix} .
   :label: gp_kblock
 
-ここで :math:`\boldsymbol{t}` と :math:`\boldsymbol{t_{N_1}}` の同時分布を考える。指数部の中身だけ書き出すと
+以下では、対象とする出力の共分散の各ブロックを\ :math:`\boldsymbol{K}_{NN}`\ などと書く。
+未知と既知の出力の同時密度について、その指数に現れる共分散の逆行列（精度行列）を\ :math:`\boldsymbol{L}`\ と置く。
 
 .. math::
   -\frac{1}{2}
@@ -267,7 +279,7 @@
   \end{pmatrix} .
   :label: gp_exp1
 
-ここで、共分散行列の逆行列（精度行列）の各ブロックは、\ :ref:`ブロック行列の逆行列の公式<matform_block>`\ を用いれば次のようになる
+既知点の共分散\ :math:`\boldsymbol{K}_{N_1N_1}`\ を使って\ :ref:`ブロック行列の逆行列の公式<matform_block>`\ を適用すると、精度行列の各ブロックは次の形になる。
   
 .. math::
   \boldsymbol{L}_{NN}
@@ -293,7 +305,7 @@
   \boldsymbol{L}_{N_1N_1}
   &=
   \boldsymbol{K}^{-1}_{N_1N_1}
-  -
+  +
   \boldsymbol{K}^{-1}_{N_1N_1}
   \boldsymbol{K}_{N_1N}
   \left(
@@ -303,7 +315,8 @@
   \boldsymbol{K}_{NN_1}
   \boldsymbol{K}^{-1}_{N_1N_1}
 
-となる。これらを用いて :eq:`gp_exp1` は次のように書ける
+式\ :eq:`gp_exp1`\ を未知の出力\ :math:`\boldsymbol{t}`\ について平方完成する。
+第1項に未知の出力を含む部分がまとまり、第2項には既知の出力だけが残る。
 
 .. math::
   -\frac{1}{2}
@@ -343,7 +356,7 @@
   \right)
   \boldsymbol{t}_{N_1} .
 
-:math:`\boldsymbol{K}` に戻して式を整理する
+平方完成で現れた行列積は、対称性とブロック逆行列の式を用いて共分散のブロックに戻せる。
 
 .. math::
   \boldsymbol{L}_{N_1N} \boldsymbol{L}^{-1}_{NN}
@@ -360,7 +373,7 @@
   &=
   \boldsymbol{K}^{-1}_{N_1N_1} .\\
 
-以上をまとめると
+これらを代入すると、第1項の二次式の中心を既知点の出力と共分散のブロックで表せる。
 
 .. math::
   -\frac{1}{2}
@@ -391,7 +404,7 @@
   \boldsymbol{t}_{N_1}
   :label: gp_merge2
 
-となる。確率の同時分布と条件付き分布の関係式
+同時密度は、予測点での条件付き密度と既知点での周辺密度との積に分解できる。
 
 .. math::
   p(\boldsymbol{t}, \boldsymbol{t}_{N_1})
@@ -399,7 +412,7 @@
   p(\boldsymbol{t} | \boldsymbol{t}_{N_1}) p(\boldsymbol{t}_{N_1})
   :label: gp_merge_cond
 
-より、
+式\ :eq:`gp_merge2`\ の第2項は既知の出力だけで決まるので、条件付き密度では規格化定数に含まれる。未知の出力への依存性は第1項に残る。
 
 .. math::
   p(\boldsymbol{t} | \boldsymbol{t}_{N_1})
@@ -418,14 +431,14 @@
   }
   :label: gp_t_t1
 
-が得られ、これが求めようとしていた :math:`\boldsymbol{t}_{N_1}` が既知である状況での、\ :math:`\boldsymbol{t}`
-の条件付き確率分布となる。
+この条件付き分布の共分散は、二次項の係数の逆行列\ :math:`\boldsymbol{L}_{NN}^{-1}=\boldsymbol{K}_{NN}-\boldsymbol{K}_{NN_1}\boldsymbol{K}_{N_1N_1}^{-1}\boldsymbol{K}_{N_1N}`\ である。
+右辺第2項が、既知点で観測したことによる予測共分散の減少分である。
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-予測関数
+カーネルの和で表す予測平均
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-式 :eq:`gp_t_t1` より、平均
+式\ :eq:`gp_t_t1`\ のガウス分布の中心が、未知の出力に対する予測平均である。
 
 .. math::
   \boldsymbol{m}
@@ -433,8 +446,8 @@
   \boldsymbol{K}_{NN_1} \boldsymbol{K}^{-1}_{N_1N_1} \boldsymbol{t}_{N_1}
   :label: gp_ave
 
-が、\ :eq:`gp_x` の入力に対する出力の予測となり、\ :eq:`gp_t_t1` は、その誤差を与える事になる。\
-式 :eq:`gp_ave` を書き下すと次のようになる
+式\ :eq:`gp_ave`\ の平均は出力の点予測を与え、式\ :eq:`gp_t_t1`\ の分布は予測の不確かさも表す。
+平均を入力点ごとに書き下した次式で、\ :math:`k^{-1}(\boldsymbol{x}_i,\boldsymbol{x}_j)`\ は既知点の共分散行列を逆行列にしたときの対応する要素である。
 
 .. math::
   \begin{pmatrix}
@@ -455,13 +468,13 @@
   \end{pmatrix}
   :label: gp_ave_mat
 
-となる。これは「平均」として得られる関数の予測が
+既知点の添字をここから\ :math:`1,\ldots,N_1`\ に振り直すと、任意の予測点\ :math:`\boldsymbol{x}`\ での平均を次の形にまとめられる。
 
 .. math::
   m(\boldsymbol{x}) = \sum_{i=1}^{N_1} c_i k(\boldsymbol{x}, \boldsymbol{x}_i)
   :label: gp_m
 
-という形で表せることを示している。ここで
+各カーネルに掛かる係数は、既知の出力とその共分散だけで決まる。
 
 .. math::
     c_i
@@ -469,9 +482,8 @@
     \sum_{j=1}^{N_1} k^{-1}(\boldsymbol{x}_i, \boldsymbol{x}_j) t(\boldsymbol{x}_j)
     :label: gp_c
 
-とおき、また既知データの添え字を :math:`1, 2, \dots, N_1` と振り直した。\
-式 :eq:`gp_m` は「\ :ref:`再生核ヒルベルト空間<rkhs>`\ 」というものと密接な関係がある。
-詳細は\ :ref:`ヒルベルト空間<hilbert>`\ の項に譲り、ここでは主要な結果を列挙するだけにとどめる。
+式\ :eq:`gp_m`\ と同じカーネルの線形結合は、\ :ref:`再生核ヒルベルト空間<rkhs>`\ での正則化にも現れる。
+以下に、\ :ref:`ヒルベルト空間<hilbert>`\ における再生核と、この形を与える定理を挙げる。
 
 
 .. admonition:: 再生核（定義）

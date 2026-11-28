@@ -27,16 +27,13 @@ Cartesian座標では位置 :math:`\boldsymbol r` への操作を
    g=\{Q\mid\boldsymbol t\},\qquad
    g\boldsymbol r=Q\boldsymbol r+\boldsymbol t
 
-:math:`Q^{\mathsf T}Q=I` なので、操作を受けた2点の距離は変わらない。
+:math:`Q` は2点を結ぶベクトルの長さを保ち（:math:`Q^{\mathsf T}Q=I`）、並進は2点を同じだけ移す。
+したがって、操作 :math:`g` の前後で2点間の距離は変わらない。
 原点を通る :math:`z` 軸のまわりの90度回転は :math:`(x,y,z)\mapsto(-y,x,z)`、
 :math:`xy` 面での鏡映は :math:`(x,y,z)\mapsto(x,y,-z)` である。
 原点を中心とする反転は :math:`Q=-I`、純粋な並進は :math:`Q=I` に対応する。
-軸や中心の位置が原点からずれているときは、同じ線形部分を持つ操作でも
-:math:`\boldsymbol t` が加わる。例えば :math:`\boldsymbol c` を中心とする反転は
-:math:`\boldsymbol r\mapsto 2\boldsymbol c-\boldsymbol r` である。
-
-:numref:`fig-crystal-symmetry-operations`\ では、回転・鏡映・反転で点のどの成分が
-変わるかを座標面への投影で比べる。
+:numref:`fig-crystal-symmetry-operations`\ の中央の鏡映では :math:`z` だけが符号を変え、
+右の反転では3成分すべてが符号を変える。
 
 .. figure:: images/crystal_symmetry_operations.svg
    :name: fig-crystal-symmetry-operations
@@ -48,11 +45,20 @@ Cartesian座標では位置 :math:`\boldsymbol r` への操作を
    :math:`xy` 面に投影した図。中央と右は :math:`xz` 面への投影で、中央の水平の破線は
    鏡映面との交線である。右の反転では :math:`z` の符号も変わる。
 
+同じ線形部分でも、回転軸や反転中心の位置によって並進部分が変わる。
+例えば :math:`\boldsymbol c` を中心とする反転では、中心からの変位
+:math:`\boldsymbol r-\boldsymbol c` の符号が変わる。移った先は
+:math:`\boldsymbol c-(\boldsymbol r-\boldsymbol c)=2\boldsymbol c-\boldsymbol r`
+なので、:math:`Q=-I`、:math:`\boldsymbol t=2\boldsymbol c` である。
+
 操作の合成と逆操作
 ------------------
 
-:math:`g_2` のあとに :math:`g_1` を施すと、後から行う線形変換は
-先に行った並進にも作用する。式 :eq:`crystal-symmetry-affine` を順に適用すると、
+:math:`g_2` のあとに :math:`g_1` を施すと、位置は
+:math:`Q_1(Q_2\boldsymbol r+\boldsymbol t_2)+\boldsymbol t_1` に移る。
+後から行う線形変換 :math:`Q_1` は、先に行った並進 :math:`\boldsymbol t_2` にも作用する。
+逆操作では、移った先の位置から :math:`\boldsymbol t` を引き、次に :math:`Q^{-1}` を作用させる。
+合成と逆操作を式\ :eq:`crystal-symmetry-affine`\ と同じ表記で書くと、
 
 .. math::
    :label: crystal-symmetry-composition
@@ -60,15 +66,16 @@ Cartesian座標では位置 :math:`\boldsymbol r` への操作を
    g_1g_2=\{Q_1Q_2\mid Q_1\boldsymbol t_2+\boldsymbol t_1\},\qquad
    g^{-1}=\{Q^{-1}\mid -Q^{-1}\boldsymbol t\}
 
-を得る。逆操作では並進を取り消してから :math:`Q^{-1}` を作用させる。
+となる。
 結晶を保つ操作を合成しても結晶は保たれ、どの操作にも逆操作がある。
 これらの操作全体が結晶の\ :ref:`空間群<crystal-space-group>`\ をなす。
 
 分率座標での対称操作
 --------------------
 
-分率座標 :math:`\boldsymbol s` では :math:`\boldsymbol r=A\boldsymbol s` である。
-式 :eq:`crystal-symmetry-affine` に代入すると、
+格子行列 :math:`A` に対し、操作の前後の位置を分率座標でそれぞれ :math:`\boldsymbol s`、:math:`\boldsymbol s'` と書く。
+式\ :eq:`crystal-symmetry-affine`\ は :math:`A\boldsymbol s'=QA\boldsymbol s+\boldsymbol t` となる。
+両辺に左から :math:`A^{-1}` を掛けると、
 
 .. math::
    :label: crystal-symmetry-fractional
@@ -77,12 +84,16 @@ Cartesian座標では位置 :math:`\boldsymbol r` への操作を
    W=A^{-1}QA,\qquad
    \boldsymbol u=A^{-1}\boldsymbol t
 
-となる。基本並進ベクトルを列にもつ :math:`A` を使う場合、対称操作の線形部分は
-格子の並進をまた格子の並進に移すので、:math:`W` の列は整数である。逆操作についても
-同じことが言え、:math:`\det W=\pm1` になる。また、\ :ref:`計量行列<lattice-metric>` :math:`G=A^{\mathsf T}A` に
-対して :math:`W^{\mathsf T}GW=G` が成り立つ。この条件で格子を保つ候補を絞り、
-式 :eq:`crystal-symmetry-fractional` で原子を移して、元素ごとの配置が周期像まで含めて
-重なるかを確かめる。
+を得る。:math:`W` は線形部分、:math:`\boldsymbol u` は並進部分を分率座標で表したものである。
+
+格子を保つ操作は、基本並進ベクトルを同じ格子のベクトルに移す。
+:math:`A` の列に基本並進ベクトルを選ぶと、:math:`W` の各列は、移った先のベクトルをこの基底で表した整数の係数になる。
+逆操作の行列 :math:`W^{-1}` も整数行列なので、:math:`\det W=\pm1` である。
+また、距離を保つので、\ :ref:`計量行列<lattice-metric>` :math:`G=A^{\mathsf T}A` に対して
+:math:`W^{\mathsf T}GW=G` が成り立つ。
+
+これらの条件で線形部分の候補を絞れる。結晶の対称操作かどうかは、並進部分も含めた
+式\ :eq:`crystal-symmetry-fractional`\ で全原子を移したとき、元素ごとの配置が周期像まで含めて重なるかで決まる。
 
 例えば立方慣用単位胞の分率座標で、:math:`z` 軸まわりの90度回転を
 :math:`(1/4,1/2,0)` に施すと :math:`(-1/2,1/4,0)` になる。第1成分に整数の1を足せば

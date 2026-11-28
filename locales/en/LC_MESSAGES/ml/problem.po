@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:30+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -20,23 +20,54 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../ml/problem.rst:5
-msgid "問題設定"
-msgstr "Problem Formulation"
+msgid "線形回帰の問題設定"
+msgstr "Problem Setup for Linear Regression"
+
+#: ../../ml/problem.rst:7
+msgid "観測した入出力から回帰関数の重みを決めたい。関数の値と観測値のずれをノイズとして表すと、同じデータがどの重みのもとで得られやすいかを尤度で比較できる。"
+msgstr ""
+"We want to determine the weights of a regression function from observed "
+"input–output pairs. Modeling the differences between the function values "
+"and the observations as noise lets us use the likelihood to compare how "
+"well different weights account for the same data."
 
 #: ../../ml/problem.rst:9
+msgid "**前提知識**: ベクトルの内積、行列とベクトルの積、確率密度。"
+msgstr ""
+"**Prerequisites**: Vector inner products, matrix-vector multiplication, "
+"and probability density."
+
+#: ../../ml/problem.rst:11
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../ml/problem.rst:13
+msgid "線形回帰を行列で表し、独立なガウスノイズの仮定から観測データの尤度を組み立てる。"
+msgstr ""
+"Write a linear regression model in matrix form and construct the "
+"likelihood of the observed data under the assumption of independent "
+"Gaussian noise."
+
+#: ../../ml/problem.rst:17
 msgid "線形回帰"
 msgstr "Linear Regression"
 
-#: ../../ml/problem.rst:11
+#: ../../ml/problem.rst:19
+#, python-brace-format
 msgid ""
-":math:`\\{\\phi_0(\\boldsymbol{x}), \\cdots, "
-"\\phi_{M-1}(\\boldsymbol{x})\\}` を与えられた基底関数のセットとして、 つぎの線形回帰問題を考える"
+"入力\\ :math:`\\boldsymbol{x}`\\ に対して、あらかじめ選んだ\\ :math:`M`\\ "
+"個の基底関数の値を列ベクトル\\ :math:`\\boldsymbol{\\phi}(\\boldsymbol{x})`\\ に並べる。 "
+"線形回帰では、それぞれの値に重み\\ :math:`w_i`\\ を掛け、その和で出力を表す。 線形なのは重み\\ "
+":math:`\\boldsymbol{w}`\\ に対してである。"
 msgstr ""
-"Given a set of basis functions :math:`\\{\\phi_0(\\boldsymbol{x}), "
-"\\cdots, \\phi_{M-1}(\\boldsymbol{x})\\}`, consider the following linear "
-"regression problem."
+"For an input \\ :math:`\\boldsymbol{x}`\\ , collect the values of the \\ "
+":math:`M`\\  preselected basis functions in a column vector \\ "
+":math:`\\boldsymbol{\\phi}(\\boldsymbol{x})`\\ . In linear regression, "
+"the output is the sum of these values, each multiplied by its weight \\ "
+":math:`w_i`\\ . The model is linear in the weights \\ "
+":math:`\\boldsymbol{w}`\\ ."
 
-#: ../../ml/problem.rst:14
+#: ../../ml/problem.rst:23
 #, python-brace-format
 msgid ""
 "y(\\boldsymbol{x},\\boldsymbol{w})\n"
@@ -53,82 +84,98 @@ msgstr ""
 "\\boldsymbol{w}^\\top \\boldsymbol{\\phi}(\\boldsymbol{x}) .\n"
 "\n"
 
-#: ../../ml/problem.rst:22
+#: ../../ml/problem.rst:31
 #, python-brace-format
 msgid ""
-"実測データ :math:`t` （ :math:`=y_{\\rm true}(\\boldsymbol{x})` ）を集めてパラメータ "
-":math:`\\boldsymbol{w}` を決めるのだが、 その値には "
-":math:`y(\\boldsymbol{x},\\boldsymbol{w})` で捉えきれない不確定な要素（ノイズ）があるとして、 "
-"以下の形で問題を考えることにする"
+"入力\\ :math:`\\boldsymbol{x}`\\ での実測値\\ :math:`t=y_{\\rm "
+"true}(\\boldsymbol{x})`\\ を、以下では\\ :math:`t`\\ と書く。 モデルの値\\ "
+":math:`y(\\boldsymbol{x},\\boldsymbol{w})`\\ で説明しきれないずれをノイズ\\ "
+":math:`\\varepsilon`\\ として、観測値を次のように表す。"
 msgstr ""
-"We collect observed data :math:`t` (:math:`=y_{\\rm "
-"true}(\\boldsymbol{x})`) to determine the parameters "
-":math:`\\boldsymbol{w}`. We assume that the observed values contain an "
-"uncertain component (noise) that "
-":math:`y(\\boldsymbol{x},\\boldsymbol{w})` cannot capture, so we "
-"formulate the problem as follows."
-
-#: ../../ml/problem.rst:26
-#, python-brace-format
-msgid ""
-"t\n"
-"=\n"
-"y(\\boldsymbol{x},\\boldsymbol{w}) + \\varepsilon .\n"
-"\n"
-msgstr ""
-"t\n"
-"=\n"
-"y(\\boldsymbol{x},\\boldsymbol{w}) + \\varepsilon .\n"
-"\n"
-
-#: ../../ml/problem.rst:32
-msgid "いま、実測データとして :math:`N` 個の入出力セットが得られているとする"
-msgstr "Suppose the observed data consist of :math:`N` input–output pairs."
+"At input \\ :math:`\\boldsymbol{x}`\\ , we denote the measured value \\ "
+":math:`t=y_{\\rm true}(\\boldsymbol{x})`\\  by \\ :math:`t`\\  below. We "
+"treat the difference between the observation and the model value \\ "
+":math:`y(\\boldsymbol{x},\\boldsymbol{w})`\\  as noise \\ "
+":math:`\\varepsilon`\\ , which gives the following expression for the "
+"observation."
 
 #: ../../ml/problem.rst:34
-msgid ""
-"\\boldsymbol{D}\n"
-"\\equiv\n"
-"\\{(\\boldsymbol{x}_1, t_1), \\; (\\boldsymbol{x}_2, t_2),\n"
-"\\; \\dots \\; (\\boldsymbol{x}_N, t_N) \\} .\n"
-"\n"
-msgstr ""
-"\\boldsymbol{D}\n"
-"\\equiv\n"
-"\\{(\\boldsymbol{x}_1, t_1), \\; (\\boldsymbol{x}_2, t_2),\n"
-"\\; \\dots \\; (\\boldsymbol{x}_N, t_N) \\} .\n"
-"\n"
-
-#: ../../ml/problem.rst:41
-msgid "また入力だけ、出力だけをまとめたものを以下のように表すことにする"
-msgstr "Let us denote the inputs and outputs separately as follows."
-
-#: ../../ml/problem.rst:43
-msgid ""
-"\\boldsymbol{X} \\equiv \\{\\boldsymbol{x}_1, \\boldsymbol{x}_2, \\dots, "
-"\\boldsymbol{x}_N\\} ,\n"
-"\n"
-msgstr ""
-"\\boldsymbol{X} \\equiv \\{\\boldsymbol{x}_1, \\boldsymbol{x}_2, \\dots, "
-"\\boldsymbol{x}_N\\} ,\n"
-"\n"
-
-#: ../../ml/problem.rst:47
 #, python-brace-format
 msgid ""
-"\\boldsymbol{t} \\equiv \\{t_1, t_2, \\dots, t_N\\} .\n"
+"t\n"
+"=\n"
+"y(\\boldsymbol{x},\\boldsymbol{w}) + \\varepsilon .\n"
 "\n"
 msgstr ""
-"\\boldsymbol{t} \\equiv \\{t_1, t_2, \\dots, t_N\\} .\n"
+"t\n"
+"=\n"
+"y(\\boldsymbol{x},\\boldsymbol{w}) + \\varepsilon .\n"
 "\n"
+
+#: ../../ml/problem.rst:40
+#, python-brace-format
+msgid "観測した\\ :math:`N`\\ 組の入力と出力をデータ集合\\ :math:`\\boldsymbol{D}`\\ とする。"
+msgstr ""
+"The \\ :math:`N`\\  observed input–output pairs form the dataset \\ "
+":math:`\\boldsymbol{D}`\\ ."
+
+#: ../../ml/problem.rst:42
+msgid ""
+"\\boldsymbol{D}\n"
+"\\equiv\n"
+"\\{(\\boldsymbol{x}_1, t_1), \\; (\\boldsymbol{x}_2, t_2),\n"
+"\\; \\dots \\; (\\boldsymbol{x}_N, t_N) \\} .\n"
+"\n"
+msgstr ""
+"\\boldsymbol{D}\n"
+"\\equiv\n"
+"\\{(\\boldsymbol{x}_1, t_1), \\; (\\boldsymbol{x}_2, t_2),\n"
+"\\; \\dots \\; (\\boldsymbol{x}_N, t_N) \\} .\n"
+"\n"
+
+#: ../../ml/problem.rst:49
+#, python-brace-format
+msgid ""
+"同じ観測順に入力をまとめたものを\\ :math:`\\boldsymbol{X}`、対応する観測値を並べた列ベクトルを\\ "
+":math:`\\boldsymbol{t}`\\ と書く。"
+msgstr ""
+"Let \\ :math:`\\boldsymbol{X}` denote the inputs in observation order and"
+" \\ :math:`\\boldsymbol{t}`\\  the column vector of corresponding "
+"observations in the same order."
 
 #: ../../ml/problem.rst:51
-msgid "\\ :eq:`pgp1` についても、 :math:`N` データ分まとめたものを以下のように表すことにする"
+msgid ""
+"\\boldsymbol{X} \\equiv \\{\\boldsymbol{x}_1, \\boldsymbol{x}_2, \\dots, "
+"\\boldsymbol{x}_N\\} ,\n"
+"\n"
 msgstr ""
-"Equation \\ :eq:`pgp1` can likewise be written for all :math:`N` data "
-"points together as follows."
+"\\boldsymbol{X} \\equiv \\{\\boldsymbol{x}_1, \\boldsymbol{x}_2, \\dots, "
+"\\boldsymbol{x}_N\\} ,\n"
+"\n"
 
-#: ../../ml/problem.rst:53
+#: ../../ml/problem.rst:55
+#, python-brace-format
+msgid ""
+"\\boldsymbol{t} \\equiv (t_1, t_2, \\dots, t_N)^\\top .\n"
+"\n"
+msgstr ""
+"\\boldsymbol{t} \\equiv (t_1, t_2, \\dots, t_N)^\\top .\n"
+"\n"
+
+#: ../../ml/problem.rst:59
+#, python-brace-format
+msgid ""
+"各入力でのモデルの値\\ :math:`y_n=y(\\boldsymbol{x}_n,\\boldsymbol{w})`\\ "
+"を同じ順に並べると、式\\ :eq:`pgp1`\\ は一つの行列積になる。 計画行列\\ "
+":math:`\\boldsymbol{\\Phi}`\\ の各行は一つの入力に、各列は一つの基底関数に対応する。"
+msgstr ""
+"Arranging the model values \\ "
+":math:`y_n=y(\\boldsymbol{x}_n,\\boldsymbol{w})`\\  at the inputs in the "
+"same order turns Equation \\ :eq:`pgp1`\\  into a single matrix product. "
+"Each row of the design matrix \\ :math:`\\boldsymbol{\\Phi}`\\  "
+"corresponds to one input and each column to one basis function."
+
+#: ../../ml/problem.rst:62
 #, python-brace-format
 msgid ""
 "\\boldsymbol{y}\n"
@@ -187,20 +234,21 @@ msgstr ""
 "\\boldsymbol{\\Phi}\\boldsymbol{w} .\n"
 "\n"
 
-#: ../../ml/problem.rst:84
+#: ../../ml/problem.rst:93
 msgid "データ分布のモデル：尤度関数"
 msgstr "Modeling the Data Distribution: The Likelihood Function"
 
-#: ../../ml/problem.rst:86
+#: ../../ml/problem.rst:95
 msgid ""
-"式 :eq:`pgp2` のノイズ :math:`\\varepsilon` が次の\\ "
-":ref:`ガウス分布<gaussian_dist>`\\ に従うとしたとき"
+"式\\ :eq:`pgp2`\\ のノイズ\\ :math:`\\varepsilon`\\ に、平均ゼロ、分散\\ "
+":math:`\\sigma_\\varepsilon^2`\\ の\\ :ref:`ガウス分布<gaussian_dist>`\\ を仮定する。"
 msgstr ""
-"Suppose the noise in Equation :eq:`pgp2`, denoted by "
-":math:`\\varepsilon`, follows the \\ :ref:`Gaussian distribution "
-"<gaussian_dist>`\\  shown below."
+"In Equation \\ :eq:`pgp2`\\ , we assume the noise \\ "
+":math:`\\varepsilon`\\  has mean zero and variance \\ "
+":math:`\\sigma_\\varepsilon^2`\\  and follows a \\ :ref:`Gaussian "
+"distribution <gaussian_dist>`\\ ."
 
-#: ../../ml/problem.rst:88
+#: ../../ml/problem.rst:97
 msgid ""
 "p(\\varepsilon)\n"
 "=\n"
@@ -222,63 +270,66 @@ msgstr ""
 "\\right)}\n"
 "\n"
 
-#: ../../ml/problem.rst:99
-msgid "出力 :math:`t` もまた\\ :ref:`ガウス分布<gaussian_dist>`\\ になる"
-msgstr ""
-"The output :math:`t` then also follows a \\ :ref:`Gaussian distribution "
-"<gaussian_dist>`\\  as shown below."
-
-#: ../../ml/problem.rst:101
-msgid ""
-"p(t | \\boldsymbol{x}, \\boldsymbol{w})\n"
-"=\n"
-"\\mathcal{N}(t | y(\\boldsymbol{x},\\boldsymbol{w}), "
-"\\sigma_\\varepsilon^2)\n"
-"=\n"
-"\\frac{1}{\\sqrt{2\\pi\\sigma_\\varepsilon^2}}\n"
-"\\exp{\\left(\n"
-"-\\frac{\\left(\n"
-"t - y(\\boldsymbol{x},\\boldsymbol{w})\n"
-"\\right)^2}{2\\sigma_\\varepsilon^2}\n"
-"\\right)} .\n"
-"\n"
-msgstr ""
-"p(t | \\boldsymbol{x}, \\boldsymbol{w})\n"
-"=\n"
-"\\mathcal{N}(t | y(\\boldsymbol{x},\\boldsymbol{w}), "
-"\\sigma_\\varepsilon^2)\n"
-"=\n"
-"\\frac{1}{\\sqrt{2\\pi\\sigma_\\varepsilon^2}}\n"
-"\\exp{\\left(\n"
-"-\\frac{\\left(\n"
-"t - y(\\boldsymbol{x},\\boldsymbol{w})\n"
-"\\right)^2}{2\\sigma_\\varepsilon^2}\n"
-"\\right)} .\n"
-"\n"
-
-#: ../../ml/problem.rst:114
+#: ../../ml/problem.rst:108
 #, python-brace-format
 msgid ""
-"上記の設定は、 :math:`t` というデータの生成機構に対する１つのモデル（仮定）であり、 実測データに基づいてパラメータ "
-":math:`\\boldsymbol{w}` を調整するために使われる。 式\\ :eq:`ml2` のような確率分布関数において、パラメータ "
-":math:`\\boldsymbol{w}` の方を変数とみなす場合、これを尤度関数と呼ぶ。"
+"観測値\\ :math:`t`\\ はこのノイズにモデルの値を足したものなので、入力と重みを固定すると、平均だけが\\ "
+":math:`y(\\boldsymbol{x},\\boldsymbol{w})`\\ に移る。"
 msgstr ""
-"This setup is one model (an assumption) for how the data :math:`t` are "
-"generated. We use it to adjust the parameters :math:`\\boldsymbol{w}` "
-"based on the observed data. A probability distribution function such as "
-"Equation \\ :eq:`ml2` is called a likelihood function when we regard the "
-"parameters :math:`\\boldsymbol{w}` as its variables."
+"The observation \\ :math:`t`\\  is the sum of this noise and the model "
+"value. For fixed input and weights, adding the model value shifts only "
+"the mean, which becomes \\ :math:`y(\\boldsymbol{x},\\boldsymbol{w})`\\ ."
 
-#: ../../ml/problem.rst:118
+#: ../../ml/problem.rst:110
 msgid ""
-"複数の :math:`t` が、式\\ :eq:`ml2` に従って、互いに独立に得られたとすると、 その同時分布もやはり\\ "
-":ref:`ガウス分布<gaussian_dist>`\\ となる"
+"p(t | \\boldsymbol{x}, \\boldsymbol{w})\n"
+"=\n"
+"\\mathcal{N}(t | y(\\boldsymbol{x},\\boldsymbol{w}), "
+"\\sigma_\\varepsilon^2)\n"
+"=\n"
+"\\frac{1}{\\sqrt{2\\pi\\sigma_\\varepsilon^2}}\n"
+"\\exp{\\left(\n"
+"-\\frac{\\left(\n"
+"t - y(\\boldsymbol{x},\\boldsymbol{w})\n"
+"\\right)^2}{2\\sigma_\\varepsilon^2}\n"
+"\\right)} .\n"
+"\n"
 msgstr ""
-"Suppose we obtain several values of :math:`t` independently according to "
-"Equation \\ :eq:`ml2`. Their joint distribution is then also a \\ "
-":ref:`Gaussian distribution <gaussian_dist>`\\  as shown below."
+"p(t | \\boldsymbol{x}, \\boldsymbol{w})\n"
+"=\n"
+"\\mathcal{N}(t | y(\\boldsymbol{x},\\boldsymbol{w}), "
+"\\sigma_\\varepsilon^2)\n"
+"=\n"
+"\\frac{1}{\\sqrt{2\\pi\\sigma_\\varepsilon^2}}\n"
+"\\exp{\\left(\n"
+"-\\frac{\\left(\n"
+"t - y(\\boldsymbol{x},\\boldsymbol{w})\n"
+"\\right)^2}{2\\sigma_\\varepsilon^2}\n"
+"\\right)} .\n"
+"\n"
 
-#: ../../ml/problem.rst:121
+#: ../../ml/problem.rst:123
+#, python-brace-format
+msgid ""
+"式\\ :eq:`ml2`\\ は、一つの入力に対してどのような観測値が得られるかを表す確率密度である。 同じ式で観測値を固定し、重み\\ "
+":math:`\\boldsymbol{w}`\\ を動かしたときの関数を尤度関数と呼ぶ。 これを使ってデータへの重みの当てはまりを評価する。"
+msgstr ""
+"Equation \\ :eq:`ml2`\\  gives the probability density for the possible "
+"observations at a single input. If we hold the observation fixed and vary"
+" the weights \\ :math:`\\boldsymbol{w}`\\ , the same expression is called"
+" the likelihood function. It tells us how well the weights fit the data."
+
+#: ../../ml/problem.rst:127
+msgid ""
+"どの観測でもノイズ分散が等しく、入力と重みを与えたもとで各観測が独立なら、全観測の同時密度は個々の密度の積になる。 式\\ "
+":eq:`pgp6`\\ を用いると、この積は次の多変量ガウス分布となる。"
+msgstr ""
+"If all observations have the same noise variance and are independent "
+"given the inputs and weights, their joint density is the product of their"
+" individual densities. Using Equation \\ :eq:`pgp6`\\ , we can write this"
+" product as the following multivariate Gaussian distribution."
+
+#: ../../ml/problem.rst:130
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
 "=\n"
@@ -320,9 +371,92 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/problem.rst:139
-msgid "以降の議論においても、多くの場面で、式\\ :eq:`ml3` を尤度関数として採用する。"
+#: ../../ml/problem.rst:148
+msgid "式\\ :eq:`ml3`\\ の指数に現れる内積は、観測値とモデルの値の残差二乗和である。以降はこの式を重みの尤度関数として用いる。"
 msgstr ""
-"We will use Equation \\ :eq:`ml3` as the likelihood function in many of "
-"the discussions that follow."
+"The inner product in the exponent of Equation \\ :eq:`ml3`\\  is the sum "
+"of squared residuals between the observations and the model values. We "
+"will use this equation as the likelihood function for the weights."
+
+#~ msgid "問題設定"
+#~ msgstr "Problem Formulation"
+
+#~ msgid ""
+#~ ":math:`\\{\\phi_0(\\boldsymbol{x}), \\cdots, "
+#~ "\\phi_{M-1}(\\boldsymbol{x})\\}` を与えられた基底関数のセットとして、 "
+#~ "つぎの線形回帰問題を考える"
+#~ msgstr ""
+#~ "Given a set of basis functions "
+#~ ":math:`\\{\\phi_0(\\boldsymbol{x}), \\cdots, "
+#~ "\\phi_{M-1}(\\boldsymbol{x})\\}`, consider the "
+#~ "following linear regression problem."
+
+#~ msgid ""
+#~ "実測データ :math:`t` （ :math:`=y_{\\rm "
+#~ "true}(\\boldsymbol{x})` ）を集めてパラメータ :math:`\\boldsymbol{w}`"
+#~ " を決めるのだが、 その値には "
+#~ ":math:`y(\\boldsymbol{x},\\boldsymbol{w})` "
+#~ "で捉えきれない不確定な要素（ノイズ）があるとして、 以下の形で問題を考えることにする"
+#~ msgstr ""
+#~ "We collect observed data :math:`t` "
+#~ "(:math:`=y_{\\rm true}(\\boldsymbol{x})`) to "
+#~ "determine the parameters :math:`\\boldsymbol{w}`."
+#~ " We assume that the observed values"
+#~ " contain an uncertain component (noise) "
+#~ "that :math:`y(\\boldsymbol{x},\\boldsymbol{w})` cannot "
+#~ "capture, so we formulate the problem "
+#~ "as follows."
+
+#~ msgid "いま、実測データとして :math:`N` 個の入出力セットが得られているとする"
+#~ msgstr "Suppose the observed data consist of :math:`N` input–output pairs."
+
+#~ msgid "また入力だけ、出力だけをまとめたものを以下のように表すことにする"
+#~ msgstr "Let us denote the inputs and outputs separately as follows."
+
+#~ msgid "\\ :eq:`pgp1` についても、 :math:`N` データ分まとめたものを以下のように表すことにする"
+#~ msgstr ""
+#~ "Equation \\ :eq:`pgp1` can likewise be"
+#~ " written for all :math:`N` data "
+#~ "points together as follows."
+
+#~ msgid "出力 :math:`t` もまた\\ :ref:`ガウス分布<gaussian_dist>`\\ になる"
+#~ msgstr ""
+#~ "The output :math:`t` then also follows"
+#~ " a \\ :ref:`Gaussian distribution "
+#~ "<gaussian_dist>`\\  as shown below."
+
+#~ msgid ""
+#~ "上記の設定は、 :math:`t` というデータの生成機構に対する１つのモデル（仮定）であり、 "
+#~ "実測データに基づいてパラメータ :math:`\\boldsymbol{w}` を調整するために使われる。 "
+#~ "式\\ :eq:`ml2` のような確率分布関数において、パラメータ "
+#~ ":math:`\\boldsymbol{w}` の方を変数とみなす場合、これを尤度関数と呼ぶ。"
+#~ msgstr ""
+#~ "This setup is one model (an "
+#~ "assumption) for how the data :math:`t`"
+#~ " are generated. We use it to "
+#~ "adjust the parameters :math:`\\boldsymbol{w}` "
+#~ "based on the observed data. A "
+#~ "probability distribution function such as "
+#~ "Equation \\ :eq:`ml2` is called a "
+#~ "likelihood function when we regard the"
+#~ " parameters :math:`\\boldsymbol{w}` as its "
+#~ "variables."
+
+#~ msgid ""
+#~ "複数の :math:`t` が、式\\ :eq:`ml2` "
+#~ "に従って、互いに独立に得られたとすると、 その同時分布もやはり\\ "
+#~ ":ref:`ガウス分布<gaussian_dist>`\\ となる"
+#~ msgstr ""
+#~ "Suppose we obtain several values of "
+#~ ":math:`t` independently according to Equation"
+#~ " \\ :eq:`ml2`. Their joint distribution "
+#~ "is then also a \\ :ref:`Gaussian "
+#~ "distribution <gaussian_dist>`\\  as shown "
+#~ "below."
+
+#~ msgid "以降の議論においても、多くの場面で、式\\ :eq:`ml3` を尤度関数として採用する。"
+#~ msgstr ""
+#~ "We will use Equation \\ :eq:`ml3` "
+#~ "as the likelihood function in many "
+#~ "of the discussions that follow."
 

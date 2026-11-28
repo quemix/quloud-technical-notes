@@ -1,15 +1,24 @@
 .. _problem_gp:
 
 ------------------------------------
-問題設定
+線形回帰の問題設定
 ------------------------------------
+
+観測した入出力から回帰関数の重みを決めたい。関数の値と観測値のずれをノイズとして表すと、同じデータがどの重みのもとで得られやすいかを尤度で比較できる。
+
+**前提知識**: ベクトルの内積、行列とベクトルの積、確率密度。
+
+**学習目標**:
+
+* 線形回帰を行列で表し、独立なガウスノイズの仮定から観測データの尤度を組み立てる。
 
 ======================
 線形回帰
 ======================
 
-:math:`\{\phi_0(\boldsymbol{x}), \cdots, \phi_{M-1}(\boldsymbol{x})\}` を与えられた基底関数のセットとして、
-つぎの線形回帰問題を考える
+入力\ :math:`\boldsymbol{x}`\ に対して、あらかじめ選んだ\ :math:`M`\ 個の基底関数の値を列ベクトル\ :math:`\boldsymbol{\phi}(\boldsymbol{x})`\ に並べる。
+線形回帰では、それぞれの値に重み\ :math:`w_i`\ を掛け、その和で出力を表す。
+線形なのは重み\ :math:`\boldsymbol{w}`\ に対してである。
 
 .. math::
   y(\boldsymbol{x},\boldsymbol{w})
@@ -19,9 +28,8 @@
   \boldsymbol{w}^\top \boldsymbol{\phi}(\boldsymbol{x}) .
   :label: pgp1
 
-実測データ :math:`t` （ :math:`=y_{\rm true}(\boldsymbol{x})` ）を集めてパラメータ :math:`\boldsymbol{w}` を決めるのだが、
-その値には :math:`y(\boldsymbol{x},\boldsymbol{w})` で捉えきれない不確定な要素（ノイズ）があるとして、
-以下の形で問題を考えることにする
+入力\ :math:`\boldsymbol{x}`\ での実測値\ :math:`t=y_{\rm true}(\boldsymbol{x})`\ を、以下では\ :math:`t`\ と書く。
+モデルの値\ :math:`y(\boldsymbol{x},\boldsymbol{w})`\ で説明しきれないずれをノイズ\ :math:`\varepsilon`\ として、観測値を次のように表す。
 
 .. math::
   t
@@ -29,7 +37,7 @@
   y(\boldsymbol{x},\boldsymbol{w}) + \varepsilon .
   :label: pgp2
 
-いま、実測データとして :math:`N` 個の入出力セットが得られているとする
+観測した\ :math:`N`\ 組の入力と出力をデータ集合\ :math:`\boldsymbol{D}`\ とする。
 
 .. math::
   \boldsymbol{D}
@@ -38,17 +46,18 @@
   \; \dots \; (\boldsymbol{x}_N, t_N) \} .
   :label: pgp3
 
-また入力だけ、出力だけをまとめたものを以下のように表すことにする
+同じ観測順に入力をまとめたものを\ :math:`\boldsymbol{X}`、対応する観測値を並べた列ベクトルを\ :math:`\boldsymbol{t}`\ と書く。
 
 .. math::
   \boldsymbol{X} \equiv \{\boldsymbol{x}_1, \boldsymbol{x}_2, \dots, \boldsymbol{x}_N\} ,
   :label: pgp4
 
 .. math::
-  \boldsymbol{t} \equiv \{t_1, t_2, \dots, t_N\} .
+  \boldsymbol{t} \equiv (t_1, t_2, \dots, t_N)^\top .
   :label: pgp5
 
-\ :eq:`pgp1` についても、 :math:`N` データ分まとめたものを以下のように表すことにする
+各入力でのモデルの値\ :math:`y_n=y(\boldsymbol{x}_n,\boldsymbol{w})`\ を同じ順に並べると、式\ :eq:`pgp1`\ は一つの行列積になる。
+計画行列\ :math:`\boldsymbol{\Phi}`\ の各行は一つの入力に、各列は一つの基底関数に対応する。
 
 .. math::
   \boldsymbol{y}
@@ -83,7 +92,7 @@
 データ分布のモデル：尤度関数
 ==================================
 
-式 :eq:`pgp2` のノイズ :math:`\varepsilon` が次の\ :ref:`ガウス分布<gaussian_dist>`\ に従うとしたとき
+式\ :eq:`pgp2`\ のノイズ\ :math:`\varepsilon`\ に、平均ゼロ、分散\ :math:`\sigma_\varepsilon^2`\ の\ :ref:`ガウス分布<gaussian_dist>`\ を仮定する。
 
 .. math::
   p(\varepsilon)
@@ -96,7 +105,7 @@
   \right)}
   :label: ml1
 
-出力 :math:`t` もまた\ :ref:`ガウス分布<gaussian_dist>`\ になる
+観測値\ :math:`t`\ はこのノイズにモデルの値を足したものなので、入力と重みを固定すると、平均だけが\ :math:`y(\boldsymbol{x},\boldsymbol{w})`\ に移る。
 
 .. math::
   p(t | \boldsymbol{x}, \boldsymbol{w})
@@ -111,12 +120,12 @@
   \right)} .
   :label: ml2
 
-上記の設定は、 :math:`t` というデータの生成機構に対する１つのモデル（仮定）であり、
-実測データに基づいてパラメータ :math:`\boldsymbol{w}` を調整するために使われる。
-式\ :eq:`ml2` のような確率分布関数において、パラメータ :math:`\boldsymbol{w}` の方を変数とみなす場合、これを尤度関数と呼ぶ。
+式\ :eq:`ml2`\ は、一つの入力に対してどのような観測値が得られるかを表す確率密度である。
+同じ式で観測値を固定し、重み\ :math:`\boldsymbol{w}`\ を動かしたときの関数を尤度関数と呼ぶ。
+これを使ってデータへの重みの当てはまりを評価する。
 
-複数の :math:`t` が、式\ :eq:`ml2` に従って、互いに独立に得られたとすると、
-その同時分布もやはり\ :ref:`ガウス分布<gaussian_dist>`\ となる
+どの観測でもノイズ分散が等しく、入力と重みを与えたもとで各観測が独立なら、全観測の同時密度は個々の密度の積になる。
+式\ :eq:`pgp6`\ を用いると、この積は次の多変量ガウス分布となる。
 
 .. math::
   p(\boldsymbol{t} | \boldsymbol{X}, \boldsymbol{w})
@@ -136,4 +145,4 @@
   \right)} .
   :label: ml3
 
-以降の議論においても、多くの場面で、式\ :eq:`ml3` を尤度関数として採用する。
+式\ :eq:`ml3`\ の指数に現れる内積は、観測値とモデルの値の残差二乗和である。以降はこの式を重みの尤度関数として用いる。

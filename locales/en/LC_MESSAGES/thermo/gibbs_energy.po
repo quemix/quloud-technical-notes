@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:41+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -23,11 +23,57 @@ msgstr ""
 msgid "ギブス自由エネルギー"
 msgstr "Gibbs Free Energy"
 
-#: ../../thermo/gibbs_energy.rst:10
+#: ../../thermo/gibbs_energy.rst:7
+msgid ""
+"温度と圧力が一定のとき、自発的な反応は系のギブス自由エネルギーが下がる向きに進む。 "
+"各物質を標準状態にとったときの反応ギブスエネルギーは、熱力学の表から求められる。 "
+"実際の組成や分圧で反応の向きや相平衡を考えるには、成分ごとの化学ポテンシャルを使う。"
+msgstr ""
+"At constant temperature and pressure, a spontaneous reaction proceeds in "
+"the direction that lowers the Gibbs free energy of the system. When each "
+"substance is in its standard state, the reaction Gibbs energy can be "
+"calculated from thermodynamic tables. To analyze the reaction direction "
+"or phase equilibrium at the actual composition or partial pressures, the "
+"calculation uses the chemical potentials of the components."
+
+#: ../../thermo/gibbs_energy.rst:11
+msgid ""
+"**前提知識**: :ref:`標準反応エンタルピーと標準生成エンタルピー<enthalpy>`、\\ "
+":ref:`標準反応エントロピー<entropy>`、偏微分。"
+msgstr ""
+"**Prerequisites**: :ref:`standard reaction enthalpy and standard enthalpy"
+" of formation <enthalpy>`, \\ :ref:`standard reaction entropy <entropy>`,"
+" and partial derivatives."
+
+#: ../../thermo/gibbs_energy.rst:13
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../thermo/gibbs_energy.rst:15
+msgid "標準反応ギブスエネルギーを熱力学の表の値から求め、化学ポテンシャルを使って反応の向き、相平衡の条件、理想気体の分圧の効果を説明する。"
+msgstr ""
+"Calculate the standard reaction Gibbs energy from thermodynamic tables, "
+"and use chemical potentials to explain the direction of reaction, the "
+"condition for phase equilibrium, and the effect of partial pressure in an"
+" ideal gas."
+
+#: ../../thermo/gibbs_energy.rst:21
 msgid "標準反応ギブスエネルギー"
 msgstr "Standard Reaction Gibbs Energy"
 
-#: ../../thermo/gibbs_energy.rst:12
+#: ../../thermo/gibbs_energy.rst:23
+msgid ""
+"ギブス自由エネルギー\\ :math:`G`\\ は、エンタルピー\\ :math:`H`\\ とエントロピー\\ :math:`S`\\ "
+"を使って\\ :math:`G=H-TS`\\ と書ける。 同じ温度\\ :math:`T`\\ で反応物と生成物をそれぞれの\\ "
+":ref:`標準状態<standard_state>`\\ にとると、 反応式に対応する標準反応ギブスエネルギーは"
+msgstr ""
+"The Gibbs free energy \\ :math:`G`\\  is related to the enthalpy \\ "
+":math:`H`\\  and entropy \\ :math:`S`\\  by \\ :math:`G=H-TS`\\ . At a "
+"common temperature \\ :math:`T`\\ , with the reactants and products in "
+"their respective \\ :ref:`standard states <standard_state>`\\ , the "
+"standard reaction Gibbs energy for the reaction as written is"
+
+#: ../../thermo/gibbs_energy.rst:27
 msgid ""
 "\\Delta_r G^o = \\Delta_r H^o - T \\Delta_r S^o\n"
 "\n"
@@ -35,44 +81,61 @@ msgstr ""
 "\\Delta_r G^o = \\Delta_r H^o - T \\Delta_r S^o\n"
 "\n"
 
-#: ../../thermo/gibbs_energy.rst:18
+#: ../../thermo/gibbs_energy.rst:30
+msgid "である。右辺には、その温度での標準反応エンタルピーと標準反応エントロピーを、同じ反応式に対して用いる。"
+msgstr ""
+"The standard reaction enthalpy and the standard reaction entropy on the "
+"right must refer to that temperature and to the same chemical equation."
+
+#: ../../thermo/gibbs_energy.rst:34
 msgid "標準生成ギブスエネルギー"
 msgstr "Standard Gibbs Energy of Formation"
 
-#: ../../thermo/gibbs_energy.rst:20
+#: ../../thermo/gibbs_energy.rst:36
 msgid ""
 "化合物1 molが、\\ :ref:`基準状態<reference_state>`\\ "
-"にある構成元素から生成する反応の標準反応ギブスエネルギーを、 標準生成ギブスエネルギー :math:`\\Delta_f G^o` "
-"と呼ぶ。標準生成エンタルピーと同じく基準状態の元素では0で、 任意の反応の標準反応ギブスエネルギーは"
+"にある構成元素から生成する反応の標準反応ギブスエネルギーを、 標準生成ギブスエネルギー\\ :math:`\\Delta_f G^o`\\ "
+"と呼ぶ。標準生成エンタルピーと同じく、基準状態の元素ではこの値は0である。 生成物を正、反応物を負とする化学量論係数\\ "
+":math:`\\nu_i`\\ を使うと、任意の反応の標準反応ギブスエネルギーは"
 msgstr ""
 "The standard reaction Gibbs energy for forming 1 mol of a compound from "
 "its constituent elements in their \\ :ref:`reference states "
-"<reference_state>`\\  is called the standard Gibbs energy of formation, "
-":math:`\\Delta_f G^o`. As with the standard enthalpy of formation, it is "
-"zero for an element in its reference state, and the standard reaction "
-"Gibbs energy of any reaction is"
+"<reference_state>`\\  is called its standard Gibbs energy of formation \\"
+" :math:`\\Delta_f G^o`\\ . Like the standard enthalpy of formation, this "
+"value is zero for an element in its reference state. With stoichiometric "
+"coefficients \\ :math:`\\nu_i`\\  positive for products and negative for "
+"reactants, the sum"
 
-#: ../../thermo/gibbs_energy.rst:24
+#: ../../thermo/gibbs_energy.rst:40
 msgid "\\Delta_r G^o=\\sum_i\\nu_i\\Delta_f G_i^o"
 msgstr "\\Delta_r G^o=\\sum_i\\nu_i\\Delta_f G_i^o"
 
-#: ../../thermo/gibbs_energy.rst:29
-msgid ""
-"で求まる。生成反応に前の節の式を当てはめると :math:`\\Delta_f G^o=\\Delta_f H^o-T\\Delta_f S^o`"
-" で、 :math:`\\Delta_f S^o` は生成反応の標準反応エントロピーである。元素の標準エントロピーは0でないので、 "
-":math:`\\Delta_f S^o` には元素の項が残る。"
-msgstr ""
-"Applying the equation of the previous section to the formation reaction "
-"gives :math:`\\Delta_f G^o=\\Delta_f H^o-T\\Delta_f S^o`, where "
-":math:`\\Delta_f S^o` is the standard reaction entropy of the formation "
-"reaction. Because the standard entropies of the elements are not zero, "
-":math:`\\Delta_f S^o` retains the terms for the elements."
+#: ../../thermo/gibbs_energy.rst:45
+msgid "で求まる。"
+msgstr "gives the standard reaction Gibbs energy of any reaction."
 
-#: ../../thermo/gibbs_energy.rst:38
+#: ../../thermo/gibbs_energy.rst:47
+msgid ""
+"生成反応そのものに\\ :ref:`標準反応ギブスエネルギーの式<thermo-standard-reaction-gibbs>`\\ "
+"を当てはめると、 :math:`\\Delta_f G^o=\\Delta_f H^o-T\\Delta_f S^o`\\ となる。ここで\\ "
+":math:`\\Delta_f S^o`\\ は、構成元素から化合物をつくるときの "
+"標準反応エントロピーである。構成元素の標準エントロピーは0でないので、 :math:`\\Delta_f S^o`\\ "
+"は化合物の標準エントロピーから、生成反応の係数を掛けた元素の標準エントロピーを差し引いた値になる。"
+msgstr ""
+"Applying the \\ :ref:`expression for the standard reaction Gibbs energy "
+"<thermo-standard-reaction-gibbs>`\\  to the formation reaction itself "
+"gives :math:`\\Delta_f G^o=\\Delta_f H^o-T\\Delta_f S^o`\\ . Here \\ "
+":math:`\\Delta_f S^o`\\  is the standard reaction entropy for forming the"
+" compound from its constituent elements. The standard entropies of those "
+"elements are nonzero, so :math:`\\Delta_f S^o`\\  equals the compound's "
+"standard entropy minus the sum of the elements' standard entropies "
+"weighted by their coefficients in the formation reaction."
+
+#: ../../thermo/gibbs_energy.rst:57
 msgid "化学ポテンシャル"
 msgstr "Chemical Potential"
 
-#: ../../thermo/gibbs_energy.rst:40
+#: ../../thermo/gibbs_energy.rst:59
 msgid ""
 "物質が相の間を移るか、反応がどちらへ進むかは、成分ごとの化学ポテンシャルで決まる。 温度 :math:`T`、圧力 :math:`p` と、各成分"
 " :math:`i` の物質量 :math:`n_i` を変数として ギブス自由エネルギー "
@@ -85,17 +148,17 @@ msgstr ""
 " the differential of the Gibbs free energy :math:`G(T,p,n_1,\\ldots,n_k)`"
 " as"
 
-#: ../../thermo/gibbs_energy.rst:44
+#: ../../thermo/gibbs_energy.rst:63
 msgid "dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i"
 msgstr "dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i"
 
-#: ../../thermo/gibbs_energy.rst:49
+#: ../../thermo/gibbs_energy.rst:68
 msgid "と書ける [ThermoCallen1985]_。:math:`S` はエントロピー、:math:`V` は体積である。係数"
 msgstr ""
 "This is the form given in [ThermoCallen1985]_. Here :math:`S` is the "
 "entropy and :math:`V` is the volume. The coefficient"
 
-#: ../../thermo/gibbs_energy.rst:51
+#: ../../thermo/gibbs_energy.rst:70
 msgid ""
 "\\mu_i=\\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_{j\\neq "
 "i}}"
@@ -103,7 +166,7 @@ msgstr ""
 "\\mu_i=\\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_{j\\neq "
 "i}}"
 
-#: ../../thermo/gibbs_energy.rst:56
+#: ../../thermo/gibbs_energy.rst:75
 msgid ""
 "を成分 :math:`i` の **化学ポテンシャル** と呼ぶ。温度・圧力とほかの成分の量を固定して、 成分 :math:`i` "
 "を少し加えたときの :math:`G` の増え方である。単位はJ/molである。"
@@ -113,7 +176,7 @@ msgstr ""
 "pressure and with the amounts of the other components held fixed, this "
 "coefficient gives the rate of change of :math:`G`. Its unit is J/mol."
 
-#: ../../thermo/gibbs_energy.rst:59
+#: ../../thermo/gibbs_energy.rst:78
 msgid ""
 "**ギブス自由エネルギーとの関係。** 温度と圧力を固定して系の全成分を :math:`\\lambda` 倍すると、 :math:`G` も "
 ":math:`\\lambda` 倍になる。:math:`G(T,p,\\lambda n_1,\\ldots,\\lambda "
@@ -127,29 +190,33 @@ msgstr ""
 "G(T,p,n_1,\\ldots,n_k)` with respect to :math:`\\lambda` and setting "
 ":math:`\\lambda=1` gives, by Equation :eq:`thermo-chemical-potential`\\ ,"
 
-#: ../../thermo/gibbs_energy.rst:63
+#: ../../thermo/gibbs_energy.rst:82
 msgid "G=\\sum_i n_i\\mu_i"
 msgstr "G=\\sum_i n_i\\mu_i"
 
-#: ../../thermo/gibbs_energy.rst:68
+#: ../../thermo/gibbs_energy.rst:87
+msgid "を得る。純物質では :math:`\\mu=G/n` で、化学ポテンシャルは1 molあたりのギブス自由エネルギーに等しい。"
+msgstr ""
+"For a pure substance, :math:`\\mu=G/n`, so the chemical potential equals "
+"the Gibbs free energy per mole."
+
+#: ../../thermo/gibbs_energy.rst:89
 msgid ""
-"を得る。純物質では :math:`\\mu=G/n` で、化学ポテンシャルは1 molあたりのギブス自由エネルギーに等しい。 "
 "**反応ギブスエネルギー。** 反応 :math:`\\sum_i\\nu_i\\mathrm A_i=0`\\ （:math:`\\nu_i` "
 "は生成物で正、反応物で負の 化学量論係数）の進み具合を反応進行度 :math:`\\xi`\\ （単位はmol）で表すと、反応が "
 ":math:`d\\xi` だけ進むとき 各成分の物質量は :math:`dn_i=\\nu_i\\,d\\xi` だけ変わる。これを\\ :eq"
 ":`thermo-gibbs-differential`\\ に入れると、 温度と圧力が一定のもとで"
 msgstr ""
-"For a pure substance, :math:`\\mu=G/n`, so the chemical potential equals "
-"the Gibbs free energy per mole. **Reaction Gibbs energy.** For a reaction"
-" :math:`\\sum_i\\nu_i\\mathrm A_i=0`\\  (where :math:`\\nu_i` is the "
-"stoichiometric coefficient, positive for products and negative for "
-"reactants), let the extent of reaction :math:`\\xi`\\  (in mol) describe "
-"how far the reaction has proceeded. When the reaction advances by "
-":math:`d\\xi`, the amount of substance of each component changes by "
-":math:`dn_i=\\nu_i\\,d\\xi`. Substituting this into Equation \\ :eq"
-":`thermo-gibbs-differential`\\  at fixed temperature and pressure gives"
+"**Reaction Gibbs energy.** For a reaction written as "
+":math:`\\sum_i\\nu_i\\mathrm A_i=0`\\ , the stoichiometric coefficients "
+":math:`\\nu_i` are positive for products and negative for reactants. The "
+"extent of reaction :math:`\\xi`\\  is measured in mol. When the reaction "
+"advances by :math:`d\\xi`, the amount of substance of each component "
+"changes by :math:`dn_i=\\nu_i\\,d\\xi`. Substituting into Equation \\ :eq"
+":`thermo-gibbs-differential`\\  gives, at constant temperature and "
+"pressure,"
 
-#: ../../thermo/gibbs_energy.rst:74
+#: ../../thermo/gibbs_energy.rst:94
 #, python-brace-format
 msgid ""
 "\\Delta_r G\\equiv\\left(\\frac{\\partial "
@@ -158,25 +225,26 @@ msgstr ""
 "\\Delta_r G\\equiv\\left(\\frac{\\partial "
 "G}{\\partial\\xi}\\right)_{T,p}=\\sum_i\\nu_i\\mu_i"
 
-#: ../../thermo/gibbs_energy.rst:79
+#: ../../thermo/gibbs_energy.rst:99
 msgid ""
 "を得る。:math:`\\Delta_r G` は、その時点の組成で反応を微小に進めたときの :math:`G` の変化率である。 "
 "反応が有限量進むと組成が変わり、各 :math:`\\mu_i` も変わるので、:math:`G` の有限の変化は :eq:`thermo-"
 "reaction-gibbs`\\ を :math:`\\xi` について積分したものになる。 各成分が\\ "
 ":ref:`標準状態<standard_state>`\\ にあるときの\\ :eq:`thermo-reaction-gibbs`\\ の値が、"
-" この記事の最初の節の標準反応ギブスエネルギー :math:`\\Delta_r G^o=\\sum_i\\nu_i\\mu_i^o` である。"
+" :ref:`標準反応ギブスエネルギー<thermo-standard-reaction-gibbs>`\\ であり、\\ "
+":math:`\\Delta_r G^o=\\sum_i\\nu_i\\mu_i^o`\\ と書ける。"
 msgstr ""
-"At the current composition, :math:`\\Delta_r G` is the rate of change of "
-":math:`G` for an infinitesimal advance of the reaction. Over a finite "
-"advance, the composition changes and so does each :math:`\\mu_i`. The "
-"finite change in :math:`G` is therefore the integral of Equation :eq"
-":`thermo-reaction-gibbs`\\  with respect to :math:`\\xi`. When each "
-"component is in its \\ :ref:`standard state <standard_state>`\\ , "
-"Equation \\ :eq:`thermo-reaction-gibbs`\\  gives the standard reaction "
-"Gibbs energy in the first section of this article, :math:`\\Delta_r "
-"G^o=\\sum_i\\nu_i\\mu_i^o`."
+"At the current composition, :math:`\\Delta_r G` is the derivative of "
+":math:`G` with respect to the extent of reaction. A finite advance "
+"changes the composition and hence each :math:`\\mu_i`. The finite change "
+"in :math:`G` is therefore the integral of Equation :eq:`thermo-reaction-"
+"gibbs`\\  with respect to :math:`\\xi`. When each component is in its \\ "
+":ref:`standard state <standard_state>`\\ , the value in Equation \\ :eq"
+":`thermo-reaction-gibbs`\\  is the :ref:`standard reaction Gibbs energy "
+"<thermo-standard-reaction-gibbs>`\\ , given by \\ :math:`\\Delta_r "
+"G^o=\\sum_i\\nu_i\\mu_i^o`\\ ."
 
-#: ../../thermo/gibbs_energy.rst:85
+#: ../../thermo/gibbs_energy.rst:105
 msgid ""
 "**相平衡の条件。** 同じ温度・圧力の2つの相 :math:`\\alpha`、:math:`\\beta` の間で、成分 :math:`i` "
 "を :math:`dn` だけ :math:`\\alpha` から :math:`\\beta` へ移すと、:eq:`thermo-gibbs-"
@@ -187,11 +255,11 @@ msgstr ""
 ":math:`i` is transferred in an amount :math:`dn` from :math:`\\alpha` to "
 ":math:`\\beta`, Equation :eq:`thermo-gibbs-differential`\\  gives"
 
-#: ../../thermo/gibbs_energy.rst:88
+#: ../../thermo/gibbs_energy.rst:108
 msgid "dG=\\left(\\mu_i^\\beta-\\mu_i^\\alpha\\right)dn"
 msgstr "dG=\\left(\\mu_i^\\beta-\\mu_i^\\alpha\\right)dn"
 
-#: ../../thermo/gibbs_energy.rst:93
+#: ../../thermo/gibbs_energy.rst:113
 msgid ""
 "となる。温度と圧力が一定のとき、自発的な変化は :math:`G` を下げる向きに進むので、 "
 "成分は化学ポテンシャルの高い相から低い相へ移る。平衡では :math:`dn` の正負どちらに対しても :math:`dG=0` なので、"
@@ -201,11 +269,11 @@ msgstr ""
 "the phase with lower chemical potential. At equilibrium, for either sign "
 "of :math:`dn` we have :math:`dG=0`, so"
 
-#: ../../thermo/gibbs_energy.rst:97
+#: ../../thermo/gibbs_energy.rst:117
 msgid "\\mu_i^\\alpha=\\mu_i^\\beta"
 msgstr "\\mu_i^\\alpha=\\mu_i^\\beta"
 
-#: ../../thermo/gibbs_energy.rst:102
+#: ../../thermo/gibbs_energy.rst:122
 #, python-brace-format
 msgid ""
 "が成り立つ。反応についても同じ考え方で、平衡では :math:`\\sum_i\\nu_i\\mu_i=0` になる。 "
@@ -218,7 +286,7 @@ msgstr ""
 "O_2\\rightleftharpoons2\\mathrm O`, implies :math:`\\mu_{\\mathrm "
 "O}=\\mu_{\\mathrm O_2}/2`."
 
-#: ../../thermo/gibbs_energy.rst:106
+#: ../../thermo/gibbs_energy.rst:126
 #, python-brace-format
 msgid ""
 "**理想気体の圧力依存性。** :eq:`thermo-gibbs-differential`\\ で :math:`G` "
@@ -236,12 +304,12 @@ msgstr ""
 "(where :math:`R` is the gas constant). Integrating from the standard "
 "pressure :math:`p^o=1\\,\\mathrm{bar}` to :math:`p` therefore gives"
 
-#: ../../thermo/gibbs_energy.rst:111
+#: ../../thermo/gibbs_energy.rst:131
 #, python-brace-format
 msgid "\\mu(T,p)=\\mu^o(T)+RT\\ln\\frac{p}{p^o}"
 msgstr "\\mu(T,p)=\\mu^o(T)+RT\\ln\\frac{p}{p^o}"
 
-#: ../../thermo/gibbs_energy.rst:116
+#: ../../thermo/gibbs_energy.rst:136
 msgid ""
 "となる。:math:`\\mu^o(T)` は温度 :math:`T` の標準状態での値である。理想気体の混合物では、 :math:`p` "
 "を成分の分圧に置き換える。"
@@ -250,7 +318,7 @@ msgstr ""
 ":math:`T`. For a mixture of ideal gases, replace :math:`p` with the "
 "partial pressure of the component."
 
-#: ../../thermo/gibbs_energy.rst:119
+#: ../../thermo/gibbs_energy.rst:139
 #, python-brace-format
 msgid ""
 "**1粒子あたりの値。** 第一原理計算や統計力学では、化学ポテンシャルを1粒子（1原子や1分子） あたりのエネルギーで表すことが多い。1 "
@@ -275,7 +343,7 @@ msgstr ""
 " pressure by just one order of magnitude shifts the chemical potential by"
 " more than 0.1 eV."
 
-#: ../../thermo/gibbs_energy.rst:127
+#: ../../thermo/gibbs_energy.rst:147
 #, python-brace-format
 msgid ""
 "**固体の化学ポテンシャルと全エネルギー。** 単体の固体では、:eq:`thermo-gibbs-euler`\\ から "
@@ -303,7 +371,7 @@ msgstr ""
 "<https://example.quloud-"
 "platform.quemix.com/gan_surface/phase_diagram.html>`__\\ )."
 
-#: ../../thermo/gibbs_energy.rst:135
+#: ../../thermo/gibbs_energy.rst:155
 msgid ""
 "同じ定義を電子に使ったものが、フェルミ–ディラック分布に現れる :ref:`電子の化学ポテンシャル<fermi-dirac-"
 "distribution>`\\ である。2つの物質を接触させて電子が行き来できるとき、 :eq:`thermo-phase-"
@@ -323,11 +391,11 @@ msgstr ""
 "separate reference in each material, such as its valence band maximum, do"
 " not align."
 
-#: ../../thermo/gibbs_energy.rst:143
+#: ../../thermo/gibbs_energy.rst:163
 msgid "参考文献"
 msgstr "References"
 
-#: ../../thermo/gibbs_energy.rst:145
+#: ../../thermo/gibbs_energy.rst:165
 msgid ""
 "H. B. Callen, *Thermodynamics and an Introduction to Thermostatistics*, "
 "2nd ed., Wiley (1985)."

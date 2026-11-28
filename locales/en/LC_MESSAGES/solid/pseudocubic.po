@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 10:01+0900\n"
+"POT-Creation-Date: 2026-11-29 01:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,24 +25,21 @@ msgstr "Pseudocubic Lattice of Perovskites"
 
 #: ../../solid/pseudocubic.rst:7
 msgid ""
-":ref:`単位胞の取り直し<lt-cell-transform>`\\ と\\ :ref:`胞の形とブラベー格子型<lt-cell-shape-"
-"bravais>`\\ では、同じ格子を別の胞で表す例を見た。ここでは、少しだけ歪んだ結晶を、 "
-"歪む前の高対称な結晶の軸で表す方法を扱う。この軸を使うと、相ごとに空間群の胞が違っても、格子定数や "
-"方向の指数を共通の軸で比べられる。BaTiO\\ :sub:`3`\\ を例に、擬立方胞と各相の慣用単位胞の関係、直方晶相での "
-"格子定数の換算、擬立方表記で表せないことを順に見る。"
+"BaTiO\\ :sub:`3`\\ の立方晶相と直方晶相では、慣用単位胞の軸の向きも長さも異なる。 "
+"立方相の3辺が歪んだ相のどの格子ベクトルに対応するかをたどれば、相をまたいで格子定数を比べ、分極のある相ではその向きも共通の軸で表せる。 "
+"この対応を使うのが擬立方表記である。直方晶相の実測値を換算して胞の歪みを読み取り、同じ擬立方表記でも結晶の対称性が相ごとにどう異なるかを見る。"
 msgstr ""
-"In :ref:`Changing the Unit Cell for FCC <lt-cell-transform>` \\ and \\ "
-":ref:`Cell Shape and Bravais Lattice Type <lt-cell-shape-bravais>`\\ , we"
-" saw how different cells can describe the same lattice. Here we describe "
-"a slightly distorted crystal using the axes of the high-symmetry crystal "
-"before distortion. These axes give a common basis for comparing lattice "
-"constants and direction indices even when the conventional cells of the "
-"space groups differ from phase to phase. Using BaTiO\\ :sub:`3` \\ as an "
-"example, we relate the pseudocubic cell to each phase's conventional "
-"cell, convert the lattice constants of the orthorhombic phase, and "
-"describe the limits of pseudocubic notation."
+"In the cubic and orthorhombic phases of BaTiO\\ :sub:`3`\\ , the "
+"conventional cell axes differ in both orientation and length. By tracking"
+" which lattice vectors in a distorted phase correspond to the three cubic"
+" edges, we can compare lattice constants across phases and express the "
+"direction of polarization in the same coordinate system wherever "
+"polarization occurs. Pseudocubic notation uses this correspondence. We "
+"convert measured values for the orthorhombic phase to determine the cell "
+"distortion and examine how crystal symmetry differs between phases "
+"described in the same notation."
 
-#: ../../solid/pseudocubic.rst:12
+#: ../../solid/pseudocubic.rst:11
 msgid ""
 "**前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`方向と面の指数の変換<lt-index-"
 "transform>`、 :ref:`等価な方向と面の族<equivalent-directions>`、:ref:`空間群<crystal-"
@@ -54,149 +51,156 @@ msgstr ""
 "<equivalent-directions>`, :ref:`space groups <crystal-space-group>`, and "
 ":ref:`the hexagonal setting of an R lattice <lt-rhombohedral-hexagonal>`."
 
-#: ../../solid/pseudocubic.rst:16
+#: ../../solid/pseudocubic.rst:15
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/pseudocubic.rst:18
+#: ../../solid/pseudocubic.rst:17
 msgid "擬立方胞と各相の慣用単位胞の関係を、変換行列で表す。"
 msgstr ""
 "Use transformation matrices to relate the pseudocubic cell to the "
 "conventional cell of each phase."
 
-#: ../../solid/pseudocubic.rst:19
+#: ../../solid/pseudocubic.rst:18
 msgid "直方晶のA中心化胞の格子定数を、擬立方の格子定数に換算する。"
 msgstr ""
 "Convert the lattice constants of the A-centered orthorhombic cell to "
 "pseudocubic lattice constants."
 
-#: ../../solid/pseudocubic.rst:20
+#: ../../solid/pseudocubic.rst:19
 msgid "空間群の設定による軸の名前の違いと、擬立方表記で表せないことを説明する。"
 msgstr ""
 "Explain how axis names differ between space group settings and what "
 "pseudocubic notation cannot describe."
 
-#: ../../solid/pseudocubic.rst:25
+#: ../../solid/pseudocubic.rst:24
 msgid "擬立方胞と各相の胞"
 msgstr "Pseudocubic Cell and the Cells of Individual Phases"
 
-#: ../../solid/pseudocubic.rst:27
+#: ../../solid/pseudocubic.rst:26
 #, python-brace-format
 msgid ""
 "理想的なペロブスカイト型構造ABO\\ :sub:`3`\\ は空間群 :math:`Pm\\bar3m` "
-"をとり、単純立方格子の胞に1化学式単位を含む（BaTiO\\ :sub:`3`\\ では胞の一辺が約4 Å）。BaTiO\\ :sub:`3`\\"
-" の正方晶・直方（斜方）晶・菱面体晶の相は、この構造から原子がわずかに変位し、格子が少し歪んだものである [`Kwei 1993 "
-"<https://doi.org/10.1021/j100112a043>`__]。空間群の慣用単位胞の軸は相ごとに向きも大きさも異なる。一方、これらの相では原子の変位で並進周期が変わらないので、どの相でも、立方胞の3辺から連続的に変形した3本の格子ベクトルを選べる。この3本を辺とする胞を\\"
-" **擬立方胞**\\ （pseudocubic cell）と呼び、格子行列を :math:`A_{\\rm pc}=(\\boldsymbol "
-"a_{\\rm pc},\\boldsymbol b_{\\rm pc},\\boldsymbol c_{\\rm pc})` "
-"と書く。添字pcを付けた方向・面の指数は、この胞の基底での係数を表す。各相の胞は、\\ :ref:`基底変換<lt-primitive-"
-"basis>`\\ の行列 :math:`P` を使って"
+"をとり、単純立方格子の胞に1化学式単位を含む（BaTiO\\ :sub:`3`\\ では胞の一辺が約4 Å）。 BaTiO\\ "
+":sub:`3`\\ の正方晶・直方（斜方）晶・菱面体晶の相は、この構造から原子がわずかに変位し、格子が少し歪んだものである [`Kwei "
+"1993 <https://doi.org/10.1021/j100112a043>`__]。 "
+"これらの相では原子が変位した後も、立方相の1胞に対応する原子の並びが繰り返しの単位になる。そのため立方胞の3辺から連続的に変形した3本の格子ベクトルを選べる。"
 msgstr ""
-"The ideal perovskite structure ABO\\ :sub:`3` \\ has space group "
+"The ideal perovskite structure ABO\\ :sub:`3`\\  has space group "
 ":math:`Pm\\bar3m` and contains one formula unit per simple cubic cell "
-"(for BaTiO\\ :sub:`3` \\ the cell edge is about 4 Å). The tetragonal, "
-"orthorhombic, and rhombohedral phases of BaTiO\\ :sub:`3` \\ arise from "
-"small atomic displacements and a slight lattice distortion of this "
-"structure [`Kwei 1993 <https://doi.org/10.1021/j100112a043>`__]. The axes"
-" of the conventional cells for the space groups differ in orientation and"
-" length from phase to phase. However, the atomic displacements in these "
-"phases leave the translational periodicity unchanged, so in each phase we"
-" can choose three lattice vectors obtained by continuously deforming the "
-"three cubic cell edges. We call the cell spanned by these vectors the \\ "
-"**pseudocubic cell** \\ and write its lattice matrix as :math:`A_{\\rm "
-"pc}=(\\boldsymbol a_{\\rm pc},\\boldsymbol b_{\\rm pc},\\boldsymbol "
-"c_{\\rm pc})`. Direction and plane indices with the subscript pc are "
-"coefficients in this cell's basis. Using the \\ :ref:`basis "
-"transformation <lt-primitive-basis>` \\ matrix :math:`P`, we can write "
-"the cell of each phase as"
+"(with an edge length of about 4 Å in BaTiO\\ :sub:`3`\\ ). In BaTiO\\ "
+":sub:`3`\\ , the tetragonal, orthorhombic, and rhombohedral phases differ"
+" from this structure by small atomic displacements and a slight lattice "
+"distortion [`Kwei 1993 <https://doi.org/10.1021/j100112a043>`__]. Even "
+"after the atoms move, the arrangement corresponding to one cubic cell "
+"remains the repeating unit in each of these phases. We can therefore "
+"choose three lattice vectors that evolve continuously from the edges of "
+"the cubic cell."
 
-#: ../../solid/pseudocubic.rst:29
+#: ../../solid/pseudocubic.rst:30
+#, python-brace-format
+msgid ""
+"この3本を辺とする胞を\\ **擬立方胞**\\ （pseudocubic cell）と呼び、格子行列を :math:`A_{\\rm "
+"pc}=(\\boldsymbol a_{\\rm pc},\\boldsymbol b_{\\rm pc},\\boldsymbol "
+"c_{\\rm pc})` と書く。 方向・面の指数に付ける添字pcは、この胞を基準に指数を付けたことを表す。 擬立方胞から各相の胞への\\ "
+":ref:`基底変換<lt-primitive-basis>`\\ を :math:`P` とすると、格子行列 :math:`A` と体積 "
+":math:`V` は"
+msgstr ""
+"The cell with these three vectors as edges is called a \\ **pseudocubic "
+"cell**\\ , with lattice matrix :math:`A_{\\rm pc}=(\\boldsymbol a_{\\rm "
+"pc},\\boldsymbol b_{\\rm pc},\\boldsymbol c_{\\rm pc})`. The subscript pc"
+" on direction or plane indices means that the indices refer to this cell."
+" If the \\ :ref:`change of basis <lt-primitive-basis>`\\  from the "
+"pseudocubic cell to the chosen cell of a phase is :math:`P`, the lattice "
+"matrix :math:`A` and volume :math:`V` are given by"
+
+#: ../../solid/pseudocubic.rst:34
 #, python-brace-format
 msgid "A=A_{\\rm pc}P,\\qquad V=|\\det P|\\,V_{\\rm pc}"
 msgstr "A=A_{\\rm pc}P,\\qquad V=|\\det P|\\,V_{\\rm pc}"
 
-#: ../../solid/pseudocubic.rst:34
+#: ../../solid/pseudocubic.rst:39
 msgid ""
-"と表せる。:numref:`lt-batio3-pseudocubic-table` "
-"に各相の胞と擬立方胞の関係をまとめる。分極の向きの列は、等価な方向の族から1つを選んで書いた。"
+"と表せる。:numref:`lt-batio3-pseudocubic-table`\\ の :math:`|\\det P|` "
+"は、選んだ胞の体積が擬立方胞の何倍かを示す。分極の向きには、等価な方向の族から一つを選んだ。"
 msgstr ""
-":numref:`lt-batio3-pseudocubic-table` summarizes the relationship between"
-" the pseudocubic cell and the cell of each phase. The polarization column"
-" lists one representative direction from each family of equivalent "
+"In :numref:`lt-batio3-pseudocubic-table`\\ , :math:`|\\det P|` is the "
+"ratio of the chosen cell volume to the pseudocubic cell volume. Each "
+"polarization direction shown is one choice from a family of equivalent "
 "directions."
 
-#: ../../solid/pseudocubic.rst:36
+#: ../../solid/pseudocubic.rst:41
 msgid "BaTiO\\ :sub:`3`\\ の各相の胞と擬立方胞"
 msgstr ""
 "Cells of the BaTiO\\ :sub:`3` \\ phases and their relation to the "
 "pseudocubic cell"
 
-#: ../../solid/pseudocubic.rst:41
+#: ../../solid/pseudocubic.rst:46
 msgid "相"
 msgstr "Phase"
 
-#: ../../solid/pseudocubic.rst:42
+#: ../../solid/pseudocubic.rst:47
 msgid "空間群"
 msgstr "Space group"
 
-#: ../../solid/pseudocubic.rst:43
+#: ../../solid/pseudocubic.rst:48
 msgid "擬立方胞との関係"
 msgstr "Relation to the pseudocubic cell"
 
-#: ../../solid/pseudocubic.rst:44
-msgid ":math:`|\\det P|`"
-msgstr ":math:`|\\det P|`"
+#: ../../solid/pseudocubic.rst:49
+msgid "体積比 :math:`|\\det P|`"
+msgstr "Volume ratio :math:`|\\det P|`"
 
-#: ../../solid/pseudocubic.rst:45
-msgid "分極の向き"
-msgstr "Polarization direction"
+#: ../../solid/pseudocubic.rst:50
+msgid "分極の向き（擬立方表記）"
+msgstr "Polarization direction (pseudocubic notation)"
 
-#: ../../solid/pseudocubic.rst:46
+#: ../../solid/pseudocubic.rst:51
 msgid "立方晶"
 msgstr "Cubic"
 
-#: ../../solid/pseudocubic.rst:47
+#: ../../solid/pseudocubic.rst:52
 msgid ":math:`Pm\\bar3m`"
 msgstr ":math:`Pm\\bar3m`"
 
-#: ../../solid/pseudocubic.rst:48
+#: ../../solid/pseudocubic.rst:53
 msgid "同じ胞。:math:`a=b=c`、角は90°"
 msgstr "Same cell. :math:`a=b=c`, with angles of 90°."
 
-#: ../../solid/pseudocubic.rst:49 ../../solid/pseudocubic.rst:54
+#: ../../solid/pseudocubic.rst:54 ../../solid/pseudocubic.rst:59
 msgid "1"
 msgstr "1"
 
-#: ../../solid/pseudocubic.rst:50
+#: ../../solid/pseudocubic.rst:55
 msgid "なし"
 msgstr "None"
 
-#: ../../solid/pseudocubic.rst:51
+#: ../../solid/pseudocubic.rst:56
 msgid "正方晶"
 msgstr "Tetragonal"
 
-#: ../../solid/pseudocubic.rst:52
+#: ../../solid/pseudocubic.rst:57
 msgid ":math:`P4mm`"
 msgstr ":math:`P4mm`"
 
-#: ../../solid/pseudocubic.rst:53
+#: ../../solid/pseudocubic.rst:58
 msgid "同じ胞。:math:`a=b\\ne c`、角は90°"
 msgstr "Same cell. :math:`a=b\\ne c`, with angles of 90°."
 
-#: ../../solid/pseudocubic.rst:55
+#: ../../solid/pseudocubic.rst:60
 #, python-brace-format
 msgid ":math:`[001]_{\\rm pc}`"
 msgstr ":math:`[001]_{\\rm pc}`"
 
-#: ../../solid/pseudocubic.rst:56
+#: ../../solid/pseudocubic.rst:61
 msgid "直方晶"
 msgstr "Orthorhombic"
 
-#: ../../solid/pseudocubic.rst:57
+#: ../../solid/pseudocubic.rst:62
 msgid ":math:`Amm2`"
 msgstr ":math:`Amm2`"
 
-#: ../../solid/pseudocubic.rst:58
+#: ../../solid/pseudocubic.rst:63
 #, python-brace-format
 msgid ""
 ":math:`\\boldsymbol a_{\\rm orth}=\\boldsymbol a_{\\rm "
@@ -207,39 +211,39 @@ msgstr ""
 ":math:`\\boldsymbol b_{\\rm orth}` and :math:`\\boldsymbol c_{\\rm orth}`"
 " are face diagonals (Equation :eq:`pseudocubic-orthorhombic`)."
 
-#: ../../solid/pseudocubic.rst:59
+#: ../../solid/pseudocubic.rst:64
 msgid "2"
 msgstr "2"
 
-#: ../../solid/pseudocubic.rst:60
+#: ../../solid/pseudocubic.rst:65
 #, python-brace-format
 msgid ":math:`[011]_{\\rm pc}`"
 msgstr ":math:`[011]_{\\rm pc}`"
 
-#: ../../solid/pseudocubic.rst:61
+#: ../../solid/pseudocubic.rst:66
 msgid "菱面体晶"
 msgstr "Rhombohedral"
 
-#: ../../solid/pseudocubic.rst:62
+#: ../../solid/pseudocubic.rst:67
 msgid ":math:`R3m`"
 msgstr ":math:`R3m`"
 
-#: ../../solid/pseudocubic.rst:63
+#: ../../solid/pseudocubic.rst:68
 msgid "菱面体基本単位胞が擬立方胞（角は90°に近い）。慣用単位胞は六方軸の胞"
 msgstr ""
 "The rhombohedral primitive cell is the pseudocubic cell (angles close to "
 "90°). The conventional cell uses hexagonal axes."
 
-#: ../../solid/pseudocubic.rst:64
+#: ../../solid/pseudocubic.rst:69
 msgid "1（六方軸は3）"
 msgstr "1 (3 in the hexagonal setting)"
 
-#: ../../solid/pseudocubic.rst:65
+#: ../../solid/pseudocubic.rst:70
 #, python-brace-format
 msgid ":math:`[111]_{\\rm pc}`"
 msgstr ":math:`[111]_{\\rm pc}`"
 
-#: ../../solid/pseudocubic.rst:67
+#: ../../solid/pseudocubic.rst:72
 #, python-brace-format
 msgid ""
 "どの相でも擬立方胞は基本単位胞の一つであり、慣用単位胞との違いは中心化と軸の取り方にある。直方晶相ではA中心化胞（:math:`|\\det "
@@ -262,11 +266,11 @@ msgstr ""
 "c_{R,H}=\\boldsymbol a_{\\rm pc}+\\boldsymbol b_{\\rm pc}+\\boldsymbol "
 "c_{\\rm pc}` lies along the polar axis :math:`[111]_{\\rm pc}`."
 
-#: ../../solid/pseudocubic.rst:72
+#: ../../solid/pseudocubic.rst:77
 msgid "直方晶のA中心化胞との換算"
 msgstr "Conversion to an A-Centered Orthorhombic Cell"
 
-#: ../../solid/pseudocubic.rst:74
+#: ../../solid/pseudocubic.rst:79
 #, python-brace-format
 msgid ""
 "空間群 :math:`Amm2` の標準の設定では、2回軸（極性軸）を :math:`c` 軸に取り、胞はA中心並進 "
@@ -279,7 +283,7 @@ msgstr ""
 ":sub:`3`\\ , the twofold axis follows the face diagonal "
 ":math:`[011]_{\\rm pc}` of the pseudocubic cell. We therefore choose"
 
-#: ../../solid/pseudocubic.rst:76
+#: ../../solid/pseudocubic.rst:81
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -287,46 +291,46 @@ msgid ""
 "\\boldsymbol b_{\\rm orth}&=\\boldsymbol b_{\\rm pc}-\\boldsymbol c_{\\rm"
 " pc},\\\\\n"
 "\\boldsymbol c_{\\rm orth}&=\\boldsymbol b_{\\rm pc}+\\boldsymbol c_{\\rm"
-" pc},\n"
-"\\end{aligned}\n"
-"\\qquad\n"
-"P_{\\rm pc,orth}=\\begin{pmatrix}\n"
+" pc},\\\\\n"
+"P_{\\rm pc,orth}&=\\begin{pmatrix}\n"
 "1&0&0\\\\0&1&1\\\\0&-1&1\n"
-"\\end{pmatrix},\\qquad \\det P_{\\rm pc,orth}=2"
+"\\end{pmatrix},\\qquad \\det P_{\\rm pc,orth}=2.\n"
+"\\end{aligned}"
 msgstr ""
 "\\begin{aligned}\n"
 "\\boldsymbol a_{\\rm orth}&=\\boldsymbol a_{\\rm pc},\\\\\n"
 "\\boldsymbol b_{\\rm orth}&=\\boldsymbol b_{\\rm pc}-\\boldsymbol c_{\\rm"
 " pc},\\\\\n"
 "\\boldsymbol c_{\\rm orth}&=\\boldsymbol b_{\\rm pc}+\\boldsymbol c_{\\rm"
-" pc},\n"
-"\\end{aligned}\n"
-"\\qquad\n"
-"P_{\\rm pc,orth}=\\begin{pmatrix}\n"
+" pc},\\\\\n"
+"P_{\\rm pc,orth}&=\\begin{pmatrix}\n"
 "1&0&0\\\\0&1&1\\\\0&-1&1\n"
-"\\end{pmatrix},\\qquad \\det P_{\\rm pc,orth}=2"
+"\\end{pmatrix},\\qquad \\det P_{\\rm pc,orth}=2.\n"
+"\\end{aligned}"
 
-#: ../../solid/pseudocubic.rst:89
+#: ../../solid/pseudocubic.rst:93
 #, python-brace-format
 msgid ""
 "と取る（:numref:`fig-pseudocubic-orthorhombic-"
-"cell`）。直方晶の胞の体積は擬立方胞の2倍で、格子点を2個含む。A中心並進の分率座標を擬立方胞の基底へ移すと :math:`P_{\\rm "
-"pc,orth}(0,1/2,1/2)^{\\mathsf T}=(0,1,0)^{\\mathsf T}` "
-"で、:math:`\\boldsymbol b_{\\rm pc}` という格子並進になる。:ref:`FCCの基本単位胞<lt-fcc-"
-"cell>`\\ への変換（:math:`\\det P_{\\rm "
-"F}=1/4`）とは逆向きに、基本単位胞から中心化した慣用単位胞へ移る変換である。"
+"cell`）。行列式が2なので、直方晶の胞の体積は擬立方胞の2倍で、格子点を2個含む。 図の白抜きの丸は、直方晶の胞では面の中心、擬立方胞では "
+":math:`\\boldsymbol b_{\\rm pc}` の先端である。 実際、A中心並進の分率座標を擬立方胞の基底に戻すと "
+":math:`P_{\\rm pc,orth}(0,1/2,1/2)^{\\mathsf T}=(0,1,0)^{\\mathsf T}` "
+"となる。 ここでは基本単位胞から中心化した慣用単位胞へ移っており、\\ :ref:`FCCの基本単位胞<lt-fcc-cell>`\\ "
+"への変換（:math:`\\det P_{\\rm F}=1/4`）とは向きが逆である。"
 msgstr ""
-"(see :numref:`fig-pseudocubic-orthorhombic-cell`). The orthorhombic cell "
-"has twice the volume of the pseudocubic cell and contains two lattice "
-"points. In the pseudocubic basis, the fractional coordinates of the "
-"A-centering translation transform as :math:`P_{\\rm "
-"pc,orth}(0,1/2,1/2)^{\\mathsf T}=(0,1,0)^{\\mathsf T}`, giving the "
-"lattice translation :math:`\\boldsymbol b_{\\rm pc}`. This transformation"
-" goes from a primitive cell to a centered conventional cell, in the "
-"opposite direction to the transformation to the :ref:`FCC primitive cell "
-"<lt-fcc-cell>` \\ (:math:`\\det P_{\\rm F}=1/4`)."
+"This choice of cell is shown in :numref:`fig-pseudocubic-orthorhombic-"
+"cell`. Since the determinant is two, the orthorhombic cell has twice the "
+"volume of the pseudocubic cell and contains two lattice points. The open "
+"circle is a face center of the orthorhombic cell and the tip of "
+":math:`\\boldsymbol b_{\\rm pc}` in the pseudocubic cell. Indeed, "
+"transforming the fractional coordinates of the A-centering translation "
+"back to the pseudocubic basis gives :math:`P_{\\rm "
+"pc,orth}(0,1/2,1/2)^{\\mathsf T}=(0,1,0)^{\\mathsf T}`. This change from "
+"a primitive cell to a centered conventional cell goes in the opposite "
+"direction to the transformation to the \\ :ref:`FCC primitive cell <lt-"
+"fcc-cell>`\\  (:math:`\\det P_{\\rm F}=1/4`)."
 
-#: ../../solid/pseudocubic.rst:91
+#: ../../solid/pseudocubic.rst:98
 msgid "格子点の並ぶ面で、青い破線のひし形が擬立方胞、オレンジの長方形が直方晶のA中心化胞。長方形の辺は擬立方胞の2本の辺の差と和で、長方形の中心にも格子点がある。"
 msgstr ""
 "In the plane of the lattice points, the blue dashed rhombus is the "
@@ -334,26 +338,28 @@ msgstr ""
 "cell. The rectangle's edges are the difference and sum of two pseudocubic"
 " cell edges. A lattice point also lies at the center of the rectangle."
 
-#: ../../solid/pseudocubic.rst:97
+#: ../../solid/pseudocubic.rst:104
 #, python-brace-format
 msgid ""
 ":math:`\\boldsymbol a_{\\rm pc}` に垂直な面への投影。黒丸は格子点、青い矢印と破線のひし形は擬立方胞の "
 ":math:`\\boldsymbol b_{\\rm pc}`、:math:`\\boldsymbol c_{\\rm "
 "pc}`、オレンジの矢印と長方形は直方晶の胞の :math:`\\boldsymbol b_{\\rm "
-"orth}`、:math:`\\boldsymbol c_{\\rm orth}` を示す。白抜きの丸はA中心並進による格子点。 見やすさのため "
-":math:`\\alpha_{\\rm pc}` を76°に誇張した（BaTiO\\ :sub:`3`\\ では約89.9°）。"
+"orth}`、:math:`\\boldsymbol c_{\\rm orth}` を示す。白抜きの丸はA中心並進による格子点。 "
+"ひし形の2辺がなす角 :math:`\\alpha_{\\rm pc}` は、歪みが見えるように76°に誇張した（BaTiO\\ "
+":sub:`3`\\ では約89.9°）。"
 msgstr ""
-"Projection onto the plane perpendicular to :math:`\\boldsymbol a_{\\rm "
-"pc}`. Filled black circles mark lattice points. The blue arrows and "
-"dashed rhombus show :math:`\\boldsymbol b_{\\rm pc}` and "
-":math:`\\boldsymbol c_{\\rm pc}` of the pseudocubic cell. The orange "
-"arrows and rectangle show :math:`\\boldsymbol b_{\\rm orth}` and "
-":math:`\\boldsymbol c_{\\rm orth}` of the orthorhombic cell. The open "
-"circle marks the lattice point from the A-centering translation. For "
-"clarity, :math:`\\alpha_{\\rm pc}` is exaggerated to 76°. In BaTiO\\ "
-":sub:`3` \\ it is about 89.9°."
+"The projection is onto a plane perpendicular to :math:`\\boldsymbol "
+"a_{\\rm pc}`. Black dots mark lattice points. The blue arrows and dashed "
+"rhombus show the pseudocubic cell vectors :math:`\\boldsymbol b_{\\rm "
+"pc}` and :math:`\\boldsymbol c_{\\rm pc}`. The orange arrows and "
+"rectangle show the orthorhombic cell vectors :math:`\\boldsymbol b_{\\rm "
+"orth}` and :math:`\\boldsymbol c_{\\rm orth}`. The open circle marks the "
+"lattice point generated by the A-centering translation. For the angle "
+":math:`\\alpha_{\\rm pc}` between the sides of the rhombus, the figure "
+"uses 76° to make the distortion visible. In BaTiO\\ :sub:`3`\\  the angle"
+" is about 89.9°."
 
-#: ../../solid/pseudocubic.rst:102
+#: ../../solid/pseudocubic.rst:109
 #, python-brace-format
 msgid ""
 "直方晶の胞の辺は互いに直交するので、計量行列 :math:`G_{\\rm orth}=P_{\\rm pc,orth}^{\\mathsf "
@@ -372,7 +378,7 @@ msgstr ""
 "pc}` differing from 90°. The cell has a monoclinic shape, but the crystal"
 " symmetry remains orthorhombic. In this case,"
 
-#: ../../solid/pseudocubic.rst:104
+#: ../../solid/pseudocubic.rst:111
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -389,7 +395,7 @@ msgstr ""
 "pc}|^2=2b_{\\rm pc}^2(1+\\cos\\alpha_{\\rm pc})\n"
 "\\end{aligned}"
 
-#: ../../solid/pseudocubic.rst:111
+#: ../../solid/pseudocubic.rst:118
 #, python-brace-format
 msgid ""
 "で、:math:`(\\boldsymbol b_{\\rm pc}-\\boldsymbol c_{\\rm "
@@ -401,7 +407,7 @@ msgstr ""
 " c_{\\rm pc})=b_{\\rm pc}^2-c_{\\rm pc}^2=0`. Using the half-angle "
 "formulas and also solving for the pseudocubic parameters gives"
 
-#: ../../solid/pseudocubic.rst:113
+#: ../../solid/pseudocubic.rst:120
 msgid ""
 "\\begin{aligned}\n"
 "b_{\\rm orth}&=2b_{\\rm pc}\\sin\\frac{\\alpha_{\\rm pc}}2,&\n"
@@ -421,7 +427,7 @@ msgstr ""
 "orth}^2+b_{\\rm orth}^2}\n"
 "\\end{aligned}"
 
-#: ../../solid/pseudocubic.rst:123
+#: ../../solid/pseudocubic.rst:130
 #, python-brace-format
 msgid ""
 ":math:`\\alpha_{\\rm pc}=90^\\circ` なら :math:`b_{\\rm orth}=c_{\\rm "
@@ -438,135 +444,158 @@ msgstr ""
 "of :math:`\\alpha_{\\rm pc}` from 90°, so simply multiplying the length "
 "by :math:`\\sqrt2` cannot reproduce it."
 
-#: ../../solid/pseudocubic.rst:125
-#, python-brace-format
-msgid ""
-"実測の格子定数で差の大きさを見積もる。Shiraneらの中性子回折による263 Kの構造は :math:`a_{\\rm orth}=3.990`"
-" Å、:math:`b_{\\rm orth}=5.669` Å、:math:`c_{\\rm orth}=5.682` Å [`Shirane "
-"1957 <https://doi.org/10.1103/PhysRev.105.856>`__]（値は\\ `AFLOWの結晶構造プロトタイプ"
-" <https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__\\ の記録から引用）。式 :eq"
-":`pseudocubic-orthorhombic-lengths` から :math:`a_{\\rm pc}=3.990` "
-"Å、:math:`b_{\\rm pc}=c_{\\rm pc}=4.013` Å、:math:`\\cos\\alpha_{\\rm "
-"pc}=0.00229`、:math:`\\alpha_{\\rm pc}=89.87^\\circ` "
-"を得る。:math:`\\sqrt2\\,b_{\\rm pc}=5.6755` Å は :math:`b_{\\rm orth}` "
-"より0.0065 Å長く、:math:`c_{\\rm orth}` より0.0065 Å短い。擬立方の値 :math:`b_{\\rm "
-"pc}=c_{\\rm pc}` だけを :math:`\\sqrt2` 倍して戻すと、約0.2%ある :math:`b` と :math:`c`"
-" の差が消える。"
-msgstr ""
-"Use measured lattice constants to estimate the size of the difference. "
-"The structure at 263 K measured by Shirane and coauthors using neutron "
-"diffraction has :math:`a_{\\rm orth}=3.990` Å, :math:`b_{\\rm "
-"orth}=5.669` Å, and :math:`c_{\\rm orth}=5.682` Å [`Shirane 1957 "
-"<https://doi.org/10.1103/PhysRev.105.856>`__] (values from the \\ `AFLOW "
-"crystal structure prototype "
-"<https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__ \\ record). Equation :eq"
-":`pseudocubic-orthorhombic-lengths` gives :math:`a_{\\rm pc}=3.990` Å, "
-":math:`b_{\\rm pc}=c_{\\rm pc}=4.013` Å, :math:`\\cos\\alpha_{\\rm "
-"pc}=0.00229`, and :math:`\\alpha_{\\rm pc}=89.87^\\circ`. The result "
-":math:`\\sqrt2\\,b_{\\rm pc}=5.6755` Å is 0.0065 Å longer than "
-":math:`b_{\\rm orth}` and 0.0065 Å shorter than :math:`c_{\\rm orth}`. "
-"Converting back using only the pseudocubic value :math:`b_{\\rm "
-"pc}=c_{\\rm pc}` multiplied by :math:`\\sqrt2` erases the difference of "
-"about 0.2% between :math:`b` and :math:`c`."
-
-#: ../../solid/pseudocubic.rst:127
-#, python-brace-format
-msgid ""
-"方向と面の指数は、:ref:`方向と面の指数の変換則<lt-index-transform>`\\ どおり :math:`\\boldsymbol"
-" u_{\\rm orth}=P_{\\rm pc,orth}^{-1}\\boldsymbol u_{\\rm "
-"pc}`、:math:`\\boldsymbol h_{\\rm orth}=P_{\\rm pc,orth}^{\\mathsf "
-"T}\\boldsymbol h_{\\rm pc}` で移る。極性軸 :math:`[011]_{\\rm pc}` は "
-":math:`[001]_{\\rm orth}`、:math:`[01\\bar1]_{\\rm pc}` は "
-":math:`[010]_{\\rm orth}` である。面 :math:`(011)_{\\rm pc}` は "
-":math:`(002)_{\\rm orth}` になり、同じ逆格子ベクトルを表す。逆に :math:`(001)_{\\rm orth}` は"
-" :math:`\\boldsymbol h_{\\rm pc}=(0,1/2,1/2)` で整数にならず、逆格子点ではない。これは "
-":math:`k+l` が奇数の反射が消えるA中心の反射条件にあたり、\\ :ref:`中心並進のある胞の逆格子<centred-"
-"reciprocal-lattice>`\\ の条件 :eq:`centred-reciprocal-condition` を "
-":math:`T=\\{(0,0,0),(0,1/2,1/2)\\}` に当てはめたものである。"
-msgstr ""
-"Following the :ref:`transformation rules for direction and plane indices "
-"<lt-index-transform>`\\ , the indices transform as :math:`\\boldsymbol "
-"u_{\\rm orth}=P_{\\rm pc,orth}^{-1}\\boldsymbol u_{\\rm pc}` and "
-":math:`\\boldsymbol h_{\\rm orth}=P_{\\rm pc,orth}^{\\mathsf "
-"T}\\boldsymbol h_{\\rm pc}`. The polar axis :math:`[011]_{\\rm pc}` "
-"becomes :math:`[001]_{\\rm orth}`, and :math:`[01\\bar1]_{\\rm pc}` "
-"becomes :math:`[010]_{\\rm orth}`. The plane :math:`(011)_{\\rm pc}` "
-"becomes :math:`(002)_{\\rm orth}`, representing the same reciprocal "
-"lattice vector. Conversely, :math:`(001)_{\\rm orth}` gives "
-":math:`\\boldsymbol h_{\\rm pc}=(0,1/2,1/2)`, whose components are not "
-"all integers, so it does not correspond to a reciprocal lattice point. "
-"This is the A-centering reflection condition, which forbids reflections "
-"with odd :math:`k+l`. To obtain this rule, take the condition for the \\ "
-":ref:`reciprocal lattice of a cell with centering translations <centred-"
-"reciprocal-lattice>` \\  in Equation :eq:`centred-reciprocal-condition` "
-"and apply it to :math:`T=\\{(0,0,0),(0,1/2,1/2)\\}`."
-
 #: ../../solid/pseudocubic.rst:132
-msgid "空間群の設定による軸の名前の違い"
-msgstr "Axis Names in Different Space Group Settings"
-
-#: ../../solid/pseudocubic.rst:134
 #, python-brace-format
 msgid ""
-"上の :math:`P_{\\rm pc,orth}` は :math:`Amm2` の標準の設定を前提にしている。同じ空間群型（No. "
-"38）は、軸の名前の付け方によって "
-":math:`Amm2`、:math:`Bmm2`、:math:`B2mm`、:math:`C2mm`、:math:`Cm2m`、:math:`Am2m`"
-" とも書ける（International Tables for Crystallography, Vol. A (2006), `Table "
-"4.3.2.1 <https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__）。例えば "
-":math:`C2mm` の設定では極性軸が :math:`a` 軸、擬立方胞の辺と同じ長さの軸が :math:`c` "
-"軸になり、:math:`P` "
-"の列が入れ替わる。文献や構造ファイルの「:math:`b`」「:math:`c`」がどの物理的な方向の長さかは設定で変わるので、設定の違う文献の "
-":math:`b` どうしを並べると、別の方向の長さを比べることになりうる。空間群の記号から擬立方胞との対応 :math:`P` "
-"を決めれば、同じ物理的な方向どうしを対応づけられる。"
+"263 Kでの実測値を換算すると、直方晶の2辺の長さの差が擬立方胞の角度にどう表れるかが分かる。 Shiraneらの中性子回折による格子定数は "
+":math:`a_{\\rm orth}=3.990` Å、:math:`b_{\\rm orth}=5.669` "
+"Å、:math:`c_{\\rm orth}=5.682` Åである [`Shirane 1957 "
+"<https://doi.org/10.1103/PhysRev.105.856>`__]（値は\\ `AFLOWの結晶構造プロトタイプ "
+"<https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__\\ の記録から引用）。 式\\ :eq"
+":`pseudocubic-orthorhombic-lengths`\\ と :math:`a_{\\rm pc}=a_{\\rm orth}`"
+" から、:math:`a_{\\rm pc}=3.990` Å、:math:`b_{\\rm pc}=c_{\\rm pc}=4.013` "
+"Å、:math:`\\cos\\alpha_{\\rm pc}=0.00229`、:math:`\\alpha_{\\rm "
+"pc}=89.87^\\circ` を得る。"
 msgstr ""
-"The matrix :math:`P_{\\rm pc,orth}` above assumes the standard setting "
-":math:`Amm2`. The same space group type (No. 38) can be written as "
-":math:`Amm2`, :math:`Bmm2`, :math:`B2mm`, :math:`C2mm`, :math:`Cm2m`, or "
-":math:`Am2m`, depending on how the axes are named (International Tables "
-"for Crystallography, Vol. A (2006), `Table 4.3.2.1 "
-"<https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__). For example, in"
-" the :math:`C2mm` setting, the polar axis is the :math:`a` axis and the "
-"axis whose length equals the pseudocubic edge length is the :math:`c` "
-"axis, so the columns of :math:`P` are permuted. In papers or structure "
-"files, the physical directions associated with the lengths “:math:`b`” "
-"and “:math:`c`” depend on the setting. Comparing values of :math:`b` from"
-" papers that use different settings can therefore compare lengths in "
-"different directions. Use the space group symbol to determine the mapping"
-" :math:`P` to the pseudocubic cell and match the same physical "
-"directions."
+"Converting the measurements at 263 K shows how the difference between two"
+" orthorhombic edge lengths appears in the angle of the pseudocubic cell. "
+"Using neutron diffraction, Shirane and colleagues measured lattice "
+"constants of :math:`a_{\\rm orth}=3.990` Å, :math:`b_{\\rm orth}=5.669` "
+"Å, and :math:`c_{\\rm orth}=5.682` Å [`Shirane 1957 "
+"<https://doi.org/10.1103/PhysRev.105.856>`__]. The values quoted here are"
+" from the \\ `AFLOW crystal structure prototype "
+"<https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__\\ . Equation \\ :eq"
+":`pseudocubic-orthorhombic-lengths`\\  together with :math:`a_{\\rm "
+"pc}=a_{\\rm orth}` gives :math:`a_{\\rm pc}=3.990` Å, :math:`b_{\\rm "
+"pc}=c_{\\rm pc}=4.013` Å, :math:`\\cos\\alpha_{\\rm pc}=0.00229`, and "
+":math:`\\alpha_{\\rm pc}=89.87^\\circ`."
 
-#: ../../solid/pseudocubic.rst:139
-msgid "擬立方表記で表せないこと"
-msgstr "Limitations of Pseudocubic Notation"
+#: ../../solid/pseudocubic.rst:136
+#, python-brace-format
+msgid ""
+"この角度のずれを無視し、辺の長さだけを :math:`\\sqrt2` 倍して戻すと、:math:`\\sqrt2\\,b_{\\rm "
+"pc}=5.6755` Å は :math:`b_{\\rm orth}` より0.0065 Å長く、:math:`c_{\\rm orth}` "
+"より0.0065 Å短い。実測値では約0.2%ある2辺の長さの差が、この換算では消えてしまう。"
+msgstr ""
+"If we ignore this angular deviation and simply multiply the edge length "
+"by :math:`\\sqrt2` to convert back, the result :math:`\\sqrt2\\,b_{\\rm "
+"pc}=5.6755` Å is 0.0065 Å longer than :math:`b_{\\rm orth}` and 0.0065 Å "
+"shorter than :math:`c_{\\rm orth}`. This conversion erases the roughly "
+"0.2% difference between the measured edge lengths."
+
+#: ../../solid/pseudocubic.rst:138
+#, python-brace-format
+msgid ""
+"同じ方向を二つの胞で表すには、\\ :ref:`方向指数の変換則<lt-index-transform>`\\ "
+"に従い、:math:`\\boldsymbol u_{\\rm orth}=P_{\\rm pc,orth}^{-1}\\boldsymbol "
+"u_{\\rm pc}` を使う。 極性軸 :math:`[011]_{\\rm pc}` は直方晶の :math:`[001]_{\\rm "
+"orth}`、対角線 :math:`[01\\bar1]_{\\rm pc}` は :math:`[010]_{\\rm orth}` である。"
+msgstr ""
+"To express the same direction in both cells, follow the \\ "
+":ref:`transformation rule for direction indices <lt-index-transform>`\\  "
+"and use :math:`\\boldsymbol u_{\\rm orth}=P_{\\rm "
+"pc,orth}^{-1}\\boldsymbol u_{\\rm pc}`. The polar axis :math:`[011]_{\\rm"
+" pc}` corresponds to the orthorhombic direction :math:`[001]_{\\rm "
+"orth}`, and the diagonal :math:`[01\\bar1]_{\\rm pc}` corresponds to "
+":math:`[010]_{\\rm orth}`."
 
 #: ../../solid/pseudocubic.rst:141
 #, python-brace-format
 msgid ""
-"擬立方の指数は、歪んだ相の方向を高温相の立方胞の軸で名付ける。:ref:`等価な方向の族<equivalent-directions>`\\ "
-"は低温相の点群で決まるので、擬立方表記の族は厳密な等価性を表さない。例えば「擬立方の "
-":math:`\\langle100\\rangle`」は、立方晶の点群 :math:`m\\bar3m` "
-"で等価だった6方向の名前である。正方晶相（点群 :math:`4mm`）では、6方向は極性軸の向き :math:`[001]_{\\rm "
-"pc}`、その逆向き :math:`[00\\bar1]_{\\rm pc}`、残りの4方向という3つの族に分かれる。強誘電体の分極が「擬立方の "
-":math:`\\langle100\\rangle` を向く」とは、6方向のうち1つが選ばれた状態をいう。分極の向きがそろった領域を\\ "
-":ref:`分域<ferroelectric-domains>`\\ （ドメイン）といい、隣り合う分域では6方向のうち別の方向が選ばれている。"
+"同じ逆格子ベクトルを表す面の指数は :math:`\\boldsymbol h_{\\rm orth}=P_{\\rm "
+"pc,orth}^{\\mathsf T}\\boldsymbol h_{\\rm pc}` で移る。 :math:`(011)_{\\rm "
+"pc}` は :math:`(002)_{\\rm orth}` に対応する。これを約分した :math:`(001)_{\\rm orth}` "
+"を擬立方の指数に戻すと、成分は :math:`(0,1/2,1/2)` となり、逆格子点を表さない。 A中心並進で :math:`k+l` "
+"が奇数の反射が消えることが、ここでも読み取れる。これは\\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-"
+"lattice>`\\ の条件\\ :eq:`centred-reciprocal-condition`\\ を "
+":math:`T=\\{(0,0,0),(0,1/2,1/2)\\}` に当てはめた結果である。"
 msgstr ""
-"Pseudocubic indices name directions in the distorted phase using the axes"
-" of the cubic cell of the high-temperature phase. The :ref:`families of "
-"equivalent directions <equivalent-directions>` \\ are determined by the "
-"point group of the low-temperature phase, so pseudocubic families do not "
-"indicate exact equivalence. For example, “pseudocubic "
-":math:`\\langle100\\rangle`” names six directions that were equivalent "
-"under the cubic point group :math:`m\\bar3m`. In the tetragonal phase "
-"(point group :math:`4mm`), the six directions split into three families: "
-"the polar direction :math:`[001]_{\\rm pc}`, its reverse "
-":math:`[00\\bar1]_{\\rm pc}`, and the other four directions. Polarization"
-" along “pseudocubic :math:`\\langle100\\rangle`” in a ferroelectric means"
-" that one of the six directions has been selected. A region with a "
-"uniform polarization direction is called a \\ :ref:`domain "
-"<ferroelectric-domains>`\\ . Neighboring domains select different "
-"directions from the six."
+"Plane indices describing the same reciprocal lattice vector transform "
+"according to :math:`\\boldsymbol h_{\\rm orth}=P_{\\rm pc,orth}^{\\mathsf"
+" T}\\boldsymbol h_{\\rm pc}`. The indices :math:`(011)_{\\rm pc}` "
+"correspond to :math:`(002)_{\\rm orth}`. If the latter indices are "
+"reduced to :math:`(001)_{\\rm orth}` and transformed back to pseudocubic "
+"indices, the components are :math:`(0,1/2,1/2)` and do not represent a "
+"reciprocal lattice point. This again shows that A centering eliminates "
+"reflections with odd :math:`k+l`. For the \\ :ref:`reciprocal lattice of "
+"a cell with centering translations <centred-reciprocal-lattice>`\\ , "
+"applying Equation \\ :eq:`centred-reciprocal-condition`\\  to "
+":math:`T=\\{(0,0,0),(0,1/2,1/2)\\}` gives this result."
 
-#: ../../solid/pseudocubic.rst:143
+#: ../../solid/pseudocubic.rst:148
+msgid "空間群の設定による軸の名前の違い"
+msgstr "Axis Names in Different Space Group Settings"
+
+#: ../../solid/pseudocubic.rst:150
+#, python-brace-format
+msgid ""
+"変換行列 :math:`P_{\\rm pc,orth}` は、直方晶の極性軸を :math:`c` 軸に取る :math:`Amm2` "
+"の標準設定に対応する。 同じ空間群型（No. 38）でも、軸の取り方に応じて "
+":math:`Amm2`、:math:`Bmm2`、:math:`B2mm`、:math:`C2mm`、:math:`Cm2m`、:math:`Am2m`"
+" の6通りの記号がある（International Tables for Crystallography, Vol. A (2006), "
+"`Table 4.3.2.1 <https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__）。"
+msgstr ""
+"The transformation matrix :math:`P_{\\rm pc,orth}` corresponds to the "
+"standard setting in which the orthorhombic polar axis is the :math:`c` "
+"axis and the space group symbol is :math:`Amm2`. Depending on the choice "
+"of axes, this same space group type (No. 38) is written :math:`Amm2`, "
+":math:`Bmm2`, :math:`B2mm`, :math:`C2mm`, :math:`Cm2m`, or :math:`Am2m` "
+"(International Tables for Crystallography, Vol. A (2006), `Table 4.3.2.1 "
+"<https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__)."
+
+#: ../../solid/pseudocubic.rst:153
+msgid ""
+"例えば :math:`C2mm` の設定では、極性軸が :math:`a` 軸、擬立方胞の辺と同じ長さの軸が :math:`c` "
+"軸になり、変換行列の列が入れ替わる。 このため、設定の違う文献の :math:`b` "
+"どうしを比べると、別の方向の長さを比べることがある。各文献の設定で、どの軸が擬立方胞のどの方向に対応するかを :math:`P` "
+"で表せば、同じ方向の長さを比較できる。"
+msgstr ""
+"For example, in the :math:`C2mm` setting the polar axis is :math:`a` and "
+"the axis with the same length as an edge of the pseudocubic cell is "
+":math:`c`, so the columns of the transformation matrix are permuted. "
+"Thus, comparing the values of :math:`b` in two papers that use different "
+"settings can amount to comparing lengths along different directions. "
+"Expressing the correspondence between the axes of each setting and the "
+"pseudocubic directions with :math:`P` makes it possible to compare "
+"lengths along the same direction."
+
+#: ../../solid/pseudocubic.rst:159
+msgid "擬立方表記で表せないこと"
+msgstr "Limitations of Pseudocubic Notation"
+
+#: ../../solid/pseudocubic.rst:161
+msgid ""
+"擬立方の指数で複数の方向を一つの族として書くとき、その等価性の基準は高温の立方相にある。低温相で実際に\\ :ref:`等価な方向の族"
+"<equivalent-directions>`\\ を決めるのは、その相の点群である。"
+msgstr ""
+"When several directions are grouped into one family using pseudocubic "
+"indices, their equivalence refers to the high-temperature cubic phase. In"
+" a low-temperature phase, the actual \\ :ref:`families of equivalent "
+"directions <equivalent-directions>`\\  are determined by the point group "
+"of that phase."
+
+#: ../../solid/pseudocubic.rst:163
+#, python-brace-format
+msgid ""
+"例えば「擬立方の :math:`\\langle100\\rangle`」は立方晶の点群 :math:`m\\bar3m` "
+"で等価だった6方向を表す。正方晶相（点群 :math:`4mm`）では、極性軸の向き :math:`[001]_{\\rm pc}`、その逆向き "
+":math:`[00\\bar1]_{\\rm pc}`、残りの4方向がそれぞれ別の族になる。 分極の向きがそろった領域を\\ :ref:`分域"
+"<ferroelectric-domains>`\\ （ドメイン）という。正方晶相の分極が「擬立方の "
+":math:`\\langle100\\rangle` "
+"を向く」とは、一つの分域で6方向のうち1方向が選ばれるという意味であり、隣り合う分域では別の方向が選ばれている。"
+msgstr ""
+"For example, the pseudocubic family :math:`\\langle100\\rangle` denotes "
+"the six directions that were equivalent in the cubic point group "
+":math:`m\\bar3m`. In the tetragonal phase (point group :math:`4mm`), the "
+"direction of the polar axis :math:`[001]_{\\rm pc}`, its opposite "
+":math:`[00\\bar1]_{\\rm pc}`, and the four remaining directions form "
+"three separate families. A region of uniform polarization direction is "
+"called a \\ :ref:`domain <ferroelectric-domains>`\\ . Saying that the "
+"tetragonal polarization lies along a pseudocubic "
+":math:`\\langle100\\rangle` direction means that one domain selects one "
+"of the six directions. Neighboring domains select different directions."
+
+#: ../../solid/pseudocubic.rst:166
 #, python-brace-format
 msgid ""
 "直方晶相（点群 :math:`mm2`）では、立方晶で :math:`\\langle110\\rangle` "
@@ -584,7 +613,7 @@ msgstr ""
 "pseudocubic :math:`\\langle110\\rangle`” means that one of the twelve "
 "directions has been selected as the polar axis."
 
-#: ../../solid/pseudocubic.rst:145
+#: ../../solid/pseudocubic.rst:168
 #, python-brace-format
 msgid ""
 "擬立方胞が基本単位胞になるのは、BaTiO\\ :sub:`3`\\ "
@@ -609,31 +638,31 @@ msgstr ""
 "pseudocubic lattice constants serve as a reference for interpreting "
 "lengths and angles in terms of the cubic axes."
 
-#: ../../solid/pseudocubic.rst:148
+#: ../../solid/pseudocubic.rst:171
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../solid/pseudocubic.rst:150
+#: ../../solid/pseudocubic.rst:173
 msgid ":ref:`ferroelectricity` — BaTiO\\ :sub:`3`\\ の相と自発分極。"
 msgstr ""
 ":ref:`ferroelectricity` — Phases of BaTiO\\ :sub:`3` \\ and spontaneous "
 "polarization."
 
-#: ../../solid/pseudocubic.rst:151
+#: ../../solid/pseudocubic.rst:174
 msgid ":ref:`lt-cell-transform` — FCCで見る単位胞の取り直し。"
 msgstr ":ref:`lt-cell-transform` — Choosing a different unit cell for FCC."
 
-#: ../../solid/pseudocubic.rst:152
+#: ../../solid/pseudocubic.rst:175
 msgid ":ref:`lt-cell-shape-bravais` — R格子の六方軸表示など、胞の形とブラベー格子型。"
 msgstr ""
 ":ref:`lt-cell-shape-bravais` — Cell shape and Bravais lattice type, "
 "including the hexagonal setting of an R lattice."
 
-#: ../../solid/pseudocubic.rst:155
+#: ../../solid/pseudocubic.rst:178
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/pseudocubic.rst:157
+#: ../../solid/pseudocubic.rst:180
 msgid ""
 "IUCr, *International Tables for Crystallography*, Vol. A (2006), `Table "
 "4.3.2.1 <https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__."
@@ -641,7 +670,7 @@ msgstr ""
 "IUCr, *International Tables for Crystallography*, Vol. A (2006), `Table "
 "4.3.2.1 <https://it.iucr.org/Ab/ch4o3v0001/table4o3o2o1.pdf>`__."
 
-#: ../../solid/pseudocubic.rst:158
+#: ../../solid/pseudocubic.rst:181
 msgid ""
 "G\\. H. Kwei, A. C. Lawson, S. J. L. Billinge, and S.-W. Cheong, "
 "“Structures of the ferroelectric phases of barium titanate,” *Journal of "
@@ -653,7 +682,7 @@ msgstr ""
 "Physical Chemistry* **97**, 2368–2377 (1993), `doi:10.1021/j100112a043 "
 "<https://doi.org/10.1021/j100112a043>`__."
 
-#: ../../solid/pseudocubic.rst:159
+#: ../../solid/pseudocubic.rst:182
 msgid ""
 "G\\. Shirane, H. Danner, and R. Pepinsky, “Neutron diffraction study of "
 "orthorhombic BaTiO\\ :sub:`3`,” *Physical Review* **105**, 856–860 "
@@ -669,7 +698,7 @@ msgstr ""
 "the entry in the `AFLOW Encyclopedia of Crystallographic Prototypes, "
 "AB3C_oC10_38_a_ae_b-002 <https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__."
 
-#: ../../solid/pseudocubic.rst:160
+#: ../../solid/pseudocubic.rst:183
 msgid ""
 "A\\. M. Glazer, “The classification of tilted octahedra in perovskites,” "
 "*Acta Crystallographica B* **28**, 3384–3392 (1972), "
@@ -681,7 +710,7 @@ msgstr ""
 "`doi:10.1107/S0567740872007976 "
 "<https://doi.org/10.1107/S0567740872007976>`__."
 
-#: ../../solid/pseudocubic.rst:161
+#: ../../solid/pseudocubic.rst:184
 msgid ""
 "C\\. J. Howard and H. T. Stokes, “Group-theoretical analysis of "
 "octahedral tilting in perovskites,” *Acta Crystallographica B* **54**, "
@@ -692,4 +721,36 @@ msgstr ""
 "octahedral tilting in perovskites,” *Acta Crystallographica B* **54**, "
 "782–789 (1998), `doi:10.1107/S0108768198004200 "
 "<https://doi.org/10.1107/S0108768198004200>`__."
+
+#~ msgid ""
+#~ ":ref:`単位胞の取り直し<lt-cell-transform>`\\ と\\ "
+#~ ":ref:`胞の形とブラベー格子型<lt-cell-shape-bravais>`\\ "
+#~ "では、同じ格子を別の胞で表す例を見た。ここでは、少しだけ歪んだ結晶を、 "
+#~ "歪む前の高対称な結晶の軸で表す方法を扱う。この軸を使うと、相ごとに空間群の胞が違っても、格子定数や "
+#~ "方向の指数を共通の軸で比べられる。BaTiO\\ :sub:`3`\\ "
+#~ "を例に、擬立方胞と各相の慣用単位胞の関係、直方晶相での 格子定数の換算、擬立方表記で表せないことを順に見る。"
+#~ msgstr ""
+#~ "In :ref:`Changing the Unit Cell for "
+#~ "FCC <lt-cell-transform>` \\ and \\"
+#~ " :ref:`Cell Shape and Bravais Lattice "
+#~ "Type <lt-cell-shape-bravais>`\\ , "
+#~ "we saw how different cells can "
+#~ "describe the same lattice. Here we "
+#~ "describe a slightly distorted crystal "
+#~ "using the axes of the high-"
+#~ "symmetry crystal before distortion. These "
+#~ "axes give a common basis for "
+#~ "comparing lattice constants and direction "
+#~ "indices even when the conventional cells"
+#~ " of the space groups differ from "
+#~ "phase to phase. Using BaTiO\\ :sub:`3`"
+#~ " \\ as an example, we relate "
+#~ "the pseudocubic cell to each phase's "
+#~ "conventional cell, convert the lattice "
+#~ "constants of the orthorhombic phase, and"
+#~ " describe the limits of pseudocubic "
+#~ "notation."
+
+#~ msgid "分極の向き"
+#~ msgstr "Polarization direction"
 
