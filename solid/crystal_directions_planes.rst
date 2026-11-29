@@ -59,6 +59,8 @@
 各軸の格子ベクトルを単位にとると、切片の逆数の比を互いに素な整数にそろえたものがMiller指数である。
 例えば :math:`(110)` の :math:`m=1` の面は、第1軸と第2軸をそれぞれ分率座標の1で切り、第3軸に平行である。
 
+.. _lattice-plane-spacing:
+
 分率座標は :math:`\boldsymbol s=B^\top\boldsymbol r/2\pi`\ （式 :eq:`inverse`）なので、
 :math:`\boldsymbol g=B\boldsymbol h` とおくと :math:`\boldsymbol h^\top\boldsymbol s=\boldsymbol g\cdot\boldsymbol r/2\pi` である。
 したがって式\ :eq:`lattice-plane-family`\ の面は :math:`\boldsymbol g\cdot\boldsymbol r=2\pi m` と書け、

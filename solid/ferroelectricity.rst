@@ -122,7 +122,7 @@ BaTiO\ :sub:`3`\ は、理想的なペロブスカイト構造をもつ。高温
    * - 観点
      - 立方晶相
      - 正方晶相
-   * - 代表的な空間群
+   * - 代表的な\ :ref:`空間群<hermann-mauguin-symbols>`
      - :math:`Pm\bar{3}m`
      - :math:`P4mm`
    * - 格子の形

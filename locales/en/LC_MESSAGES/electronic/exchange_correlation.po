@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:09+0900\n"
+"POT-Creation-Date: 2026-11-29 12:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -491,44 +491,56 @@ msgstr ""
 "thermal-expansion contributions when comparing phase boundaries at finite"
 " temperature."
 
-#: ../../electronic/exchange_correlation.rst:215
+#: ../../electronic/exchange_correlation.rst:213
+msgid ""
+"**軌道エネルギー。** Kohn–Sham方程式の固有値の差は、電子を取り去る・加えるエネルギーの差（基本ギャップ）とは "
+"一般に一致せず、LDAやGGAではバンドギャップが小さく出る（\\ :ref:`軌道エネルギーとエネルギーギャップ<orbital-energy-"
+"gap>`）。"
+msgstr ""
+"**Orbital energies.** Differences between the eigenvalues of the "
+"Kohn–Sham equations generally differ from the difference between the "
+"energies for removing and adding an electron (the fundamental gap), and "
+"LDA and GGA give band gaps that are too small (\\ :ref:`Orbital Energies "
+"and Energy Gaps <orbital-energy-gap>`)."
+
+#: ../../electronic/exchange_correlation.rst:217
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/exchange_correlation.rst:217
+#: ../../electronic/exchange_correlation.rst:219
 msgid ":ref:`電子の占有数<fermi-level-and-occupation>`"
 msgstr ":ref:`Electron Occupation Numbers <fermi-level-and-occupation>`"
 
-#: ../../electronic/exchange_correlation.rst:218
+#: ../../electronic/exchange_correlation.rst:220
 msgid ":doc:`spin_restriction`"
 msgstr ":doc:`spin_restriction`"
 
-#: ../../electronic/exchange_correlation.rst:221
+#: ../../electronic/exchange_correlation.rst:223
 msgid "参考文献"
 msgstr "References"
 
-#: ../../electronic/exchange_correlation.rst:223
-msgid ""
-"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
-"`doi:10.1103/PhysRev.136.B864 "
-"<https://doi.org/10.1103/PhysRev.136.B864>`_."
-msgstr ""
-"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
-"`doi:10.1103/PhysRev.136.B864 "
-"<https://doi.org/10.1103/PhysRev.136.B864>`_."
-
 #: ../../electronic/exchange_correlation.rst:225
 msgid ""
-"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
-"`doi:10.1103/PhysRev.140.A1133 "
-"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
+"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
+"`doi:10.1103/PhysRev.136.B864 "
+"<https://doi.org/10.1103/PhysRev.136.B864>`_."
 msgstr ""
-"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
-"`doi:10.1103/PhysRev.140.A1133 "
-"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
+"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
+"`doi:10.1103/PhysRev.136.B864 "
+"<https://doi.org/10.1103/PhysRev.136.B864>`_."
 
 #: ../../electronic/exchange_correlation.rst:227
 msgid ""
+"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
+"`doi:10.1103/PhysRev.140.A1133 "
+"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
+msgstr ""
+"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
+"`doi:10.1103/PhysRev.140.A1133 "
+"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
+
+#: ../../electronic/exchange_correlation.rst:229
+msgid ""
 "J. P. Perdew, K. Burke, and M. Ernzerhof, *Phys. Rev. Lett.* **77**, "
 "3865–3868 (1996). `doi:10.1103/PhysRevLett.77.3865 "
 "<https://doi.org/10.1103/PhysRevLett.77.3865>`_."
@@ -537,7 +549,7 @@ msgstr ""
 "3865–3868 (1996). `doi:10.1103/PhysRevLett.77.3865 "
 "<https://doi.org/10.1103/PhysRevLett.77.3865>`_."
 
-#: ../../electronic/exchange_correlation.rst:230
+#: ../../electronic/exchange_correlation.rst:232
 msgid ""
 "P. A. M. Dirac, *Proc. Cambridge Philos. Soc.* **26**, 376–385 (1930). "
 "`doi:10.1017/S0305004100016108 "
@@ -546,18 +558,18 @@ msgstr ""
 "P. A. M. Dirac, *Proc. Cambridge Philos. Soc.* **26**, 376–385 (1930). "
 "`doi:10.1017/S0305004100016108 "
 "<https://doi.org/10.1017/S0305004100016108>`_."
-
-#: ../../electronic/exchange_correlation.rst:233
-msgid ""
-"J. P. Perdew et al., *Phys. Rev. Lett.* **100**, 136406 (2008). "
-"`doi:10.1103/PhysRevLett.100.136406 "
-"<https://doi.org/10.1103/PhysRevLett.100.136406>`_."
-msgstr ""
-"J. P. Perdew et al., *Phys. Rev. Lett.* **100**, 136406 (2008). "
-"`doi:10.1103/PhysRevLett.100.136406 "
-"<https://doi.org/10.1103/PhysRevLett.100.136406>`_."
 
 #: ../../electronic/exchange_correlation.rst:235
+msgid ""
+"J. P. Perdew et al., *Phys. Rev. Lett.* **100**, 136406 (2008). "
+"`doi:10.1103/PhysRevLett.100.136406 "
+"<https://doi.org/10.1103/PhysRevLett.100.136406>`_."
+msgstr ""
+"J. P. Perdew et al., *Phys. Rev. Lett.* **100**, 136406 (2008). "
+"`doi:10.1103/PhysRevLett.100.136406 "
+"<https://doi.org/10.1103/PhysRevLett.100.136406>`_."
+
+#: ../../electronic/exchange_correlation.rst:237
 msgid ""
 "T. Nishimatsu, M. Iwamoto, Y. Kawazoe, and U. V. Waghmare, *Phys. Rev. B*"
 " **82**, 134106 (2010). `doi:10.1103/PhysRevB.82.134106 "

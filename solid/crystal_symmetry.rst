@@ -11,3 +11,4 @@
 
    symmetry_operations
    point_and_space_groups
+   hermann_mauguin

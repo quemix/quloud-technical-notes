@@ -18,6 +18,8 @@
 回転・鏡映・反転・並進
 ----------------------
 
+.. _symmetry-operation-parts:
+
 Cartesian座標では位置 :math:`\boldsymbol r` への操作を
 直交行列 :math:`Q` と並進ベクトル :math:`\boldsymbol t` の組で表す。
 

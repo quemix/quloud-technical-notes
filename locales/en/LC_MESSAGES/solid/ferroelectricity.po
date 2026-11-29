@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 10:01+0900\n"
+"POT-Creation-Date: 2026-11-29 12:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -317,8 +317,8 @@ msgid "正方晶相"
 msgstr "Tetragonal phase"
 
 #: ../../solid/ferroelectricity.rst:125
-msgid "代表的な空間群"
-msgstr "Representative space group"
+msgid "代表的な\\ :ref:`空間群<hermann-mauguin-symbols>`"
+msgstr "Representative \\ :ref:`space group <hermann-mauguin-symbols>`"
 
 #: ../../solid/ferroelectricity.rst:126
 #, python-brace-format
@@ -1095,4 +1095,7 @@ msgstr ""
 "breaking distortions,” *Physical Review Letters* **116**, 207602 (2016), "
 "`doi:10.1103/PhysRevLett.116.207602 "
 "<https://doi.org/10.1103/PhysRevLett.116.207602>`_."
+
+#~ msgid "代表的な空間群"
+#~ msgstr "Representative space group"
 

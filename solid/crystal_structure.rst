@@ -14,4 +14,5 @@
    unitcell
    reciprocal_lattice
    crystal_directions_planes
+   diffraction
    structure_factor

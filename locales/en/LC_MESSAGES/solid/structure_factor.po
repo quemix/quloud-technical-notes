@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-11-29 12:55+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,17 +25,17 @@ msgstr "Structure Factor and Reflection Conditions"
 
 #: ../../solid/structure_factor.rst:6
 msgid ""
-"回折では、単位胞内の原子からの散乱波を位相込みで足す。単位胞内のどの位置に どの原子を置くかで、同じ格子でも反射の強度が変わる。ここでは "
-":ref:`分率座標<coordinates>`\\ と\\ :ref:`逆格子<reciprocal-lattice>`\\ "
-"を使って散乱波の和を表し、 :ref:`中心並進<centring-translation>`\\ から "
-"F中心・I中心の反射条件を導く。この条件は、\\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-"
+":ref:`回折<diffraction>`\\ では、単位胞内の原子からの散乱波を位相込みで足す。単位胞内のどの位置に "
+"どの原子を置くかで、同じ格子でも反射の強度が変わる。ここでは :ref:`分率座標<coordinates>`\\ と\\ :ref:`逆格子"
+"<reciprocal-lattice>`\\ を使って散乱波の和を表し、 :ref:`中心並進<centring-translation>`\\"
+" から F中心・I中心の反射条件を導く。この条件は、\\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-"
 "lattice>`\\ で 逆格子ベクトルになる指数の条件と一致する。"
 msgstr ""
-"In diffraction, we sum the scattered waves from the atoms in a unit cell,"
-" accounting for their phases. Even for the same lattice, the reflection "
-"intensities change with the species and positions of the atoms within the"
-" unit cell. We express the sum of the scattered waves using "
-":ref:`fractional coordinates <coordinates>`\\  and the \\ "
+"In :ref:`diffraction <diffraction>`\\ , we sum the scattered waves from "
+"the atoms in a unit cell, accounting for their phases. Even for the same "
+"lattice, the reflection intensities change with the species and positions"
+" of the atoms within the unit cell. We express the sum of the scattered "
+"waves using :ref:`fractional coordinates <coordinates>`\\  and the \\ "
 ":ref:`reciprocal lattice <reciprocal-lattice>`\\ , and derive the "
 "reflection conditions for F and I centering from the :ref:`centering "
 "translations <centring-translation>`\\ . These are the same conditions "
@@ -240,25 +240,26 @@ msgstr ""
 "translations <centred-reciprocal-lattice>`\\  in Equation \\ :eq"
 ":`centred-reciprocal-condition`\\ ."
 
-#: ../../solid/structure_factor.rst:90
+#: ../../solid/structure_factor.rst:92
 #, python-brace-format
 msgid ""
 "整数条件を満たさない指数は逆格子ベクトルに対応しない。散乱波で見ると、中心並進で移り合う原子の波が打ち消し合い、 "
-"単位構造によらず反射が消える。これを中心並進による系統消滅と呼ぶ。 条件を満たす指数でも、単位構造の散乱振幅 :math:`F^{\\rm "
-"motif}_{hkl}` がゼロなら反射は消える。"
+"単位構造によらず反射が消える。これを中心並進による\\ **系統消滅**\\ と呼ぶ。 条件を満たす指数でも、単位構造の散乱振幅 "
+":math:`F^{\\rm motif}_{hkl}` がゼロなら反射は消える。"
 msgstr ""
 "Indices that fail the integer condition do not correspond to reciprocal "
 "lattice vectors. The scattered waves from atoms related by centering "
 "translations cancel, so the reflection vanishes regardless of the motif. "
-"This is a systematic absence due to centering translations. Even when the"
-" indices satisfy the condition, the reflection vanishes if the scattering"
-" amplitude :math:`F^{\\rm motif}_{hkl}` of the motif is zero."
+"This is a \\ **systematic absence**\\  due to centering translations. "
+"Even when the indices satisfy the condition, the reflection vanishes if "
+"the scattering amplitude :math:`F^{\\rm motif}_{hkl}` of the motif is "
+"zero."
 
-#: ../../solid/structure_factor.rst:97
+#: ../../solid/structure_factor.rst:99
 msgid "F中心の反射条件"
 msgstr "F-Centering Reflection Conditions"
 
-#: ../../solid/structure_factor.rst:99
+#: ../../solid/structure_factor.rst:101
 msgid ""
 "F中心の慣用単位胞では、原点のほかに :math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、 "
 ":math:`(1/2,1/2,0)` の中心並進がある。式 :eq:`structure-factor-centring` に代入すると、"
@@ -268,12 +269,12 @@ msgstr ""
 "addition to the origin. Substituting them into Equation :eq:`structure-"
 "factor-centring` gives"
 
-#: ../../solid/structure_factor.rst:102
+#: ../../solid/structure_factor.rst:104
 #, python-brace-format
 msgid "S_{\\rm F}=1+(-1)^{k+l}+(-1)^{h+l}+(-1)^{h+k}"
 msgstr "S_{\\rm F}=1+(-1)^{k+l}+(-1)^{h+l}+(-1)^{h+k}"
 
-#: ../../solid/structure_factor.rst:107
+#: ../../solid/structure_factor.rst:109
 #, python-brace-format
 msgid ""
 "となる。:math:`h,k,l` がすべて偶数かすべて奇数なら、どの2指数の和も偶数なので4項とも正で、:math:`S_{\\rm F}=4`"
@@ -289,7 +290,7 @@ msgstr ""
 "Equation :eq:`centred-reciprocal-condition` to the set :math:`T` for F "
 "centering gives the same result."
 
-#: ../../solid/structure_factor.rst:112
+#: ../../solid/structure_factor.rst:114
 msgid ""
 ":numref:`fig-f-centering-phase-sum`\\ では、:math:`(200)` の四つの位相因子が強め合い、 "
 ":math:`(100)` では正と負の項が打ち消し合う。"
@@ -298,13 +299,13 @@ msgstr ""
 ":math:`(200)` reinforce one another, whereas for :math:`(100)` the "
 "positive and negative terms cancel."
 
-#: ../../solid/structure_factor.rst:115
+#: ../../solid/structure_factor.rst:117
 msgid "上の(200)では右向きの四本の矢印を足して4になる。下の(100)では右向き二本と左向き二本を足し、0に戻る。"
 msgstr ""
 "For (200) at the top, four rightward arrows add to 4. For (100) at the "
 "bottom, two rightward arrows and two leftward arrows add back to 0."
 
-#: ../../solid/structure_factor.rst:121
+#: ../../solid/structure_factor.rst:123
 #, python-brace-format
 msgid ""
 "矢印は式 :eq:`structure-factor-f-factor` の4項を上から順に表す。右向きが :math:`+1`、左向きが "
@@ -316,11 +317,11 @@ msgstr ""
 "so that each arrow is added from the tip of the previous one. The black "
 "dot marks the sum :math:`S_{\\rm F}`."
 
-#: ../../solid/structure_factor.rst:126
+#: ../../solid/structure_factor.rst:128
 msgid "I中心の反射条件"
 msgstr "I-Centering Reflection Conditions"
 
-#: ../../solid/structure_factor.rst:128
+#: ../../solid/structure_factor.rst:130
 #, python-brace-format
 msgid ""
 "I中心の慣用単位胞では、原点の格子点の位相因子は1、体心 :math:`(1/2,1/2,1/2)` の格子点の 位相因子は "
@@ -331,12 +332,12 @@ msgstr ""
 ":math:`(1/2,1/2,1/2)` has phase factor :math:`e^{\\pi i(h+k+l)}`. Adding "
 "the two gives"
 
-#: ../../solid/structure_factor.rst:131
+#: ../../solid/structure_factor.rst:133
 #, python-brace-format
 msgid "S_{\\rm I}=1+(-1)^{h+k+l}"
 msgstr "S_{\\rm I}=1+(-1)^{h+k+l}"
 
-#: ../../solid/structure_factor.rst:135
+#: ../../solid/structure_factor.rst:137
 msgid ""
 "となる。:math:`h+k+l` が奇数なら消滅し、偶数ならI中心の反射条件を満たす。 例えば :math:`(111)` "
 "はI中心では消滅するがF中心の条件を満たし、 :math:`(110)` はI中心の条件を満たすがF中心では消滅する。 "
@@ -353,15 +354,15 @@ msgstr ""
 "intensities depends on these reflection conditions and on the scattering "
 "amplitude of the motif."
 
-#: ../../solid/structure_factor.rst:142
+#: ../../solid/structure_factor.rst:144
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/structure_factor.rst:144
+#: ../../solid/structure_factor.rst:146
 msgid "IUCr, `Structure factor <https://dictionary.iucr.org/Structure_factor>`_."
 msgstr "IUCr, `Structure factor <https://dictionary.iucr.org/Structure_factor>`_."
 
-#: ../../solid/structure_factor.rst:145
+#: ../../solid/structure_factor.rst:147
 msgid ""
 "IUCr, `Reflection conditions "
 "<https://dictionary.iucr.org/Reflection_conditions>`_."
