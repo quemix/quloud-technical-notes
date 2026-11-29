@@ -9,10 +9,12 @@ solid/lattice_metric
 solid/unitcell
 solid/reciprocal_lattice
 solid/crystal_directions_planes
+solid/diffraction
 solid/structure_factor
 solid/crystal_symmetry
 solid/symmetry_operations
 solid/point_and_space_groups
+solid/hermann_mauguin
 solid/cell_transformations
 solid/lattice_transform
 solid/unitcell_transform
@@ -79,6 +81,7 @@ electronic/pdos
 electronic/bond_order
 electronic/dft_settings
 electronic/exchange_correlation
+electronic/orbital_energy_gap
 electronic/pseudopotential_basis
 electronic/structure_optimization
 electronic/defects_migration

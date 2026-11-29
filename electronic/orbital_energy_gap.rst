@@ -112,7 +112,7 @@ Kohn–Sham（KS）法では、相互作用する電子系の密度をもつ補�
 
    E(N)-E(N-1)=\int_0^1 \varepsilon_{\rm H}(n)\,dn .
 
-区間内で傾きが変われば、端点での :math:`-\varepsilon_{\rm H}` と :math:`I` は異なる。
+区間内で傾きが変われば、端点での :math:`-\varepsilon_{\rm H}` と :math:`I` は一般には異なる。
 したがって、近似汎関数でも式\ :eq:`orbital-gap-janak`\ を満たすことだけから、
 固有値がイオン化エネルギーを与えるとはいえない。
 
@@ -370,7 +370,7 @@ Siのような間接ギャップでは、光子の運動量だけでは波数の
 参考文献
 --------
 
-* A. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*, Ch. 3（HFの軌道エネルギーと凍結軌道近似）.
+* A\. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*, Ch. 3（HFの軌道エネルギーと凍結軌道近似）.
 
 .. [Koopmans1934Gap] T. Koopmans, *Physica* **1**, 104–113 (1934),
    `doi:10.1016/S0031-8914(34)90011-2 <https://doi.org/10.1016/S0031-8914(34)90011-2>`_.

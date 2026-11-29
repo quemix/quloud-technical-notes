@@ -294,7 +294,7 @@ Bragg反射が表すのは空間と時間についての\ :ref:`平均構造<fe-
 --------
 
 * IUCr, `Ewald sphere <https://dictionary.iucr.org/Ewald_sphere>`_ および `Zonal reflection conditions <https://dictionary.iucr.org/Zonal_reflection_conditions>`_.
-* A. Authier, *Dynamical Theory of X-Ray Diffraction*, Oxford University Press (2001).
+* A\. Authier, *Dynamical Theory of X-Ray Diffraction*, Oxford University Press (2001).
 
 .. [BraggDiffraction1913] W. H. Bragg and W. L. Bragg, “The reflection of X-rays by crystals,”
    *Proceedings of the Royal Society A* **88**, 428–438 (1913), `doi:10.1098/rspa.1913.0040 <https://doi.org/10.1098/rspa.1913.0040>`_.

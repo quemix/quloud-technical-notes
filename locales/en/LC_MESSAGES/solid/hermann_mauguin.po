@@ -1,0 +1,753 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Technical
+# Notes package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 12:55+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../solid/hermann_mauguin.rst:4
+msgid "対称要素とHermann–Mauguin記号"
+msgstr "Symmetry Elements and Hermann–Mauguin Symbols"
+
+#: ../../solid/hermann_mauguin.rst:6
+msgid ""
+"チタン酸バリウムの正方晶相には :math:`P4mm` という空間群の記号が付く。 中央の4は結晶を90度回して重ねられる方向を、後ろの二つの "
+":math:`m` は鏡映で重なる面の向きを示す。 これらの操作で向きが変わらないベクトルを探すと、この相で分極を取りうる方向が分かる。"
+msgstr ""
+"The tetragonal phase of barium titanate has the space-group symbol "
+":math:`P4mm`. The 4 in the middle identifies a direction about which a "
+"90° rotation maps the crystal onto itself. The two :math:`m` symbols that"
+" follow give the orientations of its mirror planes. Finding the vectors "
+"whose directions remain unchanged under these operations tells us which "
+"polarization directions this phase allows."
+
+#: ../../solid/hermann_mauguin.rst:10
+msgid ""
+"**前提知識**: :ref:`結晶の対称操作<crystal-symmetry-operations>`、:ref:`空間群<crystal-"
+"space-group>` と :ref:`点群<crystal-point-group>`、:ref:`らせん操作と映進操作<screw-"
+"and-glide>`、:ref:`中心並進<centring-translation>`。"
+msgstr ""
+"**Prerequisites**: :ref:`Crystal Symmetry Operations <crystal-symmetry-"
+"operations>`, :ref:`Space Group <crystal-space-group>` and :ref:`Point "
+"Group <crystal-point-group>`, :ref:`Screw Operation and Glide Operation "
+"<screw-and-glide>`, and :ref:`Centering Translations <centring-"
+"translation>`."
+
+#: ../../solid/hermann_mauguin.rst:12
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../solid/hermann_mauguin.rst:14
+msgid "国際記号の各欄を、慣用単位胞の方向と対称操作に対応させる。"
+msgstr ""
+"Relate each position in an international symbol to a direction in the "
+"conventional unit cell and to a symmetry operation."
+
+#: ../../solid/hermann_mauguin.rst:15
+msgid "空間群の記号から点群を求め、操作を合成して点群の位数を数える。"
+msgstr ""
+"Obtain the point group from a space-group symbol and determine its order "
+"by composing and counting the distinct operations."
+
+#: ../../solid/hermann_mauguin.rst:16
+msgid "同じ物質の各相について、分極が許される方向を記号から読み取る。"
+msgstr ""
+"Read the allowed polarization directions from the symbols for different "
+"phases of the same material."
+
+#: ../../solid/hermann_mauguin.rst:21
+msgid "対称操作と対称要素"
+msgstr "Symmetry Operations and Symmetry Elements"
+
+#: ../../solid/hermann_mauguin.rst:23
+msgid ""
+"同じ種類の原子が元の配置に重なる変換が対称操作である。対称要素は、その操作を特徴づける "
+"軸・面・点などの幾何学的要素と、それを共有する操作の組を指す。例えば正方形を90度回すことは "
+"操作であり、正方形の中心を通り紙面に垂直な直線はその回転軸である [IUCrSymmetryElements]_。"
+msgstr ""
+"A symmetry operation maps an arrangement of atoms onto itself, matching "
+"atoms of the same species. A symmetry element consists of the geometric "
+"element that characterizes an operation (an axis, plane, or point, for "
+"example) together with the set of operations that share it. For example, "
+"turning a square through 90° is an operation. The line through its center"
+" perpendicular to the page is the rotation axis [IUCrSymmetryElements]_."
+
+#: ../../solid/hermann_mauguin.rst:27
+msgid "記号に現れる主な対称要素"
+msgstr "Principal symmetry elements in the symbols"
+
+#: ../../solid/hermann_mauguin.rst:30
+msgid "記号"
+msgstr "Symbol"
+
+#: ../../solid/hermann_mauguin.rst:31
+msgid "対称要素と、それに対応する操作"
+msgstr "Symmetry element and corresponding operation"
+
+#: ../../solid/hermann_mauguin.rst:32
+msgid ":math:`n`"
+msgstr ":math:`n`"
+
+#: ../../solid/hermann_mauguin.rst:33
+msgid ":math:`n` 回軸。軸のまわりに :math:`360^\\circ/n` 回す。結晶で許される回転次数は1、2、3、4、6。"
+msgstr ""
+":math:`n`-fold rotation axis. Rotate by :math:`360^\\circ/n` about the "
+"axis. The allowed rotation orders in crystals are 1, 2, 3, 4, and 6."
+
+#: ../../solid/hermann_mauguin.rst:34
+msgid ":math:`\\bar n`"
+msgstr ":math:`\\bar n`"
+
+#: ../../solid/hermann_mauguin.rst:35
+msgid "回反軸。回転の後に軸上の点について反転する。特に :math:`\\bar1` は反転中心、:math:`\\bar2` は鏡映面に相当する。"
+msgstr ""
+"Rotoinversion axis. Rotate, then invert through a point on the axis. In "
+"particular, :math:`\\bar1` corresponds to an inversion center and "
+":math:`\\bar2` to a mirror plane."
+
+#: ../../solid/hermann_mauguin.rst:36
+msgid ":math:`m`"
+msgstr ":math:`m`"
+
+#: ../../solid/hermann_mauguin.rst:37
+msgid "鏡映面。面に垂直な変位だけ符号を変える。"
+msgstr ""
+"Mirror plane. Reflection reverses the sign of only the component of "
+"displacement normal to the plane."
+
+#: ../../solid/hermann_mauguin.rst:38
+msgid ":math:`n_p`"
+msgstr ":math:`n_p`"
+
+#: ../../solid/hermann_mauguin.rst:39
+msgid "らせん軸。回転に加え、軸方向の並進周期の :math:`p/n` だけ進む。例えば :math:`4_1` を4回施すと1周期進む。"
+msgstr ""
+"Screw axis. The rotation is accompanied by a translation through "
+":math:`p/n` of the repeat distance along the axis. For example, applying "
+":math:`4_1` four times advances a point by one period."
+
+#: ../../solid/hermann_mauguin.rst:40
+msgid ":math:`a,b,c,n,d`"
+msgstr ":math:`a,b,c,n,d`"
+
+#: ../../solid/hermann_mauguin.rst:41
+msgid "映進面。鏡映に面内の並進が加わる。:math:`a,b,c` ではそれぞれの軸に沿って慣用胞の辺の半分だけ進む。"
+msgstr ""
+"Glide plane. Reflection is accompanied by a translation within the plane."
+" For :math:`a,b,c` glides the translation is half a conventional cell "
+"edge along the respective axis."
+
+#: ../../solid/hermann_mauguin.rst:43
+msgid ""
+":math:`n` 映進では面内の対角方向に半周期、ダイヤモンド映進 :math:`d` では対応する "
+"慣用胞の対角ベクトルの4分の1だけ進む。例えば :math:`(001)` 面内なら並進成分の例は それぞれ "
+":math:`(\\tfrac12,\\tfrac12,0)`、:math:`(\\tfrac14,\\tfrac14,0)` である。 "
+"らせん軸上の点や映進面内の点も並進で移る。軸や面が集合として保たれることと、 "
+"その上の点が一つずつ動かないことを区別すると、回転軸との違いが分かる。"
+msgstr ""
+"An :math:`n` glide translates by half a period along an in-plane "
+"diagonal. A diamond glide :math:`d` translates by one quarter of the "
+"corresponding diagonal vector of the conventional cell. For example, in "
+"the :math:`(001)` plane, possible translation components are "
+":math:`(\\tfrac12,\\tfrac12,0)` and :math:`(\\tfrac14,\\tfrac14,0)`, "
+"respectively. A screw axis or glide plane is preserved as a set, but the "
+"translation moves even the points on the axis or in the plane. On a "
+"rotation axis, each point stays fixed."
+
+#: ../../solid/hermann_mauguin.rst:52
+msgid "国際記号の欄と結晶の方向"
+msgstr "Positions in International Symbols and Crystal Directions"
+
+#: ../../solid/hermann_mauguin.rst:54
+msgid ""
+"Hermann–Mauguin記号（国際記号）では、空間群の先頭の大文字が慣用単位胞の格子点の配列を表す。 :math:`P` "
+"は基本格子、:math:`A,B,C` はそれぞれ対応する一対の面の中心、 :math:`I` は体心、:math:`F` "
+"は全ての面の中心に追加の格子点をもつ。 :math:`R` は菱面体格子を表し、六方軸表示では胞内に3個分の格子点を含む。 "
+"追加の格子点の座標は\\ :ref:`中心並進<centring-translation>`\\ で決まる。"
+msgstr ""
+"In the Hermann–Mauguin (international) symbol for a space group, the "
+"initial capital letter describes the arrangement of lattice points in the"
+" conventional unit cell. :math:`P` denotes a primitive lattice. "
+"Additional lattice points lie at the centers of the corresponding pair of"
+" faces for :math:`A,B,C`, at the body center for :math:`I`, and at all "
+"face centers for :math:`F`. :math:`R` denotes a rhombohedral lattice with"
+" three lattice points per cell in hexagonal axes. The \\ :ref:`centering "
+"translations <centring-translation>`\\  determine the coordinates of the "
+"additional lattice points."
+
+#: ../../solid/hermann_mauguin.rst:60
+msgid ""
+"大文字に続く欄では、数字は回転軸の方向、面の文字はその面の **法線** の方向を表す。 同じ欄の :math:`n/m` は、その方向に "
+":math:`n` 回軸があり、その軸に垂直な鏡映面もあることを示す。 各欄の代表方向を下表に示す。軸と同じ対称性で移り合う方向も含めて読む "
+"[ITASymbols]_。"
+msgstr ""
+"In the positions following the capital letter, a number gives the "
+"direction of a rotation axis, and a letter denoting a plane gives the "
+"direction of its **normal**. The combination :math:`n/m` in a single "
+"position denotes an :math:`n`-fold axis along that direction and a mirror"
+" plane perpendicular to it. The table gives representative directions for"
+" each position. When reading the symbol, include the directions related "
+"to the listed axes by symmetry [ITASymbols]_."
+
+#: ../../solid/hermann_mauguin.rst:64
+msgid "慣用設定で各欄が指す方向（実格子の3指数）"
+msgstr ""
+"Directions specified by each position in the conventional setting (three "
+"indices in the direct lattice)"
+
+#: ../../solid/hermann_mauguin.rst:67
+msgid "格子系と設定"
+msgstr "Lattice system and setting"
+
+#: ../../solid/hermann_mauguin.rst:68
+msgid "第1"
+msgstr "First"
+
+#: ../../solid/hermann_mauguin.rst:69
+msgid "第2"
+msgstr "Second"
+
+#: ../../solid/hermann_mauguin.rst:70
+msgid "第3"
+msgstr "Third"
+
+#: ../../solid/hermann_mauguin.rst:71
+msgid "三斜"
+msgstr "Triclinic"
+
+#: ../../solid/hermann_mauguin.rst:72
+msgid "特定の方向なし（:math:`1,\\bar1`）"
+msgstr "No particular direction (:math:`1,\\bar1`)"
+
+#: ../../solid/hermann_mauguin.rst:73 ../../solid/hermann_mauguin.rst:74
+#: ../../solid/hermann_mauguin.rst:94
+msgid "—"
+msgstr "—"
+
+#: ../../solid/hermann_mauguin.rst:75
+msgid "単斜（独立軸 :math:`b`）"
+msgstr "Monoclinic (unique axis :math:`b`)"
+
+#: ../../solid/hermann_mauguin.rst:76
+msgid ":math:`[100]` の欄は1"
+msgstr "1 in the :math:`[100]` position"
+
+#: ../../solid/hermann_mauguin.rst:77 ../../solid/hermann_mauguin.rst:81
+msgid ":math:`[010]`"
+msgstr ":math:`[010]`"
+
+#: ../../solid/hermann_mauguin.rst:78
+msgid ":math:`[001]` の欄は1"
+msgstr "1 in the :math:`[001]` position"
+
+#: ../../solid/hermann_mauguin.rst:79
+msgid "直方（斜方）"
+msgstr "Orthorhombic"
+
+#: ../../solid/hermann_mauguin.rst:80 ../../solid/hermann_mauguin.rst:85
+#: ../../solid/hermann_mauguin.rst:89 ../../solid/hermann_mauguin.rst:93
+msgid ":math:`[100]`"
+msgstr ":math:`[100]`"
+
+#: ../../solid/hermann_mauguin.rst:82 ../../solid/hermann_mauguin.rst:84
+#: ../../solid/hermann_mauguin.rst:88 ../../solid/hermann_mauguin.rst:92
+msgid ":math:`[001]`"
+msgstr ":math:`[001]`"
+
+#: ../../solid/hermann_mauguin.rst:83
+msgid "正方"
+msgstr "Tetragonal"
+
+#: ../../solid/hermann_mauguin.rst:86
+msgid ":math:`[110]`"
+msgstr ":math:`[110]`"
+
+#: ../../solid/hermann_mauguin.rst:87
+msgid "六方（六方軸）"
+msgstr "Hexagonal (hexagonal axes)"
+
+#: ../../solid/hermann_mauguin.rst:90
+msgid ":math:`[210]`"
+msgstr ":math:`[210]`"
+
+#: ../../solid/hermann_mauguin.rst:91
+msgid "菱面体（六方軸）"
+msgstr "Rhombohedral (hexagonal axes)"
+
+#: ../../solid/hermann_mauguin.rst:95
+msgid "立方"
+msgstr "Cubic"
+
+#: ../../solid/hermann_mauguin.rst:96
+msgid ":math:`\\langle100\\rangle`"
+msgstr ":math:`\\langle100\\rangle`"
+
+#: ../../solid/hermann_mauguin.rst:97
+msgid ":math:`\\langle111\\rangle`"
+msgstr ":math:`\\langle111\\rangle`"
+
+#: ../../solid/hermann_mauguin.rst:98
+msgid ":math:`\\langle110\\rangle`"
+msgstr ":math:`\\langle110\\rangle`"
+
+#: ../../solid/hermann_mauguin.rst:100
+msgid ""
+"単斜では独立軸以外の1を短縮記号で省く。例えば :math:`P\\,1\\,2_1\\,1` は :math:`P2_1` となる。 "
+"三方晶系には菱面体格子の結晶と六方基本格子の結晶があり、三回の主軸が共通する。 "
+"六方軸での第2・第3方向は底面内で30度ずれている。立方晶系は等価な体対角線に三回軸をもつので、 立方晶の第2欄にある :math:`3` や "
+":math:`\\bar3` が識別の手掛かりになる。"
+msgstr ""
+"In monoclinic short symbols the 1s for directions other than the unique "
+"axis are omitted. For example, :math:`P\\,1\\,2_1\\,1` becomes "
+":math:`P2_1`. The trigonal crystal system includes crystals with "
+"rhombohedral lattices and crystals with primitive hexagonal lattices. "
+"Both have a threefold principal axis. In hexagonal axes the second and "
+"third directions lie in the basal plane, 30° apart. The cubic crystal "
+"system has threefold axes along equivalent body diagonals, so a :math:`3`"
+" or :math:`\\bar3` in the second position helps identify a cubic symbol."
+
+#: ../../solid/hermann_mauguin.rst:105
+msgid ""
+"立方晶の :math:`Pm\\bar3m` は短縮記号で、完全記号は :math:`P\\,4/m\\,\\bar3\\,2/m` である。 "
+"第1欄を完全記号に戻すと、立方体の面の法線方向にある四回軸と、それに垂直な鏡映面を読み取れる。 "
+"第2欄は体対角線方向の三回回反軸、第3欄は面対角線方向の二回軸とそれに垂直な鏡映面である。"
+msgstr ""
+"The cubic symbol :math:`Pm\\bar3m` is a short symbol. Its full symbol is "
+":math:`P\\,4/m\\,\\bar3\\,2/m`. Expanding the first position reveals a "
+"fourfold axis normal to a cube face and a mirror plane perpendicular to "
+"that axis. The second position denotes a threefold rotoinversion axis "
+"along a body diagonal. The third denotes a twofold axis along a face "
+"diagonal and a mirror plane perpendicular to it."
+
+#: ../../solid/hermann_mauguin.rst:112
+msgid "空間群から点群へ"
+msgstr "From Space Group to Point Group"
+
+#: ../../solid/hermann_mauguin.rst:114
+msgid ""
+"座標変換の\\ :ref:`線形部分と並進部分<symmetry-operation-parts>`\\ を分けると、 "
+"並進部分は原点の行き先を、線形部分は二点間の変位がどの向きに移るかを決める。 分率座標 :math:`\\boldsymbol s`、整数行列 "
+":math:`W`、並進 :math:`\\boldsymbol w` を使えば、"
+msgstr ""
+"The \\ :ref:`linear and translational parts <symmetry-operation-parts>`\\"
+"  of a coordinate transformation play different roles. The translational "
+"part determines where the origin goes. The linear part determines how the"
+" displacement vector between two points changes direction. In terms of "
+"fractional coordinates :math:`\\boldsymbol s`, an integer matrix "
+":math:`W`, and a translation :math:`\\boldsymbol w`,"
+
+#: ../../solid/hermann_mauguin.rst:118
+msgid ""
+"\\boldsymbol s'=W\\boldsymbol s+\\boldsymbol w,\\qquad\n"
+"\\boldsymbol s'_2-\\boldsymbol s'_1=W(\\boldsymbol s_2-\\boldsymbol s_1)."
+msgstr ""
+"\\boldsymbol s'=W\\boldsymbol s+\\boldsymbol w,\\qquad\n"
+"\\boldsymbol s'_2-\\boldsymbol s'_1=W(\\boldsymbol s_2-\\boldsymbol s_1)."
+
+#: ../../solid/hermann_mauguin.rst:124
+msgid ""
+"空間群の全操作から異なる :math:`W` を一つずつ集めると点群になる。 "
+"記号では先頭の格子の文字を除き、らせん軸を同じ次数の回転軸に、映進面を鏡映面に置き換える。 例えば :math:`P2_1/c` は "
+":math:`2/m` になる。らせん操作と回転、映進操作と鏡映は並進部分だけが違い、 式\\ :eq:`hm-linear-part`\\ "
+"の右の式が示すとおり、変位の変換は並進部分によらないからである。"
+msgstr ""
+"Collecting each distinct :math:`W` once from all the space-group "
+"operations gives the point group. In the symbol, drop the initial lattice"
+" letter, replace each screw axis with a rotation axis of the same order, "
+"and replace each glide plane with a mirror plane. For example, "
+":math:`P2_1/c` becomes :math:`2/m`. A screw operation and the "
+"corresponding rotation differ only in their translational parts, as do a "
+"glide operation and the corresponding reflection. The second relation in "
+"Equation \\ :eq:`hm-linear-part`\\  shows why the translation has no "
+"effect on how a displacement transforms."
+
+#: ../../solid/hermann_mauguin.rst:129
+msgid ""
+"**正方晶の例**　:math:`4mm` の第1欄から :math:`c` 軸まわりの90度回転 :math:`C`、 第2欄から "
+":math:`[100]` に垂直な面での鏡映 :math:`M` を取る。分率座標の列に作用する行列は"
+msgstr ""
+"**Tetragonal example.** From the first position in :math:`4mm`, take the "
+"90° rotation about the :math:`c` axis and denote it by :math:`C`. From "
+"the second position, take the reflection in a plane normal to "
+":math:`[100]` and denote it by :math:`M`. The matrices acting on a column"
+" of fractional coordinates are"
+
+#: ../../solid/hermann_mauguin.rst:132
+#, python-brace-format
+msgid ""
+"C=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix},\\qquad\n"
+"M=\\operatorname{diag}(-1,1,1)."
+msgstr ""
+"C=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix},\\qquad\n"
+"M=\\operatorname{diag}(-1,1,1)."
+
+#: ../../solid/hermann_mauguin.rst:138
+#, python-brace-format
+msgid ""
+":math:`C^4=M^2=I`、:math:`MC=C^{-1}M` なので、積はすべて :math:`C^j` または "
+":math:`C^jM`\\ （:math:`j=0,1,2,3`）に整理できる。前者は異なる4回転（恒等操作を含む）、 "
+"後者は異なる4鏡映で、点群の位数は8である。例えば :math:`CM` は "
+":math:`(x,y,z)\\mapsto(-y,-x,z)`、すなわち :math:`[110]` に垂直な面での鏡映になる。 "
+"記号の第3欄まで、最初の二つの操作から再現できた。"
+msgstr ""
+"Since :math:`C^4=M^2=I` and :math:`MC=C^{-1}M`, every product reduces to "
+":math:`C^j` or :math:`C^jM`\\  with :math:`j=0,1,2,3`. The former gives "
+"four distinct rotations (including the identity operation), and the "
+"latter gives four distinct reflections, so the point group has order 8. "
+"For example, :math:`CM` acts as :math:`(x,y,z)\\mapsto(-y,-x,z)`, a "
+"reflection in a plane normal to :math:`[110]`. The first two operations "
+"thus generate the symmetry specified by the third position as well."
+
+#: ../../solid/hermann_mauguin.rst:144
+msgid ""
+"**立方晶の例**　完全記号の :math:`4/m` から座標軸まわりの90度回転と、それに垂直な鏡映 （:math:`c` 軸なら "
+":math:`(x,y,z)\\mapsto(x,y,-z)`）を取る。 :math:`\\bar3` からは、体対角線まわりの巡回置換と反転の積"
+" :math:`(x,y,z)\\mapsto(-z,-x,-y)` を取る。 "
+"この回反を3回施すと反転になり、反転と回反の積は巡回置換になる。座標軸に垂直な鏡映を "
+"巡回置換で移せば、どの成分の符号も単独で変えられる。90度回転に符号反転を組み合わせれば "
+"二成分の交換もできる。したがって全ての符号付き置換が生成される。逆に各生成元は符号付き置換なので、 "
+"ほかの形の行列は積から生じない。:math:`m\\bar3m` の位数は"
+msgstr ""
+"**Cubic example.** From :math:`4/m` in the full symbol, take a 90° "
+"rotation about a coordinate axis and a reflection in the plane "
+"perpendicular to it (for the :math:`c` axis the reflection is "
+":math:`(x,y,z)\\mapsto(x,y,-z)`). From :math:`\\bar3`, take the product "
+"of a cyclic permutation about a body diagonal and inversion, "
+":math:`(x,y,z)\\mapsto(-z,-x,-y)`. Applying this rotoinversion three "
+"times gives inversion. The product of inversion and the rotoinversion "
+"gives the cyclic permutation. Applying the cyclic permutation to a mirror"
+" plane normal to a coordinate axis gives reflections that can reverse the"
+" sign of any one component. Combining a 90° rotation with a sign change "
+"can also exchange two components. These operations therefore generate all"
+" signed permutations. Conversely, each generator is a signed permutation,"
+" so their products cannot produce any other type of matrix. The order of "
+":math:`m\\bar3m` is"
+
+#: ../../solid/hermann_mauguin.rst:152
+msgid "3!\\,2^3=48"
+msgstr "3!\\,2^3=48"
+
+#: ../../solid/hermann_mauguin.rst:157
+msgid "である。三軸をどの順に移すかが6通り、各軸の正の向きをどちらに移すかが独立に2通りずつある。"
+msgstr ""
+"because there are six permutations of the three axes and two independent "
+"choices of sign for each axis."
+
+#: ../../solid/hermann_mauguin.rst:162
+msgid "空間群型と設定"
+msgstr "Space-Group Types and Settings"
+
+#: ../../solid/hermann_mauguin.rst:164
+msgid ""
+"三次元の通常の結晶の空間群は、右手系を保つ座標変換で同じ型に移るものをまとめると "
+"230種類の空間群型に分かれる。国際表の番号はこの型に付く。軸の名前を変えると、 同じ番号でも国際記号が変わりうる。 例えばNo. 38の標準設定"
+" :math:`Amm2` では二回軸が :math:`c` に平行である。 同じ構造を :math:`C2mm` の設定で書けば二回軸は "
+":math:`a` に平行になる。 二つの設定をつなぐ軸の取り方は\\ :ref:`擬立方表記と空間群の設定<pseudocubic-"
+"settings>`\\ にまとめてある。"
+msgstr ""
+"The space groups of ordinary three-dimensional crystals fall into 230 "
+"space-group types when groups related by a change of coordinates that "
+"preserves handedness are counted as one type. Each type has a number in "
+"the International Tables. Relabeling the axes can change the "
+"international symbol even when the number stays the same. For example, in"
+" the standard setting :math:`Amm2` of No. 38 the twofold axis is parallel"
+" to :math:`c`. In the :math:`C2mm` setting for the same structure, the "
+"twofold axis is parallel to :math:`a`. The choice of axes relating the "
+"two settings is described in \\ :ref:`Pseudocubic Notation and Space-"
+"Group Settings <pseudocubic-settings>`\\ ."
+
+#: ../../solid/hermann_mauguin.rst:174
+msgid "極性点群と極性軸"
+msgstr "Polar Point Groups and the Polar Axis"
+
+#: ../../solid/hermann_mauguin.rst:176
+msgid ""
+"点群が一様な分極を許す条件は、全ての操作で同じ向きと大きさを保つ非零の極性ベクトルがあることだ。 分極を結晶軸に沿う成分の列 "
+":math:`\\boldsymbol p` で表すと、その条件は"
+msgstr ""
+"A point group allows uniform polarization if and only if there is a "
+"nonzero polar vector whose direction and magnitude every operation "
+"preserves. Writing the polarization as a column :math:`\\boldsymbol p` of"
+" components along the crystal axes gives the condition"
+
+#: ../../solid/hermann_mauguin.rst:179
+#, python-brace-format
+msgid "W\\boldsymbol p=\\boldsymbol p\\quad(\\text{全ての }W)."
+msgstr "W\\boldsymbol p=\\boldsymbol p\\quad(\\text{for all }W)."
+
+#: ../../solid/hermann_mauguin.rst:184
+msgid ""
+":math:`4mm` では式\\ :eq:`hm-four-mirror`\\ の回転だけで :math:`p_x=p_y=0` が従う。 "
+"鏡映も :math:`p_z` を保つので :math:`c` は極性軸になる。反転を含む点群では式の左辺は 反転で "
+":math:`-\\boldsymbol p` となり、この条件を満たす非零ベクトルはない。"
+msgstr ""
+"For :math:`4mm`, the rotation alone in Equation \\ :eq:`hm-four-mirror`\\"
+"  requires :math:`p_x=p_y=0`. The reflections also preserve :math:`p_z`, "
+"so :math:`c` is a polar axis. In a point group that includes inversion, "
+"the left-hand side becomes :math:`-\\boldsymbol p` under inversion. No "
+"nonzero vector then satisfies the condition."
+
+#: ../../solid/hermann_mauguin.rst:188
+msgid ""
+"極性点群は :math:`1,2,m,mm2,4,4mm,3,3m,6,6mm` の10種類である。 :math:`1` "
+"ではどの方向も、:math:`m` では鏡映面内のどの方向も許される。 残る8種類では許される方向が1本の軸に限られる。反転を欠く点群でも、例えば"
+" :math:`222` では 直交する二回軸の全てが同時に保つ非零の方向はない。分極の大きさや電場での反転可能性には "
+"対称性以外の情報が要る（\\ :ref:`反転対称性と分極<inversion-and-polarization>`）。"
+msgstr ""
+"There are ten polar point groups, :math:`1,2,m,mm2,4,4mm,3,3m,6,6mm`. In "
+":math:`1` every direction is allowed, and in :math:`m` every direction in"
+" the mirror plane is allowed. In the other eight groups the allowed "
+"directions lie along a single axis. Even a point group without inversion "
+"can lack a polar direction. In :math:`222`, for example, no nonzero "
+"direction is left unchanged by rotations about all three mutually "
+"perpendicular twofold axes. Determining the magnitude of the polarization"
+" or whether an electric field can reverse it requires information beyond "
+"symmetry (\\ :ref:`Inversion Symmetry and Polarization <inversion-and-"
+"polarization>`)."
+
+#: ../../solid/hermann_mauguin.rst:195
+msgid "説明用の事例：BaTiO₃の4相"
+msgstr "Worked Example: Four Phases of BaTiO₃"
+
+#: ../../solid/hermann_mauguin.rst:197
+#, python-brace-format
+msgid ""
+"常圧のBaTiO₃は冷却すると立方晶、正方晶、直方晶、菱面体晶の順に相を変える [Bull2021]_。 対称性の変化を切り出すため、一辺4 "
+"Åの立方体でBaを頂点、Tiを体心、Oを各面の中心に置く。 下表はTiだけを分率座標で :math:`\\delta=0.01` "
+"ずらした模型である。 spglib 2.8.0 [Togo2024Spglib]_ に5原子の胞を入力し、距離の許容差を "
+":math:`10^{-5}` Åに取った。 表の記号は標準慣用胞での表記で、:math:`A,R` はその胞の中心化を示す。 "
+"操作数は全相で5原子の基本胞を使い、式\\ :eq:`hm-linear-part`\\ の異なる行列を数えた。"
+msgstr ""
+"On cooling at ambient pressure, BaTiO₃ passes successively through cubic,"
+" tetragonal, orthorhombic, and rhombohedral phases [Bull2021]_. To "
+"isolate the change in symmetry, take a cube of side 4 Å with Ba at the "
+"corners, Ti at the body center, and O at the face centers. The table "
+"shows a model in which only Ti is displaced, with fractional-coordinate "
+"displacements in units of :math:`\\delta=0.01`. The five-atom cell was "
+"supplied to spglib 2.8.0 [Togo2024Spglib]_ with a distance tolerance of "
+":math:`10^{-5}` Å. The symbols refer to the standard conventional cells, "
+"with :math:`A,R` indicating the centering of those cells. For each phase,"
+" the number of operations is the number of distinct matrices in Equation "
+"\\ :eq:`hm-linear-part`\\  for the five-atom primitive cell."
+
+#: ../../solid/hermann_mauguin.rst:204
+msgid "Ti変位に対して残る対称性。方向は出発した立方胞の軸で表す。"
+msgstr ""
+"Symmetry retained after displacing Ti. Directions refer to the axes of "
+"the initial cubic cell."
+
+#: ../../solid/hermann_mauguin.rst:207
+msgid "Ti変位 :math:`/\\delta`"
+msgstr "Ti displacement :math:`/\\delta`"
+
+#: ../../solid/hermann_mauguin.rst:208
+msgid "標準設定の空間群（番号）"
+msgstr "Space group in the standard setting (number)"
+
+#: ../../solid/hermann_mauguin.rst:209
+msgid "点群"
+msgstr "Point group"
+
+#: ../../solid/hermann_mauguin.rst:210
+msgid "異なる :math:`W` の数"
+msgstr "Number of distinct :math:`W` matrices"
+
+#: ../../solid/hermann_mauguin.rst:211
+msgid ":math:`(0,0,0)`"
+msgstr ":math:`(0,0,0)`"
+
+#: ../../solid/hermann_mauguin.rst:212
+msgid ":math:`Pm\\bar3m` (221)"
+msgstr ":math:`Pm\\bar3m` (221)"
+
+#: ../../solid/hermann_mauguin.rst:213
+msgid ":math:`m\\bar3m`"
+msgstr ":math:`m\\bar3m`"
+
+#: ../../solid/hermann_mauguin.rst:214
+msgid "48"
+msgstr "48"
+
+#: ../../solid/hermann_mauguin.rst:215
+msgid ":math:`(0,0,1)`"
+msgstr ":math:`(0,0,1)`"
+
+#: ../../solid/hermann_mauguin.rst:216
+msgid ":math:`P4mm` (99)"
+msgstr ":math:`P4mm` (99)"
+
+#: ../../solid/hermann_mauguin.rst:217
+msgid ":math:`4mm`"
+msgstr ":math:`4mm`"
+
+#: ../../solid/hermann_mauguin.rst:218
+msgid "8"
+msgstr "8"
+
+#: ../../solid/hermann_mauguin.rst:219
+msgid ":math:`(0,1,1)`"
+msgstr ":math:`(0,1,1)`"
+
+#: ../../solid/hermann_mauguin.rst:220
+msgid ":math:`Amm2` (38)"
+msgstr ":math:`Amm2` (38)"
+
+#: ../../solid/hermann_mauguin.rst:221
+msgid ":math:`mm2`"
+msgstr ":math:`mm2`"
+
+#: ../../solid/hermann_mauguin.rst:222
+msgid "4"
+msgstr "4"
+
+#: ../../solid/hermann_mauguin.rst:223
+msgid ":math:`(1,1,1)`"
+msgstr ":math:`(1,1,1)`"
+
+#: ../../solid/hermann_mauguin.rst:224
+msgid ":math:`R3m` (160)"
+msgstr ":math:`R3m` (160)"
+
+#: ../../solid/hermann_mauguin.rst:225
+msgid ":math:`3m`"
+msgstr ":math:`3m`"
+
+#: ../../solid/hermann_mauguin.rst:226
+msgid "6"
+msgstr "6"
+
+#: ../../solid/hermann_mauguin.rst:228
+msgid ""
+":math:`[001]` 変位では軸を逆向きにする反転と水平鏡映が失われ、軸まわりの :math:`4mm` が残る。 "
+":math:`[011]` 変位を保つ操作にはその方向の二回軸と2枚の鏡映面があるが、四回軸は失われる。 :math:`[111]` "
+"ではその体対角線を保つ三回軸と3枚の鏡映面が残る。 "
+"直方晶と菱面体晶では極性軸自体が向きを変えるので、冷却に沿って操作の数が単調に減るわけではない。"
+msgstr ""
+"A displacement along :math:`[001]` removes inversion and the horizontal "
+"reflection, both of which reverse the axis direction. The :math:`4mm` "
+"symmetry about the axis remains. The operations preserving a displacement"
+" along :math:`[011]` include a twofold rotation about that direction and "
+"reflections in two mirror planes, but the fourfold axis is lost. For "
+":math:`[111]` a threefold axis along that body diagonal and three mirror "
+"planes remain. In the orthorhombic and rhombohedral phases the polar axis"
+" itself changes direction, so the number of operations does not decrease "
+"monotonically on cooling."
+
+#: ../../solid/hermann_mauguin.rst:236
+msgid "解釈と限界"
+msgstr "Interpretation and Limitations"
+
+#: ../../solid/hermann_mauguin.rst:238
+msgid ""
+"空間群の記号だけでは、どのWyckoff位置をどの元素が占めるか、自由な座標がいくらかは決まらない。 "
+"上の模型ではTi変位の大きさを変えても、同じ方向の小さな変位なら同じ操作が残る。 実際の結晶には酸素の変位や格子ひずみもある。 "
+"`BaTiO₃の構造最適化の計算事例 <https://example.quloud-platform.quemix.com/BaTiO3"
+"/geometry-optimization.html>`_ では、正方晶の格子を固定して原子位置を緩和し、TiとOの相対変位を求めている。"
+msgstr ""
+"A space-group symbol alone determines neither which element occupies each"
+" Wyckoff position nor the values of the free coordinates. In the model "
+"above, even if the magnitude of the Ti displacement changes, the same "
+"operations remain for small displacements in the same direction. The "
+"actual crystal also exhibits oxygen displacements and lattice strain. In "
+"the `Geometry Optimization calculation example for BaTiO₃ "
+"<https://example.quloud-platform.quemix.com/BaTiO3/geometry-"
+"optimization.html>`_, the atomic positions are relaxed at fixed "
+"tetragonal lattice parameters to find the relative displacement of Ti and"
+" O."
+
+#: ../../solid/hermann_mauguin.rst:243
+#, python-brace-format
+msgid ""
+"数値座標から得る記号は、どこまでのずれを等価とみなすかにも依存する。 上の模型でTiを :math:`[001]` 方向に "
+":math:`0.0004` Åだけ動かすと、同じspglibでも ``symprec`` が :math:`10^{-5}` Åでは "
+":math:`P4mm`、:math:`10^{-2}` Åでは :math:`Pm\\bar3m` になる。 "
+"二つの判定の差は、入力した変位が数値的に識別できるかを表す。この判定では原子の種類と位置を使った。 "
+"磁気モーメントの向きや時間反転を含む磁気空間群は別に扱う必要がある。"
+msgstr ""
+"The symbol inferred from numerical coordinates also depends on how much "
+"deviation is allowed when judging equivalence. In the model above, "
+"displacing Ti in the :math:`[001]` direction by :math:`0.0004` Å gives "
+"different results even with the same spglib program. With ``symprec`` set"
+" to :math:`10^{-5}` Å it gives :math:`P4mm`, and at :math:`10^{-2}` Å it "
+"gives :math:`Pm\\bar3m`. The difference indicates whether the input "
+"displacement is numerically distinguishable. This determination used the "
+"atomic species and positions. Magnetic space groups involving magnetic "
+"moment directions or time reversal require separate treatment."
+
+#: ../../solid/hermann_mauguin.rst:250
+msgid "関連資料"
+msgstr "Related Materials"
+
+#: ../../solid/hermann_mauguin.rst:252
+msgid ":ref:`BaTiO₃の4つの相と分極の向き<batio3-four-phases>`"
+msgstr ""
+":ref:`Four Phases of BaTiO₃ and Polarization Directions <batio3-four-"
+"phases>`"
+
+#: ../../solid/hermann_mauguin.rst:253
+msgid ":ref:`点群で等価な方向と面<equivalent-directions>`"
+msgstr ""
+":ref:`Directions and Planes Equivalent Under the Point Group <equivalent-"
+"directions>`"
+
+#: ../../solid/hermann_mauguin.rst:256
+msgid "参考文献"
+msgstr "References"
+
+#: ../../solid/hermann_mauguin.rst:258
+msgid ""
+"IUCr, `Hermann–Mauguin symbols <https://dictionary.iucr.org/Hermann-"
+"Mauguin_symbols>`_."
+msgstr ""
+"IUCr, `Hermann–Mauguin symbols <https://dictionary.iucr.org/Hermann-"
+"Mauguin_symbols>`_."
+
+#: ../../solid/hermann_mauguin.rst:260
+msgid ""
+"IUCr Ad-Hoc Committee on the Nomenclature of Symmetry, `Definition of "
+"symmetry elements in space groups and point groups <https://www.iucr.org"
+"/who-we-are/commissions/commission-on-crystallographic-nomenclature"
+"/published-reports/symel>`_, *Acta Crystallographica A* **45**, 494–499 "
+"(1989)."
+msgstr ""
+"IUCr Ad-Hoc Committee on the Nomenclature of Symmetry, `Definition of "
+"symmetry elements in space groups and point groups <https://www.iucr.org"
+"/who-we-are/commissions/commission-on-crystallographic-nomenclature"
+"/published-reports/symel>`_, *Acta Crystallographica A* **45**, 494–499 "
+"(1989)."
+
+#: ../../solid/hermann_mauguin.rst:263
+msgid ""
+"Th. Hahn (ed.), *International Tables for Crystallography, Vol. A: Space-"
+"Group Symmetry*, 5th ed., `第2.2.3節 および各空間群の表 <https://it.iucr.org/Ab/>`_."
+msgstr ""
+"Th. Hahn (ed.), *International Tables for Crystallography, Vol. A: Space-"
+"Group Symmetry*, 5th ed., `Section 2.2.3 and the tables for individual "
+"space groups <https://it.iucr.org/Ab/>`_."
+
+#: ../../solid/hermann_mauguin.rst:265
+msgid ""
+"A. Togo, K. Shinohara, I. Tanaka, “Spglib: a software library for crystal"
+" symmetry search,” *Science and Technology of Advanced Materials: "
+"Methods* **4**, 2384822 (2024), `doi:10.1080/27660400.2024.2384822 "
+"<https://doi.org/10.1080/27660400.2024.2384822>`_."
+msgstr ""
+"A. Togo, K. Shinohara, I. Tanaka, “Spglib: a software library for crystal"
+" symmetry search,” *Science and Technology of Advanced Materials: "
+"Methods* **4**, 2384822 (2024), `doi:10.1080/27660400.2024.2384822 "
+"<https://doi.org/10.1080/27660400.2024.2384822>`_."
+
