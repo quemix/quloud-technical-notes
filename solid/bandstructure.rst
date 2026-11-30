@@ -4,9 +4,9 @@
 バンド構造と状態密度
 ==============================
 
-孤立した原子の離散的な準位が、原子を並べるとエネルギーバンドになることを見る。続いて、半導体や絶縁体の
-価電子帯・伝導帯・バンドギャップを定義する。最後に、許される波数についての和をブリルアンゾーン（BZ）積分に
-置き換え、状態数と状態密度を導く。
+本稿ではまず、孤立した原子の離散的な準位が、原子を並べることでエネルギーバンドになる仕組みを見る。
+続いて、半導体や絶縁体の性質を特徴づける価電子帯・伝導帯・バンドギャップを定義する。最後に、許される
+波数についての和をブリルアンゾーン（BZ）積分に置き換える方法を示し、状態数と状態密度を導く。
 
 **前提知識**: :ref:`ブロッホの定理と周期境界条件<blochstheorem>`、:ref:`第1ブリルアンゾーン<first-brillouin-zone>`。
 
@@ -28,8 +28,9 @@
 :math:`N` 個の準位ができる。巨視的な固体では :math:`N` が非常に大きいので、
 準位はある幅をもった範囲に密に並ぶ。この準位の集まりがエネルギーバンドである。
 
-:numref:`fig-atomic-levels-to-band`\ では、各原子から一つずつ同じ種類の軌道をとっている。
-原子数が1、2、6と増えると、それに応じて準位が増え、無限鎖では一定のエネルギー幅を連続的に埋める。
+この様子を1次元鎖の模型で示したものが :numref:`fig-atomic-levels-to-band`\ である。各原子から一つずつ
+同じ種類の軌道をとると、原子数が1、2、6と増えるにつれて準位の数が増え、無限鎖では一定のエネルギー幅を
+連続的に埋めるバンドになる。
 
 .. figure:: images/atomic_levels_to_band.svg
    :name: fig-atomic-levels-to-band
@@ -87,8 +88,8 @@
 波数の関数 :math:`A(\boldsymbol k)` の単位胞あたりの和を :math:`\bar A=\frac1N\sum_{\boldsymbol k}A(\boldsymbol k)` と書く。
 
 BZの体積を :math:`\Omega_{\mathrm{BZ}}` とすると（式\ :eq:`OmegaBZ`）、波数1点が受け持つ体積は :math:`\Omega_{\mathrm{BZ}}/N` である。
-:math:`N\to\infty` の極限では、各点での :math:`A(\boldsymbol k)` にこの体積を掛けた和が積分になる。
-したがって :math:`\sum_{\boldsymbol k}\to(N/\Omega_{\mathrm{BZ}})\int_{\mathrm{BZ}}\mathrm d\boldsymbol k` と置き換えられ、
+:math:`N\to\infty` の極限では、各点での :math:`A(\boldsymbol k)` にこの体積を掛けて足し合わせた和がBZ上の積分に近づく。
+そこで係数 :math:`\Omega_{\mathrm{BZ}}/N` を除いて考えると、和は :math:`\sum_{\boldsymbol k}\to(N/\Omega_{\mathrm{BZ}})\int_{\mathrm{BZ}}\mathrm d\boldsymbol k` と置き換えられ、
 単位胞あたりの和は
 
 .. math::
@@ -133,8 +134,10 @@ BZの体積を :math:`\Omega_{\mathrm{BZ}}` とすると（式\ :eq:`OmegaBZ`）
 を得る。式\ :eq:`rho(E)`\ は :math:`n(E)` と同じく1バンド・1スピン・単位胞あたりの規格化である。
 複数のバンドやスピンを扱うときは、それぞれの状態密度を足す。
 
-:numref:`fig-band-state-count-and-dos`\ では、累積状態数の曲線が急なところほど
-状態密度が大きい。バンドの全状態を数え終えると、累積状態数は1になる。
+:numref:`fig-band-state-count-and-dos`\ は、1次元バンドにおける累積状態数 :math:`n(E)` （上段）と
+状態密度 :math:`\rho(E)` （下段）の関係を示している。:math:`\rho(E)` は :math:`n(E)` の傾きなので、
+累積状態数の曲線が急なエネルギー領域ほど状態密度が大きくなる。バンドの全状態を数え終えた上端より上では、
+累積状態数は1で一定になり、状態密度はゼロになる。
 
 .. figure:: images/band_state_count_and_dos.svg
    :name: fig-band-state-count-and-dos
@@ -147,9 +150,10 @@ BZの体積を :math:`\Omega_{\mathrm{BZ}}` とすると（式\ :eq:`OmegaBZ`）
    :math:`n(E)` とその傾き :math:`\rho(E)` を示す。縦の破線はバンド端で、
    下段の曲線はバンド端へ内側から近づくと発散する。
 
-状態密度から電子数を求めるには、各状態に電子が入る割合が必要である。
-熱平衡ではエネルギー :math:`E` の1状態の平均占有数は\ :ref:`フェルミ–ディラック分布<fermi-dirac-distribution>` :math:`f(E)` である。
-積 :math:`f(E)\rho(E)` が占有された状態の単位エネルギー幅あたりの数を表し、そのエネルギー積分が同じ規格化での電子数になる。
+状態密度は「そのエネルギーに状態がいくつあるか」を表す量であり、そこから実際の電子数を求めるには、
+各状態に電子が入る割合が必要になる。熱平衡では、エネルギー :math:`E` の1状態の平均占有数は\ :ref:`フェルミ–ディラック分布<fermi-dirac-distribution>` :math:`f(E)` で与えられる。
+したがって、積 :math:`f(E)\rho(E)` が占有された状態の単位エネルギー幅あたりの数を表し、
+これをエネルギーについて積分すると、同じ規格化（1バンド・1スピン・単位胞あたり）での電子数が得られる。
 
 数値計算では、有限個の\ :ref:`k点のメッシュ<kpoint-meshes>`\ を使い、BZ積分を和で近似する。
 状態密度を原子や軌道ごとに分けたものを\ :ref:`射影状態密度<projected-dos>`\ と呼ぶ。

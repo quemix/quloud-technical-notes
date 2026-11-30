@@ -3,9 +3,9 @@
 BaTiO\ :sub:`3`\ の強誘電不安定性の起源
 ==========================================
 
-立方晶のBaTiO\ :sub:`3`\ では、\ :ref:`極性ソフトモード<polar-soft-mode>`\ が0 Kの計算で\ :ref:`虚数振動数<imaginary-frequency>`\ をもち、Tiと酸素が逆向きにずれた構造のほうがエネルギーが低い。本稿では、この不安定性がどの相互作用の釣り合いから
+立方晶のBaTiO\ :sub:`3`\ では、\ :ref:`極性ソフトモード<polar-soft-mode>`\ が0 Kの計算で\ :ref:`虚数振動数<imaginary-frequency>`\ をもち、Tiと酸素が逆向きにずれた構造のほうがエネルギーが低い。本稿ではまず、この不安定性がどの相互作用の釣り合いから
 生じるかを、長距離のクーロン相互作用、短距離の反発、Ti 3d–O 2pの混成の三つに分けて説明する。続いて、これらの相互作用を
-取り込んだ有限温度の計算が、相の順序と転移の性格について示したことをまとめる。4つの相の構造と分域は「\ :ref:`ferroelectricity`\ 」、
+取り込んだ有限温度の計算が、相の順序や転移の性格について示したことをまとめる。なお、4つの相の構造と分域は「\ :ref:`ferroelectricity`\ 」、
 分極の大きさの求め方は「\ :ref:`periodic-polarization`\ 」で扱う。
 
 **前提知識**: :ref:`BaTiO₃の4つの相<batio3-four-phases>`、:ref:`秩序変数としてのモードの振幅<sm-landau>`、:ref:`立方晶BaTiO₃の不安定なΓ点モード<phonon-batio3-example>`、:ref:`Born有効電荷<fo-born-charge>`、:ref:`軌道の混成とスペクトルの重なり<orbital-hybridization>`、:ref:`Löwdin解析<lowdin>`。
@@ -46,18 +46,18 @@ BaTiO\ :sub:`3`\ の強誘電不安定性の起源
    \frac{\boldsymbol u_i\cdot\boldsymbol u_j-3(\hat{\boldsymbol R}_{ij}\cdot\boldsymbol u_i)(\hat{\boldsymbol R}_{ij}\cdot\boldsymbol u_j)}{R_{ij}^3}
 
 とする [Zhong1995]_。:math:`\boldsymbol R_{ij}` は胞 :math:`i` から :math:`j` へのベクトル、:math:`\varepsilon_\infty` は電子の分極による
-遮蔽を表す高周波の誘電率である。同じ向きの2つの変位 :math:`\boldsymbol u_i=\boldsymbol u_j=\boldsymbol u` について、
-:math:`\boldsymbol R_{ij}\parallel\boldsymbol u`\ （縦に並ぶ）なら分子は :math:`u^2-3u^2=-2u^2` でエネルギーが下がり、
-:math:`\boldsymbol R_{ij}\perp\boldsymbol u`\ （横に並ぶ）なら :math:`+u^2` で上がる。双極子は変位の方向に沿って縦に並ぶとき
-互いを安定にするので、Tiの変位はTi–O–Tiの鎖に沿ってそろいやすい。立方晶の\ :ref:`フォノン分散<phonon-batio3-example>`\ で、
+遮蔽を表す高周波の誘電率である。たとえば同じ向きの2つの変位 :math:`\boldsymbol u_i=\boldsymbol u_j=\boldsymbol u` について見ると、
+:eq:`fo-dipole` の和の項では、:math:`\boldsymbol R_{ij}\parallel\boldsymbol u`\ （変位方向に縦に並ぶ）なら分子が :math:`u^2-3u^2=-2u^2` となってエネルギーが下がり、
+:math:`\boldsymbol R_{ij}\perp\boldsymbol u`\ （垂直に横に並ぶ）なら分子が :math:`+u^2` となってエネルギーが上がる。このように双極子は変位方向に縦に並ぶとき
+互いを安定にするため、Tiの変位はTi–O–Tiの鎖に沿ってそろいやすい。立方晶の\ :ref:`フォノン分散<phonon-batio3-example>`\ で、
 不安定な分枝がΓ点からXとMの方向へ平らに広がるのは、この鎖状の相関の表れである。:eq:`fo-dipole` の係数は
 :math:`(Z^*)^2/\varepsilon_\infty` に比例するので、有効電荷が大きいほど :math:`\kappa_{\mathrm C}` の不安定化が強くなる。
 
 Ghosezらは、立方晶BaTiO\ :sub:`3`\ の原子間力定数をこの二つに分けて調べた [Ghosez1999]_。1つの原子だけを動かしたときに
-その原子に働く復元力の係数（自己力定数）は全ての原子で正で、孤立した変位はどれも安定である。不安定性は、複数の原子が協調して動くときだけ生じる。原子間の力定数は、ある原子の変位で別の原子に働く力の係数で、負の値は相手を同じ向きへ引く結合を表す。Tiの自己力定数 :math:`+0.1522\ \mathrm{Ha/Bohr^2}` に対し、変位の方向に並ぶ隣のTiとの力定数は1本あたり
-:math:`-0.0672\ \mathrm{Ha/Bohr^2}` で、鎖の両隣の2本で自己力定数の約9割を打ち消す。横に並ぶTiとの力定数は
-:math:`+0.0075\ \mathrm{Ha/Bohr^2}` と小さい。Tiと鎖の上の酸素の間の力定数では、双極子の寄与 :math:`+0.2325` と短距離の寄与
-:math:`-0.2231` が逆符号でほぼ打ち消し合い、和は :math:`+0.0094\ \mathrm{Ha/Bohr^2}` にすぎない。大きな二つの寄与のわずかな差で
+その原子に働く復元力の係数（自己力定数）は全ての原子で正で、孤立した変位はどれも安定である。不安定性は、複数の原子が協調して動くときだけ生じる。原子間の力定数は、ある原子の変位で別の原子に働く力の係数で、負の値は相手を同じ向きへ引く結合を表す。たとえばTiの自己力定数 :math:`+0.1522\ \mathrm{Ha/Bohr^2}` に対し、変位方向に並ぶ隣のTiとの力定数は1本あたり
+:math:`-0.0672\ \mathrm{Ha/Bohr^2}` であり、鎖の両隣の2本を合わせると自己力定数の約9割を打ち消す。これに対し、横に並ぶTiとの力定数は
+:math:`+0.0075\ \mathrm{Ha/Bohr^2}` と小さい。また、Tiと鎖の上の酸素の間の力定数では、双極子の寄与 :math:`+0.2325` と短距離の寄与
+:math:`-0.2231` が逆符号でほぼ打ち消し合い、その和は :math:`+0.0094\ \mathrm{Ha/Bohr^2}` にすぎない。大きな二つの寄与のわずかな差で
 符号が決まることが、:eq:`fo-kappa-split` の釣り合いの数値上の姿である。
 
 局所電場の考え方でBaTiO\ :sub:`3`\ の不安定性を説明する試みは、Slaterにさかのぼる [Slater1950]_。
@@ -73,9 +73,9 @@ CohenとKrakauerは、立方晶BaTiO\ :sub:`3`\ のLAPW法の全エネルギー�
 不安定性は消える。Ti 3d–O 2pの混成が短距離の反発を弱め、:eq:`fo-kappa-split` の :math:`\kappa_{\mathrm{SR}}` を小さくすることで、
 不安定性を可能にしている [PdosCohen1992]_。
 
-混成の存在は、\ :ref:`射影状態密度<projected-dos>`\ にも表れる。主にO 2pからなる価電子帯にTi 3dの重みが現れることは、
+混成の存在は、\ :ref:`射影状態密度<projected-dos>`\ （PDOS）にも表れる。主にO 2pからなる価電子帯にTi 3dの重みが現れることは、
 占有状態がO 2pとTi 3dの混じった状態であることを示す（\ :ref:`orbital-hybridization`\ の2準位模型）。ただし、PDOSの重みは
-混成の行列要素そのものではなく、混成が不安定性の原因であることまでは示さない。原因であることの根拠は、上の計算のように
+混成の行列要素そのものではなく、混成が強誘電不安定性の原因であることまでは示さない。原因であることの根拠は、上の計算のように
 混成を取り除くと不安定性が消えることにある。
 `計算事例「二重井戸ポテンシャル Part 2」 <https://example.quloud-platform.quemix.com/BaTiO3/total-energy.html#ti-3d>`_\ も、Ti 3dを除く試験は行っておらず、因果の根拠を文献に置いている。
 
@@ -96,8 +96,8 @@ ZhongとVanderbilt、Rabeは、局所的なモードの自己エネルギー、:
 かけた計算での転移温度は、立方晶–正方晶が297 K（論文に併記された実験値403 K）、正方晶–直方晶が230 K（278 K）、
 直方晶–菱面体晶が200 K（183 K）で、上の二つの転移は実験より低い（同論文の表III、:math:`14\times14\times14` 胞の値）。
 
-立方晶相の転移温度のすぐ上で、各胞の局所的な変位の分布は弱く二つの山をもち、不安定な揺らぎは
-Γ点からX点への方向にゾーン境界まで広がっていた。彼らは立方晶–正方晶転移を、\ :ref:`変位型と秩序–無秩序型<displacive-order-disorder>`\ の
+立方晶相の転移温度のすぐ上では、各胞の局所的な変位の分布が弱く二つの山をもち、不安定な揺らぎは
+Γ点からX点への方向にゾーン境界まで広がっていた。この結果から彼らは、立方晶–正方晶転移を\ :ref:`変位型と秩序–無秩序型<displacive-order-disorder>`\ の
 中間で、やや秩序–無秩序型に近いと結論した [Zhong1995]_。揺らぎがΓ点からXの方向に広がることは、上で導いた鎖状の相関の表れで、
 立方晶の\ :ref:`フォノン分散<phonon-batio3-example>`\ で不安定な分枝がXとMの方向へ平らに広がることとも整合する。
 X線の散漫散乱、二体分布関数（PDF）、X線吸収微細構造（XAFS）で調べた局所的なTiの変位と平均構造の違いは、

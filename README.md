@@ -1,39 +1,27 @@
-# Quloud Technical Notes
+# Quloud Technical Notes 固体物理・日本語版の推敲案
 
-公開中のSphinx技術ノートです。科学的な概念・前提・手法・結果の解釈を扱い、
-Quloudの具体的な計算事例は[`quloud-examples`](https://github.com/quemix/quloud-examples)、
-画面操作はQuloudオンラインマニュアルに置きます。
+対象: `quemix/quloud-technical-notes` の `technical-notes` ブランチ、基準コミット `c2bed5dad4b5adc8a6f528dff59098cd4129dfe6`。
 
-## ビルドと公開
+日本語の本文・章扉・目次41本を1ファイルずつGeminiに渡して推敲した。初めの6本は改稿全文、残りの35本は差し替え候補を受け取り、元のRSTと照合して反映した。重複出力、リンク、数式ロール、強調など、取り込み時に見つかったマークアップ上の問題は修正した。明確に一致しない置換候補は適用していない。
 
-分野ごとの `index.rst` を一冊の目次とし、章ページから記事へリンクします。
-記事内の小見出しは各記事の目次に表示されます。既存の記事を別の章に移すときは、
-章ページの `toctree` を変更し、記事のファイルパスは保ちます。
+## 内容と適用方法
 
-`technical-notes`ブランチへpushすると、GitHub Actions（`.github/workflows/pages.yml`）が
-`requirements.txt`の版のSphinxでビルドし、GitHub Pagesへ公開します。生成したHTMLはコミットしません。
+- `solid/`: 差し替え用のRST 41本。図などの既存アセットは入っていないため、リポジトリ内で使う。
+- `solid-ja-gemini.patch`: 同じ変更のGitパッチ。RSTの差し替えとパッチ適用はどちらか一方でよい。
+- 対象外: 推敲済みの `crystal_structure.rst` と `lattice.rst`、転送用の `coordinates.rst` と `periodic.rst`。英訳カタログやアセットも未変更。
 
-手元で確認するときは、`make html`で`_build/html`に出力し、`make serve`で
-http://localhost:8001 を開きます。手元のPythonに`pydata_sphinx_theme`が無ければ、
-`make html`が`requirements.txt`の版を`~/.cache/quloud-technical-notes/pylib`へ入れて使います
-（`requirements.txt`を変えると入れ直します）。警告を漏らさず確かめるときは次のようにします。
+リポジトリのルートで、作業ツリーがクリーンであることを確認してから実行する。
 
 ```bash
-sphinx-build -b html -E -W -d /tmp/quloud-technical-notes-doctrees . /tmp/quloud-technical-notes-html
+git switch -c review/solid-ja-gemini
+git apply --check /path/to/solid-ja-gemini.patch
+git apply /path/to/solid-ja-gemini.patch
+git diff --check
 ```
 
-`-E`でSphinxの保存済み環境を使わずに再読込し、`-W`で警告をビルド失敗として扱います。
-Sphinxは`.gitignore`を入力除外として扱わないため、ローカルに非公開の`meta/`チェックアウトがある場合は、
-`conf.py`の`exclude_patterns`にも`meta/**`を含めてください。
+## 検証
 
-## 内部の作業方針とエージェント設定
-
-調査記録や編集方針は、公開リポジトリへ入れず、非公開の
-`quloud-technical-notes-meta`を`meta/`としてチェックアウトして管理します。
-
-```bash
-git clone git@github.com:quemix/quloud-technical-notes-meta.git meta
-make agent-link
-```
-
-`meta/`は`.gitignore`対象です。公開リポジトリには内部資料やエージェント設定を含めません。
+- リポジトリ指定の Sphinx 8.2.3 で日本語版の全体を `-E -W` 付きでビルドし、警告なし。ブロック数式、コードブロック、図参照先と外部URLを既存版と照合した。
+- 明示ラベル・式ラベル・図ラベル・引用定義を保持し、Quloud Examplesから参照される確認済みのフラグメント18個が生成HTMLに残ることを確認した。
+- 英語版もビルドできるが、日本語が変わった41ページすべてが `published.json` で英訳の更新待ちになる。日英の内容を揃えて公開するには、英訳カタログの更新が必要。
+- GitHubへの書き込み、マージ、公開は行っていない。

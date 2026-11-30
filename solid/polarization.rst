@@ -5,9 +5,9 @@
 ==============
 
 \ :ref:`自発分極<spontaneous-polarization>`\ は単位体積あたりの電気双極子モーメントだが、周期結晶では、単位胞の中の電荷の
-双極子を体積で割るだけでは値が一つに決まらない。本稿では、1次元のイオン鎖でこの不定性を確かめ、分極の量子と、
-反転対称な構造の分極を説明する。続いて、原子の変位から分極を見積もるBorn有効電荷と、分極を電子状態から求める
-Berry位相の方法の概要を扱い、正方晶BaTiO\ :sub:`3`\ の分極を見積もる。
+双極子を体積で割るだけでは値が一つに決まらない。本稿ではまず、1次元のイオン鎖でこの不定性を確かめ、分極の量子と、
+反転対称な構造の分極を説明する。続いて、原子変位から分極を見積もるBorn有効電荷と、電子状態から分極を求める
+Berry位相の概要を扱い、最後に正方晶BaTiO\ :sub:`3`\ の分極を見積もる。
 
 本稿で扱うのは、占有バンドと非占有バンドの間にバンドギャップが開いた絶縁体である。金属では伝導電子が電場を遮蔽するので、
 巨視的な分極は定義されない。
@@ -47,9 +47,9 @@ Berry位相の方法の概要を扱い、正方晶BaTiO\ :sub:`3`\ の分極を�
 を\ **分極の量子**\ と呼ぶ（スピンが縮退した系では2倍を単位にすることも多い）。分極の値は :math:`\boldsymbol P_{\mathrm q}` の
 間隔で並ぶ集合（分極の格子）をなす。
 
-一方、陽イオンを陰イオンに対して :math:`d` だけずらしたときの変化は、どちらの胞を選んでも :math:`\Delta P=ed/a` で同じになる。
-実験で測るのも変化である。分極を電場で :math:`+P_{\mathrm s}` から :math:`-P_{\mathrm s}` へ反転させると、
-電極の単位面積あたり :math:`2P_{\mathrm s}` の電荷が外部回路を流れ、報告される自発分極はその半分である [Spaldin2012]_。
+これに対し、陽イオンを陰イオンに対して :math:`d` だけずらしたときの分極の変化は、どちらの胞を選んでも :math:`\Delta P=ed/a` で同じになる。
+実験で測れるのもこの変化である。たとえば分極を電場で :math:`+P_{\mathrm s}` から :math:`-P_{\mathrm s}` へ反転させると、
+電極の単位面積あたり :math:`2P_{\mathrm s}` の電荷が外部回路を流れるため、報告される自発分極はその半分になる [Spaldin2012]_。
 正方晶BaTiO\ :sub:`3`\ の :math:`c` 軸方向（:math:`\Omega=a^2c`）では :math:`P_{\mathrm q}=e/a^2\simeq1.0\ \mathrm{C/m^2}=100\ \mu\mathrm{C/cm^2}` で、
 自発分極の実験値 :math:`26\ \mu\mathrm{C/cm^2}` [Wieder1955]_ の約4倍である。計算で分極を求めるときは、反転対称な参照構造から
 原子を少しずつ動かして、同じ枝の上で変化を追う。一度に大きく動かすと、値が量子の分だけ別の枝へ跳んでも区別できないからである。
@@ -60,9 +60,9 @@ Berry位相の方法の概要を扱い、正方晶BaTiO\ :sub:`3`\ の分極を�
 反転対称な構造の分極
 --------------------
 
-反転は分極の向きを逆にするので、反転対称な構造では、分極の格子が反転で自分自身に移る。分極の値は
-:math:`\boldsymbol P_{\mathrm q}` の整数倍だけ不定なので、条件は :math:`\boldsymbol P\equiv-\boldsymbol P`\ （:math:`\boldsymbol P_{\mathrm q}` を法として）
-となり、分極の格子は0か、分極の量子の半分 :math:`\boldsymbol P_{\mathrm q}/2` を含む [VanderbiltKingSmith1993]_。
+空間反転は分極の向きを逆にするため、反転対称な構造では、分極の格子が反転操作で自分自身に移る。分極の値は
+:math:`\boldsymbol P_{\mathrm q}` の整数倍だけ不定なので、対称性の条件は :math:`\boldsymbol P\equiv-\boldsymbol P`\ （:math:`\boldsymbol P_{\mathrm q}` を法として）
+となる。したがって分極の格子は、0か、分極の量子の半分 :math:`\boldsymbol P_{\mathrm q}/2` を含む [VanderbiltKingSmith1993]_。
 上の交互イオン鎖は反転対称で、分極の格子は :math:`\pm e/2,\ \pm3e/2,\ldots`、すなわち量子 :math:`e` の半分の奇数倍である。
 どちらの場合も、反転対称な構造は自発分極をもたない。測られる自発分極は、反転対称な参照構造から
 極性の構造まで連続的に変形したときの分極の変化だからである。分極の値の不定性は、表面の束縛電荷が
@@ -74,15 +74,15 @@ Berry位相の方法の概要を扱い、正方晶BaTiO\ :sub:`3`\ の分極を�
 Born有効電荷
 ------------
 
-原子 :math:`\kappa` を :math:`\beta` 方向へ :math:`u_{\kappa\beta}` だけ動かしたときの分極の変化の割合を
+原子 :math:`\kappa` を :math:`\beta` 方向へ :math:`u_{\kappa\beta}` だけ動かしたときの分極（:math:`\alpha` 成分）の変化の割合を
 
 .. math::
    :label: fo-born-charge
 
    Z^*_{\kappa,\alpha\beta}=\frac{\Omega}{e}\left.\frac{\partial P_\alpha}{\partial u_{\kappa\beta}}\right|_{\boldsymbol E=0}
 
-と書き、\ **Born有効電荷**\ と呼ぶ。微分は、巨視的な電場を0に保ち、セルの形と大きさを固定して、原子 :math:`\kappa` だけを
-動かしたときのものである [GhosezMichenaudGonze1998]_。動いた原子の電荷だけでなく、変位に伴って流れる電子の寄与も含む。
+と定義し、\ **Born有効電荷**\ と呼ぶ。ここで微分は、巨視的な電場 :math:`\boldsymbol E` を0に保ち、セルの形と大きさを固定したまま、原子 :math:`\kappa` だけを
+微小に変位させたときの応答を表す [GhosezMichenaudGonze1998]_。そのため、原子自身がもつ電荷だけでなく、変位に伴って流れる電子の寄与も含む。
 :math:`Z^*` が変位によらないとみなせる範囲では、反転対称な参照構造からの変位で分極は
 
 .. math::
@@ -147,7 +147,7 @@ Berry位相による分極（概要）
    \boldsymbol P=\frac{e}{\Omega}\Bigl(\sum_\kappa Z_\kappa^{\mathrm{ion}}\boldsymbol r_\kappa-2\sum_n\bar{\boldsymbol r}_n\Bigr)
 
 と書ける（2はスピンの縮退）\ [VanderbiltKingSmith1993]_ [Resta1994]_。Wannier関数の中心は格子ベクトルの分だけ不定なので、
-:eq:`fo-wannier-polarization` も :eq:`fo-polarization-quantum` の整数倍だけ不定で、1次元の鎖で見た性質と一致する。Born有効電荷は、:eq:`fo-wannier-polarization` を、巨視的な電場を0、セルを固定として原子の変位で微分したものにあたり、BaTiO\ :sub:`3`\ の大きな値は、Tiが動くとO 2pのWannier中心が逆向きに動くこととして読める（\ :ref:`Ti 3d–O 2pの混成の役割<fo-hybridization>`）。
+:eq:`fo-wannier-polarization` も :eq:`fo-polarization-quantum` の整数倍だけ不定となり、1次元の鎖で見た性質と一致する。Born有効電荷は、:eq:`fo-wannier-polarization` を巨視的な電場0・セル固定の条件で原子変位により微分したものにあたり、BaTiO\ :sub:`3`\ でBorn有効電荷が大きくなる物理的意味は、Tiが動くとO 2pのWannier中心が大きく逆向きに動くこととして理解できる（\ :ref:`Ti 3d–O 2pの混成の役割<fo-hybridization>`）。
 
 Berry位相で分極の差を求めるときは、参照構造から目的の構造まで、途中のどの構造でもバンドギャップが開いている経路をとり、
 その上で分極の枝を連続的に追う。:eq:`fo-wannier-center` は占有バンドと非占有バンドがすべての :math:`\boldsymbol k` で分かれていることを前提にしており、
@@ -161,9 +161,9 @@ Born有効電荷は、イオン結晶のΓ点で縦波と横波の光学モー�
 説明用の事例：正方晶BaTiO\ :sub:`3`\ の分極の見積もり
 --------------------------------------------------------------
 
-:numref:`tbl-born-charges-batio3` の値で、正方晶BaTiO\ :sub:`3`\ の分極を見積もる。ButtnerとMaslenの室温の単結晶X線回折の構造
-（:math:`a=3.9998` Å、:math:`c=4.0180` Å）\ [ButtnerMaslen1992]_ で、Baを基準に中心対称な位置からの :math:`c` 軸方向の変位を
-分極の向きを正にとって求め、:eq:`fo-linear-polarization` の各項を計算すると次のようになる。
+:numref:`tbl-born-charges-batio3` のBorn有効電荷と形式電荷を用いて、正方晶BaTiO\ :sub:`3`\ の自発分極を見積もる。ButtnerとMaslenの室温の単結晶X線回折構造
+（:math:`a=3.9998` Å、:math:`c=4.0180` Å）\ [ButtnerMaslen1992]_ に基づき、Baを基準とした中心対称位置からの :math:`c` 軸方向変位を
+分極の正方向にとり、:eq:`fo-linear-polarization` の各項を計算すると :numref:`tbl-polarization-estimate` のようになる。
 
 .. list-table:: 正方晶BaTiO\ :sub:`3`\ の分極の見積もり（:math:`\mu\mathrm{C/cm^2}`）
    :name: tbl-polarization-estimate

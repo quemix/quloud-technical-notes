@@ -33,9 +33,9 @@ Landau理論と相転移の次数
    F(\eta,T)=F_0(T)+\frac12a(T-T_0)\,\eta^2+\frac14\beta\,\eta^4+\frac16\gamma\,\eta^6\qquad(a>0,\ \gamma>0)
 
 と置く。奇数次の項がないのは、高温相の対称性で :math:`\eta` と :math:`-\eta` が\ :ref:`等価になる<sm-inversion-equivalence>`\ からである。
-Landau理論の仮定は、2次の係数だけが :math:`a(T-T_0)` と温度に比例して符号を変え、:math:`\beta` と :math:`\gamma` は
-転移の近くで温度によらないとすることである。各温度で :math:`F` を最小にする :math:`\eta=\eta_0` が、その温度で実現する
-状態を表す。
+Landau理論の基本的な仮定は、2次の係数だけが :math:`a(T-T_0)` と温度に比例して符号を変え、
+4次・6次の係数 :math:`\beta` と :math:`\gamma` は転移の近くで温度によらないとすることである。
+各温度で :math:`F` を最小にする :math:`\eta=\eta_0` が、平衡状態（その温度で実現する状態）を表す。
 
 :math:`\eta` をソフトモードの振幅 :math:`Q` とすると、0 Kのエネルギーの展開 :eq:`sm-landau` の2次の係数 :math:`\kappa` は、
 調和近似でのモードの振動数の2乗 :math:`\omega_{\mathrm s}^2` である。ただし :eq:`sm-landau` は単位胞あたりのエネルギーで、
@@ -49,16 +49,16 @@ Landau理論の仮定は、2次の係数だけが :math:`a(T-T_0)` と温度に�
 2次転移
 -------
 
-:math:`\beta>0` の場合を考え、6次の項を省く。:math:`\partial F/\partial\eta=a(T-T_0)\eta+\beta\eta^3=0` から、
-:math:`T>T_0` では極小は :math:`\eta_0=0` だけで、高温相が安定である。:math:`T<T_0` では :math:`\eta=0` が極大になり、
+まず :math:`\beta>0` の場合を考え、6次の項を省く。極値条件 :math:`\partial F/\partial\eta=a(T-T_0)\eta+\beta\eta^3=0` から、
+:math:`T>T_0` では極小は :math:`\eta_0=0` だけで高温相が安定になる。一方、:math:`T<T_0` では :math:`\eta=0` が極大に転じ、
 
 .. math::
    :label: landau-second-order
 
    \eta_0^2=\frac{a(T_0-T)}{\beta}
 
-に極小が現れる。秩序変数は :math:`T_0` から :math:`\sqrt{T_0-T}` に比例して連続的に育つ。このように秩序変数が連続的に
-変わる転移を **2次転移**\ （連続転移）と呼び、転移温度は :math:`T_{\mathrm C}=T_0` である。
+に二つの極小が現れる。したがって秩序変数は :math:`T_0` から :math:`\sqrt{T_0-T}` に比例して連続的に育つ。
+このように秩序変数が連続的に変わる転移を **2次転移**\ （連続転移）と呼び、転移温度は :math:`T_{\mathrm C}=T_0` である。
 
 :math:`\eta=Q` のとき、極小のまわりの曲率に単位胞の体積を掛けた :math:`\Omega\,\partial^2F/\partial Q^2` が、ソフトモードの振動数の2乗を与える。
 :math:`T>T_0` では :math:`\omega_{\mathrm s}^2=\Omega a(T-T_0)` で、\ :ref:`Cochranの法則<sm-definition>`\ （式 :eq:`sm-cochran`）に従って転移温度に向かって下がる。
@@ -80,17 +80,18 @@ Landau理論の仮定は、2次の係数だけが :math:`a(T-T_0)` と温度に�
 1次転移
 -------
 
-:math:`\beta<0` では、6次の項が大きい :math:`|\eta|` での壁を作る。:math:`T` が :math:`T_0` に下がる前に、:math:`\eta\ne0` の極小の
-自由エネルギーが :math:`\eta=0` と等しくなる。その温度が転移温度 :math:`T_{\mathrm C}` で、:math:`F-F_0=0` と
-:math:`\partial F/\partial\eta=0` が同じ :math:`\eta\ne0` で成り立つ。それぞれを :math:`\eta^2`、:math:`\eta` で割ると
+次に :math:`\beta<0` の場合を見ると、6次の項（:math:`\gamma>0`）が大きい :math:`|\eta|` での壁を作る。
+このため、:math:`T` が :math:`T_0` に下がる前に、:math:`\eta\ne0` の極小の自由エネルギーが :math:`\eta=0` と等しくなる。
+その温度が転移温度 :math:`T_{\mathrm C}` であり、:math:`F-F_0=0` と :math:`\partial F/\partial\eta=0` が
+同じ :math:`\eta\ne0` で成り立つ。それぞれを :math:`\eta^2`、:math:`\eta` で割ると
 
 .. math::
 
    \frac12a(T_{\mathrm C}-T_0)+\frac14\beta\eta^2+\frac16\gamma\eta^4=0,\qquad
    a(T_{\mathrm C}-T_0)+\beta\eta^2+\gamma\eta^4=0
 
-となる。第1式の2倍から第2式を引くと :math:`-\frac12\beta\eta^2-\frac23\gamma\eta^4=0`、すなわち :math:`\eta^2=-3\beta/(4\gamma)` で、
-これを第2式に戻すと
+となる。ここで第1式の2倍から第2式を引くと :math:`-\frac12\beta\eta^2-\frac23\gamma\eta^4=0`、
+すなわち :math:`\eta^2=-3\beta/(4\gamma)` が得られ、これを第2式に戻すと
 
 .. math::
    :label: fe-first-order
@@ -130,11 +131,12 @@ Landau理論の仮定は、2次の係数だけが :math:`a(T-T_0)` と温度に�
    （:math:`T_{\mathrm C}=3/16`、:math:`T_1=1/4`）。青は :math:`\eta\ne0` の状態が準安定な範囲、赤は :math:`\eta=0` の状態が準安定な範囲。
    係数は説明用で、特定の物質の値ではない。
 
-準安定な状態から最小の状態へ移るには、二つの極小の間の山を越える必要がある。実際の結晶では、新しい相が核を作って
-広がるまで、準安定な状態が残ることがある。そのため、冷却では :math:`T_{\mathrm C}` と :math:`T_0` の間、加熱では
-:math:`T_{\mathrm C}` と :math:`T_1` の間で状態が切り替わり、加熱と冷却で転移温度がずれうる（転移温度のヒステリシス）。
-ずれの大きさは、この範囲の中で、核の生成の起こりやすさや加熱・冷却の速さで決まる。分子動力学で加熱と冷却の
-転移温度を比べるときの注意は、\ :ref:`見かけの転移温度<apparent-transition-temperature>`\ で扱う。
+準安定な状態から最小の状態へ移るには、二つの極小の間のエネルギーの山を越える必要がある。
+実際の結晶では、新しい相が核を作って広がるまで準安定な状態が残ることがあるため、
+冷却では :math:`T_{\mathrm C}` と :math:`T_0` の間、加熱では :math:`T_{\mathrm C}` と :math:`T_1` の間で
+状態が切り替わり、加熱と冷却で転移温度がずれうる（転移温度のヒステリシス）。
+このずれの大きさは、上記の温度範囲の中で、核の生成の起こりやすさや加熱・冷却の速さで決まる。
+なお、分子動力学で加熱と冷却の転移温度を比べるときの注意は、\ :ref:`見かけの転移温度<apparent-transition-temperature>`\ で扱う。
 
 .. _landau-curie-weiss:
 
@@ -169,9 +171,10 @@ Landau理論の仮定は、2次の係数だけが :math:`a(T-T_0)` と温度に�
 
 BaTiO\ :sub:`3`\ の立方晶–正方晶転移は1次転移である。Merzは、転移温度のすぐ上で、弱い電場では分極が電場に比例し、
 強い電場では分極–電場曲線の両端にヒステリシスが開くこと（二重ヒステリシス）を観測した [Merz1953]_。
-:math:`T>T_{\mathrm C}` でも、:numref:`fig-landau-first-order` の青の曲線のように :math:`P\ne0` の極小が近くにあれば、
-電場で :math:`-EP` を加えたときにその極小が最小になり、分極が跳ぶ。電場を戻すと分極が0に戻るので、正負の電場の側に
-一つずつヒステリシスが開く。この観測は、式 :eq:`fe-devonshire` の4次の係数 :math:`\beta` が負であることを示す。
+:math:`T>T_{\mathrm C}` でも、:numref:`fig-landau-first-order` の青の曲線（準安定な :math:`\eta\ne0` が残る領域）のように
+:math:`P\ne0` の極小が近くにあれば、電場で :math:`-EP` を加えたときにその極小が最小になり、分極が跳ぶ。
+電場を戻すと分極が0に戻るため、正負の電場の側に一つずつヒステリシスが開く。
+この二重ヒステリシスの観測は、式 :eq:`fe-devonshire` の4次の係数 :math:`\beta` が負であることを示す。
 BaTiO\ :sub:`3`\ の三つの転移は、いずれも1次転移である [Zhong1995]_。
 
 1次転移では、\ :ref:`極性ソフトモード<polar-soft-mode>`\ の振動数は :math:`T_{\mathrm C}` で0にならず、誘電率は

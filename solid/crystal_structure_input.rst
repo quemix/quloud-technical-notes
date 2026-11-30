@@ -3,8 +3,8 @@
 構造の標準化と計算入力
 ======================
 
-格子還元・結晶学的標準化で何が変わるかを整理し、構造ファイルや計算ソフトで
-格子ベクトルと原子座標をどう指定するかを確認する。
+結晶構造を計算ソフトへ入力する前段階として、格子還元や結晶学的標準化によって何が変わるかを整理する。
+さらに、代表的な構造ファイルや計算ソフトで格子ベクトルと原子座標をどう指定するかを確認し、配列の行・列規約の違いによる入力ミスを防ぐポイントをまとめる。
 
 **前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`Cartesian座標の回転<lt-cartesian-rotation>`、
 :ref:`基本単位胞<lattice-unit-cells>`、:ref:`超胞<lt-supercell>`。
@@ -20,7 +20,7 @@
 格子還元と結晶学的標準化
 ------------------------------------
 
-Niggli還元は格子の計量に基づき、同じ格子を簡潔な基底で表す手続きである。原子配置を含む結晶学的標準化は対称性を探索し、選んだ空間群設定に基づく標準慣用単位胞または基本単位胞を構成する。目的と入力情報が異なる。
+格子還元と結晶学的標準化は、目的も必要な入力情報も異なる手続きである。Niggli還元は格子の計量のみに基づき、同じ格子をより簡潔な基底で表し直す手続きである。一方、結晶学的標準化は原子配置まで含めて対称性を探索し、選んだ空間群設定に沿った標準慣用単位胞または基本単位胞を構成する。
 
 spglibの `standardize_cell <https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.cell.html#spglib.cell.standardize_cell>`_ は ``to_primitive=True`` で基本単位胞、``to_primitive=False``\ （既定値）で標準慣用単位胞を返す。``no_idealize=False``\ （既定値）では、対称性に合わせて格子定数や原子位置が調整されることがある。歪みや緩和後の数値を保持したい場合は ``no_idealize=True`` を検討する。ただしこの指定は理想化を止めるもので、対称性探索を止めるものではない。入力構造に対して ``symprec`` と ``angle_tolerance`` が適切か、許容差を変えたときに検出対称性が安定するかも確認する。
 
@@ -48,7 +48,11 @@ CIFは通常、単位胞の辺の長さ・角度と原子の\ :ref:`分率座標
 Quantum ESPRESSO
 ^^^^^^^^^^^^^^^^^
 
-Quantum ESPRESSO 7.5の公式 `INPUT_PW <https://www.quantum-espresso.org/Doc/INPUT_PW.html>`_ によると、``ibrav=0`` は ``CELL_PARAMETERS`` でセルを与え、``ibrav>0`` はQEが定義するBravais格子のベクトルを使う。``ATOMIC_POSITIONS crystal`` は、``ibrav`` または ``CELL_PARAMETERS`` によって指定された計算セルの3本の格子ベクトルに対する分率座標である。``ibrav=0`` では超胞を直接指定することもできる。例えば ``ibrav=2`` のベクトルは :math:`\frac a2(-1,0,1)`、:math:`\frac a2(0,1,1)`、:math:`\frac a2(-1,1,0)` であり、FCC基本単位胞を使うが、\ :ref:`FCCの基底変換<lt-fcc-cell>`\ に用いる :math:`P_{\rm F}` の取り方とは軸向きが異なる。引数が負の設定もあり、例えば ``ibrav=-3`` は体心立方格子の別の対称的な軸設定を表す。符号だけからベクトルの向きや原点を推測せず、公式表の定義を使う。計算セルを変更したときは、分率座標や方向指数をそのまま引き継がず、対応する基底変換を行う。格子成分、原子位置の単位、格子定数の単位を明示し、Bohr、Å、``alat`` を混ぜない。
+Quantum ESPRESSO 7.5の公式 `INPUT_PW <https://www.quantum-espresso.org/Doc/INPUT_PW.html>`_ では、``ibrav=0`` のとき ``CELL_PARAMETERS`` で計算セルの3辺を直接与え、``ibrav>0`` のときはQEが定義するBravais格子のベクトルを使う。``ATOMIC_POSITIONS crystal`` は、これら ``ibrav`` または ``CELL_PARAMETERS`` で指定した計算セルの3本の格子ベクトルに対する分率座標であり、``ibrav=0`` では超胞をそのまま指定することもできる。
+
+例えば ``ibrav=2`` の格子ベクトルは :math:`\frac a2(-1,0,1)`、:math:`\frac a2(0,1,1)`、:math:`\frac a2(-1,1,0)` であり、FCC基本単位胞を表すものの、\ :ref:`FCCの基底変換<lt-fcc-cell>`\ に用いる :math:`P_{\rm F}` とは軸の向きが異なる。また ``ibrav=-3`` のように負の番号で体心立方格子の別の対称的な軸設定を指定する場合もあるため、番号や符号だけからベクトルの向き・原点を推測せず、必ず公式表の定義を確認する。
+
+計算セルを変更した際は、分率座標や方向指数をそのまま流用せず、対応する基底変換を施す必要がある。あわせて、格子成分・原子位置・格子定数の単位を明示し、Bohr、Å、``alat`` を混在させない。
 
 .. _lt-spr-kkr:
 
@@ -64,7 +68,7 @@ SPR-KKRは結晶・薄膜・表面などの計算形態に応じた構造入力�
 LAMMPS
 ^^^^^^
 
-LAMMPSの `triclinic box documentation <https://docs.lammps.org/Howto_triclinic.html>`_ は一般三斜セルとrestricted triclinic boxを区別する。一般形式は右手系の任意方向の辺ベクトルで与えられ、restricted形式では :math:`\boldsymbol a=(l_x,0,0)`、:math:`\boldsymbol b=(xy,l_y,0)`、:math:`\boldsymbol c=(xz,yz,l_z)` と軸を揃える。LAMMPSは一般形式からrestricted形式へ移す際、箱を回転し、原子座標や速度などのCartesian量にも同じ回転を適用する。内部計算ではrestricted形式を使う。:math:`xy,xz,yz` はtilt factorsである。
+LAMMPSの `triclinic box documentation <https://docs.lammps.org/Howto_triclinic.html>`_ では、一般三斜セルとrestricted triclinic boxが区別される。一般形式では右手系の任意方向の辺ベクトルを与えられるのに対し、restricted形式では :math:`\boldsymbol a=(l_x,0,0)`、:math:`\boldsymbol b=(xy,l_y,0)`、:math:`\boldsymbol c=(xz,yz,l_z)` のように軸を揃えて表す（:math:`xy,xz,yz` はtilt factorsと呼ばれる）。LAMMPSの内部計算にはrestricted形式が使われるため、一般形式からrestricted形式へ変換する際には、箱の回転と同時に原子座標や速度などのCartesian量にも同じ回転が適用される。
 
 入力・出力形式やコマンドによって一般形式を指定できる範囲が異なる。超胞生成は別途行列 :math:`M` に基づいて周期像を作る。箱だけを回して原子位置・速度・その他のベクトルを据え置くと、元の構造を保たない。テンソルや外場を含む計算では、どの量がセル座標系とともに変換されるかを個別に確認する。
 
@@ -73,9 +77,9 @@ LAMMPSの `triclinic box documentation <https://docs.lammps.org/Howto_triclinic.
 実装上の配列規約
 ------------------------
 
-本稿の列規約では :math:`A` の各列が格子ベクトルで、Cartesian位置は :math:`\boldsymbol r=A\boldsymbol s`。spglibのPython APIやASEの `Cell <https://docs.ase-lib.org/ase/cell.html>`_ は3本の格子ベクトルを行として並べるため、対応は ``lattice_rows = A.T`` である。原子座標を行配列 ``positions_rows`` として渡す場合、Cartesian座標の行配列は ``positions_rows @ lattice_rows`` になる。
+本稿の列規約では、格子行列 :math:`A` の各列に格子ベクトルを並べ、Cartesian位置を :math:`\boldsymbol r=A\boldsymbol s` と表す。これに対し、spglibのPython APIやASEの `Cell <https://docs.ase-lib.org/ase/cell.html>`_ では3本の格子ベクトルを行として並べるため、両者の対応は ``lattice_rows = A.T`` になる。原子の分率座標を行配列 ``positions_rows`` として渡す場合、Cartesian座標の行配列は右から掛けて ``positions_rows @ lattice_rows`` と計算する。
 
-列形式の式をNumPyの行配列へ移すときは転置も式の一部として扱う。格子行配列 :math:`L=A^{\mathsf T}` の基底変更は :math:`L'=P^{\mathsf T}L`、分率座標の行配列は :math:`S'=SP^{-\mathsf T}` となる。配列のshapeだけを見て乗算順を推測しない。
+列形式の数式をNumPyの行配列へ書き換える際は、転置に伴う積の順序の入れ替わりにも注意が必要である。格子行配列 :math:`L=A^{\mathsf T}` の基底変更は :math:`L'=P^{\mathsf T}L`、分率座標の行配列は :math:`S'=SP^{-\mathsf T}` となるため、配列のshapeが合うからといって乗算順を推測してはならない。
 
 .. _lt-common-mistakes:
 

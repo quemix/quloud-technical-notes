@@ -3,9 +3,9 @@
 既約k点と結晶の対称性
 ======================
 
-結晶の電子状態計算では、まずブリルアンゾーン（BZ）の多数のk点での計算を行い、最後にそれらの和をとって最終的な物理量を求める。
-結晶の対称性を使うと、同じ情報を持つ点をまとめ、代表点だけで計算できる。
-本稿ではブロッホ関数の変換からその理由を導き、代表点の重みを説明する。
+結晶の電子状態計算では、まずブリルアンゾーン（BZ）上の多数のk点で固有状態などを求め、最後にそれらの和をとって目的の物理量を計算する。
+結晶の対称性を活用すると、等価な情報をもつk点を組にまとめ、各組の代表点（既約k点）だけを計算すればよい。
+本稿では、ブロッホ関数の変換則からエネルギー等価性を導いたうえで、代表点の重みの決め方と適用上の注意点を説明する。
 
 **前提知識**: :ref:`ブロッホの定理<blochstheorem>`、
 :ref:`ブリルアンゾーン<first-brillouin-zone>`、:ref:`k点メッシュ<kpoint_sampling>`。
@@ -92,9 +92,9 @@
    &=e^{i(Q\boldsymbol k)\cdot\boldsymbol L}(U_g\psi_{\boldsymbol k})(\boldsymbol r).
    \end{aligned}
 
-したがって :math:`U_g\psi_{\boldsymbol k}` は波数 :math:`Q\boldsymbol k` のブロッホ条件を満たす。
-逆格子ベクトル :math:`\boldsymbol G` に対して :math:`e^{i\boldsymbol G\cdot\boldsymbol L}=1` なので、
-:math:`\boldsymbol G` だけ違う波数は同じブロッホ条件を与える。変換後の波数を
+したがって、変換後の関数 :math:`U_g\psi_{\boldsymbol k}` は波数 :math:`Q\boldsymbol k` のブロッホ条件を満たすことが分かる。
+ここで任意の逆格子ベクトル :math:`\boldsymbol G` に対して :math:`e^{i\boldsymbol G\cdot\boldsymbol L}=1` が成り立つため、
+逆格子ベクトルだけ異なる波数は同じブロッホ条件を与える。変換後の波数を
 :math:`\boldsymbol k'` と書けば
 
 .. math::
@@ -102,7 +102,7 @@
 
    \boldsymbol k'\equiv Q\boldsymbol k\pmod{\boldsymbol G}
 
-である。並進部分 :math:`\boldsymbol t` は波数の行先には現れないが、波動関数の形や位相には影響する。
+となる。なお、対称操作の並進部分 :math:`\boldsymbol t` は波数の行先には現れないものの、波動関数の空間的な形や位相には影響する。
 
 :math:`Q` はCartesian座標の行列である。\ :ref:`格子行列<lattice-translations>` :math:`A` と\ :ref:`逆格子行列<reciprocal-lattice>`
 :math:`B=2\pi A^{-\mathsf T}` を使い、実格子の\ :ref:`分率座標<coordinates>`\ で同じ操作を
@@ -144,18 +144,18 @@
 行先は :math:`\boldsymbol G` を法として考えるので、BZの境界で逆格子ベクトルだけ違う点は1点と数える。
 各組から1点ずつ選んだ代表が既約k点である。
 
-組の点数 :math:`m_i` は、使う操作の数 :math:`N_{\rm op}` から決まる。代表点 :math:`\boldsymbol k_i` を
-（:math:`\boldsymbol G` を法として）自分自身に戻す操作が :math:`s_i` 個あるとする。
-:math:`Q\boldsymbol k_i\equiv Q'\boldsymbol k_i` となるのは :math:`Q^{-1}Q'` が
-:math:`\boldsymbol k_i` を戻すときなので、組のどの点にもちょうど :math:`s_i` 個の操作が行き着き、
+各組に含まれる点数（軌道サイズ） :math:`m_i` は、用いる対称操作の総数 :math:`N_{\rm op}` から次のように決まる。
+代表点 :math:`\boldsymbol k_i` を（:math:`\boldsymbol G` を法として）自分自身に戻す操作が :math:`s_i` 個あるとする。
+:math:`Q\boldsymbol k_i\equiv Q'\boldsymbol k_i` となるのは合成操作 :math:`Q^{-1}Q'` が :math:`\boldsymbol k_i` を自分自身に戻す場合なので、
+組の中のどの点にもちょうど :math:`s_i` 個の操作が行き着くことになる。したがって、
 
 .. math::
    :label: ikp-orbit
 
    m_i=\frac{N_{\rm op}}{s_i}
 
-である。一般の点では :math:`s_i=1` で組は :math:`N_{\rm op}` 点になり、Γ点のような対称性の高い点では
-組が小さい。
+が成り立つ。対称性の低い一般的なk点では :math:`s_i=1` となって組の点数は :math:`N_{\rm op}` 点になる一方、
+Γ点のような高い対称性をもつ点では :math:`s_i` が大きくなるため組の点数は小さくなる。
 
 .. |irreducible-kpoint-weights| replace:: 既約k点の重みと積分
 
@@ -256,9 +256,9 @@ fccの点群の操作は :math:`N_{\rm op}=48` 個である。各組の点数 :m
      - 6
      - 8
 
-8組の点数を合計すると、元のメッシュの64点になる。このメッシュの各点には、その点を
-逆格子ベクトルの差を除いて元に戻す鏡映操作が少なくとも1つある。代表点ごとに恒等操作も
-数えると :math:`s_i\geq 2` となるため、48点の組は現れない。
+8つの組の点数を足し合わせると、元のメッシュの64点に一致する。このメッシュでは各点について、
+逆格子ベクトルの差を除いてその点を元に戻す鏡映操作が少なくとも1つ存在する。恒等操作も含めて数えると
+常に :math:`s_i\geq 2` となるため、この例では48点からなる組は現れない。
 
 L点とX点はBZの境界にある。L点の方向は8つある（ :math:`2\pi/a` 単位で
 :math:`(\pm\frac12,\pm\frac12,\pm\frac12)`\ ）が、 :math:`(\frac12,\frac12,\frac12)` と
@@ -286,13 +286,13 @@ QEの出力の重み ``wk`` は、スピン偏極のない計算ではスピン�
 |time-reversal-and-magnetism|
 -----------------------------
 
-スピンを明示しない実ハミルトニアンでは、波動関数の複素共役が時間反転に対応する。
-:math:`\psi_{\boldsymbol k}` が固有状態なら :math:`\psi_{\boldsymbol k}^*` も
-同じエネルギーの固有状態である。式 :eq:`ikp-bloch` を複素共役にすると、
-対応する波数は :math:`-\boldsymbol k` になる。これにより
+スピンを明示しない実のハミルトニアンでは、波動関数の複素共役をとる操作が時間反転に対応する。
+:math:`\psi_{\boldsymbol k}` がエネルギー固有状態であれば、その複素共役 :math:`\psi_{\boldsymbol k}^*` も
+同じエネルギーをもつ固有状態になる。式 :eq:`ikp-bloch` の両辺の複素共役をとると、
+:math:`\psi_{\boldsymbol k}^*` に対応する波数は :math:`-\boldsymbol k` となるため、
 :math:`\varepsilon_n(-\boldsymbol k)=\varepsilon_n(\boldsymbol k)` が成り立つ。
-メッシュがこの入れ替えを保てば、空間反転のない結晶でも既約化に使える。
-非磁性のCuやSiでは空間反転でも同じ波数の対応が得られる。
+k点メッシュがこの :math:`\boldsymbol k\leftrightarrow -\boldsymbol k` の入れ替えを保っていれば、空間反転対称性のない結晶でも
+この対応を既約化に利用できる（なお、非磁性のCuやSiでは空間反転操作だけでも同じ波数の対応が得られる）。
 
 スピン軌道相互作用を含まない共線磁性の計算では、スピンごとに実のハミルトニアンを
 扱える場合がある。その場合は各スピンについても、複素共役から

@@ -41,9 +41,10 @@ Cochranは、変位による構造相転移を格子振動の不安定性とし�
 
 :math:`T_0` は転移温度 :math:`T_{\mathrm c}` と同じとは限らない。転移が連続的に起こる理想的な場合（2次転移）は、
 :math:`T_0` で復元力が消え、モードの変位がそこから育つので、:math:`T_{\mathrm c}=T_0` である。
-BaTiO\ :sub:`3`\ の立方晶–正方晶転移 [Merz1953]_ のような1次転移では、温度が :math:`T_0` に下がる前に、
+
+これに対し、BaTiO\ :sub:`3`\ の立方晶–正方晶転移 [Merz1953]_ のような1次転移では、温度が :math:`T_0` に下がる前に、
 変位した構造の自由エネルギーが高温相と等しくなる。そのため :math:`T_0<T_{\mathrm c}` で、:math:`\omega_{\mathrm s}` は
-:math:`T_{\mathrm c}` で有限のまま転移が起こる。:math:`T_{\mathrm c}-T_0` は、\ :ref:`Landau理論<first-order-transition>`\ で自由エネルギーの展開から導く。
+:math:`T_{\mathrm c}` で有限のまま転移が起こる（:math:`T_{\mathrm c}-T_0` は、\ :ref:`Landau理論<first-order-transition>`\ で自由エネルギーの展開から導く）。
 
 0 Kの調和近似で高温相の構造のフォノンを計算したとき、ソフトモードが
 :ref:`虚数振動数<imaginary-frequency>`\ として現れるのは、その計算条件（\ :ref:`交換相関汎関数<exchange-correlation-functional>`、格子定数など）で
@@ -92,15 +93,16 @@ BaTiO\ :sub:`3`\ の立方晶–正方晶転移 [Merz1953]_ のような1次転�
 第2式は :math:`M^{1/2}\boldsymbol u` を :math:`\boldsymbol e` へ射影したもので、:math:`\boldsymbol u` がこのモードだけからなるとき第1式の逆になる。
 ゾーン境界のモードでも、:math:`\boldsymbol k` と :math:`-\boldsymbol k` のモードを組み合わせた実のベクトルを使えば同じ形になる。
 
-高温相では :math:`Q=0`、低温相では :math:`Q\ne0` なので、:math:`Q` は相を区別する
-**秩序変数** の役割をもつ。高温相の構造のまわりで単位胞あたりのエネルギーを :math:`Q` で展開すると
+高温相では :math:`Q=0`、低温相では :math:`Q\ne0` となるため、:math:`Q` は相を区別する
+**秩序変数** の役割をもつ。そこで、高温相の構造のまわりで単位胞あたりのエネルギーを :math:`Q` で展開すると
 
 .. math::
    :label: sm-landau
 
    E(Q)=E_0+\frac12\kappa\,Q^2+\frac14\beta\,Q^4+O(Q^6)
 
-と書ける。:math:`\kappa` は :eq:`ph-mode-energy` の :math:`\omega_{\mathrm s}^2` に等しい。奇数次の項がないのは、:ref:`+Qと−Qの等価性<sm-inversion-equivalence>`\ による。:math:`\beta>0` とする。
+と書ける。ここで、:math:`\kappa` は :eq:`ph-mode-energy` の :math:`\omega_{\mathrm s}^2` に等しく、
+:math:`\beta>0` とする。奇数次の項がないのは、:ref:`+Qと−Qの等価性<sm-inversion-equivalence>`\ による。
 
 :math:`\kappa>0` なら極小は :math:`Q=0` だけで、高温相の構造が安定である。:math:`\kappa<0`
 （虚数振動数）なら、:math:`dE/dQ=\kappa Q+\beta Q^3=0` の :math:`Q\ne0` の解として
@@ -122,7 +124,8 @@ BaTiO\ :sub:`3`\ の立方晶–正方晶転移 [Merz1953]_ のような1次転�
 このモードに沿って安定である。この模型では、低温相でのモードの振動数は
 :math:`\sqrt{-2\kappa}`、つまり高温相の虚数振動数の大きさの :math:`\sqrt2` 倍になる。
 
-:numref:`fig-soft-mode-double-well` に、この二重井戸と、2次の項だけの放物線を示す。
+:numref:`fig-soft-mode-double-well` に、式 :eq:`sm-landau` の二重井戸（青の実線）と、
+2次の項 :math:`\kappa Q^2/2` だけの放物線（赤の破線）を示す。
 
 .. figure:: images/soft_mode_double_well.svg
    :name: fig-soft-mode-double-well
@@ -187,18 +190,21 @@ BaTiO\ :sub:`3`\ の立方晶–正方晶転移 [Merz1953]_ のような1次転�
 
    E(Q,\eta)=\frac12\kappa\,Q^2+\frac14\beta\,Q^4+\lambda\,\eta\,Q^2+\frac12C_{\mathrm{el}}\,\eta^2
 
-となる。ひずみを固定すると、2次の係数は :math:`\kappa_{\mathrm{eff}}=\kappa+2\lambda\eta` に変わり、
-:math:`\lambda\eta<0` の向きのひずみは井戸を深くする。ひずみも緩和させると、:math:`\partial E/\partial\eta=0` から
-:math:`\eta=-\lambda Q^2/C_{\mathrm{el}}` で、代入すると4次の係数が
+となる。
+
+ひずみを固定した場合は、2次の係数が :math:`\kappa_{\mathrm{eff}}=\kappa+2\lambda\eta` に変わり、
+:math:`\lambda\eta<0` の向きのひずみは井戸を深くする。一方、ひずみも緩和させると、
+:math:`\partial E/\partial\eta=0` から :math:`\eta=-\lambda Q^2/C_{\mathrm{el}}` となり、
+代入すると4次の係数が
 
 .. math::
    :label: sm-beta-eff
 
    \beta_{\mathrm{eff}}=\beta-\frac{2\lambda^2}{C_{\mathrm{el}}}
 
-に下がる。ひずみとの結合は壁を低くし、井戸を深くする。:math:`\beta_{\mathrm{eff}}<0` になれば、
-\ :ref:`1次転移<first-order-transition>`\ になる。体積も同じように :math:`\kappa` を変えるので、二重井戸の深さは
-計算に使う格子定数に敏感である。
+に下がる。このようにひずみとの結合は壁を低くし、井戸を深くする（:math:`\beta_{\mathrm{eff}}<0` になれば
+\ :ref:`1次転移<first-order-transition>`\ になる）。また、体積も同じように :math:`\kappa` を変えるので、
+二重井戸の深さは計算に使う格子定数に敏感である。
 
 ソフトモードが縮退している場合、秩序変数はベクトルになる。立方晶の結晶のΓ点の極性モードは、
 :math:`x,y,z` の3方向に縮退している。振幅を :math:`\boldsymbol Q=(Q_x,Q_y,Q_z)` とすると、立方晶の対称性が許す4次までの項は
@@ -298,9 +304,10 @@ frozen phonon法が調べるのは、配置空間の中の一本の直線の上�
    赤の太線は、そのエネルギーで原子が届く範囲を示す。左の変位型では二つの井戸にまたがり、
    右の秩序–無秩序型では片方の井戸の中に限られる。係数は説明用で、特定の物質の値ではない。
 
-二つの型は極限であり、多くの物質はその間にある。0 Kで計算した井戸の深さだけでは型は決まらず、
-胞どうしの相互作用の強さとの比が型を決める。Zhongらは、計算した揺らぎがブリルアンゾーンのどの範囲まで
-広がっているかを、型を判定する基準に使った [Zhong1995]_。
+以上の変位型と秩序–無秩序型の二つの型は極限であり、多くの物質はその中間にある。
+0 Kで計算した井戸の深さだけでは型は決まらず、胞どうしの相互作用の強さとの比が型を決める。
+なお、Zhongらは計算した揺らぎがブリルアンゾーンのどの範囲まで広がっているかを、
+型を判定する基準に使った [Zhong1995]_。
 
 .. _sm-octahedral-rotation:
 
@@ -384,8 +391,9 @@ X線の散漫散乱から提案されたTiの変位の鎖状の相関 [Comes1968
 平衡格子定数が変わると、井戸の深さや、不安定性が現れるかどうかまで変わりうる。異なる計算の井戸の深さを
 比べるときは、体積をそろえるか、体積の違いを分けて考える必要がある。
 
-ソフトモードの描像は、転移の前後で同じ原子配置の連続的な変形がたどれる場合に使える。原子の大きな再配列を
-伴う転移や、秩序–無秩序型の極限では、振動数が0に近づくモードが観測されないこともある。
+最後に適用範囲の注意点として、ソフトモードの描像は転移の前後で同じ原子配置の連続的な変形が
+たどれる場合に使える。原子の大きな再配列を伴う転移や、秩序–無秩序型の極限では、
+振動数が0に近づくモードが観測されないこともある。
 
 関連資料
 --------

@@ -4,9 +4,9 @@
 ペロブスカイトの擬立方格子
 ==========================
 
-BaTiO\ :sub:`3`\ の立方晶相と直方晶相では、慣用単位胞の軸の向きも長さも異なる。
-立方相の3辺が歪んだ相のどの格子ベクトルに対応するかをたどれば、相をまたいで格子定数を比べ、分極のある相ではその向きも共通の軸で表せる。
-この対応を使うのが擬立方表記である。直方晶相の実測値を換算して胞の歪みを読み取り、同じ擬立方表記でも結晶の対称性が相ごとにどう異なるかを見る。
+BaTiO\ :sub:`3`\ の立方晶相と直方晶相のように相が変わると、慣用単位胞の軸の向きも辺の長さも大きく変わる。
+しかし、高温の立方相の3辺が歪んだ低温相のどの格子ベクトルに対応するかをたどれば、相をまたいで格子定数を直接比較でき、分極のある相では分極の向きも共通の軸で表せる。
+この対応に基づく表し方が擬立方表記である。ここでは直方晶相の実測値を換算して胞の歪みを読み取り、さらに同じ擬立方表記を使っていても、結晶の対称性が相ごとにどう異なるかを確認する。
 
 **前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`方向と面の指数の変換<lt-index-transform>`、
 :ref:`等価な方向と面の族<equivalent-directions>`、:ref:`空間群<crystal-space-group>`、
@@ -106,7 +106,7 @@ BaTiO\ :sub:`3`\ の正方晶・直方（斜方）晶・菱面体晶の相は、
    :math:`\boldsymbol b_{\rm orth}`、:math:`\boldsymbol c_{\rm orth}` を示す。白抜きの丸はA中心並進による格子点。
    ひし形の2辺がなす角 :math:`\alpha_{\rm pc}` は、歪みが見えるように76°に誇張した（BaTiO\ :sub:`3`\ では約89.9°）。
 
-直方晶の胞の辺は互いに直交するので、計量行列 :math:`G_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}G_{\rm pc}P_{\rm pc,orth}` は対角になる。:math:`G_{\rm pc}=P_{\rm pc,orth}^{-\mathsf T}G_{\rm orth}P_{\rm pc,orth}^{-1}` を計算すると、擬立方胞は :math:`b_{\rm pc}=c_{\rm pc}`、:math:`\beta_{\rm pc}=\gamma_{\rm pc}=90^\circ` で、:math:`\alpha_{\rm pc}` だけが90°からずれる。胞の形は単斜だが、結晶の対称性は直方のままである。このとき
+直方晶の胞の3辺は互いに直交するため、その計量行列 :math:`G_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}G_{\rm pc}P_{\rm pc,orth}` は対角行列になる。これを逆算して :math:`G_{\rm pc}=P_{\rm pc,orth}^{-\mathsf T}G_{\rm orth}P_{\rm pc,orth}^{-1}` を求めると、擬立方胞では :math:`b_{\rm pc}=c_{\rm pc}`、:math:`\beta_{\rm pc}=\gamma_{\rm pc}=90^\circ` となり、:math:`\alpha_{\rm pc}` だけが90°からずれることが分かる。このように擬立方胞の形自体は単斜になるが、同じ格子を取り直しただけなので結晶の対称性は直方のままである。このとき
 
 .. math::
 
@@ -127,7 +127,7 @@ BaTiO\ :sub:`3`\ の正方晶・直方（斜方）晶・菱面体晶の相は、
    \cos\alpha_{\rm pc}&=\frac{c_{\rm orth}^2-b_{\rm orth}^2}{c_{\rm orth}^2+b_{\rm orth}^2}
    \end{aligned}
 
-:math:`\alpha_{\rm pc}=90^\circ` なら :math:`b_{\rm orth}=c_{\rm orth}=\sqrt2\,b_{\rm pc}` である。擬立方の格子定数を :math:`\sqrt2` 倍して直方晶の胞の :math:`b`、:math:`c` とする換算は、この極限で成り立つ。:math:`b_{\rm orth}` と :math:`c_{\rm orth}` の差は :math:`\alpha_{\rm pc}` の90°からのずれに表れるので、長さを :math:`\sqrt2` 倍するだけでは再現できない。
+式\ :eq:`pseudocubic-orthorhombic-lengths`\ より、:math:`\alpha_{\rm pc}=90^\circ` のときには :math:`b_{\rm orth}=c_{\rm orth}=\sqrt2\,b_{\rm pc}` となる。擬立方の格子定数を単純に :math:`\sqrt2` 倍して直方晶の胞の :math:`b`、:math:`c` とみなす換算は、この歪みのない極限でのみ成り立つ。実際には :math:`b_{\rm orth}` と :math:`c_{\rm orth}` の差が :math:`\alpha_{\rm pc}` の90°からのずれとして現れるため、辺の長さを :math:`\sqrt2` 倍するだけではこの差を再現できない。
 
 263 Kでの実測値を換算すると、直方晶の2辺の長さの差が擬立方胞の角度にどう表れるかが分かる。
 Shiraneらの中性子回折による格子定数は :math:`a_{\rm orth}=3.990` Å、:math:`b_{\rm orth}=5.669` Å、:math:`c_{\rm orth}=5.682` Åである [`Shirane 1957 <https://doi.org/10.1103/PhysRev.105.856>`__]（値は\ `AFLOWの結晶構造プロトタイプ <https://aflow.org/p/AB3C_oC10_38_a_ae_b-002>`__\ の記録から引用）。
@@ -138,9 +138,9 @@ Shiraneらの中性子回折による格子定数は :math:`a_{\rm orth}=3.990` 
 同じ方向を二つの胞で表すには、\ :ref:`方向指数の変換則<lt-index-transform>`\ に従い、:math:`\boldsymbol u_{\rm orth}=P_{\rm pc,orth}^{-1}\boldsymbol u_{\rm pc}` を使う。
 極性軸 :math:`[011]_{\rm pc}` は直方晶の :math:`[001]_{\rm orth}`、対角線 :math:`[01\bar1]_{\rm pc}` は :math:`[010]_{\rm orth}` である。
 
-同じ逆格子ベクトルを表す面の指数は :math:`\boldsymbol h_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}\boldsymbol h_{\rm pc}` で移る。
-:math:`(011)_{\rm pc}` は :math:`(002)_{\rm orth}` に対応する。これを約分した :math:`(001)_{\rm orth}` を擬立方の指数に戻すと、成分は :math:`(0,1/2,1/2)` となり、逆格子点を表さない。
-A中心並進で :math:`k+l` が奇数の反射が消えることが、ここでも読み取れる。これは\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ の条件\ :eq:`centred-reciprocal-condition`\ を :math:`T=\{(0,0,0),(0,1/2,1/2)\}` に当てはめた結果である。
+一方、同じ逆格子ベクトルを表す面の指数は :math:`\boldsymbol h_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}\boldsymbol h_{\rm pc}` で変換される。
+これにより、:math:`(011)_{\rm pc}` は直方晶の :math:`(002)_{\rm orth}` に対応する。仮にこれを約分して :math:`(001)_{\rm orth}` とし、擬立方の指数へ逆変換すると成分は :math:`(0,1/2,1/2)` となり、整数にならないため逆格子点を表さない。
+A中心並進によって :math:`k+l` が奇数の反射が消滅することが、この変換からも読み取れる。これは\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ の条件\ :eq:`centred-reciprocal-condition`\ を :math:`T=\{(0,0,0),(0,1/2,1/2)\}` に適用した結果と一致する。
 
 .. _pseudocubic-settings:
 
@@ -160,12 +160,12 @@ A中心並進で :math:`k+l` が奇数の反射が消えることが、ここで
 
 擬立方の指数で複数の方向を一つの族として書くとき、その等価性の基準は高温の立方相にある。低温相で実際に\ :ref:`等価な方向の族<equivalent-directions>`\ を決めるのは、その相の点群である。
 
-例えば「擬立方の :math:`\langle100\rangle`」は立方晶の点群 :math:`m\bar3m` で等価だった6方向を表す。正方晶相（点群 :math:`4mm`）では、極性軸の向き :math:`[001]_{\rm pc}`、その逆向き :math:`[00\bar1]_{\rm pc}`、残りの4方向がそれぞれ別の族になる。
-分極の向きがそろった領域を\ :ref:`分域<ferroelectric-domains>`\ （ドメイン）という。正方晶相の分極が「擬立方の :math:`\langle100\rangle` を向く」とは、一つの分域で6方向のうち1方向が選ばれるという意味であり、隣り合う分域では別の方向が選ばれている。
+例えば「擬立方の :math:`\langle100\rangle`」という表記は、立方晶の点群 :math:`m\bar3m` で等価だった6方向をまとめて指している。しかし正方晶相（点群 :math:`4mm`）に転移すると対称性が下がり、極性軸の向き :math:`[001]_{\rm pc}`、その逆向き :math:`[00\bar1]_{\rm pc}`、および残りの4方向は互いに等価ではなくなり、それぞれ別の族に分かれる。
+ここで、分極の向きがそろった領域を\ :ref:`分域<ferroelectric-domains>`\ （ドメイン）と呼ぶ。正方晶相の分極が「擬立方の :math:`\langle100\rangle` を向く」という表現は、一つの分域の中では6方向のうち特定の1方向が選ばれ、隣り合う別の分域では他の方向が選ばれうることを意味している。
 
 直方晶相（点群 :math:`mm2`）では、立方晶で :math:`\langle110\rangle` だった12方向が5つの族に分かれる。極性軸 :math:`[011]_{\rm pc}` とその逆向き :math:`[0\bar1\bar1]_{\rm pc}` はそれぞれ単独の族で、:math:`\pm[01\bar1]_{\rm pc}` が1つの族、残りの8方向が4方向ずつ2つの族になる。「分極は擬立方の :math:`\langle110\rangle` を向く」は、この12方向のうち1つが極性軸として選ばれたことを表す。
 
-擬立方胞が基本単位胞になるのは、BaTiO\ :sub:`3`\ の各相のように並進周期が立方相と同じ場合に限る。隣り合う酸素八面体が互いに逆向きに回転する相では、並進周期が擬立方胞の辺の2倍になる方向が現れる [`Glazer 1972 <https://doi.org/10.1107/S0567740872007976>`__, `Howard & Stokes 1998 <https://doi.org/10.1107/S0108768198004200>`__]。例えばGdFeO\ :sub:`3`\ 型の :math:`Pnma` の胞は :math:`a\simeq c\simeq\sqrt2\,a_{\rm pc}`、:math:`b\simeq2a_{\rm pc}` で、4化学式単位を含む。このとき擬立方胞の辺は格子並進でなく、擬立方胞は単位胞にならない。擬立方の格子定数は、長さと角度を立方胞の軸で読むための参照として使われる。
+また、擬立方胞が基本単位胞として成り立つのは、BaTiO\ :sub:`3`\ の各相のように並進周期が立方相と変わらない場合に限られる。隣り合う酸素八面体が互いに逆向きに回転する相では、並進周期が擬立方胞の辺の2倍に広がる方向が現れる [`Glazer 1972 <https://doi.org/10.1107/S0567740872007976>`__, `Howard & Stokes 1998 <https://doi.org/10.1107/S0108768198004200>`__]。例えばGdFeO\ :sub:`3`\ 型の :math:`Pnma` 相では慣用単位胞が :math:`a\simeq c\simeq\sqrt2\,a_{\rm pc}`、:math:`b\simeq2a_{\rm pc}` となり、4化学式単位を含む。このような場合、擬立方胞の辺はもはや格子並進ベクトルではないため、擬立方胞は単位胞にならず、擬立方の格子定数はあくまで長さと角度を立方胞の軸で読み取るための参照値として使われる。
 
 関連資料
 ----------

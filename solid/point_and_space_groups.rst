@@ -42,12 +42,12 @@
 点群と空間群の関係
 ------------------
 
-空間群の各操作 :math:`\{Q\mid\boldsymbol t\}` から線形部分 :math:`Q` を取り出すと
+空間群の各操作 :math:`\{Q\mid\boldsymbol t\}` から並進部分を除いて線形部分 :math:`Q` を取り出すと、
 **点群** :math:`\mathcal P` が得られる。同じ :math:`Q` をもつ空間群の操作を
 :math:`g_1`、:math:`g_2` とすると、合成 :math:`g_1g_2^{-1}` の線形部分は
-:math:`QQ^{-1}=I` となる（式\ :eq:`crystal-symmetry-composition`）。この合成も結晶を保つので、並進部分群に属する。
-したがって、格子並進の違いだけをもつ空間群の操作をひとまとめにすると、点群の一つの操作に対応する。この関係を
-:math:`\mathcal G/\mathcal T\simeq\mathcal P` と書く。
+:math:`QQ^{-1}=I` となる（式\ :eq:`crystal-symmetry-composition`）。この合成も結晶を保つため、並進部分群 :math:`\mathcal T` に属する。
+つまり、同じ線形部分をもつ空間群の操作どうしは格子並進の違いしかない。この格子並進の違いを同一視してひとまとめにすると、
+点群の一つの操作に対応する。この関係を剰余群の表記で :math:`\mathcal G/\mathcal T\simeq\mathcal P` と書く。
 三次元の結晶学的な点群は32種類である。
 
 先の :math:`2_1` らせん操作の例では、点群に残るのは180度回転である。同じ点群の
@@ -91,11 +91,13 @@
 :math:`W=A^{-1}QA` とする（式\ :eq:`crystal-symmetry-fractional`）。方向ベクトル :math:`A\boldsymbol u` を変換すると
 :math:`QA\boldsymbol u=A(W\boldsymbol u)` となるので、新しい方向指数は :math:`W\boldsymbol u` である。
 
-面指数 :math:`\boldsymbol h=(h,k,l)^{\mathsf T}` は、法線を逆格子基底 :math:`B=2\pi A^{-\mathsf T}` で表した係数である。
-:math:`Q` は直交行列なので、:math:`Q=Q^{-\mathsf T}=A^{-\mathsf T}W^{-\mathsf T}A^{\mathsf T}` と書ける。
+面指数 :math:`\boldsymbol h=(h,k,l)^{\mathsf T}` は、格子面の法線を逆格子基底 :math:`B=2\pi A^{-\mathsf T}` で表した係数である。
+:math:`Q` は直交行列（:math:`Q=Q^{-\mathsf T}`）であり :math:`Q=AWA^{-1}` なので、:math:`Q=A^{-\mathsf T}W^{-\mathsf T}A^{\mathsf T}` と書ける。
 したがって法線は :math:`QB\boldsymbol h=2\pi A^{-\mathsf T}W^{-\mathsf T}\boldsymbol h=B(W^{-\mathsf T}\boldsymbol h)` に移り、
-新しい面指数は :math:`W^{-\mathsf T}\boldsymbol h` となる。点群 :math:`\mathcal P` の各操作を格子基底で表した行列の集合を
-:math:`\mathcal W` と書くと、二つの族は次のように表せる。
+新しい面指数は :math:`W^{-\mathsf T}\boldsymbol h` となる。
+
+点群 :math:`\mathcal P` の各操作を格子基底で表した行列の集合を
+:math:`\mathcal W` と書くと、方向の族と面の族は次のように表せる。
 
 .. math::
    :label: equivalent-direction-family
@@ -122,10 +124,11 @@
 方向の族と面の族に同じ指数が並ぶかどうかは、基底にもよる。立方慣用単位胞の直交基底では
 :math:`W` は直交行列で :math:`W^{-\mathsf T}=W` なので、:math:`\langle uvw\rangle` と :math:`\{uvw\}` に同じ指数が並ぶ。
 
-六方晶の基底（:math:`\gamma=120^\circ`）では、:math:`c` 軸まわりの60度回転が :math:`\boldsymbol a_1` を
-:math:`\boldsymbol a_1+\boldsymbol a_2` へ移す。この場合、族の要素はもとの指数の並べ替えと符号の反転だけでは求まらない。
-点群 :math:`6/mmm` の :math:`\langle100\rangle` は :math:`\pm[100]`、:math:`\pm[010]`、:math:`\pm[110]` の6方向である。
-:math:`\{100\}` は :math:`\pm(100)`、:math:`\pm(010)`、:math:`\pm(1\bar10)` の6組で、三つ目の指数の組が異なる。
+一方、六方晶の基底（:math:`\gamma=120^\circ`）は直交基底ではないため :math:`W^{-\mathsf T}\neq W` となり、
+:math:`c` 軸まわりの60度回転は :math:`\boldsymbol a_1` を :math:`\boldsymbol a_1+\boldsymbol a_2` へ移す。
+このように斜交した基底では、族の要素はもとの指数の並べ替えと符号の反転だけでは求まらない。
+実際、点群 :math:`6/mmm` の :math:`\langle100\rangle` は :math:`\pm[100]`、:math:`\pm[010]`、:math:`\pm[110]` の6方向であるのに対し、
+:math:`\{100\}` は :math:`\pm(100)`、:math:`\pm(010)`、:math:`\pm(1\bar10)` の6組となり、三つ目の指数の組が異なる。
 
 .. _asymmetric-unit-and-cif:
 
@@ -137,11 +140,11 @@
 :eq:`crystal-symmetry-fractional` を使って単位胞内の等価な原子を求められる。
 単位胞の外に出た座標は、各成分が :math:`[0,1)` に入るよう整数を足し引きして戻す。
 
-:numref:`fig-asymmetric-unit-inversion`\ では、代表原子 :math:`(1/4,1/4,0)` に原点での反転
-:math:`(x,y,z)\mapsto(-x,-y,-z)` を施すと、胞外の :math:`(-1/4,-1/4,0)` に移る。
-格子並進 :math:`(1,1,0)` を加えると、胞内に :math:`(3/4,3/4,0)` を得る。
+:numref:`fig-asymmetric-unit-inversion`\ に具体例を示す。代表原子 :math:`(1/4,1/4,0)` に原点での反転
+:math:`(x,y,z)\mapsto(-x,-y,-z)` を施すと、単位胞の外の :math:`(-1/4,-1/4,0)` に移る。
+ここに格子並進 :math:`(1,1,0)` を加えて単位胞内に戻すと、:math:`(3/4,3/4,0)` を得る。
 格子並進は結晶全体の配置を保つので、胞内に戻した点も代表原子と対称性で等価である。
-一方、反転中心 :math:`(0,0,0)` にある原子に反転を施すと、元と同じ位置に戻る。この原子は1個として数える。
+一方、反転中心 :math:`(0,0,0)` にある原子に反転を施すと元と同じ位置に戻るため、重複して数えず1個として扱う。
 
 .. figure:: images/asymmetric_unit_inversion.svg
    :name: fig-asymmetric-unit-inversion
@@ -158,12 +161,13 @@
 --------------------
 
 ブラベー格子型は格子点の並びを分類し、空間群はそこに置いた原子配置の対称性を表す。
-例えば\ :ref:`チタン酸バリウムの立方晶相<batio3-crystal-phases>`\ では、反転で
-原子配置が保たれる。分極は極性ベクトルなので、反転で符号が変わる。
-反転対称な構造では :math:`\boldsymbol P` と :math:`-\boldsymbol P` が同じ構造の分極を表す。
+例えば\ :ref:`チタン酸バリウムの立方晶相<batio3-crystal-phases>`\ では、反転操作で原子配置が保たれる。
+
+一方、分極 :math:`\boldsymbol P` は極性ベクトルなので、反転で符号が変わって :math:`-\boldsymbol P` になる。
+反転対称な構造では反転の前後で結晶が一致するため、:math:`\boldsymbol P` と :math:`-\boldsymbol P` が同じ構造の分極を表さなければならない。
 周期結晶の分極は\ :ref:`分極の量子<fo-polarization-quantum>`\ の整数倍だけ不定なので、この条件は分極の量子を法として
-:math:`\boldsymbol P\equiv-\boldsymbol P` となり、分極の各成分は0か分極の量子の半分になる。どちらの場合も、
-反転対称な構造は\ :ref:`自発分極をもたない<polarization-inversion>`。\ :ref:`自発分極<spontaneous-polarization>`\ は、
+:math:`\boldsymbol P\equiv-\boldsymbol P` となり、分極の各成分は0か分極の量子の半分に制限される。
+どちらの場合も、反転対称な構造は\ :ref:`自発分極をもたない<polarization-inversion>`。\ :ref:`自発分極<spontaneous-polarization>`\ は、
 反転対称な参照構造からの分極の変化として測られる量だからである。
 
 チタン酸バリウムの正方晶相では反転対称性が失われ、長軸方向の分極が許される。

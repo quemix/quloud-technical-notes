@@ -120,15 +120,17 @@
    =\frac{1}{\sqrt{m_\kappa m_{\kappa'}}}\sum_{l'}\Phi_{0\kappa\alpha,l'\kappa'\beta}\,
    e^{i\boldsymbol k\cdot\boldsymbol R_{l'}}
 
-を得る。:math:`D(\boldsymbol k)` を **動的行列** と呼ぶ。全原子についての連立方程式
-:eq:`ph-eom` は、波数ごとの :math:`3n\times3n` の固有値問題に分かれる。
+を得る。:math:`D(\boldsymbol k)` を **動的行列** と呼ぶ。これにより、全原子についての連立方程式
+:eq:`ph-eom` は、波数ごとの :math:`3n\times3n` （胞内の :math:`n` 原子 :math:`\times` 3方向）の固有値問題に分かれる。
 :math:`\Phi` は実対称なので :math:`D(\boldsymbol k)` はエルミートであり、固有値
 :math:`\omega^2` は実数になる。固有値を小さい順に :math:`\omega_s^2(\boldsymbol k)`\ （:math:`s=1,\ldots,3n`）
 と並べ、:math:`\boldsymbol k` の関数として描いたものを **フォノン分散** と呼び、
-各 :math:`s` を分枝と呼ぶ。:math:`D(\boldsymbol k+\boldsymbol G)=D(\boldsymbol k)` なので、
+各 :math:`s` を分枝と呼ぶ。
+
+また、:math:`D(\boldsymbol k+\boldsymbol G)=D(\boldsymbol k)` なので、
 :math:`\boldsymbol k` は第1ブリルアンゾーンの中だけを考えればよい。
 単位胞を :math:`N_{\mathrm c}` 個並べた\ :ref:`周期境界条件<pbc-allowed-wavevectors>`\ では許される波数が
-:math:`N_{\mathrm c}` 個あるので、モードの総数は :math:`3nN_{\mathrm c}` で、自由度の数に等しい。
+:math:`N_{\mathrm c}` 個あるので、モードの総数は :math:`3nN_{\mathrm c}` となり、全原子の自由度の数に等しい。
 
 固有ベクトル :math:`\boldsymbol e_s(\boldsymbol k)` は、そのモードで胞内の各原子がどの向きに、
 どの比で動くか（原子の変位パターン）を表す。実際の変位は :eq:`ph-ansatz` のとおり :math:`e_{\kappa\alpha}/\sqrt{m_\kappa}`
@@ -209,13 +211,15 @@
 同じ原子と逆向きに動く。:math:`m_{\mathrm A}\ne m_{\mathrm B}` なら二つの値は異なり、
 振動数 :math:`\sqrt{2C/m_{\mathrm A}}` と :math:`\sqrt{2C/m_{\mathrm B}}` の間にはモードが存在しない（ギャップ）。
 
-:numref:`fig-phonon-diatomic-chain`\ は :math:`m_{\mathrm B}=2m_{\mathrm A}` の場合である。
-:math:`\omega_0=\sqrt{C/m_{\mathrm A}}` を単位にすると、Γ点の光学モードは
+:numref:`fig-phonon-diatomic-chain`\ は :math:`m_{\mathrm B}=2m_{\mathrm A}` の場合の分散（左）と、
+代表的な4点(1)〜(4)の変位パターン（右）である。
+:math:`\omega_0=\sqrt{C/m_{\mathrm A}}` を単位にすると、左図のΓ点の光学モードは
 :math:`\sqrt3\,\omega_0\approx1.73\,\omega_0`、ゾーン境界では音響分枝の上端が
 :math:`\omega_0`\ （重いBだけが動く）、光学分枝の下端が :math:`\sqrt2\,\omega_0\approx1.41\,\omega_0`\ （軽いAだけが動く）、
-音速は :math:`a\omega_0/\sqrt6\approx0.408\,a\omega_0` である。右の(2)では、AがBの2倍の振幅で
-逆向きに動いている。Γ点のモードでは、すべての胞の原子が同じように動く。ゾーン境界のモード
-(3)(4)では隣の胞と逆向きに動くので、変位した構造の周期は :math:`2a` になる。
+音速は :math:`a\omega_0/\sqrt6\approx0.408\,a\omega_0` である。
+右図を見ると、Γ点のモード(1)(2)ではすべての胞の原子が同じように動き、(2)では軽いAが重いBの2倍の振幅で
+逆向きに動いている。一方、ゾーン境界のモード(3)(4)では隣の胞と逆向きに動くため、
+変位した構造の周期は :math:`2a` になる。
 
 .. figure:: images/phonon_diatomic_chain.svg
    :name: fig-phonon-diatomic-chain
@@ -250,13 +254,16 @@
 :math:`\nu=\omega/2\pi`\ （THz）、波数 :math:`\nu/c`\ （cm\ :sup:`−1`）、エネルギー
 :math:`\hbar\omega`\ （meV）でも表され、1 THzは33.356 cm\ :sup:`−1`、4.1357 meVにあたる。
 
-:eq:`ph-ansatz` のとおり、格子ベクトル :math:`\boldsymbol R` だけ離れた胞の変位には位相因子 :math:`e^{i\boldsymbol k\cdot\boldsymbol R}` が掛かる。
+どの波数のモードが構造の変化に関わるかで、新しい構造の単位胞が元の胞と同じか、大きくなるかが決まる。
+:eq:`ph-ansatz` のとおり、格子ベクトル :math:`\boldsymbol R` だけ離れた胞の変位には位相因子 :math:`e^{i\boldsymbol k\cdot\boldsymbol R}` が掛かるからである。
+
 Γ点のモードではこの因子が1なので、すべての単位胞で原子が同じように動き、変位した後も元の単位胞の
-並進対称性が保たれる。変わるのは胞内の原子配置だけである。:math:`\boldsymbol k\cdot\boldsymbol R` が :math:`\pi` の奇数倍になる並進では
-因子が :math:`-1` になり、その並進で移った胞では動きが逆になる。1次元鎖のゾーン境界 :math:`k=\pi/a` や、立方晶のX・M・R点がこの場合で、
-符号が反転する並進は変位した構造の並進対称性でなくなり、単位胞の体積は元の2倍になる。六方格子のK点のように因子が :math:`e^{\pm2\pi i/3}` になる波数では、
-変位が3胞ごとに繰り返し、単位胞の体積は3倍になる。どの波数のモードが
-構造の変化に関わるかで、新しい構造の単位胞が元の胞と同じか、大きくなるかが決まる。
+並進対称性が保たれる（変わるのは胞内の原子配置だけである）。
+これに対し、:math:`\boldsymbol k\cdot\boldsymbol R` が :math:`\pi` の奇数倍になる並進では因子が :math:`-1` になり、
+その並進で移った胞では動きが逆になる。1次元鎖のゾーン境界 :math:`k=\pi/a` や、立方晶のX・M・R点がこの場合で、
+符号が反転する並進は変位した構造の並進対称性でなくなり、単位胞の体積は元の2倍になる。
+同様に、六方格子のK点のように因子が :math:`e^{\pm2\pi i/3}` になる波数では、
+変位が3胞ごとに繰り返し、単位胞の体積は3倍になる。
 
 .. _imaginary-frequency:
 
@@ -305,15 +312,17 @@
 力定数を第一原理計算で求める方法
 --------------------------------
 
-力定数 :eq:`ph-force-constants` を第一原理計算で求める方法は、主に二つある。
+力定数 :eq:`ph-force-constants` を第一原理計算で求める方法は、主に有限変位法と密度汎関数摂動論（DFPT）の二つがある。
+
 **有限変位法** では、単位胞を並べた超胞の中で一つの原子を小さく動かし、
 各原子に働く力から :eq:`ph-force` を使って :math:`\Phi` の列を読み取る [Parlinski1997]_ [Togo2015]_。
 :math:`L_1\times L_2\times L_3` の超胞で得た力定数は、\ :ref:`超胞に折り返される波数<pbc-band-folding>`\ 、
 つまり :math:`\boldsymbol k\cdot(L_i\boldsymbol a_i)` が :math:`2\pi` の整数倍になる波数では動的行列を正しく与え、
 それ以外の波数では補間になる。超胞の中で一つの原子を動かすと、その周期像も同時に動くので、
-読み取った力には周期像からの寄与が足し合わされている。力定数が超胞の大きさの半分程度より
+読み取った力には周期像からの寄与が足し合わされている。そのため、力定数が超胞の大きさの半分程度より
 遠くまで及ぶ場合、補間した分散には誤差が残る。
-**密度汎関数摂動論** （DFPT）では、原子変位に対する電子状態の線形応答を任意の波数で直接求め、
+
+一方、 **密度汎関数摂動論** （DFPT）では、原子変位に対する電子状態の線形応答を任意の波数で直接求め、
 超胞を作らずに :math:`D(\boldsymbol k)` を計算する [Baroni2001]_。
 
 固有ベクトルに沿ってエネルギーそのものを計算し、:eq:`ph-mode-energy` の曲率から
@@ -326,9 +335,11 @@ LO–TO分裂
 ---------
 
 イオン結晶では、正負のイオンが逆向きに動く光学モードが電気双極子を生む。波数が小さい長波長のモードのうち、
-変位が波数の方向に平行な縦波（longitudinal optical, LO）では、生じた分極が巨視的な電場を伴い、この電場が変位を押し戻す。
-変位が波数に垂直な横波（transverse optical, TO）では、このような電場は生じない。そのため、Γ点に近づく極限で
-LOモードの振動数はTOモードより高くなり、二つが分かれる。これを **LO–TO分裂** と呼ぶ。
+変位が波数の方向に平行な縦波（longitudinal optical, LO）では、生じた分極が巨視的な電場を伴い、
+この電場が変位を押し戻す追加の復元力として働く。一方、変位が波数に垂直な横波（transverse optical, TO）では、
+このような電場は生じない。そのため、Γ点に近づく極限でLOモードの振動数はTOモードより高くなり、
+二つが分かれる。これを **LO–TO分裂** と呼ぶ。
+
 分裂の大きさは、\ :ref:`Born有効電荷<fo-born-charge>`\ と、電子の分極による遮蔽を表す高周波の誘電率で決まる。
 極性モードが一つの場合は、静的な誘電率との比が\ :ref:`Lyddane–Sachs–Tellerの関係<polar-soft-mode>`\ （式 :eq:`sm-lst`）で
 :math:`\omega_{\mathrm{LO}}` と :math:`\omega_{\mathrm{TO}}` に結びつく。
@@ -342,14 +353,15 @@ LOモードの振動数はTOモードより高くなり、二つが分かれる�
 説明用の事例：立方晶BaTiO\ :sub:`3`\ の不安定なΓ点モード
 ------------------------------------------------------------------
 
-立方晶BaTiO\ :sub:`3`\ は、対称性の高い構造が虚数振動数をもつ代表例である。ペロブスカイト型のBaTiO\ :sub:`3`\ は、高温の立方晶相（単位胞に5原子）で15本のフォノン分枝をもつ。Ghosezらは立方晶の実験格子定数（4.00 Å）でDFPTを使って全分枝を計算し、最も不安定なモードが
-Γ点にあり、Tiが周りの酸素に対して逆向きに動くモードであることを示した [Ghosez1999]_。
-BaTiO\ :sub:`3`\ の計算方法と、実験の体積で計算するという選択は、同じグループの1998年の論文 [GhosezGonzeMichenaud1998]_ に従っている。
-このモードが凍結すると、\ :ref:`強誘電相の構造<batio3-four-phases>`\ になる。不安定な分枝はΓ点だけでなく、XやMへ向かう方向に
-平らに広がり、R点へ向かうと急に安定になる。逆格子空間では不安定な領域がΓ点で交わる3枚の
-板状の領域に限られ、実空間ではTiの変位がTi–O–Tiの鎖に沿ってそろう傾向を表す
-（理由は\ :ref:`双極子どうしの相互作用<ferroelectric-instability-origin>`）。
-これ以外の分枝はすべて安定である。
+立方晶BaTiO\ :sub:`3`\ は、対称性の高い構造が虚数振動数をもつ代表例である。ペロブスカイト型のBaTiO\ :sub:`3`\ は、
+高温の立方晶相（単位胞に5原子）で15本のフォノン分枝をもつ。Ghosezらは立方晶の実験格子定数（4.00 Å）で
+DFPTを使って全分枝を計算し、最も不安定なモードがΓ点にあり、Tiが周りの酸素に対して逆向きに動くモードであることを示した [Ghosez1999]_
+（BaTiO\ :sub:`3`\ の計算方法と実験の体積で計算する選択は、同じグループの1998年の論文 [GhosezGonzeMichenaud1998]_ に従っている）。
+このモードが凍結すると、\ :ref:`強誘電相の構造<batio3-four-phases>`\ になる。
+
+この不安定な分枝はΓ点だけでなく、XやMへ向かう方向に平らに広がり、R点へ向かうと急に安定になる。
+逆格子空間では不安定な領域がΓ点で交わる3枚の板状の領域に限られ、実空間ではTiの変位がTi–O–Tiの鎖に沿ってそろう傾向を表す
+（理由は\ :ref:`双極子どうしの相互作用<ferroelectric-instability-origin>`）。これ以外の分枝はすべて安定である。
 
 CohenとKrakauerは線形化補強平面波（LAPW）法の全エネルギー計算で、立方晶BaTiO\ :sub:`3`\ が
 Γ点の極性モードに対して不安定であることを示し、その固有ベクトルを求めた [CohenKrakauer1990]_。
