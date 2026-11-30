@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:09+0900\n"
+"POT-Creation-Date: 2026-11-30 11:42+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,93 +25,103 @@ msgstr "Lattices and Unit Cells"
 
 #: ../../solid/lattice.rst:7
 msgid ""
-"結晶を格子と単位構造に分けて表し、格子を基本並進ベクトルで記述する。続いて、繰り返しの単位となる "
-"単位胞の選び方と、単位胞の中の位置を表す分率座標を導入する。最後に、慣用単位胞で必要になる 中心並進を扱う。"
+"結晶の周期的な構造を記述する第一歩として、結晶を「格子」と「単位構造」に分けて捉え、 "
+"格子を基本並進ベクトルで表す方法を導入する。続いて、空間を繰り返す単位となる「単位胞」の "
+"選び方と、単位胞内の位置を表す「分率座標」を学ぶ。最後に、対称性を見やすくするために用いる 慣用単位胞と、それに付随する「中心並進」を扱う。"
 msgstr ""
-"We describe a crystal in terms of a lattice and a motif, and specify the "
-"lattice using primitive translation vectors. We then show how to choose a"
-" unit cell as the repeating unit and introduce fractional coordinates for"
-" positions within it. Finally, we discuss the centering translations "
-"required when using a conventional cell."
+"As a first step in describing the periodic structure of a crystal, we "
+"separate the crystal into a “lattice” and a “motif” and show how to "
+"represent the lattice with primitive translation vectors. We then discuss"
+" how to choose a “unit cell,” the unit that repeats to fill space, and "
+"introduce “fractional coordinates” for positions within it. Finally, we "
+"treat the conventional cell, used to make the symmetry easier to see, and"
+" the “centering translations” that accompany it."
 
-#: ../../solid/lattice.rst:11
+#: ../../solid/lattice.rst:12
 msgid "**前提知識**: 3次元のベクトルと行列の演算。"
 msgstr "**Prerequisites**: Operations with three-dimensional vectors and matrices."
 
-#: ../../solid/lattice.rst:13
+#: ../../solid/lattice.rst:14
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/lattice.rst:15
-msgid "結晶を格子と単位構造に分け、格子を基本並進ベクトルと格子行列で表す。"
-msgstr ""
-"Describe a crystal in terms of a lattice and a motif, and represent the "
-"lattice using primitive translation vectors and a lattice matrix."
-
 #: ../../solid/lattice.rst:16
-msgid "基本単位胞と慣用単位胞の違いを、胞に含まれる格子点の数で説明する。"
+msgid "結晶を格子と単位構造に分け、格子を基本並進ベクトルと格子行列で表せるようになる。"
 msgstr ""
-"Explain the difference between a primitive cell and a conventional cell "
-"in terms of the number of lattice points each contains."
+"Be able to separate a crystal into a lattice and a motif, and to "
+"represent the lattice with primitive translation vectors and a lattice "
+"matrix."
 
 #: ../../solid/lattice.rst:17
-msgid "分率座標とCartesian座標を格子行列で相互に変換する。"
+msgid "基本単位胞と慣用単位胞の違いを、胞に含まれる格子点の数から説明できる。"
 msgstr ""
-"Use the lattice matrix to convert between fractional coordinates and "
-"Cartesian coordinates."
+"Be able to explain the difference between a primitive cell and a "
+"conventional cell from the number of lattice points each contains."
 
 #: ../../solid/lattice.rst:18
-msgid "慣用単位胞の中心並進を説明し、BCCとFCCの格子点の位置を挙げる。"
+msgid "分率座標とCartesian座標を、格子行列を使って相互に変換できる。"
 msgstr ""
-"Explain centering translations in conventional cells and identify the "
-"lattice-point positions in BCC and FCC."
+"Be able to convert between fractional coordinates and Cartesian "
+"coordinates using the lattice matrix."
 
-#: ../../solid/lattice.rst:23
+#: ../../solid/lattice.rst:19
+msgid "慣用単位胞の中心並進を理解し、BCCとFCCの格子点の位置を挙げられる。"
+msgstr ""
+"Understand centering translations in conventional cells and be able to "
+"list the lattice-point positions in BCC and FCC."
+
+#: ../../solid/lattice.rst:24
 msgid "格子と格子点"
 msgstr "Lattices and Lattice Points"
 
-#: ../../solid/lattice.rst:25
+#: ../../solid/lattice.rst:26
 msgid ""
-"離散的な点の集合で、任意の二点を結ぶベクトルだけ全体を平行移動しても元の集合に重なるものを "
-"格子（並進格子、lattice）と呼ぶ。集合の各点が格子点（lattice point）である。 :numref:`fig-lattice-"
-"points-motif`\\ の上段では、異なる格子点から同じベクトルだけ移動すると、 いずれも別の格子点に重なる。"
+"空間に並ぶ離散的な点の集合のうち、\\ **任意の二点を結ぶベクトルだけ全体を平行移動しても、元の集合とぴったり重なるもの**\\ を "
+"格子（並進格子、lattice）と呼び、その各点を格子点（lattice point）という。 :numref:`fig-lattice-"
+"points-motif`\\ の上段では、どの格子点を出発点にしても、同じベクトルだけ移動すると 必ず別の格子点に重なることが分かる。"
 msgstr ""
-"A lattice (or translation lattice) is a discrete set of points that "
-"coincides with itself when translated by the vector joining any two of "
-"its points. Each point in the set is a lattice point. In the top panel of"
-" :numref:`fig-lattice-points-motif`\\ , translating by the same vector "
-"from different lattice points takes each one to another lattice point."
+"Among discrete sets of points in space, one that \\ **coincides exactly "
+"with itself when the whole set is translated by the vector joining any "
+"two of its points**\\  is called a lattice (or translation lattice), and "
+"each of its points is called a lattice point. The top panel of :numref"
+":`fig-lattice-points-motif`\\  shows that, whichever lattice point we "
+"start from, translating by the same vector always lands on another "
+"lattice point."
 
-#: ../../solid/lattice.rst:30
+#: ../../solid/lattice.rst:31
 msgid ""
-"周期的に並ぶ点の集合がすべて格子になるわけではない。図の中段では、点の間隔が "
-"短・長と交互に並ぶ。隣り合う二点の短い間隔だけ右にずらすと、元の点に重ならない点が "
-"現れる。したがって、この点の配列そのものは格子ではない。短・長の一組分を格子点の間隔に とり、各格子点を基準に同じ二点を置けば、元の配列を表せる。"
+"なお、周期的に並ぶ点の集合がすべて格子になるわけではない。図の中段のように、点の間隔が "
+"「短・長」と交互に並ぶ一次元配列を考える。隣り合う二点の短い間隔だけ全体を右にずらすと、 "
+"元の点に重ならない点が現れるため、この点の配列そのものは格子ではない。 "
+"このような場合は、「短・長」のひと組分を格子点の間隔にとり、各格子点を基準に同じ二点を配置することで、 元の配列を表現できる。"
 msgstr ""
-"Some periodic sets of points do not form lattices. In the middle panel, "
-"the spacing between points alternates between short and long. A shift to "
-"the right by just the short spacing between two adjacent points leaves "
-"some shifted points without a match in the original array. The array "
-"itself is therefore not a lattice. It can be represented by taking the "
-"sum of one short and one long spacing as the lattice-point spacing, and "
-"placing the same pair of points relative to each lattice point."
+"Not every periodic set of points is a lattice. Consider a one-dimensional"
+" array, as in the middle panel of the figure, in which the spacing "
+"between points alternates between short and long. Shifting the whole "
+"array to the right by just the short spacing between two adjacent points "
+"leaves some points without a match in the original array, so the array "
+"itself is not a lattice. In such a case, the original array can be "
+"represented by taking one short-plus-long pair as the lattice-point "
+"spacing and placing the same two points relative to each lattice point."
 
-#: ../../solid/lattice.rst:35
+#: ../../solid/lattice.rst:37
 msgid ""
-"結晶構造は、格子の各格子点を基準に同じ原子配置を繰り返して表す。この原子配置を "
-"単位構造（motif）と呼ぶ。格子点は繰り返しの基準点であり、原子の位置と一致するとは "
-"限らない。図の下段では、黒丸で示す格子点が二原子の間にある。結晶構造を "
-"指定するには、格子に加えて、単位構造をつくる原子の種類と格子点に対する位置が必要である。"
+"結晶構造も同様に、格子の各格子点を基準として同じ原子配置を繰り返すことで表す。この繰り返しの単位となる原子配置を "
+"単位構造（motif）と呼ぶ。ここで注意したいのは、\\ **格子点はあくまで繰り返しの基準点であり、原子の位置と一致するとは限らない**\\ "
+"点である。 図の下段では、黒丸で示した格子点が二つの原子の間に置かれている。したがって、結晶構造を完全に指定するには、 "
+"「格子」の情報に加えて、「単位構造をつくる原子の種類」と「格子点に対する各原子の位置」が必要になる。"
 msgstr ""
-"A crystal structure is represented by repeating the same arrangement of "
-"atoms relative to each point of a lattice. This arrangement is called the"
-" motif. A lattice point serves as a reference for the repetition and need"
-" not coincide with an atom. In the bottom panel, the black circle marking"
-" a lattice point lies between two atoms. Specifying the crystal structure"
-" requires both the lattice and the species and positions of the atoms in "
-"the motif relative to the lattice point."
+"A crystal structure is likewise represented by repeating the same "
+"arrangement of atoms relative to each point of a lattice. This repeating "
+"arrangement of atoms is called the motif. Note that \\ **a lattice point "
+"is only a reference point for the repetition and need not coincide with "
+"the position of an atom**\\ . In the bottom panel of the figure, the "
+"lattice point marked by a black circle lies between two atoms. Fully "
+"specifying a crystal structure therefore requires, in addition to the "
+"“lattice,” the “species of the atoms that make up the motif” and the "
+"“position of each atom relative to the lattice point.”"
 
-#: ../../solid/lattice.rst:40
+#: ../../solid/lattice.rst:42
 msgid "上段は格子点どうしを結ぶ横向きと斜めの並進。中段は短い間隔だけ移すと一部のみ、短・長の一組分だけ移すと全体が重なる一次元配列。下段は二原子の間に格子点を置いた単位構造。"
 msgstr ""
 "The top panel shows horizontal and diagonal translations between lattice "
@@ -120,7 +130,7 @@ msgstr ""
 "after a shift by one short plus one long spacing. The bottom panel shows "
 "a motif with the lattice point between two atoms."
 
-#: ../../solid/lattice.rst:46
+#: ../../solid/lattice.rst:48
 msgid ""
 "上段では、横向きの実線の矢印どうし、斜めの破線の矢印どうしが、それぞれ同じ並進を表す。 "
 "中段は元の配列と、移動量の異なる二つの配列を比べたもの。縦の点線は重なる点を結び、 白抜きの丸は、移動後に元の点と重ならない点を表す。 "
@@ -135,28 +145,33 @@ msgstr ""
 "and brown squares mark atoms. The dashed box encloses one lattice point "
 "and its motif."
 
-#: ../../solid/lattice.rst:55
+#: ../../solid/lattice.rst:57
 msgid "格子並進と基本並進ベクトル"
 msgstr "Lattice Translations and Primitive Translation Vectors"
 
-#: ../../solid/lattice.rst:57
+#: ../../solid/lattice.rst:59
 msgid ""
 "3次元の格子では、互いに独立な3本のベクトル :math:`\\boldsymbol a_1,\\boldsymbol "
-"a_2,\\boldsymbol a_3` をうまく選ぶと、格子点の1つを原点としたとき、すべての格子点を整数 :math:`n_i` を用いて "
-":math:`n_1\\boldsymbol a_1+n_2\\boldsymbol a_2+n_3\\boldsymbol a_3` "
-"と過不足なく表せる。このような3本を基本並進ベクトル（primitive translation "
-"vectors）と呼び、その組を格子の基底という（原子の単位構造を「基底」と呼ぶ文献もあるので、両者を混同しないよう注意する）。直交座標の成分で書くと"
+"a_2,\\boldsymbol a_3` を適切に選ぶと、 ある格子点を原点としたとき、すべての格子点を整数 :math:`n_1, n_2, "
+"n_3` を用いて :math:`n_1\\boldsymbol a_1+n_2\\boldsymbol a_2+n_3\\boldsymbol "
+"a_3` と過不足なく表せる。 このような3本のベクトルを基本並進ベクトル（primitive translation "
+"vectors）と呼び、その組を格子の基底という "
+"（文献によっては、原子の単位構造（basis）を「基底」と呼ぶこともあるため、文脈に応じて混同しないよう注意したい）。"
 msgstr ""
-"For a three-dimensional lattice, choose three linearly independent "
-"vectors :math:`\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3` so "
-"that, with a lattice point as the origin, the integers :math:`n_i` in "
-":math:`n_1\\boldsymbol a_1+n_2\\boldsymbol a_2+n_3\\boldsymbol a_3` "
-"generate all the lattice points and no other points. These three vectors "
-"are called primitive translation vectors and together form a lattice "
-"basis. Some references also call the atomic motif a “basis,” so take care"
-" to distinguish the two. In Cartesian coordinates, the vectors are"
+"For a three-dimensional lattice, three linearly independent vectors "
+":math:`\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3` can be chosen "
+"so that, with some lattice point as the origin, every lattice point is "
+"written as :math:`n_1\\boldsymbol a_1+n_2\\boldsymbol a_2+n_3\\boldsymbol"
+" a_3` with integers :math:`n_1, n_2, n_3`, and no other points are. These"
+" three vectors are called primitive translation vectors, and together "
+"they form a basis of the lattice. Some references call the atomic motif "
+"the “basis,” so take care to distinguish the two from the context."
 
-#: ../../solid/lattice.rst:59
+#: ../../solid/lattice.rst:65
+msgid "直交座標の成分で書くと、各ベクトルは"
+msgstr "In Cartesian components, the vectors are"
+
+#: ../../solid/lattice.rst:67
 #, python-brace-format
 msgid ""
 "\\boldsymbol{a}_1 =\n"
@@ -203,11 +218,11 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../solid/lattice.rst:82
-msgid "である。これらを列に並べた3×3行列"
-msgstr "Arrange these vectors as the columns of a 3×3 matrix"
+#: ../../solid/lattice.rst:90
+msgid "である。これらを列ベクトルとして並べた3×3行列"
+msgstr "Arranging these as column vectors gives the 3×3 matrix"
 
-#: ../../solid/lattice.rst:84
+#: ../../solid/lattice.rst:92
 #, python-brace-format
 msgid ""
 "A \\equiv\n"
@@ -230,13 +245,13 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../solid/lattice.rst:95
+#: ../../solid/lattice.rst:103
 msgid "を格子行列と呼ぶ。:math:`A` を用いれば、格子点の位置ベクトル全体は"
 msgstr ""
 "called the lattice matrix. In terms of :math:`A`, the set of all lattice-"
 "point position vectors is"
 
-#: ../../solid/lattice.rst:97
+#: ../../solid/lattice.rst:105
 #, python-brace-format
 msgid ""
 "\\Lambda(A)=\\{A\\boldsymbol n\\mid\\boldsymbol n\\in\\mathbb Z^3\\}\n"
@@ -245,93 +260,102 @@ msgstr ""
 "\\Lambda(A)=\\{A\\boldsymbol n\\mid\\boldsymbol n\\in\\mathbb Z^3\\}\n"
 "\n"
 
-#: ../../solid/lattice.rst:101
+#: ../../solid/lattice.rst:109
 msgid ""
-"と書ける。:math:`A\\boldsymbol n` "
-"は格子全体を自分自身に重ねる並進も表すので、格子並進ベクトル（単に格子ベクトルとも）と呼ぶ。本ノートでは格子ベクトルを :math:`A` "
-"の列に置く規約を用いる。"
+"と簡潔に書ける。:math:`A\\boldsymbol n` は格子全体を自分自身に重ねる並進操作そのものも表すため、 "
+"格子並進ベクトル（または単に格子ベクトル）と呼ぶ。なお、本ノートでは格子ベクトルを :math:`A` の「列」に並べる規約を採用する。"
 msgstr ""
-"The vector :math:`A\\boldsymbol n` also represents a translation that "
-"maps the lattice onto itself, so it is called a lattice translation "
-"vector, or lattice vector for short. These notes place the lattice "
-"vectors in the columns of :math:`A`."
+"The vector :math:`A\\boldsymbol n` also represents the translation "
+"operation itself that maps the whole lattice onto itself, so it is called"
+" a lattice translation vector (or simply a lattice vector). These notes "
+"adopt the convention of placing the lattice vectors in the “columns” of "
+":math:`A`."
 
-#: ../../solid/lattice.rst:103
+#: ../../solid/lattice.rst:112
 msgid ""
-":ref:`基本並進ベクトルの選び方<lt-primitive-basis>`\\ は一意ではない。例えば :math:`\\boldsymbol"
-" a_1,\\ \\boldsymbol a_1+\\boldsymbol a_2,\\ \\boldsymbol a_3` "
-"も同じ格子を生成する。"
+":ref:`基本並進ベクトルの選び方<lt-primitive-basis>`\\ は一意ではない。例えば、 "
+":math:`\\boldsymbol a_1,\\ \\boldsymbol a_1+\\boldsymbol a_2,\\ "
+"\\boldsymbol a_3` の組を選んでも、まったく同じ格子を生成できる。"
 msgstr ""
 "The :ref:`choice of primitive translation vectors <lt-primitive-basis>`\\"
-"  is not unique. For example, :math:`\\boldsymbol a_1,\\ \\boldsymbol "
-"a_1+\\boldsymbol a_2,\\ \\boldsymbol a_3` also generate the same lattice."
+"  is not unique. For example, choosing :math:`\\boldsymbol a_1,\\ "
+"\\boldsymbol a_1+\\boldsymbol a_2,\\ \\boldsymbol a_3` generates exactly "
+"the same lattice."
 
-#: ../../solid/lattice.rst:109
+#: ../../solid/lattice.rst:118
 msgid "基本単位胞と慣用単位胞"
 msgstr "Primitive Cell and Conventional Cell"
 
-#: ../../solid/lattice.rst:111
+#: ../../solid/lattice.rst:120
 msgid ""
-"3本の独立な格子ベクトルを辺とする平行六面体は、辺の整数結合だけ平行移動した複製で、空間を隙間も重なりもなく埋める。このように繰り返しの単位となる領域を単位胞（unit"
-" cell）と呼ぶ。以下では平行六面体の単位胞を扱う。"
+"3本の独立な格子ベクトルを辺とする平行六面体を考え、各辺の整数倍だけ平行移動して並べていくと、 "
+"空間を隙間も重なりもなく埋め尽くせる。このように空間を繰り返す単位となる領域を単位胞（unit cell）と呼ぶ。 "
+"以下では、平行六面体の単位胞を中心に扱う。"
 msgstr ""
-"Translated copies of the parallelepiped spanned by three independent "
-"lattice vectors tile space without gaps or overlaps when the translations"
-" are integer combinations of its edges. A region that serves as a "
-"repeating unit in this way is called a unit cell. The discussion below "
-"uses parallelepipedal unit cells."
+"Consider the parallelepiped whose edges are three independent lattice "
+"vectors. Translating copies of it by integer multiples of its edges fills"
+" space without gaps or overlaps. A region that serves as the repeating "
+"unit of space in this way is called a unit cell. The discussion below "
+"focuses on parallelepipedal unit cells."
 
-#: ../../solid/lattice.rst:113
+#: ../../solid/lattice.rst:124
 msgid ""
-"基本並進ベクトルを辺とする平行六面体は、格子点を1個だけ含む。頂点の8個の格子点はそれぞれ隣接する8つの胞に共有されるので、:math:`8\\times1/8=1`"
-" 個と数える。格子点を1個だけ含む単位胞を基本単位胞（primitive "
-"cell）と呼ぶ。基本胞、原始胞、原始単位胞ともいう。基本単位胞の体積は単位胞の中で最小である。平行六面体でない基本単位胞もあり、Wigner–Seitz胞がその例である。逆格子に同じ構成を適用したものが"
-" :ref:`第1ブリルアンゾーン<first-brillouin-zone>`\\ である。"
+"**基本単位胞（primitive cell）**\\ は、格子点をちょうど1個だけ含む単位胞である（基本胞、原始胞、原始単位胞ともいう）。 "
+"基本並進ベクトルを辺とする平行六面体では、8つの頂点にある格子点がそれぞれ隣接する8つの胞で共有されるため、 胞1つあたり "
+":math:`8\\times1/8=1` 個の格子点を含むと数える。基本単位胞の体積は、すべての単位胞の中で最小になる。 "
+"なお、平行六面体以外の形をした基本単位胞もあり、Wigner–Seitz胞がその代表例である。 この構成を逆格子に適用したものが、のちに学ぶ\\ "
+":ref:`第1ブリルアンゾーン<first-brillouin-zone>`\\ である。"
 msgstr ""
-"A parallelepiped spanned by the primitive translation vectors contains "
-"just one lattice point. The eight lattice points at its vertices are each"
-" shared by eight adjoining cells, so they contribute "
-":math:`8\\times1/8=1` lattice point. A unit cell containing just one "
-"lattice point is called a primitive cell. The primitive cell has the "
-"smallest volume among unit cells. It need not be a parallelepiped. A "
-"Wigner–Seitz cell is one example. Applying the same construction to the "
-"reciprocal lattice gives the :ref:`first Brillouin zone <first-brillouin-"
-"zone>`\\ ."
+"**A primitive cell**\\  is a unit cell that contains exactly one lattice "
+"point. In the parallelepiped spanned by the primitive translation "
+"vectors, each of the lattice points at the eight vertices is shared by "
+"eight adjoining cells, so the cell is counted as containing "
+":math:`8\\times1/8=1` lattice point. The primitive cell has the smallest "
+"volume of all unit cells. Primitive cells that are not parallelepipeds "
+"also exist; the Wigner–Seitz cell is a representative example. Applying "
+"this construction to the reciprocal lattice gives the \\ :ref:`first "
+"Brillouin zone <first-brillouin-zone>`\\ , which appears later."
 
-#: ../../solid/lattice.rst:116
+#: ../../solid/lattice.rst:130
 msgid ""
-"慣用単位胞（conventional cell）は、格子の対称性が分かりやすい軸を辺に選んだ単位胞である。 立方格子系の\\ "
-":ref:`ブラベー格子型<bravais-lattice-types>`\\ である単純立方・体心立方（BCC）・面心立方（FCC）では、 "
-"いずれも立方体を慣用単位胞にとる。 含まれる格子点はそれぞれ1個、2個、4個である。単純立方の慣用単位胞は基本単位胞でもあり、 "
-"BCCとFCCの慣用単位胞は基本単位胞のそれぞれ2倍、4倍の体積をもつ。 BCCとFCCでは、立方体の頂点から体心や面心の格子点への移動も\\ "
-":ref:`中心並進<centring-translation>`\\ として表せる。"
+"一方、\\ **慣用単位胞（conventional cell）**\\ は、体積の最小性よりも「格子の対称性の分かりやすさ」を優先し、 "
+"対称性の高い軸を辺に選んだ単位胞である。 立方格子系の\\ :ref:`ブラベー格子型<bravais-lattice-types>`\\ "
+"である単純立方・体心立方（BCC）・面心立方（FCC）では、 いずれも立方体を慣用単位胞にとる。 "
+"それぞれの慣用単位胞に含まれる格子点の数は、単純立方が1個、BCCが2個、FCCが4個である。 "
+"単純立方の慣用単位胞は基本単位胞と一致するが、BCCとFCCの慣用単位胞は基本単位胞のそれぞれ2倍、4倍の体積をもつ。 "
+"BCCとFCCでは、立方体の頂点から体心や面心の格子点へ向かう移動を、後述する\\ :ref:`中心並進<centring-"
+"translation>`\\ として扱う。"
 msgstr ""
-"A conventional cell is a unit cell whose edges are chosen along axes that"
-" make the lattice symmetry easy to see. The \\ :ref:`Bravais lattice "
-"types <bravais-lattice-types>`\\  in the cubic lattice system are simple "
-"cubic, body-centered cubic (BCC), and face-centered cubic (FCC). All "
-"three use a cube as the conventional cell. They contain one, two, and "
-"four lattice points, respectively. The simple cubic conventional cell is "
-"also a primitive cell, whereas the BCC and FCC conventional cells have "
-"two and four times the volumes of their respective primitive cells. For "
-"BCC and FCC, a displacement from a cube vertex to a lattice point at the "
-"body center or a face center can also be expressed as a \\ "
-":ref:`centering translation <centring-translation>`\\ ."
+"A \\ **conventional cell**\\ , on the other hand, is a unit cell that "
+"gives priority to “making the lattice symmetry easy to see” over minimal "
+"volume and takes axes of high symmetry as its edges. The \\ :ref:`Bravais"
+" lattice types <bravais-lattice-types>`\\  of the cubic lattice system, "
+"namely simple cubic, body-centered cubic (BCC), and face-centered cubic "
+"(FCC), all take a cube as the conventional cell. The conventional cells "
+"contain one lattice point for simple cubic, two for BCC, and four for "
+"FCC. The simple cubic conventional cell coincides with the primitive "
+"cell, whereas the BCC and FCC conventional cells have two and four times "
+"the volume of the primitive cell, respectively. For BCC and FCC, a "
+"displacement from a cube vertex to a lattice point at the body center or "
+"a face center is treated as a \\ :ref:`centering translation <centring-"
+"translation>`\\ , described later."
 
-#: ../../solid/lattice.rst:123
+#: ../../solid/lattice.rst:138
 msgid ""
-":numref:`fig-centred-rectangular-cells`\\ の二次元の例では、長方形の慣用単位胞の頂点と "
-"中心に格子点がある。ひし形の基本単位胞を選ぶと、同じ格子を半分の面積の胞で表せる。 三次元のFCCでは、立方体の慣用単位胞と菱面体の基本単位胞が "
-":numref:`lt-fcc-cell-figure` のように対応する。"
+":numref:`fig-centred-rectangular-cells`\\ "
+"に二次元の例を示す。長方形の慣用単位胞は頂点と中心に格子点をもち、 "
+"胞1つあたり格子点2個分を含む。これに対し、ひし形の基本単位胞を選べば、同じ格子を半分の面積で表せる。 "
+"三次元のFCCでも同様に、立方体の慣用単位胞と菱面体の基本単位胞が :numref:`lt-fcc-cell-figure` のように対応する。"
 msgstr ""
-"In the two-dimensional example in :numref:`fig-centred-rectangular-"
-"cells`\\ , lattice points lie at the vertices and at the center of the "
-"rectangular conventional cell. Choosing a diamond-shaped primitive cell "
-"represents the same lattice in half the area. In three-dimensional FCC, "
-"the relationship between the cubic conventional cell and the rhombohedral"
-" primitive cell is shown in :numref:`lt-fcc-cell-figure`."
+":numref:`fig-centred-rectangular-cells`\\  shows a two-dimensional "
+"example. The rectangular conventional cell has lattice points at its "
+"vertices and center, and contains the equivalent of two lattice points "
+"per cell. Choosing a diamond-shaped primitive cell instead represents the"
+" same lattice in half the area. Similarly, in three-dimensional FCC, the "
+"cubic conventional cell and the rhombohedral primitive cell correspond as"
+" shown in :numref:`lt-fcc-cell-figure`."
 
-#: ../../solid/lattice.rst:128
+#: ../../solid/lattice.rst:143
 msgid "中心付き矩形格子に、格子点2個分を含む長方形と格子点1個分を含むひし形を重ねる。中心並進ベクトルtは長方形の頂点から中心を指す。"
 msgstr ""
 "A rectangle containing the equivalent of two lattice points and a diamond"
@@ -339,31 +363,31 @@ msgstr ""
 "lattice. The centering translation vector t points from a vertex of the "
 "rectangle to its center."
 
-#: ../../solid/lattice.rst:134
+#: ../../solid/lattice.rst:149
 msgid ""
-"実線の長方形は慣用単位胞で、頂点の4分の1ずつと中心を合わせて格子点2個分を含む。 "
-"破線のひし形は基本単位胞で、四つの頂点の格子点を内角の割合で分け合い、合わせて格子点1個分を含む。 矢印 :math:`\\boldsymbol "
+"実線の長方形は慣用単位胞で、4つの頂点の各4分の1と中心の1個を合わせて、格子点2個分を含む。 "
+"破線のひし形は基本単位胞で、4つの頂点の格子点を内角の割合で分け合い、合わせて格子点1個分を含む。 矢印 :math:`\\boldsymbol "
 "t` は長方形の頂点から中心への並進を表す。"
 msgstr ""
-"The solid rectangle is the conventional cell. It contains the equivalent "
-"of two lattice points, counting one-quarter of each vertex point and the "
-"point at the center. The dashed diamond is the primitive cell. It shares "
-"the lattice points at its four vertices in proportion to the interior "
-"angles, for a total of one lattice point. The arrow :math:`\\boldsymbol "
-"t` represents the translation from a vertex of the rectangle to its "
-"center."
+"The solid rectangle is the conventional cell. Counting one-quarter of "
+"each of its four vertex points and the one point at the center, it "
+"contains the equivalent of two lattice points. The dashed diamond is the "
+"primitive cell. It shares the lattice points at its four vertices in "
+"proportion to the interior angles, for a total of one lattice point. The "
+"arrow :math:`\\boldsymbol t` represents the translation from a vertex of "
+"the rectangle to its center."
 
-#: ../../solid/lattice.rst:141
+#: ../../solid/lattice.rst:156
 msgid "格子座標（分率座標）"
 msgstr "Lattice Coordinates (Fractional Coordinates)"
 
-#: ../../solid/lattice.rst:143
-msgid "結晶中の位置は、直交座標（Cartesian座標、XYZ座標）の成分"
+#: ../../solid/lattice.rst:158
+msgid "結晶中の任意の位置は、直交座標（Cartesian座標、XYZ座標）の成分"
 msgstr ""
-"A position in a crystal can be represented by its components in Cartesian"
-" coordinates (XYZ)"
+"Any position in a crystal can be represented by its components in "
+"Cartesian coordinates (XYZ)"
 
-#: ../../solid/lattice.rst:145
+#: ../../solid/lattice.rst:160
 #, python-brace-format
 msgid ""
 "\\boldsymbol{r}\n"
@@ -384,11 +408,11 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../solid/lattice.rst:155
-msgid "で表すほか、格子ベクトルを基底にとって"
-msgstr "or by taking the lattice vectors as a basis and writing it as"
+#: ../../solid/lattice.rst:170
+msgid "で表すほかに、格子ベクトルを基底にとって"
+msgstr "or, taking the lattice vectors as a basis, as"
 
-#: ../../solid/lattice.rst:157
+#: ../../solid/lattice.rst:172
 #, python-brace-format
 msgid ""
 "\\boldsymbol{r}\n"
@@ -405,18 +429,20 @@ msgstr ""
 "s_3 \\boldsymbol{a}_3\n"
 "\n"
 
-#: ../../solid/lattice.rst:165
+#: ../../solid/lattice.rst:180
 #, python-brace-format
 msgid ""
-"とも表せる。係数 :math:`s_i` を格子座標または分率座標（fractional coordinates）と呼ぶ。列ベクトル "
-":math:`\\boldsymbol{s}=(s_1,s_2,s_3)^\\top` にまとめれば、格子行列 :eq:`amat` を使って"
+"と表すこともできる。このときの係数 :math:`s_i` を格子座標、または分率座標（fractional coordinates）と呼ぶ。 "
+"列ベクトル :math:`\\boldsymbol{s}=(s_1,s_2,s_3)^\\top` にまとめれば、格子行列 :eq:`amat` "
+"を用いて 直交座標と分率座標を次のように相互変換できる。"
 msgstr ""
 "The coefficients :math:`s_i` are called lattice coordinates or fractional"
 " coordinates. Collecting them in the column vector "
-":math:`\\boldsymbol{s}=(s_1,s_2,s_3)^\\top` and using the lattice matrix "
-"in Equation :eq:`amat` gives"
+":math:`\\boldsymbol{s}=(s_1,s_2,s_3)^\\top`, the lattice matrix in "
+"Equation :eq:`amat` converts between Cartesian and fractional coordinates"
+" as follows."
 
-#: ../../solid/lattice.rst:167
+#: ../../solid/lattice.rst:184
 #, python-brace-format
 msgid ""
 "\\boldsymbol r=A\\boldsymbol s,\\qquad\n"
@@ -427,45 +453,49 @@ msgstr ""
 "\\boldsymbol s=A^{-1}\\boldsymbol r\n"
 "\n"
 
-#: ../../solid/lattice.rst:172
+#: ../../solid/lattice.rst:189
 msgid ""
-"である。本ノートでは分率座標を列ベクトルで表す。\\ :ref:`格子ベクトルを行に格納するAPI<lt-array-"
-"conventions>`\\ へ渡すときは、格子行列を転置する。"
+"本ノートでは分率座標を列ベクトルで表す。そのため、\\ :ref:`格子ベクトルを行に格納するAPI<lt-array-"
+"conventions>`\\ へ渡す際は、 格子行列を転置して扱う必要がある。"
 msgstr ""
-"These notes express fractional coordinates as column vectors. To use an "
-"\\ :ref:`API that stores lattice vectors in rows <lt-array-"
-"conventions>`\\ , transpose the lattice matrix."
+"These notes express fractional coordinates as column vectors. When "
+"passing the lattice matrix to an \\ :ref:`API that stores lattice vectors"
+" in rows <lt-array-conventions>`\\ , it must therefore be transposed."
 
-#: ../../solid/lattice.rst:174
+#: ../../solid/lattice.rst:192
 msgid ""
-":numref:`fig-lattice-fractional-coordinates`\\ では、斜めの基底に沿った二つの成分を "
-"足して位置を求める。点線はそれぞれの基底ベクトルに平行である。"
+":numref:`fig-lattice-fractional-coordinates`\\ "
+"は二次元での具体例であり、斜めの基底に沿った二つの成分を 足し合わせて位置を決めている（点線はそれぞれの基底ベクトルに平行である）。"
 msgstr ""
-"In :numref:`fig-lattice-fractional-coordinates`\\ , the position is "
-"obtained by adding two components along an oblique basis. Each dotted "
-"line is parallel to one of the basis vectors."
+":numref:`fig-lattice-fractional-coordinates`\\  is a two-dimensional "
+"example in which the position is determined by adding two components "
+"along an oblique basis (each dotted line is parallel to one of the basis "
+"vectors)."
 
-#: ../../solid/lattice.rst:177
+#: ../../solid/lattice.rst:195
 msgid "斜めに交わる格子ベクトルa1、a2を辺とする平行四辺形。a1の半分とa2の4分の3を足した位置を点で示す。"
 msgstr ""
 "The oblique lattice vectors a1 and a2 form the sides of a parallelogram. "
 "A point marks the position obtained by adding half of a1 to three-"
 "quarters of a2."
 
-#: ../../solid/lattice.rst:183
+#: ../../solid/lattice.rst:201
 msgid "二次元の例。矢印 :math:`\\boldsymbol r` の終点は、分率座標 :math:`(1/2,3/4)` にある。"
 msgstr ""
 "A two-dimensional example. The tip of the arrow :math:`\\boldsymbol r` is"
 " at fractional coordinates :math:`(1/2,3/4)`."
 
-#: ../../solid/lattice.rst:185
-msgid "格子ベクトルだけ離れた点どうしは周期性により同等なので、同等な点の中から単位胞内の代表を1つ選ぶときは、\\ :math:`s_i` を"
+#: ../../solid/lattice.rst:203
+msgid ""
+"結晶の周期性により、格子ベクトルだけ離れた点どうしは物理的に同等である。そのため、同等な点の中から 単位胞内の代表点を1つだけ選ぶときは、\\ "
+":math:`s_i` の範囲を"
 msgstr ""
-"Periodicity makes points separated by a lattice vector equivalent. To "
-"choose one representative within the unit cell from each set of "
-"equivalent points, restrict \\ :math:`s_i` to the half-open interval"
+"Because of the periodicity of the crystal, points separated by a lattice "
+"vector are physically equivalent. To choose just one representative point"
+" within the unit cell from each set of equivalent points, restrict \\ "
+":math:`s_i` to the half-open interval"
 
-#: ../../solid/lattice.rst:187
+#: ../../solid/lattice.rst:206
 msgid ""
 "0 \\leq s_i < 1\n"
 "\n"
@@ -473,113 +503,142 @@ msgstr ""
 "0 \\leq s_i < 1\n"
 "\n"
 
-#: ../../solid/lattice.rst:191
+#: ../../solid/lattice.rst:210
 msgid ""
-"の半開区間にとる。\\ :math:`s_i = 1` の点は :math:`s_i = 0` の点から :math:`\\boldsymbol "
-"a_i` だけずれた同等な点なので、範囲から除く。"
+"という半開区間にとる。\\ :math:`s_i = 1` の点は :math:`s_i = 0` の点から "
+":math:`\\boldsymbol a_i` だけずれた同等な点にあたるため、 重複を避ける目的で範囲から除いている。"
 msgstr ""
-"Exclude the point with \\ :math:`s_i = 1` because it is displaced from "
-"the equivalent point with :math:`s_i = 0` by :math:`\\boldsymbol a_i`."
-
-#: ../../solid/lattice.rst:193
-msgid ""
-"分率座標の値は、どの単位胞の辺を基準にするかで変わる。:math:`A` "
-"の代わりに慣用単位胞の辺を並べた行列を使えば、慣用単位胞に対する分率座標が得られる。"
-msgstr ""
-"The values of the fractional coordinates depend on which unit cell "
-"provides the basis vectors. Replacing :math:`A` with the matrix whose "
-"columns are the edges of the conventional cell gives fractional "
-"coordinates relative to that cell."
-
-#: ../../solid/lattice.rst:198
-msgid "中心並進"
-msgstr "Centering Translations"
-
-#: ../../solid/lattice.rst:200
-msgid ""
-"BCC格子の立方慣用単位胞には、8つの頂点に加えて体心にも格子点がある。慣用単位胞の辺を :math:`\\boldsymbol "
-"c_1,\\boldsymbol c_2,\\boldsymbol c_3` とすると、頂点から体心へのベクトル"
-msgstr ""
-"The cubic conventional cell of a BCC lattice has a lattice point at the "
-"body center as well as at each of its eight vertices. If the edges of the"
-" conventional cell are :math:`\\boldsymbol c_1,\\boldsymbol "
-"c_2,\\boldsymbol c_3`, the vector from a vertex to the body center is"
-
-#: ../../solid/lattice.rst:202
-msgid ""
-"\\boldsymbol t=\\tfrac12(\\boldsymbol c_1+\\boldsymbol c_2+\\boldsymbol "
-"c_3)\n"
-"\n"
-msgstr ""
-"\\boldsymbol t=\\tfrac12(\\boldsymbol c_1+\\boldsymbol c_2+\\boldsymbol "
-"c_3)\n"
-"\n"
-
-#: ../../solid/lattice.rst:205
-#, python-brace-format
-msgid ""
-"も格子ベクトルであり、この並進で格子全体は自分自身に重なる。しかし :math:`\\boldsymbol t` は "
-":math:`\\boldsymbol c_i` "
-"の整数結合では書けない。このように、慣用単位胞の辺の整数結合に含まれない格子並進を中心並進（centring "
-"translation）と呼ぶ。:math:`A_{\\rm c}=(\\boldsymbol c_1,\\boldsymbol "
-"c_2,\\boldsymbol c_3)` とし、原点と中心並進を慣用単位胞の分率座標で書いた集合を :math:`T` とすれば、格子は"
-msgstr ""
-"is also a lattice vector, because this translation maps the entire "
-"lattice onto itself. But :math:`\\boldsymbol t` cannot be written as an "
-"integer combination of :math:`\\boldsymbol c_i`. A lattice translation "
-"that cannot be written as an integer combination of the conventional cell"
-" edges is called a centering translation. Let :math:`A_{\\rm "
-"c}=(\\boldsymbol c_1,\\boldsymbol c_2,\\boldsymbol c_3)`, and let "
-":math:`T` be the set consisting of the origin and the centering "
-"translations expressed in fractional coordinates of the conventional "
-"cell. The lattice is then"
-
-#: ../../solid/lattice.rst:207
-msgid ""
-"\\Lambda=\\{A_{\\rm c}(\\boldsymbol n+\\boldsymbol\\tau)\\mid\\boldsymbol"
-" n\\in\\mathbb Z^3,\\ \\boldsymbol\\tau\\in T\\}\n"
-"\n"
-msgstr ""
-"\\Lambda=\\{A_{\\rm c}(\\boldsymbol n+\\boldsymbol\\tau)\\mid\\boldsymbol"
-" n\\in\\mathbb Z^3,\\ \\boldsymbol\\tau\\in T\\}\n"
-"\n"
-
-#: ../../solid/lattice.rst:211
-#, python-brace-format
-msgid ""
-"と表せる。BCCでは :math:`T=\\{(0,0,0),(1/2,1/2,1/2)\\}`、FCCでは "
-":math:`T=\\{(0,0,0),(0,1/2,1/2),(1/2,0,1/2),(1/2,1/2,0)\\}` "
-"で、FCCには3つの面心並進がある。:math:`T` "
-"の要素数が慣用単位胞内の格子点の数である。慣用単位胞の辺だけを並進とみなすと中心の格子点を落とすが、基本並進ベクトルを選び直せば式 :eq"
-":`translation-lattice` の形に戻り、中心並進を別に考える必要はない。"
-msgstr ""
-"For BCC, :math:`T=\\{(0,0,0),(1/2,1/2,1/2)\\}`. For FCC, "
-":math:`T=\\{(0,0,0),(0,1/2,1/2),(1/2,0,1/2),(1/2,1/2,0)\\}`, with three "
-"face-centering translations. The number of elements in :math:`T` is the "
-"number of lattice points in the conventional cell. Using only the "
-"conventional cell edges as translations misses the centered lattice "
-"points, but switching to primitive translation vectors restores the form "
-"of Equation :eq:`translation-lattice` and removes the need to account for"
-" centering translations separately."
+"The point with \\ :math:`s_i = 1` is excluded to avoid double counting, "
+"because it is equivalent to the point with :math:`s_i = 0`, displaced "
+"from it by :math:`\\boldsymbol a_i`."
 
 #: ../../solid/lattice.rst:213
 msgid ""
-"二次元では :numref:`fig-centred-rectangular-cells` のように、長方形の頂点から中心への "
-"並進を加えると、頂点の並びと中心の並びが互いに入れ替わり、格子全体が重なる。"
+"なお、分率座標の数値は「どの単位胞の辺を基準にするか」によって変わる。:math:`A` の代わりに慣用単位胞の辺を並べた行列を使えば、 "
+"慣用単位胞を基準とした分率座標が得られる。"
+msgstr ""
+"Note that the numerical values of fractional coordinates depend on “which"
+" unit cell's edges are used as the reference.” Replacing :math:`A` with "
+"the matrix whose columns are the edges of the conventional cell gives "
+"fractional coordinates relative to the conventional cell."
+
+#: ../../solid/lattice.rst:219
+msgid "中心並進"
+msgstr "Centering Translations"
+
+#: ../../solid/lattice.rst:221
+msgid ""
+"BCC格子の立方慣用単位胞には、8つの頂点だけでなく体心にも格子点がある。慣用単位胞の辺を :math:`\\boldsymbol "
+"c_1,\\boldsymbol c_2,\\boldsymbol c_3` とすると、 頂点から体心へ向かうベクトル"
+msgstr ""
+"The cubic conventional cell of a BCC lattice has lattice points not only "
+"at its eight vertices but also at the body center. If the edges of the "
+"conventional cell are :math:`\\boldsymbol c_1,\\boldsymbol "
+"c_2,\\boldsymbol c_3`, the vector from a vertex to the body center,"
+
+#: ../../solid/lattice.rst:224
+msgid ""
+"\\boldsymbol t=\\tfrac12(\\boldsymbol c_1+\\boldsymbol c_2+\\boldsymbol "
+"c_3)\n"
+"\n"
+msgstr ""
+"\\boldsymbol t=\\tfrac12(\\boldsymbol c_1+\\boldsymbol c_2+\\boldsymbol "
+"c_3)\n"
+"\n"
+
+#: ../../solid/lattice.rst:227
+msgid ""
+"も格子ベクトルであり、この並進によって格子全体は自分自身に重なる。しかし、:math:`\\boldsymbol t` は "
+":math:`\\boldsymbol c_i` の整数結合では表せない。 このように、\\ "
+"**慣用単位胞の辺の整数結合だけでは表せない格子並進**\\ を中心並進（centring translation）と呼ぶ。"
+msgstr ""
+"is also a lattice vector, and this translation maps the whole lattice "
+"onto itself. However, :math:`\\boldsymbol t` cannot be written as an "
+"integer combination of :math:`\\boldsymbol c_i`. A \\ **lattice "
+"translation that cannot be written as an integer combination of the "
+"conventional cell edges alone**\\  is called a centering translation."
+
+#: ../../solid/lattice.rst:230
+#, python-brace-format
+msgid ""
+"慣用単位胞の格子行列を :math:`A_{\\rm c}=(\\boldsymbol c_1,\\boldsymbol "
+"c_2,\\boldsymbol c_3)` とし、原点と中心並進を慣用単位胞の分率座標で表した集合を :math:`T` とすれば、 "
+"格子点全体は"
+msgstr ""
+"Let :math:`A_{\\rm c}=(\\boldsymbol c_1,\\boldsymbol c_2,\\boldsymbol "
+"c_3)` be the lattice matrix of the conventional cell, and let :math:`T` "
+"be the set consisting of the origin and the centering translations "
+"expressed in fractional coordinates of the conventional cell. The set of "
+"all lattice points can then be written as"
+
+#: ../../solid/lattice.rst:233
+msgid ""
+"\\Lambda=\\{A_{\\rm c}(\\boldsymbol n+\\boldsymbol\\tau)\\mid\\boldsymbol"
+" n\\in\\mathbb Z^3,\\ \\boldsymbol\\tau\\in T\\}\n"
+"\n"
+msgstr ""
+"\\Lambda=\\{A_{\\rm c}(\\boldsymbol n+\\boldsymbol\\tau)\\mid\\boldsymbol"
+" n\\in\\mathbb Z^3,\\ \\boldsymbol\\tau\\in T\\}\n"
+"\n"
+
+#: ../../solid/lattice.rst:237
+msgid "と書ける。具体的な :math:`T` は次の通りである。"
+msgstr "Specifically, :math:`T` is as follows."
+
+#: ../../solid/lattice.rst:239
+#, python-brace-format
+msgid "**BCC**: :math:`T=\\{(0,0,0),\\ (1/2,1/2,1/2)\\}` （体心並進が1つ）"
+msgstr ""
+"**BCC**: :math:`T=\\{(0,0,0),\\ (1/2,1/2,1/2)\\}` (one body-centering "
+"translation)"
+
+#: ../../solid/lattice.rst:240
+#, python-brace-format
+msgid ""
+"**FCC**: :math:`T=\\{(0,0,0),\\ (0,1/2,1/2),\\ (1/2,0,1/2),\\ "
+"(1/2,1/2,0)\\}` （面心並進が3つ）"
+msgstr ""
+"**FCC**: :math:`T=\\{(0,0,0),\\ (0,1/2,1/2),\\ (1/2,0,1/2),\\ "
+"(1/2,1/2,0)\\}` (three face-centering translations)"
+
+#: ../../solid/lattice.rst:242
+msgid ""
+"この :math:`T` の要素数が、慣用単位胞に含まれる格子点の数と一致する。 "
+"慣用単位胞の辺だけを並進とみなすと中心の格子点を見落としてしまうが、基本並進ベクトルを選び直せば式 :eq:`translation-"
+"lattice` の形に戻るため、 基本単位胞で考える限りは中心並進を別に扱う必要はない。"
+msgstr ""
+"The number of elements of :math:`T` equals the number of lattice points "
+"in the conventional cell. Treating only the edges of the conventional "
+"cell as translations misses the lattice points at the centers, but "
+"choosing primitive translation vectors again recovers the form of "
+"Equation :eq:`translation-lattice`, so centering translations need no "
+"separate treatment as long as we work with the primitive cell."
+
+#: ../../solid/lattice.rst:246
+msgid ""
+"二次元では :numref:`fig-centred-rectangular-cells` のように、長方形の頂点から中心への並進を加えると、 "
+"頂点の並びと中心の並びが互いに入れ替わり、格子全体が元の配置に重なる。"
 msgstr ""
 "In two dimensions, as shown in :numref:`fig-centred-rectangular-cells`, "
 "adding the translation from a vertex of the rectangle to its center "
 "interchanges the array of vertices and the array of centers, so the whole"
-" lattice coincides with itself."
+" lattice coincides with its original arrangement."
 
-#: ../../solid/lattice.rst:216
-msgid "中心並進は格子点についての性質である。単位胞の中心に原子があるだけでは中心並進にならず、結晶構造全体がその並進で重なる必要がある。例えばCsCl型構造では立方体の頂点にCs、体心にClがあり、体心への並進はCsをClに移すので結晶構造を保たない。この構造の格子は単純立方である。"
+#: ../../solid/lattice.rst:249
+msgid ""
+"最後に重要な注意点として、\\ **中心並進はあくまで格子点についての性質**\\ である。 "
+"単位胞の中心に原子があるだけでは中心並進とはいえず、その並進によって結晶構造全体（原子の種類も含めて）が "
+"自分自身に重ならなければならない。例えばCsCl型構造では、立方体の頂点にCs、体心にClが配置されている。 "
+"頂点から体心へ並進するとCsの位置にClが移ってしまい結晶構造が保たれないため、この構造はBCCではなく\\ **単純立方格子**\\ "
+"に分類される。"
 msgstr ""
-"Centering translations are a property of the lattice points. Having an "
-"atom at the center of the unit cell is insufficient to establish a "
-"centering translation because the translation must map the entire crystal"
-" structure onto itself. For example, in the CsCl structure, Cs atoms "
-"occupy the cube vertices and a Cl atom occupies the body center. The "
-"translation to the body center maps Cs onto Cl and therefore does not "
-"preserve the crystal structure. Its lattice is simple cubic."
+"Finally, an important caveat: \\ **a centering translation is a property "
+"of the lattice points**\\ . An atom at the center of a unit cell does not"
+" by itself make a centering translation; the translation must map the "
+"entire crystal structure, including the atomic species, onto itself. For "
+"example, in the CsCl-type structure, Cs sits at the vertices of the cube "
+"and Cl at the body center. Translating from a vertex to the body center "
+"moves Cl onto the Cs positions and does not preserve the crystal "
+"structure, so this structure is classified not as BCC but as a \\ "
+"**simple cubic lattice**\\ ."
 
