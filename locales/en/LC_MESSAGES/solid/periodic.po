@@ -1,0 +1,432 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Technical
+# Notes package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 07:14+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../solid/periodic.rst:5
+msgid "周期関数とフーリエ級数"
+msgstr "Periodic Functions and Fourier Series"
+
+#: ../../solid/periodic.rst:7
+msgid ""
+"結晶中の電子密度やポテンシャルは、格子と同じ周期をもつ位置の関数である。 \\ :ref:`逆格子ベクトルと並進の位相<reciprocal-"
+"lattice-vectors>`\\ では、格子並進で位相が変わらない平面波の波数が逆格子ベクトルに限られることを示した。 "
+"ここではこの結果を使って、周期関数を逆格子ベクトルの平面波で展開し、展開係数を単位胞の積分で求める。 "
+"最後に、原子の電子密度を重ね合わせた密度の係数が、各原子の位置による位相因子の和になることを示す。 この係数は、次の記事で回折の\\ "
+":ref:`構造因子<scattering-structure-factor>`\\ として現れる。また、後の章の\\ "
+":ref:`ブロッホの定理<blochstheorem>`\\ では、波動関数のうち格子と同じ周期をもつ部分を表すときにも使う。"
+msgstr ""
+"The electron density and potential in a crystal are functions of position"
+" with the same periodicity as the lattice. \\ :ref:`Reciprocal Lattice "
+"Vectors and Translation Phases <reciprocal-lattice-vectors>`\\  showed "
+"that the wave vectors of plane waves whose phases are unchanged by "
+"lattice translations are restricted to reciprocal lattice vectors. Here, "
+"we use this result to expand a periodic function in plane waves with "
+"reciprocal lattice vectors and obtain the expansion coefficients by "
+"integrating over the unit cell. Finally, we show that the coefficients of"
+" a density built by superposing the electron densities of atoms are sums "
+"of phase factors set by the positions of the atoms. These coefficients "
+"reappear in the next article as the \\ :ref:`structure factor "
+"<scattering-structure-factor>`\\  of diffraction. The expansion is also "
+"used in \\ :ref:`Bloch's theorem <blochstheorem>`\\  in a later chapter "
+"to represent the part of the wave function that has the same periodicity "
+"as the lattice."
+
+#: ../../solid/periodic.rst:13
+msgid ""
+"**前提知識**: :ref:`逆格子ベクトルと並進の位相<reciprocal-lattice-"
+"vectors>`、:ref:`分率座標<coordinates>`、 :ref:`格子と原子の座標で結晶構造を書く<crystal-"
+"structure-coordinates>`。"
+msgstr ""
+"**Prerequisites**: :ref:`Reciprocal lattice vectors and translation "
+"phases <reciprocal-lattice-vectors>`, :ref:`fractional coordinates "
+"<coordinates>`, and :ref:`writing a crystal structure with a lattice and "
+"atomic coordinates <crystal-structure-coordinates>`."
+
+#: ../../solid/periodic.rst:16
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../solid/periodic.rst:18
+msgid "格子と同じ周期をもつ関数のフーリエ級数に、逆格子ベクトルの波数だけが現れる理由を説明できる。"
+msgstr ""
+"Explain why only wave vectors equal to reciprocal lattice vectors appear "
+"in the Fourier series of a function with the same periodicity as the "
+"lattice."
+
+#: ../../solid/periodic.rst:19
+msgid "フーリエ係数を単位胞の積分で求め、実数の関数では係数がどう対になるかを示せる。"
+msgstr ""
+"Obtain the Fourier coefficients by integrating over the unit cell, and "
+"show how the coefficients of a real function come in pairs."
+
+#: ../../solid/periodic.rst:20
+msgid "原子の電子密度を重ね合わせた密度のフーリエ係数を、原子の位置による位相因子の和として書ける。"
+msgstr ""
+"Write the Fourier coefficients of a density built by superposing the "
+"electron densities of atoms as a sum of phase factors set by the "
+"positions of the atoms."
+
+#: ../../solid/periodic.rst:25
+msgid "格子と同じ周期の関数"
+msgstr "Functions with the Same Periodicity as the Lattice"
+
+#: ../../solid/periodic.rst:27
+msgid "結晶中の電子密度やポテンシャルは、任意の格子ベクトル :math:`\\boldsymbol R` について"
+msgstr ""
+"The electron density and potential in a crystal satisfy, for any lattice "
+"vector :math:`\\boldsymbol R`,"
+
+#: ../../solid/periodic.rst:29
+msgid "\\rho(\\boldsymbol r+\\boldsymbol R)=\\rho(\\boldsymbol r)"
+msgstr "\\rho(\\boldsymbol r+\\boldsymbol R)=\\rho(\\boldsymbol r)"
+
+#: ../../solid/periodic.rst:34
+msgid "を満たす、格子と同じ周期の関数である。 この関数は1つの単位胞の中での値で決まり、他の胞の値は格子並進で写した値になる。"
+msgstr ""
+"that is, they are functions with the same periodicity as the lattice. "
+"Such a function is determined by its values within one unit cell; its "
+"values in the other cells are the values carried over by lattice "
+"translations."
+
+#: ../../solid/periodic.rst:40
+msgid "フーリエ級数"
+msgstr "Fourier Series"
+
+#: ../../solid/periodic.rst:42
+msgid ""
+"このような周期関数を平面波の重ね合わせ（フーリエ級数）で表すと、格子並進で位相が変わらない波数だけが寄与する。 "
+"波数の異なる平面波は互いに一次独立なので、和全体が式\\ :eq:`periodic0`\\ "
+"を満たすには、各平面波がそれぞれ格子並進で変わらなければならないからである。 したがって、和をとる範囲は逆格子ベクトル "
+":math:`\\boldsymbol G` の全体に限られ、"
+msgstr ""
+"When such a periodic function is expressed as a superposition of plane "
+"waves (a Fourier series), only wave vectors whose phase is unchanged by "
+"lattice translations contribute. This is because plane waves with "
+"different wave vectors are linearly independent, so for the whole sum to "
+"satisfy Equation \\ :eq:`periodic0`\\ , each plane wave must individually"
+" be unchanged by lattice translations. Thus, the sum runs only over all "
+"reciprocal lattice vectors :math:`\\boldsymbol G`:"
+
+#: ../../solid/periodic.rst:46
+#, python-brace-format
+msgid ""
+"\\rho(\\boldsymbol r)=\\sum_{\\boldsymbol G}\\rho_{\\boldsymbol "
+"G}\\,e^{i\\boldsymbol G\\cdot\\boldsymbol r}"
+msgstr ""
+"\\rho(\\boldsymbol r)=\\sum_{\\boldsymbol G}\\rho_{\\boldsymbol "
+"G}\\,e^{i\\boldsymbol G\\cdot\\boldsymbol r}"
+
+#: ../../solid/periodic.rst:51
+#, python-brace-format
+msgid ""
+"と展開できる。ここで :math:`\\rho_{\\boldsymbol G}` は、平面波 :math:`e^{i\\boldsymbol "
+"G\\cdot\\boldsymbol r}` がどれだけ含まれるかを表すフーリエ係数である。 :math:`\\boldsymbol r` "
+"を格子ベクトル :math:`\\boldsymbol R` だけ平行移動しても、各平面波に掛かる因子が "
+":math:`e^{i\\boldsymbol G\\cdot\\boldsymbol R}=1` となるため、和の各項は変わらず、式\\ "
+":eq:`periodic0`\\ の周期性が保たれる。"
+msgstr ""
+"Here :math:`\\rho_{\\boldsymbol G}` is the Fourier coefficient "
+"representing the contribution of the plane wave :math:`e^{i\\boldsymbol "
+"G\\cdot\\boldsymbol r}`. Even if :math:`\\boldsymbol r` is translated by "
+"a lattice vector :math:`\\boldsymbol R`, each plane wave is multiplied by"
+" :math:`e^{i\\boldsymbol G\\cdot\\boldsymbol R}=1`, so every term in the "
+"sum remains unchanged and the periodicity of Equation :eq:`periodic0` is "
+"preserved."
+
+#: ../../solid/periodic.rst:54
+msgid ""
+"逆格子ベクトルを :math:`\\boldsymbol G=B\\boldsymbol h`\\ （:math:`\\boldsymbol "
+"h\\in\\mathbb Z^3`）、位置を分率座標で :math:`\\boldsymbol r=A\\boldsymbol s` と書くと、"
+" :math:`A^\\top B=2\\pi I`\\ （式\\ :eq:`abortho`）より平面波の位相は"
+msgstr ""
+"Writing a reciprocal lattice vector as :math:`\\boldsymbol "
+"G=B\\boldsymbol h`\\  (:math:`\\boldsymbol h\\in\\mathbb Z^3`) and a "
+"position in fractional coordinates as :math:`\\boldsymbol r=A\\boldsymbol"
+" s`, the relation :math:`A^\\top B=2\\pi I`\\  (Equation \\ "
+":eq:`abortho`) gives the phase of the plane wave as"
+
+#: ../../solid/periodic.rst:57
+msgid ""
+"\\boldsymbol G\\cdot\\boldsymbol r=2\\pi\\,\\boldsymbol "
+"h^\\top\\boldsymbol s"
+msgstr ""
+"\\boldsymbol G\\cdot\\boldsymbol r=2\\pi\\,\\boldsymbol "
+"h^\\top\\boldsymbol s"
+
+#: ../../solid/periodic.rst:62
+msgid "となる。分率座標が1だけ増えると位相は :math:`2\\pi` の整数倍だけ変わるので、各平面波は単位胞の辺に沿って整数回振動する。"
+msgstr ""
+"When a fractional coordinate increases by 1, the phase changes by an "
+"integer multiple of :math:`2\\pi`, so each plane wave oscillates an "
+"integer number of times along each edge of the unit cell."
+
+#: ../../solid/periodic.rst:67
+msgid "フーリエ係数と単位胞の積分"
+msgstr "Fourier Coefficients and Integration over the Unit Cell"
+
+#: ../../solid/periodic.rst:69
+#, python-brace-format
+msgid ""
+"係数 :math:`\\rho_{\\boldsymbol G}` は、単位胞の積分で求められる。 体積 :math:`V` "
+"の単位胞で、平面波と別の平面波の複素共役との積を積分すると、分率座標に変数変換（:math:`d^3r=V\\,d^3s`）して式\\ :eq"
+":`periodic-phase-fractional`\\ を使えば"
+msgstr ""
+"The coefficients :math:`\\rho_{\\boldsymbol G}` can be obtained by "
+"integrating over the unit cell. Integrating the product of a plane wave "
+"and the complex conjugate of another plane wave over a unit cell of "
+"volume :math:`V`, changing the variables to fractional coordinates "
+"(:math:`d^3r=V\\,d^3s`) and using Equation \\ :eq:`periodic-phase-"
+"fractional`\\  give"
+
+#: ../../solid/periodic.rst:72
+#, python-brace-format
+msgid ""
+"\\frac1V\\int_{\\rm cell}e^{i(\\boldsymbol G-\\boldsymbol "
+"G')\\cdot\\boldsymbol r}\\,d^3r\n"
+"=\\prod_{i=1}^3\\int_0^1 e^{2\\pi i(h_i-h'_i)s_i}\\,ds_i\n"
+"=\\delta_{\\boldsymbol G\\boldsymbol G'}"
+msgstr ""
+"\\frac1V\\int_{\\rm cell}e^{i(\\boldsymbol G-\\boldsymbol "
+"G')\\cdot\\boldsymbol r}\\,d^3r\n"
+"=\\prod_{i=1}^3\\int_0^1 e^{2\\pi i(h_i-h'_i)s_i}\\,ds_i\n"
+"=\\delta_{\\boldsymbol G\\boldsymbol G'}"
+
+#: ../../solid/periodic.rst:78
+#, python-brace-format
+msgid ""
+"となる。整数 :math:`m\\ne0` について :math:`\\int_0^1e^{2\\pi ims}ds=0` だからである。 式\\"
+" :eq:`periodic-fourier`\\ の両辺に :math:`e^{-i\\boldsymbol "
+"G\\cdot\\boldsymbol r}` を掛けて単位胞で積分すると、この直交性から一つの項だけが残り、"
+msgstr ""
+"This holds because :math:`\\int_0^1e^{2\\pi ims}ds=0` for any integer "
+":math:`m\\ne0`. Multiplying both sides of Equation \\ :eq:`periodic-"
+"fourier`\\  by :math:`e^{-i\\boldsymbol G\\cdot\\boldsymbol r}` and "
+"integrating over the unit cell, only one term survives because of this "
+"orthogonality, and we obtain"
+
+#: ../../solid/periodic.rst:81
+#, python-brace-format
+msgid ""
+"\\rho_{\\boldsymbol G}=\\frac1V\\int_{\\rm cell}\\rho(\\boldsymbol "
+"r)\\,e^{-i\\boldsymbol G\\cdot\\boldsymbol r}\\,d^3r"
+msgstr ""
+"\\rho_{\\boldsymbol G}=\\frac1V\\int_{\\rm cell}\\rho(\\boldsymbol "
+"r)\\,e^{-i\\boldsymbol G\\cdot\\boldsymbol r}\\,d^3r"
+
+#: ../../solid/periodic.rst:86
+msgid "を得る。被積分関数は格子と同じ周期をもつので、どの単位胞で積分しても同じ値になる。"
+msgstr ""
+"Because the integrand has the same periodicity as the lattice, "
+"integrating over any unit cell gives the same value."
+
+#: ../../solid/periodic.rst:88
+msgid "係数には次の性質がある。"
+msgstr "The coefficients have the following properties."
+
+#: ../../solid/periodic.rst:90
+#, python-brace-format
+msgid ""
+":math:`\\boldsymbol G=\\boldsymbol 0` の係数は、単位胞での平均値 "
+":math:`\\rho_{\\boldsymbol 0}=\\frac1V\\int_{\\rm cell}\\rho\\,d^3r` "
+"である。電子密度なら、単位胞内の電子数を体積で割った値になる。"
+msgstr ""
+"The coefficient for :math:`\\boldsymbol G=\\boldsymbol 0` is the average "
+"over the unit cell, :math:`\\rho_{\\boldsymbol 0}=\\frac1V\\int_{\\rm "
+"cell}\\rho\\,d^3r`. For the electron density, this is the number of "
+"electrons in the unit cell divided by its volume."
+
+#: ../../solid/periodic.rst:91
+#, python-brace-format
+msgid ""
+"電子密度やポテンシャルのように :math:`\\rho` が実数なら、式\\ :eq:`periodic-fourier-"
+"coefficient`\\ の複素共役をとって :math:`\\rho_{-\\boldsymbol "
+"G}=\\rho_{\\boldsymbol G}^*` が成り立つ。:math:`\\pm\\boldsymbol G` "
+"の二つの平面波が対になって、実数の余弦や正弦の波をつくる。"
+msgstr ""
+"If :math:`\\rho` is real, as the electron density and the potential are, "
+"taking the complex conjugate of Equation \\ :eq:`periodic-fourier-"
+"coefficient`\\  gives :math:`\\rho_{-\\boldsymbol G}=\\rho_{\\boldsymbol "
+"G}^*`. The two plane waves with :math:`\\pm\\boldsymbol G` pair up to "
+"form real cosine and sine waves."
+
+#: ../../solid/periodic.rst:93
+#, python-brace-format
+msgid ""
+"一次元の格子で格子定数を :math:`a` とした具体例を\\ :numref:`fig-periodic-fourier-"
+"components`\\ に示す。 第2高調波は基本波の半分の周期をもつが、どちらも :math:`a` だけ平行移動すると元の値に戻る。 "
+"このため、二つの波の成分と定数項を足し合わせた密度も、周期 :math:`a` ごとに同じ形を繰り返す。 この密度 "
+":math:`1+0.35\\cos(2\\pi x/a)+0.2\\cos(4\\pi x/a)` "
+"の係数は、:math:`\\rho_0=1`、:math:`\\rho_{\\pm2\\pi/a}=0.175`、:math:`\\rho_{\\pm4\\pi/a}=0.1`"
+" で、それ以外の逆格子ベクトルでは0である。 :math:`\\pm G` の係数が等しい実数になるのは、密度が実数で、しかも "
+":math:`x\\to-x` で変わらない偶関数だからである。"
+msgstr ""
+"\\ :numref:`fig-periodic-fourier-components`\\  shows a concrete example "
+"for a one-dimensional lattice with lattice constant :math:`a`. The second"
+" harmonic has half the period of the fundamental wave, but both return to"
+" their original values after a translation by :math:`a`. Therefore, the "
+"density formed by adding the two wave components and a constant term also"
+" repeats the same shape with period :math:`a`. The coefficients of this "
+"density, :math:`1+0.35\\cos(2\\pi x/a)+0.2\\cos(4\\pi x/a)`, are "
+":math:`\\rho_0=1`, :math:`\\rho_{\\pm2\\pi/a}=0.175`, and "
+":math:`\\rho_{\\pm4\\pi/a}=0.1`, and zero for all other reciprocal "
+"lattice vectors. The coefficients for :math:`\\pm G` are equal and real "
+"because the density is real and, in addition, an even function that is "
+"unchanged under :math:`x\\to-x`."
+
+#: ../../solid/periodic.rst:99
+msgid "基本波は距離aで1周期、第2高調波は同じ距離で2周期を描く。二つの波と定数を足した密度も距離aごとに同じ形を繰り返す。"
+msgstr ""
+"The fundamental completes one cycle over the distance a, while the second"
+" harmonic completes two. The density formed from the two waves and a "
+"constant also repeats every a."
+
+#: ../../solid/periodic.rst:105
+msgid ""
+"上段の :math:`0.35\\cos(2\\pi x/a)` は :math:`G=\\pm2\\pi/a`、 中段の "
+":math:`0.2\\cos(4\\pi x/a)` は :math:`G=\\pm4\\pi/a` の平面波の組に対応する。 "
+"下段はこの二成分に :math:`G=0` の定数項1を足した密度の模式例。 縦の破線が周期一つ分の境界を示す。"
+msgstr ""
+"In the top panel :math:`0.35\\cos(2\\pi x/a)` corresponds to the pair of "
+"plane waves :math:`G=\\pm2\\pi/a`. In the middle panel "
+":math:`0.2\\cos(4\\pi x/a)` corresponds to :math:`G=\\pm4\\pi/a`. The "
+"bottom panel illustrates a density formed by adding these two components "
+"and a constant term of 1 at :math:`G=0`. The vertical dashed lines mark "
+"the boundaries of one period."
+
+#: ../../solid/periodic.rst:113
+msgid "原子の密度の重ね合わせ"
+msgstr "Superposition of Atomic Densities"
+
+#: ../../solid/periodic.rst:115
+msgid ""
+"結晶の電子密度を、単位胞内の各原子 :math:`j` の密度 :math:`\\rho_j` を原子の位置 "
+":math:`\\boldsymbol r_j` に置いて、すべての格子並進について足し合わせたもので近似する。"
+msgstr ""
+"We approximate the electron density of the crystal by placing the density"
+" :math:`\\rho_j` of each atom :math:`j` in the unit cell at the atomic "
+"position :math:`\\boldsymbol r_j` and summing over all lattice "
+"translations."
+
+#: ../../solid/periodic.rst:117
+#, python-brace-format
+msgid ""
+"\\rho(\\boldsymbol r)=\\sum_{\\boldsymbol R}\\sum_j\\rho_j(\\boldsymbol "
+"r-\\boldsymbol r_j-\\boldsymbol R)"
+msgstr ""
+"\\rho(\\boldsymbol r)=\\sum_{\\boldsymbol R}\\sum_j\\rho_j(\\boldsymbol "
+"r-\\boldsymbol r_j-\\boldsymbol R)"
+
+#: ../../solid/periodic.rst:121
+#, python-brace-format
+msgid ""
+"これを式\\ :eq:`periodic-fourier-coefficient`\\ に代入し、各項で :math:`\\boldsymbol "
+"r-\\boldsymbol R` を新しい積分変数にとると、:math:`e^{-i\\boldsymbol "
+"G\\cdot\\boldsymbol R}=1` なので被積分関数は :math:`\\rho_j(\\boldsymbol "
+"r-\\boldsymbol r_j)\\,e^{-i\\boldsymbol G\\cdot\\boldsymbol r}` になり、 "
+"積分領域は :math:`-\\boldsymbol R` だけずれた胞になる。すべての :math:`\\boldsymbol R` "
+"にわたるこれらの胞は全空間を重なりなく埋めるので、単位胞での積分と格子並進の和が、全空間での積分にまとまる。 さらに積分変数を "
+":math:`\\boldsymbol r-\\boldsymbol r_j` に取り替えれば、"
+msgstr ""
+"Substituting this into Equation \\ :eq:`periodic-fourier-coefficient`\\  "
+"and taking :math:`\\boldsymbol r-\\boldsymbol R` as the new integration "
+"variable in each term, the integrand becomes :math:`\\rho_j(\\boldsymbol "
+"r-\\boldsymbol r_j)\\,e^{-i\\boldsymbol G\\cdot\\boldsymbol r}` because "
+":math:`e^{-i\\boldsymbol G\\cdot\\boldsymbol R}=1`, and the integration "
+"domain becomes the cell shifted by :math:`-\\boldsymbol R`. Over all "
+":math:`\\boldsymbol R`, these cells fill all space without overlap, so "
+"the integral over the unit cell and the sum over lattice translations "
+"combine into an integral over all space. Further changing the integration"
+" variable to :math:`\\boldsymbol r-\\boldsymbol r_j` gives"
+
+#: ../../solid/periodic.rst:125
+#, python-brace-format
+msgid ""
+"\\rho_{\\boldsymbol G}=\\frac1V\\sum_j f_j(\\boldsymbol "
+"G)\\,e^{-i\\boldsymbol G\\cdot\\boldsymbol r_j},\\qquad\n"
+"f_j(\\boldsymbol G)=\\int\\rho_j(\\boldsymbol r)\\,e^{-i\\boldsymbol "
+"G\\cdot\\boldsymbol r}\\,d^3r"
+msgstr ""
+"\\rho_{\\boldsymbol G}=\\frac1V\\sum_j f_j(\\boldsymbol "
+"G)\\,e^{-i\\boldsymbol G\\cdot\\boldsymbol r_j},\\qquad\n"
+"f_j(\\boldsymbol G)=\\int\\rho_j(\\boldsymbol r)\\,e^{-i\\boldsymbol "
+"G\\cdot\\boldsymbol r}\\,d^3r"
+
+#: ../../solid/periodic.rst:131
+#, python-brace-format
+msgid ""
+"となる。各原子の寄与は、原子自身の密度のフーリエ変換 :math:`f_j` に、位置による位相因子 "
+":math:`e^{-i\\boldsymbol G\\cdot\\boldsymbol r_j}=e^{-2\\pi "
+"i\\,\\boldsymbol h^\\top\\boldsymbol s_j}` を掛けたものである。 "
+"全原子を同じだけ動かしても共通の位相因子が掛かるだけだが、原子どうしの相対的な位置が変われば位相因子の重なり方が変わり、係数の大きさが変わる。 "
+"この和は、次の記事で扱うX線回折の\\ :ref:`構造因子<scattering-structure-factor>`\\ と同じ形をしている。"
+msgstr ""
+"The contribution of each atom is the Fourier transform :math:`f_j` of the"
+" atom's own density multiplied by the phase factor "
+":math:`e^{-i\\boldsymbol G\\cdot\\boldsymbol r_j}=e^{-2\\pi "
+"i\\,\\boldsymbol h^\\top\\boldsymbol s_j}` set by its position. Moving "
+"all atoms by the same amount only multiplies a common phase factor, but "
+"changing the relative positions of the atoms changes how the phase "
+"factors add up and hence the magnitudes of the coefficients. This sum has"
+" the same form as the \\ :ref:`structure factor <scattering-structure-"
+"factor>`\\  of X-ray diffraction treated in the next article."
+
+#: ../../solid/periodic.rst:136
+msgid "関連資料"
+msgstr "Related Materials"
+
+#: ../../solid/periodic.rst:138
+msgid ":ref:`reciprocal-lattice` — 逆格子ベクトルと並進の位相。"
+msgstr ""
+":ref:`reciprocal-lattice` — Reciprocal lattice vectors and translation "
+"phases."
+
+#: ../../solid/periodic.rst:139
+msgid ":ref:`blochstheorem` — 周期ポテンシャル中の電子の波動関数。"
+msgstr ""
+":ref:`blochstheorem` — Wave functions of electrons in a periodic "
+"potential."
+
+#: ../../solid/periodic.rst:140
+msgid ":ref:`structure-factor` — 原子散乱因子、構造因子と回折強度。"
+msgstr ""
+":ref:`structure-factor` — Atomic scattering factors, the structure "
+"factor, and diffraction intensity."
+
+#~ msgid ""
+#~ "これを式\\ :eq:`periodic-fourier-coefficient`\\ "
+#~ "に代入すると、単位胞での積分と格子並進の和が、全空間での積分にまとまる。 積分変数を "
+#~ ":math:`\\boldsymbol r-\\boldsymbol r_j` に取り替えれば、"
+#~ msgstr ""
+#~ "Substituting this into Equation \\ :eq"
+#~ ":`periodic-fourier-coefficient`\\ , the "
+#~ "integral over the unit cell and "
+#~ "the sum over lattice translations "
+#~ "combine into an integral over all "
+#~ "space. Changing the integration variable "
+#~ "to :math:`\\boldsymbol r-\\boldsymbol r_j` "
+#~ "gives"
+
+#~ msgid "周期関数とFourier級数"
+#~ msgstr "Periodic Functions and Fourier Series"
+
+#~ msgid "Fourier級数"
+#~ msgstr "Fourier Series"
+

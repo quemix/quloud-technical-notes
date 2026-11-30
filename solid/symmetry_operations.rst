@@ -83,17 +83,17 @@ Cartesian座標では位置 :math:`\boldsymbol r` への操作を
 .. math::
    :label: crystal-symmetry-fractional
 
-   \boldsymbol s'=W\boldsymbol s+\boldsymbol u,\qquad
+   \boldsymbol s'=W\boldsymbol s+\boldsymbol w,\qquad
    W=A^{-1}QA,\qquad
-   \boldsymbol u=A^{-1}\boldsymbol t
+   \boldsymbol w=A^{-1}\boldsymbol t
 
-を得る。:math:`W` は線形部分、:math:`\boldsymbol u` は並進部分を分率座標で表したものである。
+を得る。:math:`W` は線形部分、:math:`\boldsymbol w` は並進部分を分率座標で表したものである。
 
 格子を保つ操作は、各基本並進ベクトルを基本並進ベクトルの整数線形結合（同じ格子のベクトル）に移す。
 :math:`A` の列に基本並進ベクトルを選ぶと、その整数係数がそのまま :math:`W` の各列に並ぶため、:math:`W` は整数行列になる。
 逆操作の行列 :math:`W^{-1}` も整数行列であり、両者の行列式はともに整数で積が1になるため、:math:`\det W=\pm1` である。
-また、距離を保つので、\ :ref:`計量行列<lattice-metric>` :math:`G=A^{\mathsf T}A` に対して
-:math:`W^{\mathsf T}GW=G` が成り立つ。
+また、距離を保つので、\ :ref:`計量行列<lattice-metric>` :math:`g=A^{\mathsf T}A`\ （ここでの :math:`g` は対称操作ではなく計量行列）に対して
+:math:`W^{\mathsf T}gW=g` が成り立つ。
 
 これらの条件で線形部分の候補を絞れる。結晶の対称操作かどうかは、並進部分も含めた
 式\ :eq:`crystal-symmetry-fractional`\ で全原子を移したとき、元素ごとの配置が周期像まで含めて重なるかで決まる。

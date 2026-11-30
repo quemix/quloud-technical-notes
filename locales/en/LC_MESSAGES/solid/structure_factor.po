@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 12:55+0900\n"
+"POT-Creation-Date: 2026-12-01 07:14+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -20,67 +20,124 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../solid/structure_factor.rst:4
-msgid "構造因子と反射条件"
-msgstr "Structure Factor and Reflection Conditions"
+msgid "構造因子と回折強度"
+msgstr "Structure Factor and Diffraction Intensity"
 
 #: ../../solid/structure_factor.rst:6
 msgid ""
-":ref:`回折<diffraction>`\\ では、単位胞内の各原子からの散乱波が位相をもって足し合わされる。 "
-"そのため、同じ格子であっても、単位胞内のどの位置にどの原子を置くかによって反射の強度が変わる。 ここでは\\ :ref:`分率座標<coordinates>`\\ と\\"
-" :ref:`逆格子<reciprocal-lattice>`\\ を用いて散乱波の和を定式化し、 \\ :ref:`中心並進<centring-"
-"translation>`\\ からF中心およびI中心の反射条件を導く。 さらに、この反射条件が\\ :ref:`中心並進のある胞の逆格子<centred-"
-"reciprocal-lattice>`\\ で得た、 逆格子ベクトルになる指数の条件と一致することを確かめる。"
+":ref:`回折とBragg条件<diffraction>`\\ では、反射が現れうる方向が格子の周期性だけで決まることを見た。 "
+"各反射の強さは、単位胞内の各原子からの散乱波が位相をもって足し合わされた結果で決まる。 "
+"そのため、同じ格子であっても、単位胞内のどの位置にどの原子を置くかによって反射の強度が変わる。 ここでは、原子散乱因子と\\ "
+":ref:`分率座標<coordinates>`\\ を用いて散乱波の和を定式化し、 \\ :ref:`中心並進<centring-"
+"translation>`\\ からF中心およびI中心の反射条件を導く。 "
+"続いて、SiとNaClの粉末反射で、反射の消滅と強度の差を原子配置から説明する。 最後に、熱振動や平均構造からのずれが強度に与える影響を述べる。"
 msgstr ""
-"In :ref:`diffraction <diffraction>`, scattered waves from the individual atoms in a "
-"unit cell are summed with their phases. Consequently, even for the same lattice, the "
-"reflection intensities depend on which atoms occupy which positions within the unit "
-"cell. Here, we formulate this sum of scattered waves using :ref:`fractional "
-"coordinates <coordinates>` and the :ref:`reciprocal lattice <reciprocal-lattice>`, "
-"and derive the reflection conditions for F and I centering from :ref:`centering "
-"translations <centring-translation>`. We further verify that these reflection "
-"conditions match the index conditions for reciprocal lattice vectors obtained in "
-":ref:`Reciprocal Lattice of a Cell with Centering Translations <centred-reciprocal-"
-"lattice>`."
+":ref:`Diffraction and the Bragg Condition <diffraction>`\\  showed that "
+"the directions in which reflections can appear are determined by the "
+"periodicity of the lattice alone. The strength of each reflection is "
+"determined by how the scattered waves from the individual atoms in the "
+"unit cell add up with their phases. Consequently, even for the same "
+"lattice, the reflection intensities depend on which atoms occupy which "
+"positions within the unit cell. Here, we formulate this sum of scattered "
+"waves using the atomic scattering factor and \\ :ref:`fractional "
+"coordinates <coordinates>`\\ , and derive the reflection conditions for F"
+" and I centering from \\ :ref:`centering translations <centring-"
+"translation>`\\ . We then use the powder reflections of Si and NaCl to "
+"explain the absence of a reflection and the differences in intensity from"
+" the atomic arrangement. Finally, we describe how thermal vibrations and "
+"deviations from the average structure affect the intensities."
 
-#: ../../solid/structure_factor.rst:13
+#: ../../solid/structure_factor.rst:14
 msgid ""
-"**前提知識**: :ref:`分率座標<coordinates>`、:ref:`逆格子<reciprocal-"
-"lattice>`、:ref:`中心並進<centring-translation>`、 :ref:`中心並進のある胞の逆格子<centred-"
-"reciprocal-lattice>`、:ref:`指数の共通因子<index-common-factor>`。"
+"**前提知識**: :ref:`回折とBragg条件<diffraction>`、:ref:`分率座標<coordinates>`、 "
+":ref:`原子の密度の重ね合わせ<periodic-atomic-sum>`、:ref:`中心並進のある胞の逆格子<centred-"
+"reciprocal-lattice>`、 :ref:`指数の共通因子<index-common-factor>`。"
 msgstr ""
-"**Prerequisites**: :ref:`Fractional coordinates <coordinates>`, the "
-":ref:`reciprocal lattice <reciprocal-lattice>`, :ref:`centering "
-"translations <centring-translation>`, the :ref:`reciprocal lattice of a "
-"cell with centering translations <centred-reciprocal-lattice>`, and "
-":ref:`common factors in the indices <index-common-factor>`."
+"**Prerequisites**: :ref:`Diffraction and the Bragg Condition "
+"<diffraction>`, :ref:`fractional coordinates <coordinates>`, "
+":ref:`superposition of atomic densities <periodic-atomic-sum>`, the "
+":ref:`reciprocal lattice of a cell with centering translations <centred-"
+"reciprocal-lattice>`, and :ref:`common factors in the indices <index-"
+"common-factor>`."
 
-#: ../../solid/structure_factor.rst:16
+#: ../../solid/structure_factor.rst:18
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/structure_factor.rst:18
-msgid "単位胞内の原子からの散乱波を位相込みで足し合わせ、構造因子を定義できる。"
-msgstr ""
-"Sum the scattered waves from the atoms in a unit cell with their phases to define the"
-" structure factor."
-
-#: ../../solid/structure_factor.rst:19
-msgid "中心並進で移り合う原子の散乱波が打ち消し合う条件から、F中心とI中心の反射条件を導ける。"
-msgstr ""
-"Derive the reflection conditions for F and I centering from the condition under which"
-" scattered waves from atoms related by centering translations cancel."
-
 #: ../../solid/structure_factor.rst:20
-msgid "反射条件が、中心並進のある胞で逆格子ベクトルになる指数の条件と一致することを説明できる。"
+msgid "原子散乱因子を原子内の電子密度から定義し、単位胞内の原子からの散乱波を位相込みで足し合わせて構造因子を定義できる。"
 msgstr ""
-"Explain why the reflection conditions match the index conditions for reciprocal "
-"lattice vectors in a cell with centering translations."
+"Define the atomic scattering factor from the electron density within an "
+"atom, and sum the scattered waves from the atoms in a unit cell with "
+"their phases to define the structure factor."
 
-#: ../../solid/structure_factor.rst:25
+#: ../../solid/structure_factor.rst:21
+msgid "中心並進で移り合う原子の散乱波が打ち消し合う条件から、F中心とI中心の反射条件を導き、逆格子ベクトルになる指数の条件と一致することを説明できる。"
+msgstr ""
+"Derive the reflection conditions for F and I centering from the condition"
+" under which scattered waves from atoms related by centering translations"
+" cancel, and explain why they match the index conditions for reciprocal "
+"lattice vectors."
+
+#: ../../solid/structure_factor.rst:22
+msgid "SiとNaClの反射を例に、反射の消滅と強度の違いを原子配置から説明できる。"
+msgstr ""
+"Using the reflections of Si and NaCl as examples, explain the absence of "
+"reflections and the differences in intensity from the atomic arrangement."
+
+#: ../../solid/structure_factor.rst:27
+msgid "原子散乱因子"
+msgstr "Atomic Scattering Factor"
+
+#: ../../solid/structure_factor.rst:29
+msgid ""
+"非共鳴のX線回折では、一つの原子内に広がって分布する電子からの散乱波も、互いに位相をもって重なり合う。 原子の中心から測った電子数密度を "
+":math:`\\rho_j(\\boldsymbol r)` とすると、電子1個の散乱振幅を単位とした\\ **原子散乱因子**\\ は、\\ "
+":ref:`原子の密度の重ね合わせ<periodic-atomic-sum>`\\ の :math:`f_j` "
+"と同じく、そのフーリエ変換で与えられる。"
+msgstr ""
+"In nonresonant X-ray diffraction, the scattered waves from electrons "
+"distributed throughout a single atom also interfere with one another with"
+" their respective phases. Letting :math:`\\rho_j(\\boldsymbol r)` denote "
+"the electron number density measured from the atomic center, the \\ "
+"**atomic scattering factor**\\ , in units of the scattering amplitude of "
+"a single electron, is given by its Fourier transform, as is :math:`f_j` "
+"in \\ :ref:`Superposition of Atomic Densities <periodic-atomic-sum>`\\ :"
+
+#: ../../solid/structure_factor.rst:32
+#, python-brace-format
+msgid ""
+"f_j(\\boldsymbol q)=\\int \\rho_j(\\boldsymbol r)e^{-i\\boldsymbol "
+"q\\cdot\\boldsymbol r}\n"
+"\\,d^3r,\\qquad f_j(\\boldsymbol 0)=\\int\\rho_j(\\boldsymbol r)\\,d^3r ."
+msgstr ""
+"f_j(\\boldsymbol q)=\\int \\rho_j(\\boldsymbol r)e^{-i\\boldsymbol "
+"q\\cdot\\boldsymbol r}\n"
+"\\,d^3r,\\qquad f_j(\\boldsymbol 0)=\\int\\rho_j(\\boldsymbol r)\\,d^3r ."
+
+#: ../../solid/structure_factor.rst:38
+msgid ""
+"前方散乱（:math:`\\boldsymbol q=\\boldsymbol "
+"0`）では原子内のすべての電子からの波が同位相で足し合わされるため、原子散乱因子はその原子の電子数に等しい。 "
+"散乱角が大きくなるにつれて原子内の異なる位置からの波が打ち消し合うため、通常は :math:`|\\boldsymbol q|` "
+"の増加とともに振幅が減少する。 "
+"なお、中性子の核散乱では電子密度の代わりに原子核の散乱長が振幅を決める。核の散乱長は同位体に依存し、通常の熱中性子回折では角度依存性が小さい。"
+msgstr ""
+"In forward scattering (:math:`\\boldsymbol q=\\boldsymbol 0`), the waves "
+"from all electrons in the atom add in phase, so the atomic scattering "
+"factor equals the number of electrons in the atom. As the scattering "
+"angle increases, waves from different positions within the atom partially"
+" cancel, so the amplitude usually decreases with increasing "
+":math:`|\\boldsymbol q|`. In nuclear scattering of neutrons, the nuclear "
+"scattering length determines the amplitude instead of the electron "
+"density. The nuclear scattering length depends on the isotope and has "
+"little angular dependence in ordinary thermal neutron diffraction."
+
+#: ../../solid/structure_factor.rst:45
 msgid "原子ごとの散乱波と構造因子"
 msgstr "Scattered Waves from Individual Atoms and the Structure Factor"
 
-#: ../../solid/structure_factor.rst:27
+#: ../../solid/structure_factor.rst:47
 #, python-brace-format
 msgid ""
 "単位胞の格子行列を :math:`A`、その辺に対応する双対行列を :math:`B=2\\pi A^{-\\mathsf T}` とおく。 基本単位胞では "
@@ -94,68 +151,113 @@ msgstr ""
 " integer combinations of its columns are reciprocal lattice vectors (:ref:`Reciprocal"
 " Lattice of a Cell with Centering Translations <centred-reciprocal-lattice>`)."
 
-#: ../../solid/structure_factor.rst:31
+#: ../../solid/structure_factor.rst:51
 #, python-brace-format
 msgid ""
-"反射指数 :math:`\\boldsymbol h=(h,k,l)^{\\mathsf T}` は\\ :ref:`共通因子で約分せず<index-common-"
-"factor>`\\ にそのまま扱い、 散乱ベクトルを :math:`\\boldsymbol g=B\\boldsymbol h` とする。 分率座標 "
-":math:`\\boldsymbol s_j` にある原子 :math:`j` からの散乱波は、原点からの波に比べて位相が :math:`\\boldsymbol "
-"g\\cdot A\\boldsymbol s_j=2\\pi\\boldsymbol h^{\\mathsf T}\\boldsymbol s_j` だけずれる。 "
-"この位相因子を掛けて各原子の散乱因子 :math:`f_j(\\boldsymbol g)` を足し合わせたものが、単位胞の\\ **構造因子**\\ である。"
+"反射指数 :math:`\\boldsymbol h=(h,k,l)^{\\mathsf T}` は\\ :ref:`共通因子で約分せず"
+"<index-common-factor>`\\ にそのまま扱い、 散乱ベクトル :math:`\\boldsymbol q` を "
+":math:`\\boldsymbol G=B\\boldsymbol h` にとる。 分率座標 :math:`\\boldsymbol s_j`"
+" にある原子 :math:`j` からの散乱波は、原点からの波に比べて位相が :math:`\\boldsymbol G\\cdot "
+"A\\boldsymbol s_j=2\\pi\\boldsymbol h^{\\mathsf T}\\boldsymbol s_j` "
+"だけずれる。 この位相因子を掛けて各原子の散乱因子 :math:`f_j(\\boldsymbol G)` を足し合わせたものが、単位胞の\\ "
+"**構造因子**\\ である。"
 msgstr ""
-"We treat the reflection indices :math:`\\boldsymbol h=(h,k,l)^{\\mathsf T}` as given,"
-" :ref:`without dividing out a common factor <index-common-factor>`, and define the "
-"scattering vector as :math:`\\boldsymbol g=B\\boldsymbol h`. The scattered wave from "
-"atom :math:`j` at fractional coordinates :math:`\\boldsymbol s_j` differs in phase "
-"from the wave scattered at the origin by :math:`\\boldsymbol g\\cdot A\\boldsymbol "
-"s_j=2\\pi\\boldsymbol h^{\\mathsf T}\\boldsymbol s_j`. Multiplying each atom's "
-"scattering factor :math:`f_j(\\boldsymbol g)` by this phase factor and summing over "
-"the atoms yields the **structure factor** of the unit cell:"
+"We treat the reflection indices :math:`\\boldsymbol h=(h,k,l)^{\\mathsf "
+"T}` as given, \\ :ref:`without dividing out a common factor <index-"
+"common-factor>`\\ , and take the scattering vector :math:`\\boldsymbol q`"
+" to be :math:`\\boldsymbol G=B\\boldsymbol h`. The scattered wave from "
+"atom :math:`j` at fractional coordinates :math:`\\boldsymbol s_j` differs"
+" in phase from the wave scattered at the origin by :math:`\\boldsymbol "
+"G\\cdot A\\boldsymbol s_j=2\\pi\\boldsymbol h^{\\mathsf T}\\boldsymbol "
+"s_j`. Multiplying each atom's scattering factor :math:`f_j(\\boldsymbol "
+"G)` by this phase factor and summing over the atoms yields the \\ "
+"**structure factor**\\  of the unit cell:"
 
-#: ../../solid/structure_factor.rst:38
+#: ../../solid/structure_factor.rst:57
 #, python-brace-format
 msgid ""
-"F_{hkl}=\\sum_j f_j(\\boldsymbol g)\n"
+"F_{hkl}=\\sum_j f_j(\\boldsymbol G)\n"
 "\\exp\\!\\left(2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol "
 "s_j\\right)"
 msgstr ""
-"F_{hkl}=\\sum_j f_j(\\boldsymbol g)\n"
+"F_{hkl}=\\sum_j f_j(\\boldsymbol G)\n"
 "\\exp\\!\\left(2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol "
 "s_j\\right)"
 
-#: ../../solid/structure_factor.rst:43
+#: ../../solid/structure_factor.rst:63
+msgid "和は選んだ単位胞に含まれるすべての原子についてとる。"
+msgstr "The sum runs over all atoms contained in the chosen unit cell."
+
+#: ../../solid/structure_factor.rst:65
 #, python-brace-format
 msgid ""
-"和は選んだ単位胞に含まれるすべての原子についてとる。 単一散乱の近似では、幾何学的な補正などを除けば、反射強度は :math:`|F_{hkl}|^2` に比例する。 "
-"例えば、散乱因子が等しい二つの原子からの波の位相が :math:`\\pi` だけずれると、振幅の和はちょうどゼロになる。"
+"\\ :ref:`回折とBragg条件<laue-condition>`\\ の単位構造の因子は、原子の位置 "
+":math:`\\boldsymbol r_j=A\\boldsymbol s_j` を使って :math:`F^-=\\sum_j f_j "
+"e^{-i\\boldsymbol q\\cdot\\boldsymbol r_j}` と書ける。 球対称の独立原子を仮定し異常分散を無視すれば "
+":math:`f_j` は実数であり、正の位相規約を用いる構造因子 :math:`F_{hkl}` は、反射位置 "
+":math:`\\boldsymbol q=\\boldsymbol G` において :math:`F^-` の複素共役に等しい。 "
+"観測される回折強度は振幅の絶対値の2乗に比例する（式\\ :eq:`diffraction-"
+"intensity`）ため、どちらの位相規約をとっても強度は同じ値になる。 したがって単一散乱の近似では、幾何学的な補正などを除けば、反射強度は "
+":math:`|F_{hkl}|^2` に比例する。 "
+"ただし、回折強度（振幅の2乗）だけを測っても構造因子の位相情報は直接得られない。この制約を\\ **位相問題**\\ と呼ぶ。"
 msgstr ""
-"The sum runs over all atoms contained in the chosen unit cell. In the single-"
-"scattering approximation, apart from corrections such as geometric factors, the "
-"reflection intensity is proportional to :math:`|F_{hkl}|^2`. For example, if the "
-"waves from two atoms with equal scattering factors differ in phase by :math:`\\pi`, "
-"the sum of their amplitudes is exactly zero."
+"Using the atomic positions :math:`\\boldsymbol r_j=A\\boldsymbol s_j`, "
+"the motif factor of \\ :ref:`Diffraction and the Bragg Condition <laue-"
+"condition>`\\  can be written as :math:`F^-=\\sum_j f_j e^{-i\\boldsymbol"
+" q\\cdot\\boldsymbol r_j}`. If spherically symmetric independent atoms "
+"are assumed and anomalous dispersion is neglected, :math:`f_j` is real, "
+"and the structure factor :math:`F_{hkl}`, defined with the positive phase"
+" convention, equals the complex conjugate of :math:`F^-` at the "
+"reflection position :math:`\\boldsymbol q=\\boldsymbol G`. Because the "
+"observed diffraction intensity is proportional to the squared magnitude "
+"of the amplitude (Equation \\ :eq:`diffraction-intensity`), both phase "
+"conventions give the same intensity. Therefore, in the single-scattering "
+"approximation, apart from geometric and other corrections, the reflection"
+" intensity is proportional to :math:`|F_{hkl}|^2`. However, measuring the"
+" diffraction intensity (the squared amplitude) alone does not directly "
+"yield the phase information of the structure factor. This limitation is "
+"called the \\ **phase problem**\\ ."
 
-#: ../../solid/structure_factor.rst:47
+#: ../../solid/structure_factor.rst:72
+#, python-brace-format
 msgid ""
+":math:`F^-` は、\\ :ref:`原子の密度の重ね合わせ<periodic-atomic-sum>`\\ "
+"で求めた電子密度のフーリエ係数と :math:`F^-(\\boldsymbol G)=V\\rho_{\\boldsymbol G}` "
+"の関係にある（:math:`V` は単位胞の体積）。 X線の反射は、結晶の電子密度のフーリエ成分を一つずつ取り出して観測していることになる。"
+msgstr ""
+":math:`F^-` is related to the Fourier coefficients of the electron "
+"density obtained in \\ :ref:`Superposition of Atomic Densities <periodic-"
+"atomic-sum>`\\  by :math:`F^-(\\boldsymbol G)=V\\rho_{\\boldsymbol G}` "
+"(:math:`V` is the unit-cell volume). An X-ray reflection thus picks out "
+"and observes one Fourier component of the electron density of the crystal"
+" at a time."
+
+#: ../../solid/structure_factor.rst:75
+msgid ""
+"例えば、散乱因子が等しい二つの原子からの波の位相が :math:`\\pi` だけずれると、振幅の和はちょうどゼロになる。 "
 "この位相の足し合わせを模式的に示したのが\\ :numref:`fig-structure-factor-phase-sum`\\ である。 "
 "左右いずれでも各原子の散乱振幅の大きさは等しいが、同位相で足すと和の大きさは2倍になり、逆位相で足すとゼロに戻る。 "
-"後述するF中心の四つの位相因子も、これと同じようにベクトル和として足し合わせられる（\\ :numref:`fig-f-centering-phase-sum`）。"
+"後述するF中心の四つの位相因子も、これと同じようにベクトル和として足し合わせられる（\\ :numref:`fig-f-centering-"
+"phase-sum`）。"
 msgstr ""
-":numref:`fig-structure-factor-phase-sum` schematically illustrates this phase "
-"addition. In both the left and right panels, the scattering amplitudes of the two "
-"atoms have equal magnitude; when added in phase, the magnitude of the sum doubles, "
-"whereas when added out of phase, the sum returns to zero. The four phase factors for "
-"F centering discussed below are added as a vector sum in the same way (:numref:`fig-f"
-"-centering-phase-sum`)."
+"For example, if the waves from two atoms with equal scattering factors "
+"differ in phase by :math:`\\pi`, the sum of their amplitudes is exactly "
+"zero. \\ :numref:`fig-structure-factor-phase-sum`\\  schematically "
+"illustrates this phase addition. In both the left and right panels, the "
+"scattering amplitudes of the two atoms have equal magnitude; when added "
+"in phase, the magnitude of the sum doubles, whereas when added out of "
+"phase, the sum returns to zero. The four phase factors for F centering "
+"discussed below are added as a vector sum in the same way (\\ "
+":numref:`fig-f-centering-phase-sum`)."
 
-#: ../../solid/structure_factor.rst:52
+#: ../../solid/structure_factor.rst:80
 msgid "同じ振幅の矢印を同じ向きに足すと2f、逆向きに足すと始点に戻ってゼロになる。"
 msgstr ""
 "Two arrows of equal magnitude add to 2f when they point in the same "
 "direction and return to the starting point for a sum of zero when they "
 "point in opposite directions."
 
-#: ../../solid/structure_factor.rst:58
+#: ../../solid/structure_factor.rst:86
 msgid ""
 "二つの矢印は散乱振幅の大きさと位相を表し、見分けやすいよう縦にずらしている。 黒丸は和の終点を示す。右では位相差が :math:`\\pi` "
 "なので、二つ目の矢印が左を向く。"
@@ -165,78 +267,88 @@ msgstr ""
 " The black dot marks the endpoint of the sum. In the right panel, the "
 "phase difference is :math:`\\pi`, so the second arrow points left."
 
-#: ../../solid/structure_factor.rst:64
+#: ../../solid/structure_factor.rst:92
 msgid "中心並進による打ち消し"
 msgstr "Cancellation by Centering Translations"
 
-#: ../../solid/structure_factor.rst:65
+#: ../../solid/structure_factor.rst:94
 msgid ""
-"中心並進がある慣用単位胞では、胞内の各格子点に同じ単位構造が繰り返し配置されている。 原点の格子点に置かれた単位構造の散乱振幅を :math:`F^{\\rm "
-"motif}_{hkl}` とおく。 単位構造全体を分率座標で :math:`\\boldsymbol t` だけ並進すると、各原子の座標 "
-":math:`\\boldsymbol s_j` は :math:`\\boldsymbol s_j+\\boldsymbol t` に移る。 このとき、式\\ :eq"
-":`structure-factor-sum`\\ の各項には共通の位相因子 :math:`e^{2\\pi i\\,\\boldsymbol h^{\\mathsf "
-"T}\\boldsymbol t}` が掛かるため、 この因子を原子についての和の外にくくり出せる。 ゼロ（原点）を含む胞内の中心並進の集合を :math:`T` "
-"とすれば、慣用単位胞の構造因子は次の積の形に分離できる。"
+"中心並進がある慣用単位胞では、胞内の各格子点に同じ単位構造が繰り返し配置されている。 原点の格子点に置かれた単位構造の散乱振幅を "
+":math:`F^{\\rm motif}_{hkl}` とおく。 単位構造全体を分率座標で :math:`\\boldsymbol\\tau` "
+"だけ並進すると、各原子の座標 :math:`\\boldsymbol s_j` は :math:`\\boldsymbol "
+"s_j+\\boldsymbol\\tau` に移る。 このとき、式\\ :eq:`structure-factor-sum`\\ "
+"の各項には共通の位相因子 :math:`e^{2\\pi i\\,\\boldsymbol h^{\\mathsf "
+"T}\\boldsymbol\\tau}` が掛かるため、 この因子を原子についての和の外にくくり出せる。 "
+"原点（零ベクトル）と胞内の中心並進からなる\\ :ref:`集合<centring-translation>` :math:`T`\\ （式\\ "
+":eq:`centred-lattice`）について和をとれば、慣用単位胞の構造因子は次の積の形に分離できる。"
 msgstr ""
-"In a conventional unit cell with centering translations, the same motif is repeated "
-"at every lattice point in the cell. Let :math:`F^{\\rm motif}_{hkl}` be the "
-"scattering amplitude of the motif placed at the lattice point at the origin. "
-"Translating the entire motif by :math:`\\boldsymbol t` in fractional coordinates "
-"shifts each atomic coordinate :math:`\\boldsymbol s_j` to :math:`\\boldsymbol "
-"s_j+\\boldsymbol t`. Every term in Equation :eq:`structure-factor-sum` is then "
-"multiplied by the common phase factor :math:`e^{2\\pi i\\,\\boldsymbol h^{\\mathsf "
-"T}\\boldsymbol t}`, which can be factored out of the sum over atoms. Letting "
-":math:`T` be the set of centering translations within the cell including zero (the "
-"origin), the structure factor of the conventional unit cell separates into the "
+"In a conventional unit cell with centering translations, the same motif "
+"is repeated at every lattice point in the cell. Let :math:`F^{\\rm "
+"motif}_{hkl}` be the scattering amplitude of the motif placed at the "
+"lattice point at the origin. Translating the entire motif by "
+":math:`\\boldsymbol\\tau` in fractional coordinates shifts each atomic "
+"coordinate :math:`\\boldsymbol s_j` to :math:`\\boldsymbol "
+"s_j+\\boldsymbol\\tau`. Every term in Equation \\ :eq:`structure-factor-"
+"sum`\\  is then multiplied by the common phase factor :math:`e^{2\\pi "
+"i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol\\tau}`, which can be factored"
+" out of the sum over atoms. Summing over the \\ :ref:`set <centring-"
+"translation>` :math:`T`\\  of the origin (zero vector) and the centering "
+"translations within the cell (Equation \\ :eq:`centred-lattice`), the "
+"structure factor of the conventional unit cell separates into the "
 "following product:"
 
-#: ../../solid/structure_factor.rst:73
+#: ../../solid/structure_factor.rst:102
 msgid ""
 "F_{hkl}=S_T(hkl)F^{\\rm motif}_{hkl},\\qquad\n"
-"S_T(hkl)=\\sum_{\\boldsymbol t\\in T}\n"
-"e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol t}"
+"S_T(hkl)=\\sum_{\\boldsymbol\\tau\\in T}\n"
+"e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol\\tau}"
 msgstr ""
 "F_{hkl}=S_T(hkl)F^{\\rm motif}_{hkl},\\qquad\n"
-"S_T(hkl)=\\sum_{\\boldsymbol t\\in T}\n"
-"e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol t}"
+"S_T(hkl)=\\sum_{\\boldsymbol\\tau\\in T}\n"
+"e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol\\tau}"
 
-#: ../../solid/structure_factor.rst:80
+#: ../../solid/structure_factor.rst:109
 msgid ""
 "ここで、中心並進の因子 :math:`S_T(hkl)` がゼロになる条件は、和をとる順番の並べ替えから簡単に導ける。 任意の中心並進 "
-":math:`\\boldsymbol t_0\\in T` を一つ選び、すべての :math:`\\boldsymbol t\\in T` "
-"に足したうえで単位胞内に戻すと、 胞内の格子点が並べ替わるだけで集合 :math:`T` 自体は変わらない。 "
-"また、胞内に戻すための整数並進は位相因子を変えないため、和の前後を比べて :math:`S_T(hkl)\\,e^{2\\pi i\\,\\boldsymbol "
-"h^{\\mathsf T}\\boldsymbol t_0}=S_T(hkl)` が成り立つ。"
+":math:`\\boldsymbol\\tau_0\\in T` を一つ選び、すべての :math:`\\boldsymbol\\tau\\in"
+" T` に足したうえで単位胞内に戻すと、 胞内の格子点が並べ替わるだけで集合 :math:`T` 自体は変わらない。 "
+"また、胞内に戻すための整数並進は位相因子を変えないため、和の前後を比べて :math:`S_T(hkl)\\,e^{2\\pi "
+"i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol\\tau_0}=S_T(hkl)` が成り立つ。"
 msgstr ""
-"The condition for the centering factor :math:`S_T(hkl)` to vanish can be derived "
-"easily by reordering the sum. Choosing any centering translation :math:`\\boldsymbol "
-"t_0\\in T`, adding it to every :math:`\\boldsymbol t\\in T`, and mapping the results "
-"back into the unit cell merely permutes the lattice points in the cell, leaving the "
-"set :math:`T` itself unchanged. Because the integer translations used to map them "
-"back into the cell do not alter the phase factors, comparing the sum before and after"
-" gives :math:`S_T(hkl)\\,e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol "
-"t_0}=S_T(hkl)`."
+"The condition for the centering factor :math:`S_T(hkl)` to vanish can be "
+"derived easily by reordering the sum. Choosing any centering translation "
+":math:`\\boldsymbol\\tau_0\\in T`, adding it to every "
+":math:`\\boldsymbol\\tau\\in T`, and mapping the results back into the "
+"unit cell merely permutes the lattice points in the cell, leaving the set"
+" :math:`T` itself unchanged. Because the integer translations used to map"
+" them back into the cell do not alter the phase factors, comparing the "
+"sum before and after gives :math:`S_T(hkl)\\,e^{2\\pi i\\,\\boldsymbol "
+"h^{\\mathsf T}\\boldsymbol\\tau_0}=S_T(hkl)`."
 
-#: ../../solid/structure_factor.rst:86
+#: ../../solid/structure_factor.rst:115
 #, python-brace-format
 msgid ""
-"もし :math:`\\boldsymbol h^{\\mathsf T}\\boldsymbol t_0` が整数にならない中心並進が一つでもあれば、 左辺で "
-":math:`S_T` に掛かる位相因子は1と異なるため、この等式が成り立つには :math:`S_T=0` でなければならない。 逆に、すべての中心並進について "
-":math:`\\boldsymbol h^{\\mathsf T}\\boldsymbol t_0` が整数であれば、和の各項はすべて1となり、 :math:`S_T`"
-" は :math:`T` の要素数（慣用単位胞内の格子点数）に等しくなる。 この整数条件は、\\ :ref:`中心並進のある胞の逆格子<centred-"
-"reciprocal-lattice>`\\ で導いた条件\\ :eq:`centred-reciprocal-condition`\\ と完全に一致する。"
+"もし :math:`\\boldsymbol h^{\\mathsf T}\\boldsymbol\\tau_0` "
+"が整数にならない中心並進が一つでもあれば、 左辺で :math:`S_T` に掛かる位相因子は1と異なるため、この等式が成り立つには "
+":math:`S_T=0` でなければならない。 逆に、すべての中心並進について :math:`\\boldsymbol h^{\\mathsf "
+"T}\\boldsymbol\\tau_0` が整数であれば、和の各項はすべて1となり、 :math:`S_T` は :math:`T` "
+"の要素数（慣用単位胞内の格子点数）に等しくなる。 この整数条件は、\\ :ref:`中心並進のある胞の逆格子<centred-"
+"reciprocal-lattice>`\\ で導いた条件\\ :eq:`centred-reciprocal-condition`\\ "
+"と完全に一致する。"
 msgstr ""
-"If there is even one centering translation for which :math:`\\boldsymbol h^{\\mathsf "
-"T}\\boldsymbol t_0` is not an integer, the phase factor multiplying :math:`S_T` on "
-"the left-hand side differs from 1, so :math:`S_T=0` is required for the equality to "
-"hold. Conversely, if :math:`\\boldsymbol h^{\\mathsf T}\\boldsymbol t_0` is an "
-"integer for every centering translation, every term in the sum equals 1 and "
-":math:`S_T` equals the number of elements in :math:`T` (the number of lattice points "
-"in the conventional unit cell). This integer condition agrees completely with "
-"condition :eq:`centred-reciprocal-condition` derived in :ref:`Reciprocal Lattice of a"
-" Cell with Centering Translations <centred-reciprocal-lattice>`."
+"If there is even one centering translation for which :math:`\\boldsymbol "
+"h^{\\mathsf T}\\boldsymbol\\tau_0` is not an integer, the phase factor "
+"multiplying :math:`S_T` on the left-hand side differs from 1, so "
+":math:`S_T=0` is required for the equality to hold. Conversely, if "
+":math:`\\boldsymbol h^{\\mathsf T}\\boldsymbol\\tau_0` is an integer for "
+"every centering translation, every term in the sum equals 1 and "
+":math:`S_T` equals the number of elements in :math:`T` (the number of "
+"lattice points in the conventional unit cell). This integer condition "
+"agrees completely with condition :eq:`centred-reciprocal-condition` "
+"derived in :ref:`Reciprocal Lattice of a Cell with Centering Translations"
+" <centred-reciprocal-lattice>`."
 
-#: ../../solid/structure_factor.rst:94
+#: ../../solid/structure_factor.rst:123
 #, python-brace-format
 msgid ""
 "すなわち、整数条件を満たさない指数は逆格子ベクトルに対応しない。 "
@@ -252,11 +364,11 @@ msgstr ""
 "satisfying the centering condition, the reflection vanishes if the scattering "
 "amplitude :math:`F^{\\rm motif}_{hkl}` of the motif itself is zero."
 
-#: ../../solid/structure_factor.rst:99
+#: ../../solid/structure_factor.rst:131
 msgid "F中心の反射条件"
 msgstr "F-Centering Reflection Conditions"
 
-#: ../../solid/structure_factor.rst:104
+#: ../../solid/structure_factor.rst:133
 msgid ""
 "F中心の慣用単位胞には、原点のほかに :math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)` "
 "の3つの中心並進がある。 これらを式\\ :eq:`structure-factor-centring`\\ に代入すると、中心並進の因子は"
@@ -266,12 +378,12 @@ msgstr ""
 "Substituting these into Equation :eq:`structure-factor-centring` gives the centering "
 "factor"
 
-#: ../../solid/structure_factor.rst:104
+#: ../../solid/structure_factor.rst:136
 #, python-brace-format
 msgid "S_{\\rm F}=1+(-1)^{k+l}+(-1)^{h+l}+(-1)^{h+k}"
 msgstr "S_{\\rm F}=1+(-1)^{k+l}+(-1)^{h+l}+(-1)^{h+k}"
 
-#: ../../solid/structure_factor.rst:112
+#: ../../solid/structure_factor.rst:141
 #, python-brace-format
 msgid ""
 "となる。:math:`h,k,l` がすべて偶数、またはすべて奇数であれば、どの2指数の和も偶数になるため4項すべてが正となり、:math:`S_{\\rm F}=4` "
@@ -287,7 +399,7 @@ msgstr ""
 "applying condition :eq:`centred-reciprocal-condition` to the set :math:`T` for F "
 "centering."
 
-#: ../../solid/structure_factor.rst:117
+#: ../../solid/structure_factor.rst:146
 msgid ""
 ":numref:`fig-f-centering-phase-sum`\\ にその様子を示す。:math:`(200)` "
 "では四つの位相因子が同じ向きに足されて強め合うのに対し、 :math:`(100)` では正と負の項が2本ずつ打ち消し合ってゼロに戻る。"
@@ -296,13 +408,13 @@ msgstr ""
 " four phase factors add in the same direction and reinforce one another, whereas for "
 ":math:`(100)`, two positive and two negative terms cancel and return to zero."
 
-#: ../../solid/structure_factor.rst:117
+#: ../../solid/structure_factor.rst:149
 msgid "上の(200)では右向きの四本の矢印を足して4になる。下の(100)では右向き二本と左向き二本を足し、0に戻る。"
 msgstr ""
 "For (200) at the top, four rightward arrows add to 4. For (100) at the "
 "bottom, two rightward arrows and two leftward arrows add back to 0."
 
-#: ../../solid/structure_factor.rst:123
+#: ../../solid/structure_factor.rst:155
 #, python-brace-format
 msgid ""
 "矢印は式 :eq:`structure-factor-f-factor` の4項を上から順に表す。右向きが :math:`+1`、左向きが "
@@ -314,11 +426,11 @@ msgstr ""
 "so that each arrow is added from the tip of the previous one. The black "
 "dot marks the sum :math:`S_{\\rm F}`."
 
-#: ../../solid/structure_factor.rst:128
+#: ../../solid/structure_factor.rst:160
 msgid "I中心の反射条件"
 msgstr "I-Centering Reflection Conditions"
 
-#: ../../solid/structure_factor.rst:133
+#: ../../solid/structure_factor.rst:162
 #, python-brace-format
 msgid ""
 "I中心の慣用単位胞では、原点の格子点の位相因子は1、体心 :math:`(1/2,1/2,1/2)` の格子点の位相因子は :math:`e^{\\pi "
@@ -328,12 +440,12 @@ msgstr ""
 "factor 1, and the lattice point at the body center :math:`(1/2,1/2,1/2)` has phase "
 "factor :math:`e^{\\pi i(h+k+l)}`. Summing the two yields"
 
-#: ../../solid/structure_factor.rst:133
+#: ../../solid/structure_factor.rst:165
 #, python-brace-format
 msgid "S_{\\rm I}=1+(-1)^{h+k+l}"
 msgstr "S_{\\rm I}=1+(-1)^{h+k+l}"
 
-#: ../../solid/structure_factor.rst:140
+#: ../../solid/structure_factor.rst:169
 msgid ""
 "が得られる。したがって、:math:`h+k+l` が奇数なら消滅し、偶数ならI中心の反射条件を満たす。 例えば、:math:`(111)` "
 "はI中心では消滅するがF中心の条件を満たし、逆に :math:`(110)` はI中心の条件を満たすがF中心では消滅する。"
@@ -343,32 +455,336 @@ msgstr ""
 "centering but satisfies the F-centering condition, whereas :math:`(110)` satisfies "
 "the I-centering condition but is absent for F centering."
 
-#: ../../solid/structure_factor.rst:143
+#: ../../solid/structure_factor.rst:172
 #, python-brace-format
 msgid ""
-"なお、中心並進の条件を満たす反射であっても、\\ :ref:`らせん・映進操作<screw-and-glide>`\\ によってさらに消滅する場合がある。 "
-"実際にどの反射がどの程度の強度で観測されるかは、これらの反射条件と単位構造の散乱振幅 :math:`F^{\\rm motif}_{hkl}` の双方によって決まる。"
+"なお、中心並進の条件を満たす反射であっても、結晶の対称性によってさらに消滅する場合がある。その条件は後の章の\\ "
+":ref:`らせん・映進による系統消滅<screw-glide-absences>`\\ で導く。 "
+"実際にどの反射がどの程度の強度で観測されるかは、これらの反射条件と単位構造の散乱振幅 :math:`F^{\\rm motif}_{hkl}` "
+"の双方によって決まる。"
 msgstr ""
-"Note that even reflections satisfying the centering condition can still be absent due"
-" to :ref:`screw and glide operations <screw-and-glide>`. Which reflections are "
-"actually observed and with what intensities is determined by both these reflection "
-"conditions and the scattering amplitude :math:`F^{\\rm motif}_{hkl}` of the motif."
+"Note that even reflections satisfying the condition imposed by the "
+"centering translations can be further absent because of the symmetry of "
+"the crystal; the conditions are derived in \\ :ref:`Systematic Absences "
+"due to Screw and Glide Operations <screw-glide-absences>`\\  in a later "
+"chapter. Which reflections are actually observed and with what "
+"intensities is determined by both these reflection conditions and the "
+"scattering amplitude :math:`F^{\\rm motif}_{hkl}` of the motif."
 
-#: ../../solid/structure_factor.rst:144
+#: ../../solid/structure_factor.rst:178
+msgid "説明用の事例：SiとNaClの反射強度"
+msgstr "Worked Example: Reflection Intensities of Si and NaCl"
+
+#: ../../solid/structure_factor.rst:180
+#, python-brace-format
+msgid ""
+"\\ :ref:`回折とBragg条件の事例<diffraction-lattice-example>`\\ では、Cu "
+"Kα₁線でのSiとNaClの111・200・220の反射角を、格子定数と指数だけから求めた。 "
+"どちらもF中心の格子をもつので、これらの指数はすべて中心並進の条件を満たし、:math:`S_{\\rm F}=4` である。 "
+"各反射の強さの違いは、F格子点1つあたりの単位構造の因子 :math:`F^{\\rm motif}_{hkl}` で決まる。 "
+"下の表の最終列は一つの反射に対する構造因子の2乗である。 "
+"なお、実際の粉末回折で観測されるピーク強度には、等価な反射の多重度、偏光因子、測定幾何、熱振動などの影響も加わるが、表にはこれらの補正を含めていない。"
+msgstr ""
+"In the \\ :ref:`worked example of Diffraction and the Bragg Condition "
+"<diffraction-lattice-example>`\\ , we determined the angles of the 111, "
+"200, and 220 reflections of Si and NaCl for Cu Kα₁ radiation from the "
+"lattice constant and the indices alone. Because both have an F-centered "
+"lattice, all of these indices satisfy the condition imposed by the "
+"centering translations, and :math:`S_{\\rm F}=4`. The differences in the "
+"strengths of the reflections are determined by the motif factor "
+":math:`F^{\\rm motif}_{hkl}` per F lattice point. The last column of the "
+"table below gives the squared structure factor for a single reflection. "
+"In actual powder diffraction, the observed peak intensities are also "
+"affected by the multiplicity of equivalent reflections, the polarization "
+"factor, the measurement geometry, thermal vibrations, and other factors; "
+"the table does not include these corrections."
+
+#: ../../solid/structure_factor.rst:186
+msgid "立方慣用胞あたりの構造因子とその2乗（電子数を単位にした振幅の2乗）"
+msgstr ""
+"Structure factors and their squares per cubic conventional cell (squared "
+"amplitudes in units of the electron)"
+
+#: ../../solid/structure_factor.rst:190
+msgid "結晶"
+msgstr "Crystal"
+
+#: ../../solid/structure_factor.rst:191
+msgid ":math:`hkl`"
+msgstr ":math:`hkl`"
+
+#: ../../solid/structure_factor.rst:192
+#, python-brace-format
+msgid ":math:`F_{hkl}`"
+msgstr ":math:`F_{hkl}`"
+
+#: ../../solid/structure_factor.rst:193
+#, python-brace-format
+msgid ":math:`|F_{hkl}|^2`"
+msgstr ":math:`|F_{hkl}|^2`"
+
+#: ../../solid/structure_factor.rst:194 ../../solid/structure_factor.rst:198
+#: ../../solid/structure_factor.rst:202
+msgid "Si"
+msgstr "Si"
+
+#: ../../solid/structure_factor.rst:195 ../../solid/structure_factor.rst:207
+msgid "111"
+msgstr "111"
+
+#: ../../solid/structure_factor.rst:196
+#, python-brace-format
+msgid ":math:`4f_{\\rm Si}(1-i)`"
+msgstr ":math:`4f_{\\rm Si}(1-i)`"
+
+#: ../../solid/structure_factor.rst:197
+msgid "3552.2"
+msgstr "3552.2"
+
+#: ../../solid/structure_factor.rst:199 ../../solid/structure_factor.rst:211
+msgid "200"
+msgstr "200"
+
+#: ../../solid/structure_factor.rst:200
+msgid "0"
+msgstr "0"
+
+#: ../../solid/structure_factor.rst:201
+msgid "0（消滅）"
+msgstr "0 (absent)"
+
+#: ../../solid/structure_factor.rst:203 ../../solid/structure_factor.rst:215
+msgid "220"
+msgstr "220"
+
+#: ../../solid/structure_factor.rst:204
+#, python-brace-format
+msgid ":math:`8f_{\\rm Si}`"
+msgstr ":math:`8f_{\\rm Si}`"
+
+#: ../../solid/structure_factor.rst:205
+msgid "4864.1"
+msgstr "4864.1"
+
+#: ../../solid/structure_factor.rst:206 ../../solid/structure_factor.rst:210
+#: ../../solid/structure_factor.rst:214
+msgid "NaCl"
+msgstr "NaCl"
+
+#: ../../solid/structure_factor.rst:208
+#, python-brace-format
+msgid ":math:`4(f_{\\rm Na}-f_{\\rm Cl})`"
+msgstr ":math:`4(f_{\\rm Na}-f_{\\rm Cl})`"
+
+#: ../../solid/structure_factor.rst:209
+msgid "342.0"
+msgstr "342.0"
+
+#: ../../solid/structure_factor.rst:212 ../../solid/structure_factor.rst:216
+#, python-brace-format
+msgid ":math:`4(f_{\\rm Na}+f_{\\rm Cl})`"
+msgstr ":math:`4(f_{\\rm Na}+f_{\\rm Cl})`"
+
+#: ../../solid/structure_factor.rst:213
+msgid "7344.3"
+msgstr "7344.3"
+
+#: ../../solid/structure_factor.rst:217
+msgid "5301.0"
+msgstr "5301.0"
+
+#: ../../solid/structure_factor.rst:219
+msgid ""
+"**Siの反射と200の消滅**: 200はF中心の格子としては許される指数であるにもかかわらず、ピークは観測されない。 "
+"ダイヤモンド構造では、各F格子点に :math:`(0,0,0)` と :math:`(1/4,1/4,1/4)` "
+"の位置を占める等価な2個のSi原子が付随する。 F中心が許す指数では4つの格子点からの波が強め合うため、慣用胞の構造因子は"
+msgstr ""
+"**Si reflections and the absence of 200**: Although 200 is allowed by the"
+" F-centered lattice, no peak is observed. In the diamond structure, each "
+"F lattice point carries two equivalent Si atoms at :math:`(0,0,0)` and "
+":math:`(1/4,1/4,1/4)`. For indices allowed by F centering, the waves from"
+" the four lattice points add constructively, so the structure factor of "
+"the conventional cell is"
+
+#: ../../solid/structure_factor.rst:224
+#, python-brace-format
+msgid "F_{hkl}=4f_{\\rm Si}\\left[1+e^{2\\pi i(h+k+l)/4}\\right]."
+msgstr "F_{hkl}=4f_{\\rm Si}\\left[1+e^{2\\pi i(h+k+l)/4}\\right]."
+
+#: ../../solid/structure_factor.rst:229
+#, python-brace-format
+msgid ""
+"となる。200では :math:`h+k+l=2` となり、2つの原子からの波の位相差が :math:`\\pi` となって完全に打ち消し合う。 "
+"111では位相因子が :math:`e^{3\\pi i/2}=-i`、220では :math:`e^{2\\pi i}=1` なので、表の "
+":math:`F_{hkl}` の列の式になる。 この消滅は、結晶の対称性から見ると、空間群 :math:`Fd\\bar3m` の "
+":math:`d` 映進面による系統消滅にあたる（\\ :ref:`らせん・映進による系統消滅<screw-glide-absences>`）。"
+msgstr ""
+"For 200, :math:`h+k+l=2`, so the waves from the two atoms differ in phase"
+" by :math:`\\pi` and cancel completely. For 111 the phase factor is "
+":math:`e^{3\\pi i/2}=-i`, and for 220 it is :math:`e^{2\\pi i}=1`, which "
+"gives the expressions in the :math:`F_{hkl}` column of the table. From "
+"the viewpoint of crystal symmetry, this absence corresponds to a "
+"systematic absence due to the :math:`d`-glide planes of space group "
+":math:`Fd\\bar3m` (\\ :ref:`Systematic Absences due to Screw and Glide "
+"Operations <screw-glide-absences>`)."
+
+#: ../../solid/structure_factor.rst:233
+#, python-brace-format
+msgid ""
+"**NaClの反射と強度の差**: NaClでは、各格子点に :math:`(0,0,0)` のNaと、\\ "
+":ref:`慣用単位胞の4つのClの位置<crystal-structure-coordinates>`\\ のうち "
+":math:`(1/2,1/2,1/2)` のClが付随し、両者の位相因子は :math:`(-1)^{h+k+l}` になる。 "
+"そのため、111ではNaとClの散乱振幅が逆位相で引き算されるのに対し、200と220では同位相で足し算される。"
+msgstr ""
+"**NaCl reflections and differences in intensity**: In NaCl, each lattice "
+"point carries Na at :math:`(0,0,0)` and the Cl at :math:`(1/2,1/2,1/2)`, "
+"one of the \\ :ref:`four Cl positions in the conventional cell <crystal-"
+"structure-coordinates>`\\ , and their relative phase factor is "
+":math:`(-1)^{h+k+l}`. Therefore, for 111 the scattering amplitudes of Na "
+"and Cl are subtracted because they are out of phase, whereas for 200 and "
+"220 they are added in phase."
+
+#: ../../solid/structure_factor.rst:237
+#, python-brace-format
+msgid ""
+"F_{111}=4(f_{\\rm Na}-f_{\\rm Cl}),\\qquad F_{200}=4(f_{\\rm Na}+f_{\\rm "
+"Cl})."
+msgstr ""
+"F_{111}=4(f_{\\rm Na}-f_{\\rm Cl}),\\qquad F_{200}=4(f_{\\rm Na}+f_{\\rm "
+"Cl})."
+
+#: ../../solid/structure_factor.rst:242
+#, python-brace-format
+msgid ""
+"表の値は国際表の係数 [ITCFormFactors]_ を用い、:math:`s=\\sin\\theta/\\lambda=1/(2d)` を"
+" :math:`f(s)=\\sum_{i=1}^4 a_i\\exp(-b_i s^2)+c` に代入して計算した。 "
+"Siは中性原子、NaとClはそれぞれ1価の陽イオンと陰イオンとして散乱因子を求めている。 "
+"NaとClの散乱因子は111で8.983と13.607、200で8.683と12.742となり、差が現れる111の :math:`|F|^2` "
+"は200の約4.7 %にとどまる。"
+msgstr ""
+"The tabulated values were calculated using coefficients from the "
+"International Tables [ITCFormFactors]_ by substituting "
+":math:`s=\\sin\\theta/\\lambda=1/(2d)` into :math:`f(s)=\\sum_{i=1}^4 "
+"a_i\\exp(-b_i s^2)+c`. The scattering factors were evaluated for neutral "
+"Si, singly charged Na cations, and singly charged Cl anions. The Na and "
+"Cl scattering factors are 8.983 and 13.607 for 111, and 8.683 and 12.742 "
+"for 200; because 111 involves their difference, its :math:`|F|^2` is only"
+" about 4.7% of that for 200."
+
+#: ../../solid/structure_factor.rst:250
+msgid "解釈と限界"
+msgstr "Interpretation and Limitations"
+
+#: ../../solid/structure_factor.rst:252
+msgid ""
+"Bragg反射が直接反映しているのは、空間と時間について平均した\\ :ref:`平均構造<fe-local-average>`\\ である。 "
+"原子の熱振動による変位を :math:`\\boldsymbol u_j` とし、平均ゼロのガウス分布に従うと仮定すると、 "
+"各原子の平均散乱振幅にはDebye–Waller因子 :math:`\\exp[-\\langle(\\boldsymbol "
+"q\\cdot\\boldsymbol u_j)^2\\rangle/2]` が掛かる。 散乱角が大きい（:math:`|\\boldsymbol"
+" q|` が大きい）反射ほど同じ変位が大きな位相差を生むため、Bragg強度はより強く減衰する。"
+msgstr ""
+"Bragg reflections directly reflect the :ref:`average structure <fe-local-"
+"average>` averaged over space and time. Assuming that the thermal "
+"vibrational displacement :math:`\\boldsymbol u_j` of each atom follows a "
+"Gaussian distribution with zero mean, each atom's average scattering "
+"amplitude is multiplied by the Debye–Waller factor "
+":math:`\\exp[-\\langle(\\boldsymbol q\\cdot\\boldsymbol "
+"u_j)^2\\rangle/2]`. At larger scattering angles (larger "
+":math:`|\\boldsymbol q|`), the same displacement produces a larger phase "
+"difference, so the Bragg intensity is attenuated more strongly."
+
+#: ../../solid/structure_factor.rst:259
+msgid ""
+"一方、規則的に繰り返す平均構造からのずれも散乱強度に寄与する。瞬間の散乱振幅を :math:`\\mathcal A` と書くと、 "
+"平均強度は次の二つの項に分解できる。"
+msgstr ""
+"On the other hand, deviations from the periodic average structure also "
+"contribute to the scattering intensity. Writing the instantaneous "
+"scattering amplitude as :math:`\\mathcal A`, the average intensity "
+"decomposes into two terms:"
+
+#: ../../solid/structure_factor.rst:262
+msgid ""
+"\\langle|\\mathcal A|^2\\rangle\n"
+"=|\\langle\\mathcal A\\rangle|^2\n"
+" +\\langle|\\mathcal A-\\langle\\mathcal A\\rangle|^2\\rangle ."
+msgstr ""
+"\\langle|\\mathcal A|^2\\rangle\n"
+"=|\\langle\\mathcal A\\rangle|^2\n"
+" +\\langle|\\mathcal A-\\langle\\mathcal A\\rangle|^2\\rangle ."
+
+#: ../../solid/structure_factor.rst:269
+msgid ""
+"第1項は平均の周期構造から生じるBragg反射を表す。第2項には原子変位や占有の揺らぎの空間相関が現れ、 逆格子点の間にも広がる\\ "
+"**散漫散乱**\\ を生じる。熱散漫散乱まで含めてこの式で比較する場合は、 散乱のエネルギー移行を積分して扱う（\\ :ref:`Ewald球"
+"<ewald-sphere>`\\ は弾性散乱に対する作図である）。"
+msgstr ""
+"The first term represents the Bragg reflections arising from the average "
+"periodic structure. The second term reflects the spatial correlations of "
+"atomic displacements and occupancy fluctuations and gives rise to \\ "
+"**diffuse scattering**\\  that spreads between reciprocal lattice points."
+" When comparisons with this equation include thermal diffuse scattering, "
+"the scattering is integrated over energy transfer (the \\ :ref:`Ewald "
+"sphere <ewald-sphere>`\\  is a construction for elastic scattering)."
+
+#: ../../solid/structure_factor.rst:273
+msgid ""
+"多重散乱が強い場合に運動学的近似の強度から外れることは、\\ :ref:`回折とBragg条件の解釈と限界<diffraction-"
+"interpretation-limits>`\\ で述べた。"
+msgstr ""
+"How the intensities deviate from those of the kinematical approximation "
+"when multiple scattering is strong was described in \\ "
+":ref:`Interpretation and Limitations of Diffraction and the Bragg "
+"Condition <diffraction-interpretation-limits>`\\ ."
+
+#: ../../solid/structure_factor.rst:278
+msgid "関連資料"
+msgstr "Related Materials"
+
+#: ../../solid/structure_factor.rst:280
+msgid ":ref:`回折とBragg条件<diffraction>`"
+msgstr ":ref:`Diffraction and the Bragg Condition <diffraction>`"
+
+#: ../../solid/structure_factor.rst:281
+msgid ":ref:`周期関数とフーリエ級数<periodic>`"
+msgstr ":ref:`Periodic Functions and Fourier Series <periodic>`"
+
+#: ../../solid/structure_factor.rst:282
+msgid ":ref:`らせん・映進による系統消滅<screw-glide-absences>`"
+msgstr ""
+":ref:`Systematic Absences due to Screw and Glide Operations <screw-glide-"
+"absences>`"
+
+#: ../../solid/structure_factor.rst:287
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/structure_factor.rst:146
+#: ../../solid/structure_factor.rst:289
 msgid "IUCr, `Structure factor <https://dictionary.iucr.org/Structure_factor>`_."
 msgstr "IUCr, `Structure factor <https://dictionary.iucr.org/Structure_factor>`_."
 
-#: ../../solid/structure_factor.rst:147
+#: ../../solid/structure_factor.rst:290
 msgid ""
 "IUCr, `Reflection conditions "
-"<https://dictionary.iucr.org/Reflection_conditions>`_."
+"<https://dictionary.iucr.org/Reflection_conditions>`_ および `Zonal "
+"reflection conditions "
+"<https://dictionary.iucr.org/Zonal_reflection_conditions>`_."
 msgstr ""
 "IUCr, `Reflection conditions "
-"<https://dictionary.iucr.org/Reflection_conditions>`_."
+"<https://dictionary.iucr.org/Reflection_conditions>`_ and `Zonal "
+"reflection conditions "
+"<https://dictionary.iucr.org/Zonal_reflection_conditions>`_."
+
+#: ../../solid/structure_factor.rst:292
+#, python-format
+msgid ""
+"A. J. C. Wilson (ed.), *International Tables for Crystallography, Vol. C*"
+" (1992), Table 6.1.1.4. `IUCrによる係数の定義 "
+"<https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients>`_."
+msgstr ""
+"A\\. J. C. Wilson (ed.), *International Tables for Crystallography, Vol. "
+"C* (1992), Table 6.1.1.4. `IUCr definition of the coefficients "
+"<https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients>`_."
 
 #~ msgid ""
 #~ "中心並進がある慣用単位胞では、同じ単位構造が複数の格子点に置かれている。 原点を含めた中心並進の分率座標の集合を "
@@ -393,6 +809,7 @@ msgstr ""
 #~ " into a centering term :math:`S_T` "
 #~ "and a motif term :math:`F^{\\rm "
 #~ "motif}_{hkl}`:"
+
 
 #~ msgid ""
 #~ "中心並進どうしを足すと、整数の差を除いてまた :math:`T` の要素になる。そのため、ある "
@@ -437,6 +854,7 @@ msgstr ""
 #~ "from atoms related by centering "
 #~ "translations cancel."
 
+
 #~ msgid ""
 #~ ":math:`S_T=0` なら、単位構造によらず反射が消える。これを中心並進による "
 #~ "系統消滅と呼ぶ。:math:`S_T\\ne 0` の指数でも、:math:`F^{\\rm "
@@ -449,9 +867,45 @@ msgstr ""
 #~ ":math:`S_T\\ne 0`, the reflection vanishes "
 #~ "if :math:`F^{\\rm motif}_{hkl}` is zero."
 
+
 #~ msgid "I中心の慣用単位胞には原点と :math:`(1/2,1/2,1/2)` の二つの位置がある。 同様に和を取ると、"
 #~ msgstr ""
 #~ "A conventional cell with I centering "
 #~ "has two positions: the origin and "
 #~ ":math:`(1/2,1/2,1/2)`. Summing the terms in"
 #~ " the same way gives"
+
+
+#~ msgid "構造因子と反射条件"
+#~ msgstr "Structure Factor and Reflection Conditions"
+
+
+#~ msgid "反射条件が、中心並進のある胞で逆格子ベクトルになる指数の条件と一致することを説明できる。"
+#~ msgstr ""
+#~ "Explain why the reflection conditions "
+#~ "match the index conditions for "
+#~ "reciprocal lattice vectors in a cell "
+#~ "with centering translations."
+
+
+#~ msgid ""
+#~ "和は選んだ単位胞に含まれるすべての原子についてとる。 単一散乱の近似では、幾何学的な補正などを除けば、反射強度は "
+#~ ":math:`|F_{hkl}|^2` に比例する。 例えば、散乱因子が等しい二つの原子からの波の位相が "
+#~ ":math:`\\pi` だけずれると、振幅の和はちょうどゼロになる。"
+#~ msgstr ""
+#~ "The sum runs over all atoms "
+#~ "contained in the chosen unit cell. "
+#~ "In the single-scattering approximation, "
+#~ "apart from corrections such as geometric"
+#~ " factors, the reflection intensity is "
+#~ "proportional to :math:`|F_{hkl}|^2`. For "
+#~ "example, if the waves from two "
+#~ "atoms with equal scattering factors "
+#~ "differ in phase by :math:`\\pi`, the "
+#~ "sum of their amplitudes is exactly "
+#~ "zero."
+
+
+#~ msgid ":ref:`点群と空間群<point-and-space-groups>`"
+#~ msgstr ":ref:`Point Groups and Space Groups <point-and-space-groups>`"
+

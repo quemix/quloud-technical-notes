@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 12:55+0900\n"
+"POT-Creation-Date: 2026-12-01 07:14+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -40,12 +40,13 @@ msgstr ""
 msgid ""
 "**前提知識**: :ref:`結晶の対称操作<crystal-symmetry-operations>`、:ref:`ブラベー格子型"
 "<bravais-lattice-types>`、 :ref:`分率座標<coordinates>`、:ref:`方向指数とMiller指数"
-"<crystal-directions-planes>`。"
+"<crystal-directions-planes>`、:ref:`構造因子<scattering-structure-factor>`。"
 msgstr ""
 "**Prerequisites**: :ref:`Crystal symmetry operations <crystal-symmetry-"
 "operations>`, :ref:`Bravais lattice types <bravais-lattice-types>`, "
-":ref:`fractional coordinates <coordinates>`, and :ref:`direction indices "
-"and Miller indices <crystal-directions-planes>`."
+":ref:`fractional coordinates <coordinates>`, :ref:`direction indices and "
+"Miller indices <crystal-directions-planes>`, and the :ref:`structure "
+"factor <scattering-structure-factor>`."
 
 #: ../../solid/point_and_space_groups.rst:13
 msgid "**学習目標**:"
@@ -59,35 +60,42 @@ msgstr ""
 "glide operations in the point group."
 
 #: ../../solid/point_and_space_groups.rst:16
+msgid "らせん操作と映進操作が特定の反射を消す条件を、構造因子の位相から導く。"
+msgstr ""
+"Derive, from the phases in the structure factor, the conditions under "
+"which a screw operation or a glide operation extinguishes particular "
+"reflections."
+
+#: ../../solid/point_and_space_groups.rst:17
 msgid "点群の操作から、等価な方向と面の族を求める。"
 msgstr ""
 "Use point group operations to find families of equivalent directions and "
 "planes."
 
-#: ../../solid/point_and_space_groups.rst:17
+#: ../../solid/point_and_space_groups.rst:18
 msgid "非対称単位の原子と対称操作から、単位胞内の原子座標を展開する。"
 msgstr ""
 "Generate the atomic coordinates in a unit cell from the atoms in the "
 "asymmetric unit and the symmetry operations."
 
-#: ../../solid/point_and_space_groups.rst:18
+#: ../../solid/point_and_space_groups.rst:19
 msgid "反転対称性が自発分極を禁じる理由を説明し、対称性が分極を許すことと、実際に分極が生じることを区別する。"
 msgstr ""
 "Explain why inversion symmetry rules out spontaneous polarization, and "
 "distinguish symmetry-allowed polarization from polarization that actually"
 " develops."
 
-#: ../../solid/point_and_space_groups.rst:23
+#: ../../solid/point_and_space_groups.rst:24
 msgid "空間群と並進部分群"
 msgstr "Space Groups and Translation Subgroups"
 
-#: ../../solid/point_and_space_groups.rst:25
+#: ../../solid/point_and_space_groups.rst:26
 msgid ""
 "ある結晶の原子配置を保つ操作をすべて集めたものが **空間群** :math:`\\mathcal G` である。 このうち線形部分が "
 ":math:`I` の操作、つまり結晶を保つ純粋な並進の集まりを並進部分群 :math:`\\mathcal T` "
 "と呼ぶ。対応する並進ベクトルの集合が、その結晶の格子である。 例えばF中心の慣用単位胞を用いる場合は、胞の辺を整数倍した並進に加え、 "
 ":ref:`中心並進<centring-translation>`\\ も :math:`\\mathcal T` に含まれる。 "
-"三次元の結晶の空間群は230種類に分類される。"
+"三次元の結晶の空間群は、230種類の\\ :ref:`空間群型<space-group-type-number>`\\ に分類される。"
 msgstr ""
 "The **space group** :math:`\\mathcal G` consists of all operations that "
 "preserve the atomic arrangement of a crystal. The operations with linear "
@@ -97,9 +105,10 @@ msgstr ""
 "F-centered conventional cell is used, the :ref:`centering translations "
 "<centring-translation>`\\  are included in :math:`\\mathcal T` together "
 "with translations by integer multiples of the cell edges. The space "
-"groups of three-dimensional crystals are classified into 230 types."
+"groups of three-dimensional crystals are classified into 230 \\ "
+":ref:`space group types <space-group-type-number>`\\ ."
 
-#: ../../solid/point_and_space_groups.rst:34
+#: ../../solid/point_and_space_groups.rst:35
 msgid ""
 "空間群の操作には、回転に軸方向の並進が伴うらせん操作や、鏡映に面に沿った並進が 伴う映進操作もある。例えば :math:`z` 軸方向の格子周期を"
 " :math:`c` とすると、 :math:`2_1` らせん操作は、この軸のまわりの180度回転と軸方向への :math:`c/2` "
@@ -116,11 +125,131 @@ msgstr ""
 "Generating symmetry-equivalent atomic coordinates and determining "
 "diffraction reflection conditions both require the translation part."
 
-#: ../../solid/point_and_space_groups.rst:43
+#: ../../solid/point_and_space_groups.rst:44
+msgid "らせん・映進による系統消滅"
+msgstr "Systematic Absences due to Screw and Glide Operations"
+
+#: ../../solid/point_and_space_groups.rst:46
+msgid ""
+"らせん操作や映進操作の並進部分は、特定の反射を原子の配置によらず消すことがある。 分率座標での操作を :math:`\\boldsymbol "
+"s\\mapsto W\\boldsymbol s+\\boldsymbol w`\\ （式\\ :eq:`crystal-symmetry-"
+"fractional`）とすると、 操作は結晶を自分自身に重ねるので、各原子 :math:`j` を移した先 "
+":math:`W\\boldsymbol s_j+\\boldsymbol w` には、整数の並進を除いて同じ元素の原子がある。 \\ "
+":ref:`構造因子<scattering-structure-factor>`\\ の和\\ :eq:`structure-factor-"
+"sum`\\ は原子の並べ替えでは変わらず、整数の並進は位相を変えないので、"
+msgstr ""
+"The translation part of a screw operation or a glide operation can "
+"extinguish particular reflections regardless of the atomic arrangement. "
+"Writing the operation in fractional coordinates as :math:`\\boldsymbol "
+"s\\mapsto W\\boldsymbol s+\\boldsymbol w`\\  (Equation \\ :eq:`crystal-"
+"symmetry-fractional`), the operation maps the crystal onto itself, so at "
+"the destination :math:`W\\boldsymbol s_j+\\boldsymbol w` of each atom "
+":math:`j` there is an atom of the same element, up to an integer "
+"translation. The sum \\ :eq:`structure-factor-sum`\\  for the \\ "
+":ref:`structure factor <scattering-structure-factor>`\\  is unchanged by "
+"a permutation of the atoms, and integer translations do not change the "
+"phases, so"
+
+#: ../../solid/point_and_space_groups.rst:51
+msgid ""
+"F_{\\boldsymbol h}=\\sum_j f_j\\,e^{2\\pi i\\,\\boldsymbol h^{\\mathsf "
+"T}(W\\boldsymbol s_j+\\boldsymbol w)}\n"
+"=e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol w}\\,F_{W^{\\mathsf"
+" T}\\boldsymbol h}"
+msgstr ""
+"F_{\\boldsymbol h}=\\sum_j f_j\\,e^{2\\pi i\\,\\boldsymbol h^{\\mathsf "
+"T}(W\\boldsymbol s_j+\\boldsymbol w)}\n"
+"=e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol w}\\,F_{W^{\\mathsf"
+" T}\\boldsymbol h}"
+
+#: ../../solid/point_and_space_groups.rst:57
+#, python-brace-format
+msgid ""
+"が成り立つ。:math:`W=A^{-1}QA` より、指数 :math:`W^{\\mathsf T}\\boldsymbol h` "
+"の散乱ベクトルは :math:`B=2\\pi A^{-\\mathsf T}` を使って :math:`BW^{\\mathsf "
+"T}\\boldsymbol h=Q^{\\mathsf T}B\\boldsymbol h` となり、直交行列 "
+":math:`Q^{\\mathsf T}` は長さを保つ。 したがって指数 :math:`\\boldsymbol h` と "
+":math:`W^{\\mathsf T}\\boldsymbol h` の散乱ベクトルは同じ長さをもち、球対称な原子の散乱因子 "
+":math:`f_j` は両者で等しい。"
+msgstr ""
+"holds. Because :math:`W=A^{-1}QA`, the scattering vector for the indices "
+":math:`W^{\\mathsf T}\\boldsymbol h` is, using :math:`B=2\\pi "
+"A^{-\\mathsf T}`, :math:`BW^{\\mathsf T}\\boldsymbol h=Q^{\\mathsf "
+"T}B\\boldsymbol h`, and the orthogonal matrix :math:`Q^{\\mathsf T}` "
+"preserves lengths. Therefore, the scattering vectors for the indices "
+":math:`\\boldsymbol h` and :math:`W^{\\mathsf T}\\boldsymbol h` have the "
+"same length, and the scattering factors :math:`f_j` of spherically "
+"symmetric atoms are equal for the two."
+
+#: ../../solid/point_and_space_groups.rst:60
+msgid ""
+":math:`W^{\\mathsf T}\\boldsymbol h=\\boldsymbol h` となる反射では、式\\ :eq"
+":`screw-glide-phase`\\ は :math:`F_{\\boldsymbol h}(1-e^{2\\pi "
+"i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol w})=0` となる。 "
+"したがって、:math:`\\boldsymbol h^{\\mathsf T}\\boldsymbol w` が整数でなければ "
+":math:`F_{\\boldsymbol h}=0` で、反射は消える。 :math:`W^{\\mathsf T}\\boldsymbol "
+"h=\\boldsymbol h` を満たすのは、らせん軸に沿った列の反射（:math:`z` 軸のらせん軸なら "
+":math:`00l`）や、映進面に平行な面内の反射（:math:`z` に垂直な映進面なら :math:`hk0`）である。 例えば "
+":math:`z` 軸の :math:`2_1` らせん操作では :math:`\\boldsymbol w=(0,0,1/2)` "
+"なので、:math:`00l` は :math:`l` が奇数のとき消える。 らせん軸や映進面が原点を通らないときは、その上の点を "
+":math:`\\boldsymbol c` として並進部分が :math:`\\boldsymbol w=\\boldsymbol "
+"w_0+(I-W)\\boldsymbol c` になる（:math:`\\boldsymbol w_0` は原点を通る場合の並進部分）。しかし "
+":math:`W^{\\mathsf T}\\boldsymbol h=\\boldsymbol h` の反射では "
+":math:`\\boldsymbol h^{\\mathsf T}(I-W)\\boldsymbol "
+"c=\\bigl((I-W^{\\mathsf T})\\boldsymbol h\\bigr)^{\\mathsf T}\\boldsymbol"
+" c=0` なので、消滅条件は軸や面の位置によらない。 :math:`W=I` とした場合が\\ :ref:`中心並進による系統消滅"
+"<systematic-absences>`\\ であり、ここでの条件はそれを線形部分のある操作へ広げたものである。"
+msgstr ""
+"For reflections with :math:`W^{\\mathsf T}\\boldsymbol h=\\boldsymbol h`,"
+" Equation \\ :eq:`screw-glide-phase`\\  becomes :math:`F_{\\boldsymbol "
+"h}(1-e^{2\\pi i\\,\\boldsymbol h^{\\mathsf T}\\boldsymbol w})=0`. "
+"Therefore, if :math:`\\boldsymbol h^{\\mathsf T}\\boldsymbol w` is not an"
+" integer, :math:`F_{\\boldsymbol h}=0` and the reflection is absent. The "
+"reflections that satisfy :math:`W^{\\mathsf T}\\boldsymbol h=\\boldsymbol"
+" h` are the row of reflections along a screw axis (:math:`00l` for a "
+"screw axis along :math:`z`) and the reflections in the plane parallel to "
+"a glide plane (:math:`hk0` for a glide plane perpendicular to :math:`z`)."
+" For example, the :math:`2_1` screw operation along the :math:`z` axis "
+"has :math:`\\boldsymbol w=(0,0,1/2)`, so :math:`00l` is absent when "
+":math:`l` is odd. When the screw axis or glide plane does not pass "
+"through the origin, taking a point :math:`\\boldsymbol c` on it, the "
+"translation part becomes :math:`\\boldsymbol w=\\boldsymbol "
+"w_0+(I-W)\\boldsymbol c` (:math:`\\boldsymbol w_0` is the translation "
+"part when it passes through the origin). For reflections with "
+":math:`W^{\\mathsf T}\\boldsymbol h=\\boldsymbol h`, however, "
+":math:`\\boldsymbol h^{\\mathsf T}(I-W)\\boldsymbol "
+"c=\\bigl((I-W^{\\mathsf T})\\boldsymbol h\\bigr)^{\\mathsf T}\\boldsymbol"
+" c=0`, so the extinction condition does not depend on the position of the"
+" axis or plane. The case :math:`W=I` is the \\ :ref:`systematic absence "
+"due to centering translations <systematic-absences>`\\ , and the "
+"condition here extends it to operations with a linear part."
+
+#: ../../solid/point_and_space_groups.rst:67
+msgid ""
+"\\ :ref:`構造因子と回折強度の事例<sf-silicon-salt-example>`\\ で消えたSiの200反射は、\\ "
+":ref:`空間群<hermann-mauguin-symbols>` :math:`Fd\\bar3m` の :math:`d` "
+"映進面による系統消滅の例である。 :math:`(001)` に平行な映進面の面内並進の :math:`x` 成分は :math:`1/4` "
+"である。:math:`h00` 反射はこの面に平行な :math:`hk0` に含まれるので、映進の並進部分は :math:`h00` "
+"反射の位相を :math:`2\\pi h/4` だけずらす。 この位相因子が1になる :math:`h=4m`\\ （:math:`m` "
+"は整数）の反射だけが残るので、F中心が許す200は消え、400は残る。"
+msgstr ""
+"The Si 200 reflection that vanished in the \\ :ref:`worked example of "
+"Structure Factor and Diffraction Intensity <sf-silicon-salt-example>`\\  "
+"is an example of a systematic absence due to the :math:`d`-glide planes "
+"of \\ :ref:`space group <hermann-mauguin-symbols>` :math:`Fd\\bar3m`. The"
+" in-plane translation of the glide plane parallel to :math:`(001)` has an"
+" :math:`x` component of :math:`1/4`. Because the :math:`h00` reflections "
+"are included in the :math:`hk0` reflections parallel to this plane, the "
+"translation part of the glide shifts the phase of an :math:`h00` "
+"reflection by :math:`2\\pi h/4`. Only the reflections with :math:`h=4m`\\"
+"  (:math:`m` an integer), for which this phase factor is 1, survive, so "
+"200, which F centering allows, is absent and 400 remains."
+
+#: ../../solid/point_and_space_groups.rst:74
 msgid "点群と空間群の関係"
 msgstr "Relation Between Point Groups and Space Groups"
 
-#: ../../solid/point_and_space_groups.rst:45
+#: ../../solid/point_and_space_groups.rst:76
 #, python-brace-format
 msgid ""
 "空間群の各操作 :math:`\\{Q\\mid\\boldsymbol t\\}` から並進部分を除いて線形部分 :math:`Q` を取り出すと、 **点群** "
@@ -144,26 +273,28 @@ msgstr ""
 " T\\simeq\\mathcal P`. There are 32 crystallographic point groups in three "
 "dimensions."
 
-#: ../../solid/point_and_space_groups.rst:53
+#: ../../solid/point_and_space_groups.rst:84
 msgid ""
 "先の :math:`2_1` らせん操作の例では、点群に残るのは180度回転である。同じ点群の "
 "操作でも、空間群では純粋な回転として現れる場合と、らせん操作として現れる場合がある。 :ref:`対称操作による波数の変換<kpoint-"
-"symmetry-mapping>`\\ には線形部分を使い、 :ref:`構造因子<scattering-structure-"
-"factor>`\\ には原子の位置に応じた散乱波の位相が入る。"
+"symmetry-mapping>`\\ には線形部分だけを使うが、 :ref:`構造因子<scattering-structure-"
+"factor>`\\ には並進部分も位相 :math:`e^{2\\pi i\\,\\boldsymbol h^{\\mathsf "
+"T}\\boldsymbol w}` として入る（式\\ :eq:`screw-glide-phase`）。"
 msgstr ""
 "In the preceding example of the :math:`2_1` screw operation, the point "
 "group retains the 180° rotation. The same point group operation can occur"
-" in a space group as a pure rotation or as a screw operation. The linear "
-"part is used in the :ref:`transformation of wave vectors under symmetry "
-"operations <kpoint-symmetry-mapping>`\\ , whereas the :ref:`structure "
-"factor <scattering-structure-factor>`\\  includes the phases of the "
-"scattered waves, which depend on the atomic positions."
+" in a space group as a pure rotation or as a screw operation. Only the "
+"linear part is used in the :ref:`transformation of wave vectors under "
+"symmetry operations <kpoint-symmetry-mapping>`\\ , whereas the "
+"translation part also enters the :ref:`structure factor <scattering-"
+"structure-factor>`\\  as the phase :math:`e^{2\\pi i\\,\\boldsymbol "
+"h^{\\mathsf T}\\boldsymbol w}` (Equation \\ :eq:`screw-glide-phase`)."
 
-#: ../../solid/point_and_space_groups.rst:63
+#: ../../solid/point_and_space_groups.rst:94
 msgid "|equivalent-direction-families|"
 msgstr "Families of Equivalent Directions and Planes"
 
-#: ../../solid/point_and_space_groups.rst:65
+#: ../../solid/point_and_space_groups.rst:96
 msgid ""
 ":ref:`方向指数<crystal-direction-index>` :math:`[uvw]` は1本の方向、\\ "
 ":ref:`Miller指数<lattice-planes-miller>` :math:`(hkl)` は1組の平行な格子面を指す。 "
@@ -186,56 +317,56 @@ msgstr ""
 "external fields and magnetic order, preserves the same symmetry "
 "operation."
 
-#: ../../solid/point_and_space_groups.rst:71
+#: ../../solid/point_and_space_groups.rst:102
 msgid "方向と面の指数の括弧"
 msgstr "Bracket notation for direction and plane indices"
 
-#: ../../solid/point_and_space_groups.rst:76
+#: ../../solid/point_and_space_groups.rst:107
 msgid "表記"
 msgstr "Notation"
 
-#: ../../solid/point_and_space_groups.rst:77
+#: ../../solid/point_and_space_groups.rst:108
 msgid "指すもの"
 msgstr "What it denotes"
 
-#: ../../solid/point_and_space_groups.rst:78
+#: ../../solid/point_and_space_groups.rst:109
 msgid ":math:`[uvw]`"
 msgstr ":math:`[uvw]`"
 
-#: ../../solid/point_and_space_groups.rst:79
+#: ../../solid/point_and_space_groups.rst:110
 msgid "1本の方向。格子ベクトル :math:`A\\boldsymbol u` の向き"
 msgstr ""
 "A single direction, given by the orientation of the lattice vector "
 ":math:`A\\boldsymbol u`"
 
-#: ../../solid/point_and_space_groups.rst:80
+#: ../../solid/point_and_space_groups.rst:111
 msgid ":math:`\\langle uvw\\rangle`"
 msgstr ":math:`\\langle uvw\\rangle`"
 
-#: ../../solid/point_and_space_groups.rst:81
+#: ../../solid/point_and_space_groups.rst:112
 msgid ":math:`[uvw]` と対称操作で移り合う方向の集まり"
 msgstr "The set of directions related to :math:`[uvw]` by symmetry operations"
 
-#: ../../solid/point_and_space_groups.rst:82
+#: ../../solid/point_and_space_groups.rst:113
 msgid ":math:`(hkl)`"
 msgstr ":math:`(hkl)`"
 
-#: ../../solid/point_and_space_groups.rst:83
+#: ../../solid/point_and_space_groups.rst:114
 msgid "1組の平行な格子面。法線は逆格子ベクトル :math:`B\\boldsymbol h`"
 msgstr ""
 "A set of parallel lattice planes with reciprocal lattice vector "
 ":math:`B\\boldsymbol h` as the normal"
 
-#: ../../solid/point_and_space_groups.rst:84
+#: ../../solid/point_and_space_groups.rst:115
 #, python-brace-format
 msgid ":math:`\\{hkl\\}`"
 msgstr ":math:`\\{hkl\\}`"
 
-#: ../../solid/point_and_space_groups.rst:85
+#: ../../solid/point_and_space_groups.rst:116
 msgid ":math:`(hkl)` と対称操作で移り合う面の集まり"
 msgstr "The set of planes related to :math:`(hkl)` by symmetry operations"
 
-#: ../../solid/point_and_space_groups.rst:87
+#: ../../solid/point_and_space_groups.rst:118
 msgid ""
 "どの方向や面が等価かは、結晶の点群で決まる。並進で2点を同じだけ動かしても、その間の方向は変わらない。 "
 "面を平行移動しても法線の向きは変わらない。したがって、指数の変換には操作の線形部分 :math:`Q` だけを使う。"
@@ -246,7 +377,7 @@ msgstr ""
 "direction of its normal. Thus, only the linear part :math:`Q` of the "
 "operation enters the transformation of the indices."
 
-#: ../../solid/point_and_space_groups.rst:90
+#: ../../solid/point_and_space_groups.rst:121
 #, python-brace-format
 msgid ""
 "方向指数を並べた列ベクトルを :math:`\\boldsymbol u=(u,v,w)^{\\mathsf T}` とし、:math:`Q` "
@@ -261,7 +392,7 @@ msgstr ""
 "gives :math:`QA\\boldsymbol u=A(W\\boldsymbol u)`, so the new direction "
 "indices are :math:`W\\boldsymbol u`."
 
-#: ../../solid/point_and_space_groups.rst:94
+#: ../../solid/point_and_space_groups.rst:125
 #, python-brace-format
 msgid ""
 "面指数 :math:`\\boldsymbol h=(h,k,l)^{\\mathsf T}` は、格子面の法線を逆格子基底 :math:`B=2\\pi "
@@ -279,14 +410,14 @@ msgstr ""
 "T}W^{-\\mathsf T}\\boldsymbol h=B(W^{-\\mathsf T}\\boldsymbol h)`, and the new plane "
 "indices are :math:`W^{-\\mathsf T}\\boldsymbol h`."
 
-#: ../../solid/point_and_space_groups.rst:99
+#: ../../solid/point_and_space_groups.rst:130
 msgid "点群 :math:`\\mathcal P` の各操作を格子基底で表した行列の集合を :math:`\\mathcal W` と書くと、方向の族と面の族は次のように表せる。"
 msgstr ""
 "Denoting by :math:`\\mathcal W` the set of matrices representing the operations of "
 "the point group :math:`\\mathcal P` in the lattice basis, we can write the families "
 "of directions and planes as follows."
 
-#: ../../solid/point_and_space_groups.rst:100
+#: ../../solid/point_and_space_groups.rst:133
 msgid ""
 "\\langle uvw\\rangle=\\{\\,W\\boldsymbol u\\mid W\\in\\mathcal "
 "W\\,\\},\\qquad\n"
@@ -296,20 +427,20 @@ msgstr ""
 "W\\,\\},\\qquad\n"
 "\\{hkl\\}=\\{\\,W^{-\\mathsf T}\\boldsymbol h\\mid W\\in\\mathcal W\\,\\}."
 
-#: ../../solid/point_and_space_groups.rst:106
+#: ../../solid/point_and_space_groups.rst:139
 msgid "並進が作用しないので、らせん軸や映進面は、対応する回転や鏡映と同じ族を作る。"
 msgstr ""
 "Since translations have no effect on the vectors, screw axes and glide "
 "planes yield the same families as the corresponding rotations and "
 "reflections."
 
-#: ../../solid/point_and_space_groups.rst:108
+#: ../../solid/point_and_space_groups.rst:141
 msgid "族に含まれる方向の数は、点群にどの操作があるかによって変わる。"
 msgstr ""
 "The number of directions in a family depends on which operations the "
 "point group contains."
 
-#: ../../solid/point_and_space_groups.rst:110
+#: ../../solid/point_and_space_groups.rst:143
 msgid ""
 "立方晶の\\ :ref:`点群記号<hermann-mauguin-symbols>` :math:`m\\bar3m`\\ "
 "（48個の操作）は、立方慣用単位胞の基底で、成分の並べ替えと符号の反転をすべて含む。 例えば :math:`z` 軸まわりの90度回転は "
@@ -326,7 +457,7 @@ msgstr ""
 ":math:`\\pm[001]`. The family :math:`\\langle110\\rangle` contains 12 "
 "directions, and :math:`\\langle111\\rangle` contains eight."
 
-#: ../../solid/point_and_space_groups.rst:114
+#: ../../solid/point_and_space_groups.rst:147
 msgid ""
 "正方晶の :math:`4/mmm`\\ （16個の操作）には、:math:`c` 軸を :math:`a` 軸へ移す操作がない。 "
 ":math:`\\langle100\\rangle` は :math:`\\pm[100]` と :math:`\\pm[010]` "
@@ -338,7 +469,7 @@ msgstr ""
 ":math:`\\pm[100]` and :math:`\\pm[010]`. The directions :math:`\\pm[001]`"
 " belong to a separate family, :math:`\\langle001\\rangle`."
 
-#: ../../solid/point_and_space_groups.rst:116
+#: ../../solid/point_and_space_groups.rst:149
 msgid ""
 "極性の点群 :math:`4mm`\\ （8個の操作）には、:math:`c` 軸を反転する操作もない。 :math:`[001]` と "
 ":math:`[00\\bar1]` は別の族に属する。"
@@ -347,7 +478,7 @@ msgstr ""
 "operation that reverses the :math:`c` axis. The directions :math:`[001]` "
 "and :math:`[00\\bar1]` belong to separate families."
 
-#: ../../solid/point_and_space_groups.rst:119
+#: ../../solid/point_and_space_groups.rst:152
 msgid ""
 "一般に、:math:`[uvw]` と :math:`[\\bar u\\bar v\\bar w]` が同じ族に入るのは、 反転のように "
 ":math:`\\boldsymbol u` を :math:`-\\boldsymbol u` "
@@ -359,7 +490,7 @@ msgstr ""
 "(see :ref:`inversion symmetry and spontaneous polarization <inversion-"
 "and-polarization>`)."
 
-#: ../../solid/point_and_space_groups.rst:122
+#: ../../solid/point_and_space_groups.rst:155
 #, python-brace-format
 msgid ""
 "方向の族と面の族に同じ指数が並ぶかどうかは、基底にもよる。立方慣用単位胞の直交基底では :math:`W` は直交行列で "
@@ -372,7 +503,7 @@ msgstr ""
 ":math:`W^{-\\mathsf T}=W`. Thus, :math:`\\langle uvw\\rangle` and "
 ":math:`\\{uvw\\}` contain the same sets of indices."
 
-#: ../../solid/point_and_space_groups.rst:127
+#: ../../solid/point_and_space_groups.rst:158
 #, python-brace-format
 msgid ""
 "一方、六方晶の基底（:math:`\\gamma=120^\\circ`）は直交基底ではないため :math:`W^{-\\mathsf T}\\neq W` となり、 "
@@ -392,11 +523,11 @@ msgstr ""
 "sets of planes—:math:`\\pm(100)`, :math:`\\pm(010)`, and :math:`\\pm(1\\bar10)`—so "
 "the third pair of indices differs between the two families."
 
-#: ../../solid/point_and_space_groups.rst:133
+#: ../../solid/point_and_space_groups.rst:167
 msgid "非対称単位と原子座標の展開"
 msgstr "Asymmetric Unit and Expansion of Atomic Coordinates"
 
-#: ../../solid/point_and_space_groups.rst:135
+#: ../../solid/point_and_space_groups.rst:169
 msgid ""
 "非対称単位は、空間群の操作で空間全体に展開できる領域である。 :ref:`CIF<lt-cif>` に対称操作と代表原子の\\ "
 ":ref:`分率座標<coordinates>`\\ がある場合、式 :eq:`crystal-symmetry-fractional` "
@@ -410,7 +541,7 @@ msgstr ""
 "coordinates outside the unit cell, add or subtract integers to bring each"
 " component into :math:`[0,1)`."
 
-#: ../../solid/point_and_space_groups.rst:143
+#: ../../solid/point_and_space_groups.rst:174
 msgid ""
 ":numref:`fig-asymmetric-unit-inversion`\\ に具体例を示す。代表原子 :math:`(1/4,1/4,0)` に原点での反転 "
 ":math:`(x,y,z)\\mapsto(-x,-y,-z)` を施すと、単位胞の外の :math:`(-1/4,-1/4,0)` に移る。 ここに格子並進 "
@@ -427,14 +558,14 @@ msgstr ""
 "representative atom. By contrast, applying inversion to an atom at the inversion "
 "center :math:`(0,0,0)` maps it onto itself, so it is counted once rather than twice."
 
-#: ../../solid/point_and_space_groups.rst:146
+#: ../../solid/point_and_space_groups.rst:180
 msgid "分率座標で(1/4,1/4)の原子を反転し、胞外の(-1/4,-1/4)から(1,1)だけ並進して胞内の(3/4,3/4)を得る。"
 msgstr ""
 "The atom at fractional coordinates (1/4,1/4) maps by inversion to "
 "(-1/4,-1/4) outside the cell. Translation by (1,1) brings it to (3/4,3/4)"
 " inside the cell."
 
-#: ../../solid/point_and_space_groups.rst:152
+#: ../../solid/point_and_space_groups.rst:186
 msgid ""
 ":math:`z=0` の断面。白抜きの丸がCIFにあると仮定した代表原子、×が反転直後の位置、 "
 "塗りつぶした丸が単位胞内に折り戻した等価な原子である。ひし形は反転中心の原点を示す。"
@@ -444,11 +575,11 @@ msgstr ""
 " inversion, and the filled circle marks the equivalent atom brought back "
 "into the unit cell. The diamond marks the origin, the inversion center."
 
-#: ../../solid/point_and_space_groups.rst:158
+#: ../../solid/point_and_space_groups.rst:192
 msgid "反転対称性と自発分極"
 msgstr "Inversion Symmetry and Spontaneous Polarization"
 
-#: ../../solid/point_and_space_groups.rst:163
+#: ../../solid/point_and_space_groups.rst:194
 msgid ""
 "ブラベー格子型は格子点の並びを分類し、空間群はそこに置いた原子配置の対称性を表す。 例えば\\ :ref:`チタン酸バリウムの立方晶相<batio3-crystal-"
 "phases>`\\ では、反転操作で原子配置が保たれる。"
@@ -458,7 +589,7 @@ msgstr ""
 ":ref:`cubic phase of barium titanate <batio3-crystal-phases>`, for example, inversion"
 " preserves the atomic arrangement."
 
-#: ../../solid/point_and_space_groups.rst:166
+#: ../../solid/point_and_space_groups.rst:197
 msgid ""
 "一方、分極 :math:`\\boldsymbol P` は極性ベクトルなので、反転で符号が変わって :math:`-\\boldsymbol P` になる。 "
 "反転対称な構造では反転の前後で結晶が一致するため、:math:`\\boldsymbol P` と :math:`-\\boldsymbol P` "
@@ -481,7 +612,7 @@ msgstr ""
 "<spontaneous-polarization>` is measured as the change in polarization from an "
 "inversion-symmetric reference structure."
 
-#: ../../solid/point_and_space_groups.rst:169
+#: ../../solid/point_and_space_groups.rst:204
 msgid ""
 "チタン酸バリウムの正方晶相では反転対称性が失われ、長軸方向の分極が許される。 "
 "実際に分極が生じるか、その大きさがいくらかは、原子変位と電子状態で決まる。"
@@ -491,19 +622,19 @@ msgstr ""
 "displacements and electronic structure determine whether polarization "
 "actually develops and how large it is."
 
-#: ../../solid/point_and_space_groups.rst:173
+#: ../../solid/point_and_space_groups.rst:210
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/point_and_space_groups.rst:175
+#: ../../solid/point_and_space_groups.rst:212
 msgid "IUCr, `Space group <https://dictionary.iucr.org/Space_group>`_."
 msgstr "IUCr, `Space group <https://dictionary.iucr.org/Space_group>`_."
 
-#: ../../solid/point_and_space_groups.rst:176
+#: ../../solid/point_and_space_groups.rst:213
 msgid "IUCr, `Point group <https://dictionary.iucr.org/Point_group>`_."
 msgstr "IUCr, `Point group <https://dictionary.iucr.org/Point_group>`_."
 
-#: ../../solid/point_and_space_groups.rst:177
+#: ../../solid/point_and_space_groups.rst:214
 msgid ""
 "IUCr, `The structure of space groups "
 "<https://it.iucr.org/Ac/ch1o3v0001/sec1o3o3/>`_."
@@ -511,7 +642,7 @@ msgstr ""
 "IUCr, `The structure of space groups "
 "<https://it.iucr.org/Ac/ch1o3v0001/sec1o3o3/>`_."
 
-#: ../../solid/point_and_space_groups.rst:178
+#: ../../solid/point_and_space_groups.rst:215
 msgid "IUCr, `Asymmetric unit <https://dictionary.iucr.org/Asymmetric_unit>`_."
 msgstr "IUCr, `Asymmetric unit <https://dictionary.iucr.org/Asymmetric_unit>`_."
 
@@ -519,6 +650,7 @@ msgstr "IUCr, `Asymmetric unit <https://dictionary.iucr.org/Asymmetric_unit>`_."
 #~ msgstr ""
 #~ "Use inversion symmetry to determine "
 #~ "whether spontaneous polarization is allowed."
+
 
 #~ msgid ""
 #~ "族に含まれる方向の数は点群によって変わる。立方晶の点群 :math:`m\\bar3m`\\ "
@@ -572,3 +704,18 @@ msgstr "IUCr, `Asymmetric unit <https://dictionary.iucr.org/Asymmetric_unit>`_."
 #~ " :ref:`inversion symmetry and spontaneous "
 #~ "polarization <inversion-and-polarization>`\\ "
 #~ ")."
+
+
+#~ msgid ""
+#~ "が成り立つ。:math:`W` は長さを保つので、指数 :math:`\\boldsymbol h`"
+#~ " と :math:`W^{\\mathsf T}\\boldsymbol h` "
+#~ "の散乱ベクトルは同じ長さをもち、球対称な原子の散乱因子 :math:`f_j` は両者で等しい。"
+#~ msgstr ""
+#~ "holds. Because :math:`W` preserves lengths,"
+#~ " the scattering vectors for the "
+#~ "indices :math:`\\boldsymbol h` and "
+#~ ":math:`W^{\\mathsf T}\\boldsymbol h` have the"
+#~ " same length, and the scattering "
+#~ "factors :math:`f_j` of spherically symmetric"
+#~ " atoms are equal for the two."
+

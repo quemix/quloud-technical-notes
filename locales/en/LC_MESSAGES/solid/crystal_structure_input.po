@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 09:33+0900\n"
+"POT-Creation-Date: 2026-12-01 06:51+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -38,73 +38,85 @@ msgstr ""
 #: ../../solid/crystal_structure_input.rst:9
 msgid ""
 "**前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`Cartesian座標の回転<lt-"
-"cartesian-rotation>`、 :ref:`基本単位胞<lattice-unit-cells>`、:ref:`超胞<lt-"
-"supercell>`。"
+"cartesian-rotation>`、 :ref:`基本単位胞<lattice-unit-"
+"cells>`、:ref:`分率座標<coordinates>`、:ref:`原子座標の変換と超胞<atomic-coordinate-"
+"transform>`、 :ref:`空間群型と設定<space-group-type-number>`、:ref:`非対称単位"
+"<asymmetric-unit-and-cif>`。"
 msgstr ""
 "**Prerequisites**: :ref:`Lattice basis transformations <lt-primitive-"
 "basis>`, :ref:`rotation of Cartesian coordinates <lt-cartesian-"
-"rotation>`, :ref:`primitive cells <lattice-unit-cells>`, and "
-":ref:`supercells <lt-supercell>`."
+"rotation>`, :ref:`primitive cells <lattice-unit-cells>`, :ref:`fractional"
+" coordinates <coordinates>`, :ref:`atomic coordinates in transformed "
+"cells and supercells <atomic-coordinate-transform>`, :ref:`space group "
+"types and settings <space-group-type-number>`, and :ref:`the asymmetric "
+"unit <asymmetric-unit-and-cif>`."
 
-#: ../../solid/crystal_structure_input.rst:12
+#: ../../solid/crystal_structure_input.rst:13
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/crystal_structure_input.rst:14
+#: ../../solid/crystal_structure_input.rst:15
 msgid "格子還元と結晶学的標準化で、何が変わり何が保たれるかを区別する。"
 msgstr ""
 "Distinguish what changes and what is preserved in lattice reduction and "
 "crystallographic standardization."
 
-#: ../../solid/crystal_structure_input.rst:15
+#: ../../solid/crystal_structure_input.rst:16
 msgid "CIF、Quantum ESPRESSO、SPR-KKR、LAMMPSで、格子ベクトルと原子座標の指定がどう違うかを確かめる。"
 msgstr ""
 "Check how the specification of lattice vectors and atomic coordinates "
 "differs among CIF, Quantum ESPRESSO, SPR-KKR, and LAMMPS."
 
-#: ../../solid/crystal_structure_input.rst:16
+#: ../../solid/crystal_structure_input.rst:17
 msgid "格子ベクトルを列と行のどちらに並べるかの違いによる入力の誤りを避ける。"
 msgstr ""
 "Avoid input errors caused by differences in whether lattice vectors are "
 "stored in columns or rows."
 
-#: ../../solid/crystal_structure_input.rst:21
+#: ../../solid/crystal_structure_input.rst:22
 msgid "格子還元と結晶学的標準化"
 msgstr "Lattice Reduction and Crystallographic Standardization"
 
-#: ../../solid/crystal_structure_input.rst:23
-msgid "格子還元と結晶学的標準化は、目的も必要な入力情報も異なる手続きである。Niggli還元は格子の計量のみに基づき、同じ格子をより簡潔な基底で表し直す手続きである。一方、結晶学的標準化は原子配置まで含めて対称性を探索し、選んだ空間群設定に沿った標準慣用単位胞または基本単位胞を構成する。"
+#: ../../solid/crystal_structure_input.rst:24
+msgid ""
+"格子還元と結晶学的標準化は、目的も必要な入力情報も異なる手続きである。Niggli還元は格子の計量のみに基づき、同じ格子をより簡潔な基底で表し直す手続きである。一方、結晶学的標準化は原子配置まで含めて対称性を探索し、選んだ\\"
+" :ref:`空間群の設定<space-group-type-number>`\\ に沿った標準慣用単位胞または基本単位胞を構成する。"
 msgstr ""
-"Lattice reduction and crystallographic standardization are procedures with different "
-"goals and different required inputs. Niggli reduction relies solely on the lattice "
-"metric to re-express the same lattice in a simpler basis. By contrast, "
-"crystallographic standardization searches for symmetry including the atomic "
-"arrangement and constructs a standard conventional cell or primitive cell following "
-"the chosen space-group setting."
+"Lattice reduction and crystallographic standardization are procedures "
+"with different goals and different required inputs. Niggli reduction "
+"relies solely on the lattice metric to re-express the same lattice in a "
+"simpler basis. By contrast, crystallographic standardization searches for"
+" symmetry including the atomic arrangement and constructs a standard "
+"conventional cell or primitive cell following the chosen \\ :ref:`space-"
+"group setting <space-group-type-number>`\\ ."
 
-#: ../../solid/crystal_structure_input.rst:25
+#: ../../solid/crystal_structure_input.rst:26
 msgid ""
 "spglibの `standardize_cell "
 "<https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.cell.html#spglib.cell.standardize_cell>`_"
 " は ``to_primitive=True`` で基本単位胞、``to_primitive=False``\\ "
 "（既定値）で標準慣用単位胞を返す。``no_idealize=False``\\ "
 "（既定値）では、対称性に合わせて格子定数や原子位置が調整されることがある。歪みや緩和後の数値を保持したい場合は "
-"``no_idealize=True`` を検討する。ただしこの指定は理想化を止めるもので、対称性探索を止めるものではない。入力構造に対して "
-"``symprec`` と ``angle_tolerance`` が適切か、許容差を変えたときに検出対称性が安定するかも確認する。"
+"``no_idealize=True`` "
+"を検討する。ただしこの指定は理想化を止めるもので、対称性探索を止めるものではない。検出される空間群は許容差によって変わりうるので（\\ "
+":ref:`BaTiO₃の模型の例<hm-interpretation-limits>`）、入力構造に対して ``symprec`` と "
+"``angle_tolerance`` が適切か、許容差を変えたときに検出対称性が安定するかも確認する。"
 msgstr ""
 "In spglib, `standardize_cell "
 "<https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.cell.html#spglib.cell.standardize_cell>`_"
 " returns a primitive cell with ``to_primitive=True``, or a standard "
-"conventional cell with ``to_primitive=False`` \\ (the default). With "
-"``no_idealize=False`` \\ (the default), it may adjust the lattice "
+"conventional cell with ``to_primitive=False``\\  (the default). With "
+"``no_idealize=False``\\  (the default), it may adjust the lattice "
 "constants and atomic positions to match the symmetry. To retain the "
 "numerical values of a distorted or relaxed structure, consider "
 "``no_idealize=True``. This setting disables idealization but leaves the "
-"symmetry search active. Also check whether ``symprec`` and "
-"``angle_tolerance`` are appropriate for the input structure and whether "
-"the detected symmetry is stable as you vary the tolerances."
+"symmetry search active. Because the detected space group can change with "
+"the tolerances (\\ :ref:`the BaTiO₃ model example <hm-interpretation-"
+"limits>`), also check whether ``symprec`` and ``angle_tolerance`` are "
+"appropriate for the input structure and whether the detected symmetry is "
+"stable as you vary the tolerances."
 
-#: ../../solid/crystal_structure_input.rst:27
+#: ../../solid/crystal_structure_input.rst:28
 msgid ""
 "spglibは対称性判定結果に基づいて原子順序やCartesianの向きを変える場合があり、標準化結果だけで物理的同一性を完全に判定できるわけではない。spglibのPython"
 " APIは格子ベクトルを\\ **行**\\ として受け取る（\\ :ref:`配列規約<lt-array-conventions>`）。"
@@ -115,15 +127,15 @@ msgstr ""
 " API takes lattice vectors as \\ **rows** \\ (see \\ :ref:`array layout "
 "conventions <lt-array-conventions>`)."
 
-#: ../../solid/crystal_structure_input.rst:32
+#: ../../solid/crystal_structure_input.rst:33
 msgid "計算ソフトと構造ファイル"
 msgstr "Simulation Software and Structure Files"
 
-#: ../../solid/crystal_structure_input.rst:37
+#: ../../solid/crystal_structure_input.rst:38
 msgid "CIF"
 msgstr "CIF"
 
-#: ../../solid/crystal_structure_input.rst:39
+#: ../../solid/crystal_structure_input.rst:40
 msgid ""
 "CIFは通常、単位胞の辺の長さ・角度と原子の\\ :ref:`分率座標<coordinates>`\\ を記録する。まず、座標が単位胞内の "
 "全原子を含むか、非対称単位の代表原子だけを記録しているかを確認する。 代表原子だけのときは、空間群情報や対称操作を使って\\ "
@@ -137,7 +149,7 @@ msgstr ""
 "to \\ :ref:`expand the atomic coordinates from the asymmetric unit "
 "<asymmetric-unit-and-cif>`."
 
-#: ../../solid/crystal_structure_input.rst:43
+#: ../../solid/crystal_structure_input.rst:44
 msgid ""
 "部分占有があれば、組成や無秩序をどうモデル化するかを決める。セル定数から分かるのは 単位胞の形と大きさで、\\ "
 ":ref:`Cartesian座標系での置き方<cell-parameters-cartesian>`\\ は別に選ぶ。"
@@ -147,11 +159,11 @@ msgstr ""
 "Choose the \\ :ref:`orientation in Cartesian coordinates <cell-"
 "parameters-cartesian>` \\ separately."
 
-#: ../../solid/crystal_structure_input.rst:49
+#: ../../solid/crystal_structure_input.rst:50
 msgid "Quantum ESPRESSO"
 msgstr "Quantum ESPRESSO"
 
-#: ../../solid/crystal_structure_input.rst:51
+#: ../../solid/crystal_structure_input.rst:52
 msgid ""
 "Quantum ESPRESSO 7.5の公式 `INPUT_PW <https://www.quantum-"
 "espresso.org/Doc/INPUT_PW.html>`_ では、``ibrav=0`` のとき ``CELL_PARAMETERS`` "
@@ -167,7 +179,7 @@ msgstr ""
 "specified by ``ibrav`` or ``CELL_PARAMETERS``, and with ``ibrav=0`` a supercell can "
 "also be specified directly."
 
-#: ../../solid/crystal_structure_input.rst:53
+#: ../../solid/crystal_structure_input.rst:54
 #, python-brace-format
 msgid ""
 "例えば ``ibrav=2`` の格子ベクトルは :math:`\\frac a2(-1,0,1)`、:math:`\\frac "
@@ -183,7 +195,7 @@ msgstr ""
 "body-centered cubic lattice, so do not guess vector orientations or origins from the "
 "index number or sign alone; always check the definitions in the official table."
 
-#: ../../solid/crystal_structure_input.rst:55
+#: ../../solid/crystal_structure_input.rst:56
 msgid ""
 "計算セルを変更した際は、分率座標や方向指数をそのまま流用せず、対応する基底変換を施す必要がある。あわせて、格子成分・原子位置・格子定数の単位を明示し、Bohr、Å、``alat``"
 " を混在させない。"
@@ -193,11 +205,11 @@ msgstr ""
 "state the units of the lattice components, atomic positions, and lattice constants "
 "explicitly, and do not mix Bohr, Å, and ``alat``."
 
-#: ../../solid/crystal_structure_input.rst:56
+#: ../../solid/crystal_structure_input.rst:61
 msgid "SPR-KKR"
 msgstr "SPR-KKR"
 
-#: ../../solid/crystal_structure_input.rst:58
+#: ../../solid/crystal_structure_input.rst:63
 msgid ""
 "SPR-KKRは結晶・薄膜・表面などの計算形態に応じた構造入力を持つ。公開されている `SPR-KKR User Guide "
 "<https://sprkkr.org/?download_id=3257&sdm_process_download=1>`_ "
@@ -212,7 +224,7 @@ msgstr ""
 "version, and calculation mode before stating how vectors are arranged in "
 "a matrix or how angles are parameterized."
 
-#: ../../solid/crystal_structure_input.rst:60
+#: ../../solid/crystal_structure_input.rst:65
 #, python-brace-format
 msgid ""
 "実際の入力では対象バージョンのマニュアルと動作例を確認し、結晶方向（例えば :math:`[001]_{\\rm "
@@ -225,11 +237,11 @@ msgstr ""
 "calculations, keep the Cartesian magnetization vector consistent with the"
 " same coordinate transformation as the lattice axes."
 
-#: ../../solid/crystal_structure_input.rst:65
+#: ../../solid/crystal_structure_input.rst:70
 msgid "LAMMPS"
 msgstr "LAMMPS"
 
-#: ../../solid/crystal_structure_input.rst:71
+#: ../../solid/crystal_structure_input.rst:72
 msgid ""
 "LAMMPSの `triclinic box documentation <https://docs.lammps.org/Howto_triclinic.html>`_"
 " では、一般三斜セルとrestricted triclinic "
@@ -249,24 +261,25 @@ msgstr ""
 "quantities such as atomic coordinates and velocities at the same time as rotating the"
 " box."
 
-#: ../../solid/crystal_structure_input.rst:69
+#: ../../solid/crystal_structure_input.rst:74
 msgid ""
-"入力・出力形式やコマンドによって一般形式を指定できる範囲が異なる。超胞生成は別途行列 :math:`M` "
-"に基づいて周期像を作る。箱だけを回して原子位置・速度・その他のベクトルを据え置くと、元の構造を保たない。テンソルや外場を含む計算では、どの量がセル座標系とともに変換されるかを個別に確認する。"
+"入力・出力形式やコマンドによって一般形式を指定できる範囲が異なる。超胞生成は別途行列 :math:`M` に基づいて\\ :ref:`周期像"
+"<act-supercell-images>`\\ "
+"を作る。箱だけを回して原子位置・速度・その他のベクトルを据え置くと、元の構造を保たない。テンソルや外場を含む計算では、どの量がセル座標系とともに変換されるかを個別に確認する。"
 msgstr ""
 "Support for the general form varies by input format, output format, and "
 "command. Constructing a supercell is a separate operation that generates "
-"periodic images using the matrix :math:`M`. Rotating only the box while "
-"keeping the atomic positions, velocities, and other vectors fixed does "
-"not preserve the original structure. For calculations with tensors or "
-"external fields, check separately which quantities transform with the "
-"cell coordinate system."
+"\\ :ref:`periodic images <act-supercell-images>`\\  using the matrix "
+":math:`M`. Rotating only the box while keeping the atomic positions, "
+"velocities, and other vectors fixed does not preserve the original "
+"structure. For calculations with tensors or external fields, check "
+"separately which quantities transform with the cell coordinate system."
 
-#: ../../solid/crystal_structure_input.rst:74
+#: ../../solid/crystal_structure_input.rst:79
 msgid "実装上の配列規約"
 msgstr "Array Conventions in the Implementation"
 
-#: ../../solid/crystal_structure_input.rst:80
+#: ../../solid/crystal_structure_input.rst:81
 msgid ""
 "本稿の列規約では、格子行列 :math:`A` の各列に格子ベクトルを並べ、Cartesian位置を :math:`\\boldsymbol "
 "r=A\\boldsymbol s` と表す。これに対し、spglibのPython APIやASEの `Cell <https://docs.ase-"
@@ -283,7 +296,7 @@ msgstr ""
 "row array is computed by multiplying on the right as ``positions_rows @ "
 "lattice_rows``."
 
-#: ../../solid/crystal_structure_input.rst:82
+#: ../../solid/crystal_structure_input.rst:83
 #, python-brace-format
 msgid ""
 "列形式の数式をNumPyの行配列へ書き換える際は、転置に伴う積の順序の入れ替わりにも注意が必要である。格子行配列 :math:`L=A^{\\mathsf T}` "
@@ -296,59 +309,59 @@ msgstr ""
 "a fractional-coordinate row array it is :math:`S'=SP^{-\\mathsf T}`, so do not guess "
 "the multiplication order just because array shapes match."
 
-#: ../../solid/crystal_structure_input.rst:83
+#: ../../solid/crystal_structure_input.rst:88
 msgid "よくある誤り"
 msgstr "Common Mistakes"
 
-#: ../../solid/crystal_structure_input.rst:85
+#: ../../solid/crystal_structure_input.rst:90
 msgid "慣用単位胞の3辺だけを基本並進とみなし、F中心・I中心・底心の格子点を落とす。"
 msgstr ""
 "Treating only the three edges of the conventional cell as primitive "
 "translations and omitting lattice points in face-centered, body-centered,"
 " or base-centered cells."
 
-#: ../../solid/crystal_structure_input.rst:86
+#: ../../solid/crystal_structure_input.rst:91
 #, python-brace-format
 msgid ":math:`A'=AP` を使いながら、分率座標を :math:`P^{-1}` で変換しない。"
 msgstr ""
 "Using :math:`A'=AP` without transforming fractional coordinates by "
 ":math:`P^{-1}`."
 
-#: ../../solid/crystal_structure_input.rst:87
+#: ../../solid/crystal_structure_input.rst:92
 msgid "方向指数 :math:`\\boldsymbol u` とMiller指数 :math:`\\boldsymbol h` に同じ変換則を適用する。"
 msgstr ""
 "Applying the same transformation rule to direction indices "
 ":math:`\\boldsymbol u` and Miller indices :math:`\\boldsymbol h`."
 
-#: ../../solid/crystal_structure_input.rst:88
+#: ../../solid/crystal_structure_input.rst:93
 msgid "格子だけ回し、Cartesian磁化・外場・速度・応力などを対応させない。"
 msgstr ""
 "Rotating only the lattice and leaving Cartesian magnetization, external "
 "fields, velocities, stress, and similar quantities inconsistent with it."
 
-#: ../../solid/crystal_structure_input.rst:89
+#: ../../solid/crystal_structure_input.rst:94
 msgid "原点シフトを忘れる、またはwrapだけで基本単位胞縮約・超胞化が済むと思う。"
 msgstr ""
 "Forgetting the origin shift, or assuming that wrapping alone suffices to "
 "reduce to a primitive cell or build a supercell."
 
-#: ../../solid/crystal_structure_input.rst:90
+#: ../../solid/crystal_structure_input.rst:95
 msgid "対称性標準化による理想化を、緩和後構造を保つ単なる基底変更とみなす。"
 msgstr ""
 "Treating idealization through symmetry standardization as a mere basis "
 "change that preserves the relaxed structure."
 
-#: ../../solid/crystal_structure_input.rst:91
+#: ../../solid/crystal_structure_input.rst:96
 msgid "行ベクトルAPIへ列行列をそのまま渡す、あるいはÅ・Bohr・``alat`` を混同する。"
 msgstr ""
 "Passing a matrix of column vectors unchanged to a row-vector API, or "
 "confusing Å, Bohr, and ``alat``."
 
-#: ../../solid/crystal_structure_input.rst:96
+#: ../../solid/crystal_structure_input.rst:101
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/crystal_structure_input.rst:98
+#: ../../solid/crystal_structure_input.rst:103
 msgid ""
 "IUCr, `Conventional cell "
 "<https://dictionary.iucr.org/Conventional_cell>`_."
@@ -356,7 +369,7 @@ msgstr ""
 "IUCr, `Conventional cell "
 "<https://dictionary.iucr.org/Conventional_cell>`_."
 
-#: ../../solid/crystal_structure_input.rst:99
+#: ../../solid/crystal_structure_input.rst:104
 msgid ""
 "spglib, `Python API: standardize_cell "
 "<https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.cell.html#spglib.cell.standardize_cell>`_"
@@ -368,11 +381,11 @@ msgstr ""
 " and `Definitions and conventions "
 "<https://spglib.readthedocs.io/en/stable/definition.html>`_."
 
-#: ../../solid/crystal_structure_input.rst:100
+#: ../../solid/crystal_structure_input.rst:105
 msgid "ASE, `Cell <https://docs.ase-lib.org/ase/cell.html>`_."
 msgstr "ASE, `Cell <https://docs.ase-lib.org/ase/cell.html>`_."
 
-#: ../../solid/crystal_structure_input.rst:101
+#: ../../solid/crystal_structure_input.rst:106
 msgid ""
 "Quantum ESPRESSO 7.5, `pw.x input description <https://www.quantum-"
 "espresso.org/Doc/INPUT_PW.html>`_."
@@ -380,7 +393,7 @@ msgstr ""
 "Quantum ESPRESSO 7.5, `pw.x input description <https://www.quantum-"
 "espresso.org/Doc/INPUT_PW.html>`_."
 
-#: ../../solid/crystal_structure_input.rst:102
+#: ../../solid/crystal_structure_input.rst:107
 msgid ""
 "LAMMPS, `Triclinic simulation boxes "
 "<https://docs.lammps.org/Howto_triclinic.html>`_."
@@ -388,7 +401,7 @@ msgstr ""
 "LAMMPS, `Triclinic simulation boxes "
 "<https://docs.lammps.org/Howto_triclinic.html>`_."
 
-#: ../../solid/crystal_structure_input.rst:103
+#: ../../solid/crystal_structure_input.rst:108
 msgid ""
 "SPR-KKR, `User Guide (19 October 2023) "
 "<https://sprkkr.org/?download_id=3257&sdm_process_download=1>`_. "

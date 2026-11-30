@@ -8,11 +8,12 @@
 格子点に置く原子の配置が異なれば、結晶の対称性は異なりうる。
 
 **前提知識**: :ref:`結晶の対称操作<crystal-symmetry-operations>`、:ref:`ブラベー格子型<bravais-lattice-types>`、
-:ref:`分率座標<coordinates>`、:ref:`方向指数とMiller指数<crystal-directions-planes>`。
+:ref:`分率座標<coordinates>`、:ref:`方向指数とMiller指数<crystal-directions-planes>`、:ref:`構造因子<scattering-structure-factor>`。
 
 **学習目標**:
 
 * 空間群・並進部分群・点群の関係を説明し、らせん操作と映進操作が点群に何を残すかを示す。
+* らせん操作と映進操作が特定の反射を消す条件を、構造因子の位相から導く。
 * 点群の操作から、等価な方向と面の族を求める。
 * 非対称単位の原子と対称操作から、単位胞内の原子座標を展開する。
 * 反転対称性が自発分極を禁じる理由を説明し、対称性が分極を許すことと、実際に分極が生じることを区別する。
@@ -27,7 +28,7 @@
 :math:`\mathcal T` と呼ぶ。対応する並進ベクトルの集合が、その結晶の格子である。
 例えばF中心の慣用単位胞を用いる場合は、胞の辺を整数倍した並進に加え、
 :ref:`中心並進<centring-translation>`\ も :math:`\mathcal T` に含まれる。
-三次元の結晶の空間群は230種類に分類される。
+三次元の結晶の空間群は、230種類の\ :ref:`空間群型<space-group-type-number>`\ に分類される。
 
 .. _screw-and-glide:
 
@@ -36,6 +37,36 @@
 :math:`2_1` らせん操作は、この軸のまわりの180度回転と軸方向への :math:`c/2` の並進を組み合わせた操作である。
 2回施すと回転は一周し、:math:`c` の純粋な並進が残る。
 原子の座標を展開したり回折の反射条件を調べたりするときは、この並進部分も必要になる。
+
+.. _screw-glide-absences:
+
+らせん・映進による系統消滅
+--------------------------
+
+らせん操作や映進操作の並進部分は、特定の反射を原子の配置によらず消すことがある。
+分率座標での操作を :math:`\boldsymbol s\mapsto W\boldsymbol s+\boldsymbol w`\ （式\ :eq:`crystal-symmetry-fractional`）とすると、
+操作は結晶を自分自身に重ねるので、各原子 :math:`j` を移した先 :math:`W\boldsymbol s_j+\boldsymbol w` には、整数の並進を除いて同じ元素の原子がある。
+\ :ref:`構造因子<scattering-structure-factor>`\ の和\ :eq:`structure-factor-sum`\ は原子の並べ替えでは変わらず、整数の並進は位相を変えないので、
+
+.. math::
+   :label: screw-glide-phase
+
+   F_{\boldsymbol h}=\sum_j f_j\,e^{2\pi i\,\boldsymbol h^{\mathsf T}(W\boldsymbol s_j+\boldsymbol w)}
+   =e^{2\pi i\,\boldsymbol h^{\mathsf T}\boldsymbol w}\,F_{W^{\mathsf T}\boldsymbol h}
+
+が成り立つ。:math:`W=A^{-1}QA` より、指数 :math:`W^{\mathsf T}\boldsymbol h` の散乱ベクトルは :math:`B=2\pi A^{-\mathsf T}` を使って :math:`BW^{\mathsf T}\boldsymbol h=Q^{\mathsf T}B\boldsymbol h` となり、直交行列 :math:`Q^{\mathsf T}` は長さを保つ。
+したがって指数 :math:`\boldsymbol h` と :math:`W^{\mathsf T}\boldsymbol h` の散乱ベクトルは同じ長さをもち、球対称な原子の散乱因子 :math:`f_j` は両者で等しい。
+
+:math:`W^{\mathsf T}\boldsymbol h=\boldsymbol h` となる反射では、式\ :eq:`screw-glide-phase`\ は :math:`F_{\boldsymbol h}(1-e^{2\pi i\,\boldsymbol h^{\mathsf T}\boldsymbol w})=0` となる。
+したがって、:math:`\boldsymbol h^{\mathsf T}\boldsymbol w` が整数でなければ :math:`F_{\boldsymbol h}=0` で、反射は消える。
+:math:`W^{\mathsf T}\boldsymbol h=\boldsymbol h` を満たすのは、らせん軸に沿った列の反射（:math:`z` 軸のらせん軸なら :math:`00l`）や、映進面に平行な面内の反射（:math:`z` に垂直な映進面なら :math:`hk0`）である。
+例えば :math:`z` 軸の :math:`2_1` らせん操作では :math:`\boldsymbol w=(0,0,1/2)` なので、:math:`00l` は :math:`l` が奇数のとき消える。
+らせん軸や映進面が原点を通らないときは、その上の点を :math:`\boldsymbol c` として並進部分が :math:`\boldsymbol w=\boldsymbol w_0+(I-W)\boldsymbol c` になる（:math:`\boldsymbol w_0` は原点を通る場合の並進部分）。しかし :math:`W^{\mathsf T}\boldsymbol h=\boldsymbol h` の反射では :math:`\boldsymbol h^{\mathsf T}(I-W)\boldsymbol c=\bigl((I-W^{\mathsf T})\boldsymbol h\bigr)^{\mathsf T}\boldsymbol c=0` なので、消滅条件は軸や面の位置によらない。
+:math:`W=I` とした場合が\ :ref:`中心並進による系統消滅<systematic-absences>`\ であり、ここでの条件はそれを線形部分のある操作へ広げたものである。
+
+\ :ref:`構造因子と回折強度の事例<sf-silicon-salt-example>`\ で消えたSiの200反射は、\ :ref:`空間群<hermann-mauguin-symbols>` :math:`Fd\bar3m` の :math:`d` 映進面による系統消滅の例である。
+:math:`(001)` に平行な映進面の面内並進の :math:`x` 成分は :math:`1/4` である。:math:`h00` 反射はこの面に平行な :math:`hk0` に含まれるので、映進の並進部分は :math:`h00` 反射の位相を :math:`2\pi h/4` だけずらす。
+この位相因子が1になる :math:`h=4m`\ （:math:`m` は整数）の反射だけが残るので、F中心が許す200は消え、400は残る。
 
 .. _crystal-point-group:
 
@@ -52,8 +83,8 @@
 
 先の :math:`2_1` らせん操作の例では、点群に残るのは180度回転である。同じ点群の
 操作でも、空間群では純粋な回転として現れる場合と、らせん操作として現れる場合がある。
-:ref:`対称操作による波数の変換<kpoint-symmetry-mapping>`\ には線形部分を使い、
-:ref:`構造因子<scattering-structure-factor>`\ には原子の位置に応じた散乱波の位相が入る。
+:ref:`対称操作による波数の変換<kpoint-symmetry-mapping>`\ には線形部分だけを使うが、
+:ref:`構造因子<scattering-structure-factor>`\ には並進部分も位相 :math:`e^{2\pi i\,\boldsymbol h^{\mathsf T}\boldsymbol w}` として入る（式\ :eq:`screw-glide-phase`）。
 
 .. |equivalent-direction-families| replace:: 等価な方向と面の族
 
@@ -173,6 +204,8 @@
 チタン酸バリウムの正方晶相では反転対称性が失われ、長軸方向の分極が許される。
 実際に分極が生じるか、その大きさがいくらかは、原子変位と電子状態で決まる。
 
+.. _psg-references:
+
 参考文献
 --------
 
@@ -180,3 +213,7 @@
 * IUCr, `Point group <https://dictionary.iucr.org/Point_group>`_.
 * IUCr, `The structure of space groups <https://it.iucr.org/Ac/ch1o3v0001/sec1o3o3/>`_.
 * IUCr, `Asymmetric unit <https://dictionary.iucr.org/Asymmetric_unit>`_.
+
+.. raw:: html
+
+   <script src="../_static/js/legacy-anchors.js" defer></script>

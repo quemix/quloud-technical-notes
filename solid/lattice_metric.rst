@@ -4,16 +4,16 @@
 格子定数と計量
 ==============
 
-単位胞の3辺の長さと3つの角が分かれば、結晶が空間でどちらを向いていても、分率座標から原子間の距離や結合角を求められる。
+単位胞の3辺の長さと3つの角が分かれば、結晶が空間でどちらを向いていても、格子ベクトルを基底として表したベクトルの長さや、ベクトルどうしの角度を求められる。
 この6つの格子定数を内積の形でひとまとめにしたものが\ **計量行列**\ である。
-ここでは、計量行列を用いて距離・角度・体積を求める方法を学び、さらに胞の向きを一つ定めて、
+ここでは、計量行列を用いて長さ・角度・体積を求める方法を学び、さらに胞の向きを一つ定めて、
 格子定数から直交座標の格子ベクトルを組み立てる手順を確認する。
 
-**前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`分率座標<coordinates>`。
+**前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`。
 
 **学習目標**:
 
-* 格子定数から計量行列を組み立て、分率座標で表した変位の長さ・変位どうしの角度・胞の体積を求められるようになる。
+* 格子定数から計量行列を組み立て、格子基底の成分で表したベクトルの長さ・ベクトルどうしの角度・胞の体積を求められるようになる。
 * 格子ベクトルの9つの直交座標成分に含まれる自由度を、胞の形と大きさを決める6自由度と、空間での向きを決める3自由度に分けて説明できる。
 * 格子定数から、直交座標における格子ベクトルの成分を求められる。
 
@@ -25,29 +25,31 @@
 単位胞の3辺の長さ :math:`a,b,c` と、各辺のなす角 :math:`\alpha,\beta,\gamma` を合わせて\ **格子定数**\ と呼ぶ。
 角度は、辺の組ごとに :math:`\alpha=\angle(\boldsymbol a_2,\boldsymbol a_3)`、:math:`\beta=\angle(\boldsymbol a_3,\boldsymbol a_1)`、:math:`\gamma=\angle(\boldsymbol a_1,\boldsymbol a_2)` と定める。
 
-分率座標の差 :math:`\Delta\boldsymbol s` は、直交座標では変位ベクトル :math:`A\Delta\boldsymbol s` に当たる。
-この変位の長さが2点間の距離 :math:`d` であり、その2乗を内積で書き下すと
+格子ベクトルを基底として、成分 :math:`\boldsymbol u=(u_1,u_2,u_3)^\top` をもつベクトル :math:`A\boldsymbol u=u_1\boldsymbol a_1+u_2\boldsymbol a_2+u_3\boldsymbol a_3` を考える。
+格子ベクトルなら :math:`\boldsymbol u` は整数の組だが、一般には実数でよい。
+このベクトルの長さを :math:`d` とし、その2乗を内積で書き下すと
 
 .. math::
-  d^2=|A\Delta\boldsymbol s|^2=\Delta\boldsymbol s^\top A^\top A\,\Delta\boldsymbol s
-  =\Delta\boldsymbol s^\top G\,\Delta\boldsymbol s
+  d^2=|A\boldsymbol u|^2=\boldsymbol u^\top A^\top A\,\boldsymbol u
+  =\boldsymbol u^\top g\,\boldsymbol u
 
-となる。ここで現れた行列 :math:`G` が、格子ベクトルどうしの内積を並べた\ **計量行列（metric tensor）**\ である。
+となる。ここで現れた行列 :math:`g` が、格子ベクトルどうしの内積を並べた\ **計量行列（metric tensor）**\ である。
 単位胞の体積を :math:`V` とすると、計量行列と体積は次のように表せる。
 
 .. math::
-  G=A^\top A,\qquad G_{ij}=\boldsymbol a_i\cdot\boldsymbol a_j,
-  \qquad V=|\det A|=\sqrt{\det G}
+  g=A^\top A,\qquad g_{ij}=\boldsymbol a_i\cdot\boldsymbol a_j,
+  \qquad V=|\det A|=\sqrt{\det g}
   :label: lattice-metric-volume
 
-計量行列 :math:`G` の対角成分は各辺の長さの2乗、非対角成分は2辺の長さとその間の角の余弦の積になっている。
+計量行列 :math:`g` の対角成分は各辺の長さの2乗、非対角成分は2辺の長さとその間の角の余弦の積になっている。
 
-この計量行列を使うと、2点間の距離だけでなく角度も計算できる。
-一般に、分率座標で表した二つの変位 :math:`\boldsymbol u,\boldsymbol v` の内積は
-:math:`(A\boldsymbol u)\cdot(A\boldsymbol v)=\boldsymbol u^\top G\boldsymbol v` となる。
-したがって、どちらの変位も長さがゼロでなければ、この内積を両者の長さの積で割ることで、なす角の余弦が得られる。
+この計量行列を使うと、長さだけでなく角度も計算できる。
+一般に、格子基底の成分で表した二つのベクトル :math:`A\boldsymbol u,\ A\boldsymbol v` の内積は
+:math:`(A\boldsymbol u)\cdot(A\boldsymbol v)=\boldsymbol u^\top g\boldsymbol v` となる。
+したがって、どちらのベクトルも長さがゼロでなければ、この内積を両者の長さの積で割ることで、なす角の余弦が得られる。
+単位胞内の原子どうしの距離と結合角も同じ式で求まる。その使い方は\ :ref:`原子間距離と結合角<interatomic-distance>`\ で扱う。
 
-また、体積の式 :math:`V=\sqrt{\det G}` は、行列式の性質 :math:`\det G=\det(A^\top A)=(\det A)^2` から直接導かれる。
+また、体積の式 :math:`V=\sqrt{\det g}` は、行列式の性質 :math:`\det g=\det(A^\top A)=(\det A)^2` から直接導かれる。
 なお、どの胞の体積が得られるかは :math:`A` の選び方で決まり、慣用単位胞の辺を並べた行列を使えば慣用単位胞の体積が求まる。
 
 .. _lattice-dof:
@@ -91,7 +93,7 @@
 逆に、6つの格子定数から計量行列 :eq:`lattice-metric-volume` を書き下すと、
 
 .. math::
-  G=
+  g=
   \begin{pmatrix}
   a^2 & ab\cos\gamma & ac\cos\beta \\
   ab\cos\gamma & b^2 & bc\cos\alpha \\
@@ -100,8 +102,8 @@
 
 と一意に決まる。
 ここで、格子全体を回転させて :math:`QA` としても（:math:`Q` は回転を表す直交行列）、
-:math:`(QA)^\top QA=A^\top A=G` となり同じ計量行列を与える。
-つまり、\ :math:`G`\ （および格子定数）の情報だけでは空間での向きまでは決まらず、これが先ほど除いた3自由度に当たる。
+:math:`(QA)^\top QA=A^\top A=g` となり同じ計量行列を与える。
+つまり、\ :math:`g`\ （および格子定数）の情報だけでは空間での向きまでは決まらず、これが先ほど除いた3自由度に当たる。
 したがって、格子定数から直交座標の格子ベクトルを組み立てるには、次に述べるように\ :ref:`軸の向きを一つ選ぶ<cell-parameters-cartesian>`\ 必要がある。
 
 .. _cell-parameters-cartesian:

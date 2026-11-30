@@ -6,14 +6,15 @@
 結晶に単色のX線を当てると、特定の方向で多数の単位胞からの散乱波が強く重なり合う。
 例えばSiの粉末では、ある角度に鋭いピークが立つ一方で、格子定数から予想される角度の一つにはピークが現れない。
 前者の「どこにピークが現れるか」は格子の周期性から決まり、後者の「なぜピークが消えるか」は単位胞内の原子配置が生む位相差から説明できる。
+この記事では前者を扱い、反射が起こる条件を逆格子で表す。後者は\ :ref:`構造因子と回折強度<structure-factor>`\ で扱う。
 
-**前提知識**: :ref:`逆格子<reciprocal-lattice>`、:ref:`格子面とMiller指数<lattice-planes-miller>`、:ref:`指数の共通因子<index-common-factor>`、:ref:`分率座標<coordinates>`。
+**前提知識**: :ref:`逆格子<reciprocal-lattice>`、:ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`、:ref:`格子面とMiller指数<lattice-planes-miller>`、:ref:`指数の共通因子<index-common-factor>`。
 
 **学習目標**:
 
 * 格子点からの散乱振幅を足し合わせ、散乱ベクトルが逆格子ベクトルに一致するLaue条件を導ける。
 * Ewald球を用いて入射波と散乱波の向きを幾何学的に結び、Laue条件からBragg角を求められる。
-* SiとNaClの反射を例に、反射の位置・消滅・強度の違いを説明できる。
+* SiとNaClの反射を例に、格子定数と指数から反射の現れうる角度を求められる。
 
 .. _kinematical-approximation:
 
@@ -55,19 +56,31 @@
    \mathcal A(\boldsymbol q)=F^-(\boldsymbol q)L(\boldsymbol q),\qquad
    L(\boldsymbol q)=\sum_{\boldsymbol R}e^{-i\boldsymbol q\cdot\boldsymbol R}.
 
+:math:`F^-` の上付きの :math:`-` は、各位置からの位相因子を :math:`e^{-i\boldsymbol q\cdot\boldsymbol r}` の符号でとった振幅であることを示す。
+
+観測される回折強度は振幅の絶対値の2乗に比例するので、
+
+.. math::
+   :label: diffraction-intensity
+
+   I(\boldsymbol q)\propto |L(\boldsymbol q)|^2\,|F^-(\boldsymbol q)|^2 .
+
+格子和 :math:`L` は格子だけで決まり、反射が現れうる方向を与える。単位構造の因子 :math:`F^-` は単位構造の中の原子の種類と配置で決まり、各反射の強さを与える。
+:math:`F^-` の求め方は\ :ref:`構造因子と回折強度<scattering-structure-factor>`\ で扱い、ここでは格子和を調べる。
+
 基本並進ベクトル :math:`\boldsymbol a_j`\ （:math:`j=1,2,3`）の各方向に :math:`N_j` 個の基本胞が並んでいるとする。
 格子ベクトルを :math:`\boldsymbol R=\sum_j m_j\boldsymbol a_j` と書くと、格子和 :math:`L(\boldsymbol q)` は3方向の等比級数の積になる。
-各方向での隣り合う胞間の位相差を :math:`u_j=\boldsymbol q\cdot\boldsymbol a_j` とおけば、
+各方向での隣り合う胞間の位相差を :math:`\phi_j=\boldsymbol q\cdot\boldsymbol a_j` とおけば、
 
 .. math::
    :label: diffraction-geometric-series
 
-   L=\prod_{j=1}^3 \sum_{m=0}^{N_j-1}e^{-imu_j},\qquad
-   \sum_{m=0}^{N-1} e^{-imu}=
-   e^{-i(N-1)u/2}\frac{\sin(Nu/2)}{\sin(u/2)}.
+   L=\prod_{j=1}^3 \sum_{m=0}^{N_j-1}e^{-im\phi_j},\qquad
+   \sum_{m=0}^{N-1} e^{-im\phi}=
+   e^{-i(N-1)\phi/2}\frac{\sin(N\phi/2)}{\sin(\phi/2)}.
 
-と書ける。:math:`u=2\pi h`\ （:math:`h` は整数）のときは元の和の各項がすべて1になるため、和は :math:`N` に達する。
-一方、そこから外れた一定の :math:`u` では右辺の絶対値は :math:`1/|\sin(u/2)|` 以下に抑えられる。
+と書ける。:math:`\phi=2\pi h`\ （:math:`h` は整数）のときは元の和の各項がすべて1になるため、和は :math:`N` に達する。
+一方、そこから外れた一定の :math:`\phi` では、右辺の絶対値は :math:`N` によらず :math:`1/|\sin(\phi/2)|` 以下に抑えられる。
 したがって、3方向すべてで同位相となるときに限り、格子和は全基本胞数に等しい鋭い極大をとる。
 この強め合いの条件が、散乱ベクトルを逆格子上の点に結び付ける\ **Laue条件**\ である。
 
@@ -81,7 +94,7 @@
 ここで右辺への書き換えには、\ :ref:`逆格子の基本並進ベクトル<reciprocal-basis>`\ が
 :math:`\boldsymbol a_j\cdot\boldsymbol b_l=2\pi\delta_{jl}` を満たすことを用いた。
 なお、有限の大きさの結晶ではピークに有限の幅が生じる。例えば一方向の和で極大に隣り合う最初の零点は
-:math:`u=2\pi h\pm 2\pi/N` にあり、繰り返しの周期数 :math:`N` が増えるほど強め合う範囲は狭く鋭くなる。
+:math:`\phi=2\pi h\pm 2\pi/N` にあり、繰り返しの周期数 :math:`N` が増えるほど強め合う範囲は狭く鋭くなる。
 
 .. _bragg-condition:
 
@@ -143,157 +156,84 @@ Ewald球で反射の方向を読む
 単結晶を回転させると逆格子が原点 :math:`O` のまわりに回転し、別の逆格子点が次々と球面を横切ることで反射が現れる。
 一方、粉末試料では多数の微結晶があらゆる向きをとるため、同じ面間隔をもつ反射が入射方向のまわりに一定の散乱角 :math:`2\theta` で円錐状に分布する。
 
-.. _atomic-scattering-factor:
+.. _diffraction-lattice-example:
 
-原子散乱因子と反射強度
-----------------------
+説明用の事例：SiとNaClの反射角
+------------------------------
 
-非共鳴のX線回折では、一つの原子内に広がって分布する電子からの散乱波も、互いに位相をもって重なり合う。
-原子の中心から測った電子数密度を :math:`\rho_j(\boldsymbol r)` とすると、電子1個の散乱振幅を単位とした\ **原子散乱因子**\ はそのフーリエ変換で与えられる。
-
-.. math::
-   :label: diffraction-form-factor
-
-   f_j(\boldsymbol q)=\int \rho_j(\boldsymbol r)e^{-i\boldsymbol q\cdot\boldsymbol r}
-   \,d^3r,\qquad f_j(\boldsymbol 0)=\int\rho_j(\boldsymbol r)\,d^3r .
-
-前方散乱（:math:`\boldsymbol q=\boldsymbol 0`）では原子内のすべての電子からの波が同位相で足し合わされるため、原子散乱因子はその原子の電子数に等しい。
-散乱角が大きくなるにつれて原子内の異なる位置からの波が打ち消し合うため、通常は :math:`|\boldsymbol q|` の増加とともに振幅が減少する。
-なお、中性子の核散乱では電子密度の代わりに原子核の散乱長が振幅を決める。核の散乱長は同位体に依存し、通常の熱中性子回折では角度依存性が小さい。
-
-各原子の中心位置 :math:`\boldsymbol r_j` による位相まで含めて単位胞内で足し合わせると、単位胞の散乱振幅は
-:math:`F^-=\sum_j f_j e^{-i\boldsymbol q\cdot\boldsymbol r_j}` となる。
-球対称の独立原子を仮定し異常分散を無視すれば :math:`f_j` は実数であり、正の位相規約を用いる\ :ref:`構造因子<scattering-structure-factor>` :math:`F_{hkl}` は、反射位置において :math:`F^-` の複素共役に等しい。
-観測される回折強度は振幅の絶対値の2乗に比例するため、どちらの位相規約をとっても強度は同じ値になる。
-
-.. math::
-   :label: diffraction-intensity
-
-   I(\boldsymbol q)\propto |L(\boldsymbol q)|^2\,|F^-(\boldsymbol q)|^2 .
-
-このように、同じ格子であっても単位胞内の原子配置を変えると反射強度が大きく変化する。
-ただし、回折強度（振幅の2乗）だけを測っても構造因子の位相情報は直接得られない。この制約を\ **位相問題**\ と呼ぶ。
-
-説明用の事例：SiとNaClの粉末反射
---------------------------------
-
-具体例として、Cu Kα₁線（波長 :math:`1.5405981` Å）を用いたSiとNaClの粉末反射を比較する。
+具体例として、Cu Kα₁線（波長 :math:`1.5405981` Å）を用いたSiとNaClの粉末反射の角度を求める。
 立方慣用胞の辺は、Siで :math:`5.430880` Å（SRM 640、屈折補正なし [Hubbard1975Si]_）、NaClで :math:`5.6402` Å（26 °C [Swanson1953Salt]_）とする。
-どちらも面心立方（F中心）の格子をもつため、格子が許す指数は :math:`h,k,l` がすべて偶数、またはすべて奇数の組に限られる。
+どちらも面心立方（F中心）の格子をもつ。慣用胞の指数 :math:`hkl` のうち逆格子ベクトルを表すのは、\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\ で導いたとおり、
+:math:`h,k,l` がすべて偶数、またはすべて奇数の組に限られる。100や110はこの条件を満たさないので、反射の候補にならない。
 
-下の表の反射角は :math:`d=a/\sqrt{h^2+k^2+l^2}` と式\ :eq:`diffraction-bragg`\ から計算した。
-最終列には一つの反射に対する構造因子の2乗を示している。
-なお、実際の粉末回折で観測されるピーク強度には、等価な反射の多重度、偏光因子、測定幾何、熱振動などの影響も加わるが、表にはこれらの補正を含めていない。
+立方慣用胞の基底では計量行列が :math:`g=a^2I` なので、式\ :eq:`interplanar-spacing`\ から面間隔は :math:`d=a/\sqrt{h^2+k^2+l^2}` となる。
+下の表の反射角は、この :math:`d` と式\ :eq:`diffraction-bragg`\ から計算した。
 
-.. list-table:: Cu Kα₁線による反射の候補角と立方慣用胞あたりの構造因子の2乗（電子数を単位にした振幅の2乗）
+.. list-table:: Cu Kα₁線による反射の候補の面間隔と回折角
+   :name: tbl-diffraction-angles
    :header-rows: 1
 
    * - 結晶
      - :math:`hkl`
      - :math:`d` (Å)
      - :math:`2\theta` (°)
-     - :math:`|F_{hkl}|^2`
    * - Si
      - 111
      - 3.1355
      - 28.443
-     - 3552.2
    * - Si
      - 200
      - 2.7154
-     - 32.959（消滅）
-     - 0
+     - 32.959
    * - Si
      - 220
      - 1.9201
      - 47.303
-     - 4864.1
    * - NaCl
      - 111
      - 3.2564
      - 27.366
-     - 342.0
    * - NaCl
      - 200
      - 2.8201
      - 31.703
-     - 7344.3
    * - NaCl
      - 220
      - 1.9941
      - 45.447
-     - 5301.0
 
-**Siの反射と200の消滅**:
-表の111と220の角度は、NBS標準粉末表 [Morris1976Si]_ の28.443°、47.303°と表示桁で一致する。
-一方、200はF中心の格子としては許される指数であるにもかかわらず、ピークは観測されない。
-ダイヤモンド構造では、各F格子点に :math:`(0,0,0)` と :math:`(1/4,1/4,1/4)` の位置を占める等価な2個のSi原子が付随する。
-F中心が許す指数では4つの格子点からの波が強め合うため、慣用胞の構造因子は
+Siの111と220の角度は、NBS標準粉末表 [Morris1976Si]_ の28.443°、47.303°と表示桁で一致する。
+NaClの格子定数はSiより約4 %大きいので、同じ指数の反射は面間隔が大きく、Siより小さい角度に現れる。
 
-.. math::
-   :label: diffraction-diamond
-
-   F_{hkl}=4f_{\rm Si}\left[1+e^{2\pi i(h+k+l)/4}\right].
-
-となる。200では :math:`h+k+l=2` となり、2つの原子からの波の位相差が :math:`\pi` となって完全に打ち消し合う。
-これは、空間群 :math:`Fd\bar3m` の :math:`d` 映進面による\ :ref:`系統消滅<systematic-absences>`\ の例でもある。
-例えば :math:`(001)` に平行な映進面の面内並進の :math:`x` 成分は :math:`1/4` であり、:math:`h00` 反射の位相を :math:`2\pi h/4` だけずらす。
-対称操作によって結晶は自分自身に重なるため、この位相因子が1になる :math:`h=4m`\ （:math:`m` は整数）の反射だけが残る。
-
-**NaClの反射と強度の差**:
-NaClでは、各格子点に :math:`(0,0,0)` のNaと :math:`(1/2,1/2,1/2)` のClが付随し、両者の位相因子は :math:`(-1)^{h+k+l}` になる。
-そのため、111ではNaとClの散乱振幅が逆位相で引き算されるのに対し、200では同位相で足し算される。
-
-.. math::
-   :label: diffraction-salt
-
-   F_{111}=4(f_{\rm Na}-f_{\rm Cl}),\qquad F_{200}=4(f_{\rm Na}+f_{\rm Cl}).
-
-表の値は国際表の係数 [ITCFormFactors]_ を用い、:math:`s=\sin\theta/\lambda=1/(2d)` を
-:math:`f(s)=\sum_{i=1}^4 a_i\exp(-b_i s^2)+c` に代入して計算した。
-Siは中性原子、NaとClはそれぞれ1価の陽イオンと陰イオンとして散乱因子を求めている。
-NaとClの散乱因子は111で8.983と13.607、200で8.683と12.742となり、差が現れる111の :math:`|F|^2` は200の約4.7 %にとどまる。
+一方、Siの200は、格子が許す指数であるにもかかわらずピークが観測されない。格子和は200でも強め合うので、
+消えた理由は単位構造の因子 :math:`F^-` にある。SiとNaClで各反射の強さがどう違うかを含めて、\ :ref:`構造因子と回折強度<sf-silicon-salt-example>`\ で原子配置から説明する。
 
 .. _diffraction-interpretation-limits:
 
 解釈と限界
 ----------
 
-Bragg反射が直接反映しているのは、空間と時間について平均した\ :ref:`平均構造<fe-local-average>`\ である。
-原子の熱振動による変位を :math:`\boldsymbol u_j` とし、平均ゼロのガウス分布に従うと仮定すると、
-各原子の平均散乱振幅にはDebye–Waller因子 :math:`\exp[-\langle(\boldsymbol q\cdot\boldsymbol u_j)^2\rangle/2]` が掛かる。
-散乱角が大きい（:math:`|\boldsymbol q|` が大きい）反射ほど同じ変位が大きな位相差を生むため、Bragg強度はより強く減衰する。
-
-.. _diffuse-scattering:
-
-一方、規則的に繰り返す平均構造からのずれも散乱強度に寄与する。瞬間の散乱振幅を :math:`\mathcal A` と書くと、
-平均強度は次の二つの項に分解できる。
-
-.. math::
-   :label: diffraction-diffuse
-
-   \langle|\mathcal A|^2\rangle
-   =|\langle\mathcal A\rangle|^2
-    +\langle|\mathcal A-\langle\mathcal A\rangle|^2\rangle .
-
-第1項は平均の周期構造から生じるBragg反射を表す。第2項には原子変位や占有の揺らぎの空間相関が現れ、
-逆格子点の間にも広がる\ **散漫散乱**\ を生じる。熱散漫散乱まで含めてこの式で比較する場合は、
-散乱のエネルギー移行を積分して扱う（先のEwald球は弾性散乱に対する作図である）。
+この記事の反射の条件は、無限に続く周期構造と運動学的近似に基づく。
+有限の大きさの結晶では、\ :ref:`Laue条件<laue-condition>`\ の節で見たとおりピークに有限の幅が生じる。
 
 また、厚い完全結晶による強いX線反射や、物質との相互作用が非常に強い電子線回折では、多重散乱によって
 運動学的近似の強度から大きくずれることがある。この場合の強度を正確に扱うには、結晶中での入射波と回折波の結合を解く動力学的回折理論が必要になる（Authierの教科書）。
 なお、エネルギー移行から素励起を調べる中性子非弾性散乱やRaman散乱、吸収端近傍の吸収構造を調べるXAFSは本稿の範囲外である。
 
+.. _diffraction-related:
+
 関連資料
 --------
 
 * :ref:`逆格子ベクトルと並進の位相<reciprocal-lattice-vectors>`
-* :ref:`構造因子と反射条件<structure-factor>`
+* :ref:`構造因子と回折強度<structure-factor>`
+
+.. _diffraction-references:
 
 参考文献
 --------
 
-* IUCr, `Ewald sphere <https://dictionary.iucr.org/Ewald_sphere>`_ および `Zonal reflection conditions <https://dictionary.iucr.org/Zonal_reflection_conditions>`_.
+* IUCr, `Ewald sphere <https://dictionary.iucr.org/Ewald_sphere>`_.
 * A\. Authier, *Dynamical Theory of X-Ray Diffraction*, Oxford University Press (2001).
 
 .. [BraggDiffraction1913] W. H. Bragg and W. L. Bragg, “The reflection of X-rays by crystals,”
@@ -304,5 +244,7 @@ Bragg反射が直接反映しているのは、空間と時間について平均
    NBS Monograph 25 (1976), “Silicon”.
 .. [Swanson1953Salt] H. E. Swanson and R. K. Fuyat, `Standard X-ray Diffraction Powder Patterns, Vol. II <https://www.govinfo.gov/content/pkg/GOVPUB-C13-36f79ebf26030752416fb2300339b5e5/pdf/GOVPUB-C13-36f79ebf26030752416fb2300339b5e5.pdf>`_,
    NBS Circular 539 (1953), “Sodium Chloride”.
-.. [ITCFormFactors] A. J. C. Wilson (ed.), *International Tables for Crystallography, Vol. C* (1992),
-   Table 6.1.1.4. `IUCrによる係数の定義 <https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients>`_.
+
+.. raw:: html
+
+   <script src="../_static/js/legacy-anchors.js" defer></script>

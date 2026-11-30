@@ -19,12 +19,20 @@
             "#equation-bmat": "reciprocal_lattice.html#equation-bmat",
             "#equation-abortho": "reciprocal_lattice.html#equation-abortho",
             "#equation-inverse": "reciprocal_lattice.html#equation-inverse",
+            // 2026-12-01 に分率座標を「分率座標と結晶構造」へ移す前の節・式・図
+            "#coordinates": "coordinates.html#coordinates",
+            "#id6": "coordinates.html#coordinates",
+            "#equation-rpos": "coordinates.html#equation-rpos",
+            "#equation-rlat": "coordinates.html#equation-rlat",
+            "#equation-fractional-cartesian-matrix": "coordinates.html#equation-fractional-cartesian-matrix",
+            "#equation-alpha": "coordinates.html#equation-alpha",
+            "#fig-lattice-fractional-coordinates": "coordinates.html#fig-lattice-fractional-coordinates",
         },
         // 2026-11 の最初の分割前と、2026-11-22 の分割前の lattice_transform.html
         "lattice_transform": {
             "#id2": "#lt-primitive-basis",
             "#cartesian": "#lt-cartesian-rotation",
-            "#id8": "#lt-origin-shift",
+            "#id8": "atomic_coordinate_transform.html#lt-origin-shift",
             "#id9": "#lt-reciprocal-transform",
             "#id15": "#lt-transform-related",
             "#id18": "#lt-transform-summary",
@@ -58,12 +66,17 @@
             "#equation-equivalent-direction-family": "point_and_space_groups.html#equation-equivalent-direction-family",
             "#direction-and-plane-normal": "crystal_directions_planes.html#direction-and-plane-normal",
             "#fig-crystal-direction-and-plane-normal": "crystal_directions_planes.html#fig-crystal-direction-and-plane-normal",
+            // 2026-12-01 に原点移動と超胞の周期像を「原子座標の変換と超胞」へ移す前の節・図
+            "#lt-origin-shift": "atomic_coordinate_transform.html#lt-origin-shift",
+            "#fig-supercell-periodic-images": "atomic_coordinate_transform.html#fig-supercell-periodic-images",
+            "#id4": "#lt-reciprocal-transform",
+            "#id5": "#lt-transform-related",
         },
         // 2026-11-22 の分割前の unitcell_transform.html（「単位胞の変換と超胞」）
         "unitcell_transform": {
-            "#lt-supercell": "lattice_transform.html#lt-supercell",
-            "#id3": "lattice_transform.html#lt-supercell",
-            "#fig-supercell-periodic-images": "lattice_transform.html#fig-supercell-periodic-images",
+            "#lt-supercell": "atomic_coordinate_transform.html#act-supercell-images",
+            "#id3": "atomic_coordinate_transform.html#act-supercell-images",
+            "#fig-supercell-periodic-images": "atomic_coordinate_transform.html#fig-supercell-periodic-images",
             "#pseudocubic-perovskite": "pseudocubic.html",
             "#pseudocubic-cell": "pseudocubic.html",
             "#equation-pseudocubic-transform": "pseudocubic.html#equation-pseudocubic-transform",
@@ -139,14 +152,46 @@
             "#blochl1994": "metal_bz_integration.html#blochl1994",
             "#kawamura2014": "metal_bz_integration.html#kawamura2014",
         },
-        // 2026-11-23 に逆格子の記事へ統合する前の periodic.html（「周期性」）
+        // 2026-11-23 に逆格子の記事へ統合する前の periodic.html（「周期性」）。2026-12-01 に記事として戻した
         "periodic": {
-            "#periodic": "reciprocal_lattice.html#periodic",
-            "#id1": "reciprocal_lattice.html#periodic",
-            "#equation-periodic0": "reciprocal_lattice.html#equation-periodic0",
-            "#periodic-fourier-series": "reciprocal_lattice.html#periodic-fourier-series",
-            "#id2": "reciprocal_lattice.html#periodic-fourier-series",
-            "#fig-periodic-fourier-components": "reciprocal_lattice.html#fig-periodic-fourier-components",
+            "#id1": "#periodic-function",
+            "#id2": "#periodic-fourier-series",
+        },
+        // 2026-12-01 に周期関数を「周期関数とFourier級数」へ移す前の reciprocal_lattice.html
+        "reciprocal_lattice": {
+            "#periodic": "periodic.html",
+            "#equation-periodic0": "periodic.html#equation-periodic0",
+            "#periodic-fourier-series": "periodic.html#periodic-fourier-series",
+            "#equation-periodic-fourier": "periodic.html#equation-periodic-fourier",
+            "#fig-periodic-fourier-components": "periodic.html#fig-periodic-fourier-components",
+        },
+        // 2026-12-01 に原子散乱因子・反射強度・散漫散乱を「構造因子と回折強度」へ移す前の diffraction.html
+        "diffraction": {
+            "#atomic-scattering-factor": "structure_factor.html#atomic-scattering-factor",
+            "#id4": "structure_factor.html#atomic-scattering-factor",
+            "#equation-diffraction-form-factor": "structure_factor.html#equation-diffraction-form-factor",
+            "#id13": "#tbl-diffraction-angles",
+            "#equation-diffraction-diamond": "structure_factor.html#equation-diffraction-diamond",
+            "#equation-diffraction-salt": "structure_factor.html#equation-diffraction-salt",
+            "#diffuse-scattering": "structure_factor.html#diffuse-scattering",
+            "#equation-diffraction-diffuse": "structure_factor.html#equation-diffraction-diffuse",
+            "#itcformfactors": "structure_factor.html#itcformfactors",
+            "#id9": "#diffraction-interpretation-limits",
+            "#id10": "#diffraction-related",
+            "#id11": "#diffraction-references",
+        },
+        // 2026-12-01 に「らせん・映進による系統消滅」の節を加える前の point_and_space_groups.html
+        "point_and_space_groups": {
+            "#id3": "#crystal-point-group",
+            "#id4": "#asymmetric-unit-and-cif",
+            "#id5": "#inversion-and-polarization",
+            "#id6": "#psg-references",
+        },
+        // 2026-12-01 に原子散乱因子の節を加える前の structure_factor.html
+        "structure_factor": {
+            "#id2": "#scattering-structure-factor",
+            "#id3": "#sf-centring-extinction",
+            "#id4": "#sf-references",
         },
         // 2026-11-23 の再編前の periodic_boundary.html（「周期境界条件とバンドの折り返し」）
         "periodic_boundary": {

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:09+0900\n"
+"POT-Creation-Date: 2026-12-01 07:14+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -27,53 +27,60 @@ msgstr "Diffraction and the Bragg Condition"
 msgid ""
 "結晶に単色のX線を当てると、特定の方向で多数の単位胞からの散乱波が強く重なり合う。 "
 "例えばSiの粉末では、ある角度に鋭いピークが立つ一方で、格子定数から予想される角度の一つにはピークが現れない。 "
-"前者の「どこにピークが現れるか」は格子の周期性から決まり、後者の「なぜピークが消えるか」は単位胞内の原子配置が生む位相差から説明できる。"
+"前者の「どこにピークが現れるか」は格子の周期性から決まり、後者の「なぜピークが消えるか」は単位胞内の原子配置が生む位相差から説明できる。 "
+"この記事では前者を扱い、反射が起こる条件を逆格子で表す。後者は\\ :ref:`構造因子と回折強度<structure-factor>`\\ "
+"で扱う。"
 msgstr ""
-"When monochromatic X-rays strike a crystal, scattered waves from many unit cells "
-"interfere strongly in specific directions. For example, powdered Si shows sharp peaks"
-" at certain angles, yet no peak appears at one of the angles predicted from the "
-"lattice constant. The former—where peaks appear—is determined by the periodicity of "
-"the lattice, whereas the latter—why a peak is absent—is explained by the phase "
-"differences produced by the atomic arrangement within the unit cell."
+"When monochromatic X-rays strike a crystal, scattered waves from many "
+"unit cells interfere strongly in specific directions. For example, "
+"powdered Si shows sharp peaks at certain angles, yet no peak appears at "
+"one of the angles predicted from the lattice constant. The former—where "
+"peaks appear—is determined by the periodicity of the lattice, whereas the"
+" latter—why a peak is absent—is explained by the phase differences "
+"produced by the atomic arrangement within the unit cell. This article "
+"treats the former and expresses the conditions for reflection in terms of"
+" the reciprocal lattice. The latter is treated in \\ :ref:`Structure "
+"Factor and Diffraction Intensity <structure-factor>`\\ ."
 
-#: ../../solid/diffraction.rst:10
+#: ../../solid/diffraction.rst:11
 msgid ""
-"**前提知識**: :ref:`逆格子<reciprocal-lattice>`、:ref:`格子面とMiller指数<lattice-"
-"planes-miller>`、:ref:`指数の共通因子<index-common-"
-"factor>`、:ref:`分率座標<coordinates>`。"
+"**前提知識**: :ref:`逆格子<reciprocal-lattice>`、:ref:`中心並進のある胞の逆格子<centred-"
+"reciprocal-lattice>`、:ref:`格子面とMiller指数<lattice-planes-"
+"miller>`、:ref:`指数の共通因子<index-common-factor>`。"
 msgstr ""
 "**Prerequisites**: :ref:`Reciprocal Lattice <reciprocal-lattice>`, "
-":ref:`Lattice Planes and Miller Indices <lattice-planes-miller>`, "
-":ref:`Common Factors in the Indices <index-common-factor>`, and "
-":ref:`Fractional Coordinates <coordinates>`."
+":ref:`Reciprocal Lattice of a Cell with Centering Translations <centred-"
+"reciprocal-lattice>`, :ref:`Lattice Planes and Miller Indices <lattice-"
+"planes-miller>`, and :ref:`Common Factors in the Indices <index-common-"
+"factor>`."
 
-#: ../../solid/diffraction.rst:12
+#: ../../solid/diffraction.rst:13
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/diffraction.rst:14
+#: ../../solid/diffraction.rst:15
 msgid "格子点からの散乱振幅を足し合わせ、散乱ベクトルが逆格子ベクトルに一致するLaue条件を導ける。"
 msgstr ""
 "Sum the scattering amplitudes from lattice points to derive the Laue condition, in "
 "which the scattering vector equals a reciprocal lattice vector."
 
-#: ../../solid/diffraction.rst:15
+#: ../../solid/diffraction.rst:16
 msgid "Ewald球を用いて入射波と散乱波の向きを幾何学的に結び、Laue条件からBragg角を求められる。"
 msgstr ""
 "Use the Ewald sphere to relate the directions of the incident and scattered waves "
 "geometrically and obtain the Bragg angle from the Laue condition."
 
-#: ../../solid/diffraction.rst:16
-msgid "SiとNaClの反射を例に、反射の位置・消滅・強度の違いを説明できる。"
+#: ../../solid/diffraction.rst:17
+msgid "SiとNaClの反射を例に、格子定数と指数から反射の現れうる角度を求められる。"
 msgstr ""
-"Use the reflections of Si and NaCl to explain differences in reflection positions, "
-"absences, and intensities."
+"Using the reflections of Si and NaCl as examples, determine the angles at"
+" which reflections can appear from the lattice constant and the indices."
 
-#: ../../solid/diffraction.rst:21
+#: ../../solid/diffraction.rst:22
 msgid "弾性散乱と単一散乱の近似"
 msgstr "Elastic Scattering and the Single-Scattering Approximation"
 
-#: ../../solid/diffraction.rst:23
+#: ../../solid/diffraction.rst:24
 msgid ""
 "波長 :math:`\\lambda` の平面波が結晶に入射し、遠方の検出器へ向かって散乱される状況を考える。 入射波と散乱波の波数ベクトルをそれぞれ "
 ":math:`\\boldsymbol k,\\boldsymbol k'` と書く。 弾性散乱では光子のエネルギーが保たれるため、二つの波数ベクトルは同じ長さをもつ。 "
@@ -86,7 +93,7 @@ msgstr ""
 "length. The **scattering vector**, which specifies the spatial periodicity probed in "
 "the crystal, is defined as their difference:"
 
-#: ../../solid/diffraction.rst:28
+#: ../../solid/diffraction.rst:29
 #, python-brace-format
 msgid ""
 "|\\boldsymbol k|=|\\boldsymbol k'|=k=\\frac{2\\pi}{\\lambda},\\qquad\n"
@@ -95,7 +102,7 @@ msgstr ""
 "|\\boldsymbol k|=|\\boldsymbol k'|=k=\\frac{2\\pi}{\\lambda},\\qquad\n"
 "\\boldsymbol q=\\boldsymbol k'-\\boldsymbol k ."
 
-#: ../../solid/diffraction.rst:34
+#: ../../solid/diffraction.rst:35
 #, python-brace-format
 msgid ""
 "位置 :math:`\\boldsymbol r` に到達した入射波の位相因子は :math:`e^{i\\boldsymbol k\\cdot\\boldsymbol "
@@ -111,7 +118,7 @@ msgstr ""
 ":math:`e^{-i\\boldsymbol q\\cdot\\boldsymbol r}` as the phase factor from position "
 ":math:`\\boldsymbol r` relative to the wave scattered from the origin."
 
-#: ../../solid/diffraction.rst:39
+#: ../../solid/diffraction.rst:40
 msgid ""
 "ここで、各原子が入射波を一度だけ散乱し、その散乱波が再び散乱されることなく直接検出器に届くとする近似を\\ **運動学的近似**\\ と呼ぶ。 "
 "この近似のもとでは、各位置からの複素振幅を単純に足し合わせることができる。 "
@@ -124,11 +131,11 @@ msgstr ""
 " further scattering inside the crystal, we must also solve for how the incident and "
 "diffracted waves couple within the crystal."
 
-#: ../../solid/diffraction.rst:46
+#: ../../solid/diffraction.rst:47
 msgid "格子点の位相和とLaue条件"
 msgstr "Phase Sum over Lattice Points and the Laue Condition"
 
-#: ../../solid/diffraction.rst:48
+#: ../../solid/diffraction.rst:49
 #, python-brace-format
 msgid ""
 "同じ単位構造が格子ベクトル :math:`\\boldsymbol R` に沿って周期的に並んでいるとき、各格子点からの寄与は、 原点にある単位構造の散乱振幅 "
@@ -142,7 +149,7 @@ msgstr ""
 "amplitude :math:`\\mathcal A(\\boldsymbol q)` of the entire crystal separates into "
 "the product of the motif factor and the lattice sum:"
 
-#: ../../solid/diffraction.rst:52
+#: ../../solid/diffraction.rst:53
 #, python-brace-format
 msgid ""
 "\\mathcal A(\\boldsymbol q)=F^-(\\boldsymbol q)L(\\boldsymbol q),\\qquad\n"
@@ -153,47 +160,89 @@ msgstr ""
 "L(\\boldsymbol q)=\\sum_{\\boldsymbol R}e^{-i\\boldsymbol "
 "q\\cdot\\boldsymbol R}."
 
-#: ../../solid/diffraction.rst:58
+#: ../../solid/diffraction.rst:59
+#, python-brace-format
+msgid ""
+":math:`F^-` の上付きの :math:`-` は、各位置からの位相因子を :math:`e^{-i\\boldsymbol "
+"q\\cdot\\boldsymbol r}` の符号でとった振幅であることを示す。"
+msgstr ""
+"The superscript :math:`-` on :math:`F^-` indicates that this amplitude "
+"takes the phase factor from each position with the sign of "
+":math:`e^{-i\\boldsymbol q\\cdot\\boldsymbol r}`."
+
+#: ../../solid/diffraction.rst:61
+msgid "観測される回折強度は振幅の絶対値の2乗に比例するので、"
+msgstr ""
+"The observed diffraction intensity is proportional to the squared "
+"magnitude of the amplitude, so"
+
+#: ../../solid/diffraction.rst:63
+msgid ""
+"I(\\boldsymbol q)\\propto |L(\\boldsymbol q)|^2\\,|F^-(\\boldsymbol q)|^2"
+" ."
+msgstr ""
+"I(\\boldsymbol q)\\propto |L(\\boldsymbol q)|^2\\,|F^-(\\boldsymbol q)|^2"
+" ."
+
+#: ../../solid/diffraction.rst:68
+msgid ""
+"格子和 :math:`L` は格子だけで決まり、反射が現れうる方向を与える。単位構造の因子 :math:`F^-` "
+"は単位構造の中の原子の種類と配置で決まり、各反射の強さを与える。 :math:`F^-` の求め方は\\ :ref:`構造因子と回折強度"
+"<scattering-structure-factor>`\\ で扱い、ここでは格子和を調べる。"
+msgstr ""
+"The lattice sum :math:`L` is determined by the lattice alone and gives "
+"the directions in which reflections can appear. The motif factor "
+":math:`F^-` is determined by the species and arrangement of the atoms in "
+"the motif and gives the strength of each reflection. How to obtain "
+":math:`F^-` is treated in \\ :ref:`Structure Factor and Diffraction "
+"Intensity <scattering-structure-factor>`\\ ; here we examine the lattice "
+"sum."
+
+#: ../../solid/diffraction.rst:71
 msgid ""
 "基本並進ベクトル :math:`\\boldsymbol a_j`\\ （:math:`j=1,2,3`）の各方向に :math:`N_j` "
-"個の基本胞が並んでいるとする。 格子ベクトルを :math:`\\boldsymbol R=\\sum_j m_j\\boldsymbol a_j` と書くと、格子和 "
-":math:`L(\\boldsymbol q)` は3方向の等比級数の積になる。 各方向での隣り合う胞間の位相差を :math:`u_j=\\boldsymbol "
-"q\\cdot\\boldsymbol a_j` とおけば、"
+"個の基本胞が並んでいるとする。 格子ベクトルを :math:`\\boldsymbol R=\\sum_j m_j\\boldsymbol "
+"a_j` と書くと、格子和 :math:`L(\\boldsymbol q)` は3方向の等比級数の積になる。 各方向での隣り合う胞間の位相差を "
+":math:`\\phi_j=\\boldsymbol q\\cdot\\boldsymbol a_j` とおけば、"
 msgstr ""
-"Suppose that :math:`N_j` primitive cells are arranged along each primitive "
-"translation vector :math:`\\boldsymbol a_j` (:math:`j=1,2,3`). Writing the lattice "
-"vector as :math:`\\boldsymbol R=\\sum_j m_j\\boldsymbol a_j`, the lattice sum "
-":math:`L(\\boldsymbol q)` becomes a product of geometric series in the three "
-"directions. Setting the phase difference between adjacent cells in each direction to "
-":math:`u_j=\\boldsymbol q\\cdot\\boldsymbol a_j`, we obtain"
+"Suppose that :math:`N_j` primitive cells are arranged along each "
+"primitive translation vector :math:`\\boldsymbol a_j`\\  "
+"(:math:`j=1,2,3`). Writing the lattice vector as :math:`\\boldsymbol "
+"R=\\sum_j m_j\\boldsymbol a_j`, the lattice sum :math:`L(\\boldsymbol q)`"
+" becomes a product of geometric series in the three directions. Setting "
+"the phase difference between adjacent cells in each direction to "
+":math:`\\phi_j=\\boldsymbol q\\cdot\\boldsymbol a_j`, we obtain"
 
-#: ../../solid/diffraction.rst:62
+#: ../../solid/diffraction.rst:75
 #, python-brace-format
 msgid ""
-"L=\\prod_{j=1}^3 \\sum_{m=0}^{N_j-1}e^{-imu_j},\\qquad\n"
-"\\sum_{m=0}^{N-1} e^{-imu}=\n"
-"e^{-i(N-1)u/2}\\frac{\\sin(Nu/2)}{\\sin(u/2)}."
+"L=\\prod_{j=1}^3 \\sum_{m=0}^{N_j-1}e^{-im\\phi_j},\\qquad\n"
+"\\sum_{m=0}^{N-1} e^{-im\\phi}=\n"
+"e^{-i(N-1)\\phi/2}\\frac{\\sin(N\\phi/2)}{\\sin(\\phi/2)}."
 msgstr ""
-"L=\\prod_{j=1}^3 \\sum_{m=0}^{N_j-1}e^{-imu_j},\\qquad\n"
-"\\sum_{m=0}^{N-1} e^{-imu}=\n"
-"e^{-i(N-1)u/2}\\frac{\\sin(Nu/2)}{\\sin(u/2)}."
+"L=\\prod_{j=1}^3 \\sum_{m=0}^{N_j-1}e^{-im\\phi_j},\\qquad\n"
+"\\sum_{m=0}^{N-1} e^{-im\\phi}=\n"
+"e^{-i(N-1)\\phi/2}\\frac{\\sin(N\\phi/2)}{\\sin(\\phi/2)}."
 
-#: ../../solid/diffraction.rst:69
+#: ../../solid/diffraction.rst:82
 msgid ""
-"と書ける。:math:`u=2\\pi h`\\ （:math:`h` は整数）のときは元の和の各項がすべて1になるため、和は :math:`N` に達する。 "
-"一方、そこから外れた一定の :math:`u` では右辺の絶対値は :math:`1/|\\sin(u/2)|` 以下に抑えられる。 "
-"したがって、3方向すべてで同位相となるときに限り、格子和は全基本胞数に等しい鋭い極大をとる。 この強め合いの条件が、散乱ベクトルを逆格子上の点に結び付ける\\ "
-"**Laue条件**\\ である。"
+"と書ける。:math:`\\phi=2\\pi h`\\ （:math:`h` は整数）のときは元の和の各項がすべて1になるため、和は "
+":math:`N` に達する。 一方、そこから外れた一定の :math:`\\phi` では、右辺の絶対値は :math:`N` によらず "
+":math:`1/|\\sin(\\phi/2)|` 以下に抑えられる。 "
+"したがって、3方向すべてで同位相となるときに限り、格子和は全基本胞数に等しい鋭い極大をとる。 "
+"この強め合いの条件が、散乱ベクトルを逆格子上の点に結び付ける\\ **Laue条件**\\ である。"
 msgstr ""
-"When :math:`u=2\\pi h` (with :math:`h` an integer), every term in the original sum is"
-" 1, so the sum reaches :math:`N`. For a fixed :math:`u` away from these values, the "
-"absolute value of the right-hand side is bounded above by :math:`1/|\\sin(u/2)|`. "
-"Therefore, only when the waves are in phase in all three directions does the lattice "
-"sum attain a sharp maximum equal to the total number of primitive cells. This "
-"constructive-interference condition is the **Laue condition**, which links the "
-"scattering vector to a point in the reciprocal lattice:"
+"When :math:`\\phi=2\\pi h`\\  (with :math:`h` an integer), every term in "
+"the original sum is 1, so the sum reaches :math:`N`. For a fixed "
+":math:`\\phi` away from these values, the absolute value of the right-"
+"hand side is bounded above by :math:`1/|\\sin(\\phi/2)|` regardless of "
+":math:`N`. Therefore, only when the waves are in phase in all three "
+"directions does the lattice sum attain a sharp maximum equal to the total"
+" number of primitive cells. This constructive-interference condition is "
+"the \\ **Laue condition**\\ , which links the scattering vector to a "
+"point in the reciprocal lattice:"
 
-#: ../../solid/diffraction.rst:74
+#: ../../solid/diffraction.rst:87
 #, python-brace-format
 msgid ""
 "\\boldsymbol q\\cdot\\boldsymbol a_j=2\\pi h_j\\quad(h_j\\in\\mathbb Z)\n"
@@ -204,27 +253,29 @@ msgstr ""
 "\\quad\\Longleftrightarrow\\quad\n"
 "\\boldsymbol q=\\boldsymbol G=\\sum_{j=1}^3 h_j\\boldsymbol b_j ."
 
-#: ../../solid/diffraction.rst:81
+#: ../../solid/diffraction.rst:94
 #, python-brace-format
 msgid ""
-"ここで右辺への書き換えには、\\ :ref:`逆格子の基本並進ベクトル<reciprocal-basis>`\\ が :math:`\\boldsymbol "
-"a_j\\cdot\\boldsymbol b_l=2\\pi\\delta_{jl}` を満たすことを用いた。 "
-"なお、有限の大きさの結晶ではピークに有限の幅が生じる。例えば一方向の和で極大に隣り合う最初の零点は :math:`u=2\\pi h\\pm 2\\pi/N` "
-"にあり、繰り返しの周期数 :math:`N` が増えるほど強め合う範囲は狭く鋭くなる。"
+"ここで右辺への書き換えには、\\ :ref:`逆格子の基本並進ベクトル<reciprocal-basis>`\\ が "
+":math:`\\boldsymbol a_j\\cdot\\boldsymbol b_l=2\\pi\\delta_{jl}` "
+"を満たすことを用いた。 なお、有限の大きさの結晶ではピークに有限の幅が生じる。例えば一方向の和で極大に隣り合う最初の零点は "
+":math:`\\phi=2\\pi h\\pm 2\\pi/N` にあり、繰り返しの周期数 :math:`N` "
+"が増えるほど強め合う範囲は狭く鋭くなる。"
 msgstr ""
-"To rewrite the right-hand side, we used the fact that the :ref:`primitive translation"
-" vectors of the reciprocal lattice <reciprocal-basis>` satisfy :math:`\\boldsymbol "
-"a_j\\cdot\\boldsymbol b_l=2\\pi\\delta_{jl}`. In a finite crystal, the peaks have a "
-"finite width. For example, in the one-dimensional sum, the first zeros adjacent to a "
-"maximum lie at :math:`u=2\\pi h\\pm 2\\pi/N`, so the range of constructive "
-"interference becomes narrower and sharper as the number of repeated periods :math:`N`"
-" increases."
+"To rewrite the right-hand side, we used the fact that the \\ "
+":ref:`primitive translation vectors of the reciprocal lattice "
+"<reciprocal-basis>`\\  satisfy :math:`\\boldsymbol a_j\\cdot\\boldsymbol "
+"b_l=2\\pi\\delta_{jl}`. In a finite crystal, the peaks have a finite "
+"width. For example, in the one-dimensional sum, the first zeros adjacent "
+"to a maximum lie at :math:`\\phi=2\\pi h\\pm 2\\pi/N`, so the range of "
+"constructive interference becomes narrower and sharper as the number of "
+"repeated periods :math:`N` increases."
 
-#: ../../solid/diffraction.rst:89
+#: ../../solid/diffraction.rst:102
 msgid "逆格子ベクトルの長さとBragg条件"
 msgstr "Length of Reciprocal Lattice Vectors and the Bragg Condition"
 
-#: ../../solid/diffraction.rst:91
+#: ../../solid/diffraction.rst:104
 msgid ""
 "入射波と散乱波のなす角（散乱角）を :math:`2\\theta` と書く。 長さ :math:`k` の2本の波数ベクトル :math:`\\boldsymbol "
 "k,\\boldsymbol k'` と、その先端を結ぶ :math:`\\boldsymbol q` は二等辺三角形をつくる。 この三角形の底辺の半分は "
@@ -236,16 +287,16 @@ msgstr ""
 "isosceles triangle. Because half the base of this triangle has length "
 ":math:`k\\sin\\theta`, the length of the scattering vector is"
 
-#: ../../solid/diffraction.rst:95
+#: ../../solid/diffraction.rst:108
 #, python-brace-format
 msgid "|\\boldsymbol q|=2k\\sin\\theta=\\frac{4\\pi}{\\lambda}\\sin\\theta."
 msgstr "|\\boldsymbol q|=2k\\sin\\theta=\\frac{4\\pi}{\\lambda}\\sin\\theta."
 
-#: ../../solid/diffraction.rst:100
+#: ../../solid/diffraction.rst:113
 msgid "となる。"
 msgstr "This relates the magnitude of the scattering vector to the scattering angle."
 
-#: ../../solid/diffraction.rst:102
+#: ../../solid/diffraction.rst:115
 #, python-brace-format
 msgid ""
 "次に、反射に寄与する平行な\\ :ref:`格子面の間隔<lattice-plane-spacing>`\\ を :math:`d_{hkl}` とする。 式\\ :eq"
@@ -260,7 +311,7 @@ msgstr ""
 " long in the same direction and substituting its length into Equation "
 ":eq:`diffraction-q-angle` yields the **Bragg condition** [BraggDiffraction1913]_:"
 
-#: ../../solid/diffraction.rst:105
+#: ../../solid/diffraction.rst:119
 msgid ""
 "\\frac{4\\pi}{\\lambda}\\sin\\theta=\\frac{2\\pi n}{d_{hkl}}\n"
 "\\quad\\Longleftrightarrow\\quad 2d_{hkl}\\sin\\theta=n\\lambda ,\n"
@@ -270,7 +321,7 @@ msgstr ""
 "\\quad\\Longleftrightarrow\\quad 2d_{hkl}\\sin\\theta=n\\lambda ,\n"
 "\\qquad n=1,2,\\ldots"
 
-#: ../../solid/diffraction.rst:113
+#: ../../solid/diffraction.rst:126
 #, python-brace-format
 msgid ""
 "実空間の幾何学で見ると、:math:`\\theta` は格子面と入射線のなす角に対応する。 隣り合う格子面から同じ方向へ出ていく2本の波の光路差は、入射側と出射側の "
@@ -284,7 +335,7 @@ msgstr ""
 "integer multiple of the wavelength :math:`\\lambda`, the waves from adjacent planes "
 "arrive in phase and interfere constructively."
 
-#: ../../solid/diffraction.rst:117
+#: ../../solid/diffraction.rst:130
 #, python-brace-format
 msgid ""
 "なお、粉末回折表などでは高次反射の次数も指数に含めて表記し、掲載された指数の面間隔に対して常に :math:`n=1` を用いる。 "
@@ -297,11 +348,11 @@ msgstr ""
 " spacing of :math:`d_{222}=d_{111}/2`. Care is needed because using the indices 222 "
 "and also multiplying by :math:`n=2` would count the order twice."
 
-#: ../../solid/diffraction.rst:123
+#: ../../solid/diffraction.rst:137
 msgid "Ewald球で反射の方向を読む"
 msgstr "Reading Reflection Directions from the Ewald Sphere"
 
-#: ../../solid/diffraction.rst:126
+#: ../../solid/diffraction.rst:139
 msgid ""
 "弾性散乱とLaue条件が同時に満たされる様子は、逆空間に球を描くことで視覚的に読み取れる。 逆格子の原点を :math:`O` とし、そこから "
 ":math:`-\\boldsymbol k` だけ離れた点 :math:`C` を中心に半径 :math:`k` の球を描く。 この\\ **Ewald球**\\ "
@@ -318,7 +369,7 @@ msgstr ""
 "sphere. The direction from :math:`C` to :math:`H` is the direction of the scattered "
 "wave."
 
-#: ../../solid/diffraction.rst:130
+#: ../../solid/diffraction.rst:144
 msgid "円の中心Cから逆格子の原点Oへ入射波の矢印、Cから円上の逆格子点Hへ散乱波の矢印が伸びる。OからHへの弦が散乱ベクトルである。"
 msgstr ""
 "The incident-wave arrow runs from the center C of the circle to the "
@@ -326,7 +377,7 @@ msgstr ""
 "reciprocal lattice point H on the circle. The chord from O to H is the "
 "scattering vector."
 
-#: ../../solid/diffraction.rst:136
+#: ../../solid/diffraction.rst:150
 msgid ""
 "散乱面で切ったEwald球。点は逆格子点、丸は原点、四角は選んだ反射を示す。 "
 "中心からの2本の矢印は入射波と散乱波の波数ベクトルで、なす角は散乱角である。"
@@ -336,7 +387,7 @@ msgstr ""
 "selected reflection. The two arrows from the center are the incident and "
 "scattered wave vectors. The angle between them is the scattering angle."
 
-#: ../../solid/diffraction.rst:140
+#: ../../solid/diffraction.rst:153
 #, python-brace-format
 msgid ""
 "図において :math:`\\overrightarrow{OH}=\\overrightarrow{CH}-\\overrightarrow{CO}` であるため、弦 "
@@ -356,362 +407,176 @@ msgstr ""
 " orientations, so reflections with the same plane spacing are distributed in a cone "
 "around the incident direction at a constant scattering angle :math:`2\\theta`."
 
-#: ../../solid/diffraction.rst:148
-msgid "原子散乱因子と反射強度"
-msgstr "Atomic Scattering Factors and Reflection Intensities"
-
-#: ../../solid/diffraction.rst:151
-msgid ""
-"非共鳴のX線回折では、一つの原子内に広がって分布する電子からの散乱波も、互いに位相をもって重なり合う。 原子の中心から測った電子数密度を "
-":math:`\\rho_j(\\boldsymbol r)` とすると、電子1個の散乱振幅を単位とした\\ **原子散乱因子**\\ はそのフーリエ変換で与えられる。"
-msgstr ""
-"In nonresonant X-ray diffraction, the scattered waves from electrons distributed "
-"throughout a single atom also interfere with one another with their respective "
-"phases. Letting :math:`\\rho_j(\\boldsymbol r)` denote the electron number density "
-"measured from the atomic center, the **atomic scattering factor**, in units of the "
-"scattering amplitude of a single electron, is given by its Fourier transform:"
-
-#: ../../solid/diffraction.rst:154
-#, python-brace-format
-msgid ""
-"f_j(\\boldsymbol q)=\\int \\rho_j(\\boldsymbol r)e^{-i\\boldsymbol "
-"q\\cdot\\boldsymbol r}\n"
-"\\,d^3r,\\qquad f_j(\\boldsymbol 0)=\\int\\rho_j(\\boldsymbol r)\\,d^3r ."
-msgstr ""
-"f_j(\\boldsymbol q)=\\int \\rho_j(\\boldsymbol r)e^{-i\\boldsymbol "
-"q\\cdot\\boldsymbol r}\n"
-"\\,d^3r,\\qquad f_j(\\boldsymbol 0)=\\int\\rho_j(\\boldsymbol r)\\,d^3r ."
-
-#: ../../solid/diffraction.rst:160
-msgid ""
-"前方散乱（:math:`\\boldsymbol q=\\boldsymbol "
-"0`）では原子内のすべての電子からの波が同位相で足し合わされるため、原子散乱因子はその原子の電子数に等しい。 "
-"散乱角が大きくなるにつれて原子内の異なる位置からの波が打ち消し合うため、通常は :math:`|\\boldsymbol q|` の増加とともに振幅が減少する。 "
-"なお、中性子の核散乱では電子密度の代わりに原子核の散乱長が振幅を決める。核の散乱長は同位体に依存し、通常の熱中性子回折では角度依存性が小さい。"
-msgstr ""
-"In forward scattering (:math:`\\boldsymbol q=\\boldsymbol 0`), the waves from all "
-"electrons in the atom add in phase, so the atomic scattering factor equals the number"
-" of electrons in the atom. As the scattering angle increases, waves from different "
-"positions within the atom partially cancel, so the amplitude usually decreases with "
-"increasing :math:`|\\boldsymbol q|`. In nuclear scattering of neutrons, the nuclear "
-"scattering length determines the amplitude instead of the electron density. The "
-"nuclear scattering length depends on the isotope and has little angular dependence in"
-" ordinary thermal neutron diffraction."
+#: ../../solid/diffraction.rst:162
+msgid "説明用の事例：SiとNaClの反射角"
+msgstr "Worked Example: Reflection Angles of Si and NaCl"
 
 #: ../../solid/diffraction.rst:164
+msgid ""
+"具体例として、Cu Kα₁線（波長 :math:`1.5405981` Å）を用いたSiとNaClの粉末反射の角度を求める。 "
+"立方慣用胞の辺は、Siで :math:`5.430880` Å（SRM 640、屈折補正なし [Hubbard1975Si]_）、NaClで "
+":math:`5.6402` Å（26 °C [Swanson1953Salt]_）とする。 どちらも面心立方（F中心）の格子をもつ。慣用胞の指数"
+" :math:`hkl` のうち逆格子ベクトルを表すのは、\\ :ref:`中心並進のある胞の逆格子<centred-reciprocal-"
+"lattice>`\\ で導いたとおり、 :math:`h,k,l` "
+"がすべて偶数、またはすべて奇数の組に限られる。100や110はこの条件を満たさないので、反射の候補にならない。"
+msgstr ""
+"As a concrete example, we determine the angles of the powder reflections "
+"of Si and NaCl using Cu Kα₁ radiation (wavelength :math:`1.5405981` Å). "
+"Take the cubic conventional cell edge as :math:`5.430880` Å for Si (SRM "
+"640, without refraction correction [Hubbard1975Si]_) and :math:`5.6402` Å"
+" for NaCl (at 26 °C [Swanson1953Salt]_). Both have a face-centered cubic "
+"(F-centered) lattice. As derived in \\ :ref:`Reciprocal Lattice of a Cell"
+" with Centering Translations <centred-reciprocal-lattice>`\\ , the "
+"conventional-cell indices :math:`hkl` that represent reciprocal lattice "
+"vectors are restricted to triples :math:`h,k,l` that are all even or all "
+"odd. Indices such as 100 and 110 do not satisfy this condition, so they "
+"are not candidates for reflections."
+
+#: ../../solid/diffraction.rst:169
 #, python-brace-format
 msgid ""
-"各原子の中心位置 :math:`\\boldsymbol r_j` による位相まで含めて単位胞内で足し合わせると、単位胞の散乱振幅は :math:`F^-=\\sum_j"
-" f_j e^{-i\\boldsymbol q\\cdot\\boldsymbol r_j}` となる。 球対称の独立原子を仮定し異常分散を無視すれば "
-":math:`f_j` は実数であり、正の位相規約を用いる\\ :ref:`構造因子<scattering-structure-factor>` "
-":math:`F_{hkl}` は、反射位置において :math:`F^-` の複素共役に等しい。 "
-"観測される回折強度は振幅の絶対値の2乗に比例するため、どちらの位相規約をとっても強度は同じ値になる。"
+"立方慣用胞の基底では計量行列が :math:`g=a^2I` なので、式\\ :eq:`interplanar-spacing`\\ から面間隔は"
+" :math:`d=a/\\sqrt{h^2+k^2+l^2}` となる。 下の表の反射角は、この :math:`d` と式\\ :eq"
+":`diffraction-bragg`\\ から計算した。"
 msgstr ""
-"Summing over the unit cell while including the phase from each atom's center position"
-" :math:`\\boldsymbol r_j` gives the unit-cell scattering amplitude :math:`F^-=\\sum_j"
-" f_j e^{-i\\boldsymbol q\\cdot\\boldsymbol r_j}`. Assuming spherically symmetric "
-"independent atoms and neglecting anomalous dispersion, :math:`f_j` is real, and the "
-":ref:`structure factor <scattering-structure-factor>` :math:`F_{hkl}`, which uses a "
-"positive phase convention, equals the complex conjugate of :math:`F^-` at a "
-"reflection. Because the observed diffraction intensity is proportional to the squared"
-" magnitude of the amplitude, both phase conventions yield the same intensity:"
+"In the basis of the cubic conventional cell, the metric tensor is "
+":math:`g=a^2I`, so Equation \\ :eq:`interplanar-spacing`\\  gives the "
+"interplanar spacing :math:`d=a/\\sqrt{h^2+k^2+l^2}`. The reflection "
+"angles in the table below were calculated from this :math:`d` and "
+"Equation \\ :eq:`diffraction-bragg`\\ ."
 
-#: ../../solid/diffraction.rst:171
-msgid ""
-"I(\\boldsymbol q)\\propto |L(\\boldsymbol q)|^2\\,|F^-(\\boldsymbol q)|^2"
-" ."
+#: ../../solid/diffraction.rst:172
+msgid "Cu Kα₁線による反射の候補の面間隔と回折角"
 msgstr ""
-"I(\\boldsymbol q)\\propto |L(\\boldsymbol q)|^2\\,|F^-(\\boldsymbol q)|^2"
-" ."
+"Plane spacings and diffraction angles of candidate reflections for Cu Kα₁"
+" radiation"
 
-#: ../../solid/diffraction.rst:174
-msgid ""
-"このように、同じ格子であっても単位胞内の原子配置を変えると反射強度が大きく変化する。 "
-"ただし、回折強度（振幅の2乗）だけを測っても構造因子の位相情報は直接得られない。この制約を\\ **位相問題**\\ と呼ぶ。"
-msgstr ""
-"Thus, even for the same lattice, changing the atomic arrangement within the unit cell"
-" greatly changes the reflection intensities. However, measuring only diffraction "
-"intensities (the squared amplitudes) does not directly provide the phase information "
-"of the structure factors. This limitation is called the **phase problem**."
-
-#: ../../solid/diffraction.rst:180
-msgid "説明用の事例：SiとNaClの粉末反射"
-msgstr "Worked Example: Powder Reflections of Si and NaCl"
-
-#: ../../solid/diffraction.rst:180
-msgid ""
-"具体例として、Cu Kα₁線（波長 :math:`1.5405981` Å）を用いたSiとNaClの粉末反射を比較する。 立方慣用胞の辺は、Siで "
-":math:`5.430880` Å（SRM 640、屈折補正なし [Hubbard1975Si]_）、NaClで :math:`5.6402` Å（26 °C "
-"[Swanson1953Salt]_）とする。 どちらも面心立方（F中心）の格子をもつため、格子が許す指数は :math:`h,k,l` "
-"がすべて偶数、またはすべて奇数の組に限られる。"
-msgstr ""
-"As a concrete example, we compare the powder reflections of Si and NaCl using Cu Kα₁ "
-"radiation (wavelength :math:`1.5405981` Å). Take the cubic conventional cell edge as "
-":math:`5.430880` Å for Si (SRM 640, without refraction correction [Hubbard1975Si]_) "
-"and :math:`5.6402` Å for NaCl (at 26 °C [Swanson1953Salt]_). Because both have a "
-"face-centered cubic (F-centered) lattice, the indices allowed by the lattice are "
-"restricted to triples :math:`h,k,l` that are all even or all odd."
-
-#: ../../solid/diffraction.rst:184
-#, python-brace-format
-msgid ""
-"下の表の反射角は :math:`d=a/\\sqrt{h^2+k^2+l^2}` と式\\ :eq:`diffraction-bragg`\\ から計算した。 "
-"最終列には一つの反射に対する構造因子の2乗を示している。 "
-"なお、実際の粉末回折で観測されるピーク強度には、等価な反射の多重度、偏光因子、測定幾何、熱振動などの影響も加わるが、表にはこれらの補正を含めていない。"
-msgstr ""
-"The reflection angles in the table below were calculated from "
-":math:`d=a/\\sqrt{h^2+k^2+l^2}` and Equation :eq:`diffraction-bragg`. The last column"
-" shows the squared structure factor for a single reflection. In actual powder "
-"diffraction, observed peak intensities are also affected by the multiplicity of "
-"equivalent reflections, the polarization factor, measurement geometry, and thermal "
-"vibrations, among other effects, which are omitted from the table."
-
-#: ../../solid/diffraction.rst:189
-msgid "Cu Kα₁線による反射の候補角と立方慣用胞あたりの構造因子の2乗（電子数を単位にした振幅の2乗）"
-msgstr ""
-"Candidate reflection angles for Cu Kα₁ radiation and squared structure "
-"factors per conventional cell of each cubic crystal (amplitudes measured "
-"in electron units before squaring)"
-
-#: ../../solid/diffraction.rst:192
+#: ../../solid/diffraction.rst:176
 msgid "結晶"
 msgstr "Crystal"
 
-#: ../../solid/diffraction.rst:193
+#: ../../solid/diffraction.rst:177
 msgid ":math:`hkl`"
 msgstr ":math:`hkl`"
 
-#: ../../solid/diffraction.rst:194
+#: ../../solid/diffraction.rst:178
 msgid ":math:`d` (Å)"
 msgstr ":math:`d` (Å)"
 
-#: ../../solid/diffraction.rst:195
+#: ../../solid/diffraction.rst:179
 msgid ":math:`2\\theta` (°)"
 msgstr ":math:`2\\theta` (°)"
 
-#: ../../solid/diffraction.rst:196
-#, python-brace-format
-msgid ":math:`|F_{hkl}|^2`"
-msgstr ":math:`|F_{hkl}|^2`"
-
-#: ../../solid/diffraction.rst:197 ../../solid/diffraction.rst:202
-#: ../../solid/diffraction.rst:207
+#: ../../solid/diffraction.rst:180 ../../solid/diffraction.rst:184
+#: ../../solid/diffraction.rst:188
 msgid "Si"
 msgstr "Si"
 
-#: ../../solid/diffraction.rst:198 ../../solid/diffraction.rst:213
+#: ../../solid/diffraction.rst:181 ../../solid/diffraction.rst:193
 msgid "111"
 msgstr "111"
 
-#: ../../solid/diffraction.rst:199
+#: ../../solid/diffraction.rst:182
 msgid "3.1355"
 msgstr "3.1355"
 
-#: ../../solid/diffraction.rst:200
+#: ../../solid/diffraction.rst:183
 msgid "28.443"
 msgstr "28.443"
 
-#: ../../solid/diffraction.rst:201
-msgid "3552.2"
-msgstr "3552.2"
-
-#: ../../solid/diffraction.rst:203 ../../solid/diffraction.rst:218
+#: ../../solid/diffraction.rst:185 ../../solid/diffraction.rst:197
 msgid "200"
 msgstr "200"
 
-#: ../../solid/diffraction.rst:204
+#: ../../solid/diffraction.rst:186
 msgid "2.7154"
 msgstr "2.7154"
 
-#: ../../solid/diffraction.rst:205
-msgid "32.959（消滅）"
-msgstr "32.959 (absent)"
+#: ../../solid/diffraction.rst:187
+msgid "32.959"
+msgstr "32.959"
 
-#: ../../solid/diffraction.rst:206
-msgid "0"
-msgstr "0"
-
-#: ../../solid/diffraction.rst:208 ../../solid/diffraction.rst:223
+#: ../../solid/diffraction.rst:189 ../../solid/diffraction.rst:201
 msgid "220"
 msgstr "220"
 
-#: ../../solid/diffraction.rst:209
+#: ../../solid/diffraction.rst:190
 msgid "1.9201"
 msgstr "1.9201"
 
-#: ../../solid/diffraction.rst:210
+#: ../../solid/diffraction.rst:191
 msgid "47.303"
 msgstr "47.303"
 
-#: ../../solid/diffraction.rst:211
-msgid "4864.1"
-msgstr "4864.1"
-
-#: ../../solid/diffraction.rst:212 ../../solid/diffraction.rst:217
-#: ../../solid/diffraction.rst:222
+#: ../../solid/diffraction.rst:192 ../../solid/diffraction.rst:196
+#: ../../solid/diffraction.rst:200
 msgid "NaCl"
 msgstr "NaCl"
 
-#: ../../solid/diffraction.rst:214
+#: ../../solid/diffraction.rst:194
 msgid "3.2564"
 msgstr "3.2564"
 
-#: ../../solid/diffraction.rst:215
+#: ../../solid/diffraction.rst:195
 msgid "27.366"
 msgstr "27.366"
 
-#: ../../solid/diffraction.rst:216
-msgid "342.0"
-msgstr "342.0"
-
-#: ../../solid/diffraction.rst:219
+#: ../../solid/diffraction.rst:198
 msgid "2.8201"
 msgstr "2.8201"
 
-#: ../../solid/diffraction.rst:220
+#: ../../solid/diffraction.rst:199
 msgid "31.703"
 msgstr "31.703"
 
-#: ../../solid/diffraction.rst:221
-msgid "7344.3"
-msgstr "7344.3"
-
-#: ../../solid/diffraction.rst:224
+#: ../../solid/diffraction.rst:202
 msgid "1.9941"
 msgstr "1.9941"
 
-#: ../../solid/diffraction.rst:225
+#: ../../solid/diffraction.rst:203
 msgid "45.447"
 msgstr "45.447"
 
-#: ../../solid/diffraction.rst:226
-msgid "5301.0"
-msgstr "5301.0"
-
-#: ../../solid/diffraction.rst:227
+#: ../../solid/diffraction.rst:205
 msgid ""
-"**Siの反射と200の消滅**: 表の111と220の角度は、NBS標準粉末表 [Morris1976Si]_ の28.443°、47.303°と表示桁で一致する。 "
-"一方、200はF中心の格子としては許される指数であるにもかかわらず、ピークは観測されない。 ダイヤモンド構造では、各F格子点に :math:`(0,0,0)` と "
-":math:`(1/4,1/4,1/4)` の位置を占める等価な2個のSi原子が付随する。 F中心が許す指数では4つの格子点からの波が強め合うため、慣用胞の構造因子は"
+"Siの111と220の角度は、NBS標準粉末表 [Morris1976Si]_ の28.443°、47.303°と表示桁で一致する。 "
+"NaClの格子定数はSiより約4 %大きいので、同じ指数の反射は面間隔が大きく、Siより小さい角度に現れる。"
 msgstr ""
-"**Si reflections and the absence of 200**: The 111 and 220 angles in the table agree "
-"to the digits shown with the NBS standard powder values [Morris1976Si]_ of 28.443° "
-"and 47.303°. In contrast, although 200 is allowed by the F-centered lattice, no peak "
-"is observed. In the diamond structure, each F lattice point is associated with two "
-"equivalent Si atoms at :math:`(0,0,0)` and :math:`(1/4,1/4,1/4)`. For indices allowed"
-" by F centering, the waves from the four lattice points interfere constructively, so "
-"the structure factor of the conventional cell is"
+"The Si 111 and 220 angles agree, to the digits shown, with the NBS "
+"standard powder values [Morris1976Si]_ of 28.443° and 47.303°. Because "
+"the lattice constant of NaCl is about 4 % larger than that of Si, a "
+"reflection with the same indices has a larger plane spacing and appears "
+"at a smaller angle than in Si."
 
-#: ../../solid/diffraction.rst:233
-#, python-brace-format
-msgid "F_{hkl}=4f_{\\rm Si}\\left[1+e^{2\\pi i(h+k+l)/4}\\right]."
-msgstr "F_{hkl}=4f_{\\rm Si}\\left[1+e^{2\\pi i(h+k+l)/4}\\right]."
-
-#: ../../solid/diffraction.rst:238
+#: ../../solid/diffraction.rst:208
 msgid ""
-"となる。200では :math:`h+k+l=2` となり、2つの原子からの波の位相差が :math:`\\pi` となって完全に打ち消し合う。 これは、空間群 "
-":math:`Fd\\bar3m` の :math:`d` 映進面による\\ :ref:`系統消滅<systematic-absences>`\\ の例でもある。 例えば"
-" :math:`(001)` に平行な映進面の面内並進の :math:`x` 成分は :math:`1/4` であり、:math:`h00` 反射の位相を "
-":math:`2\\pi h/4` だけずらす。 対称操作によって結晶は自分自身に重なるため、この位相因子が1になる :math:`h=4m`\\ （:math:`m` "
-"は整数）の反射だけが残る。"
+"一方、Siの200は、格子が許す指数であるにもかかわらずピークが観測されない。格子和は200でも強め合うので、 消えた理由は単位構造の因子 "
+":math:`F^-` にある。SiとNaClで各反射の強さがどう違うかを含めて、\\ :ref:`構造因子と回折強度<sf-silicon-"
+"salt-example>`\\ で原子配置から説明する。"
 msgstr ""
-"For 200, :math:`h+k+l=2`, so the waves from the two atoms differ in phase by "
-":math:`\\pi` and cancel completely. This is also an example of a :ref:`systematic "
-"absence <systematic-absences>` caused by the :math:`d` glide plane of space group "
-":math:`Fd\\bar3m`. For example, for a glide plane parallel to :math:`(001)`, the "
-":math:`x` component of the in-plane translation is :math:`1/4`, which shifts the "
-"phase of an :math:`h00` reflection by :math:`2\\pi h/4`. Because the symmetry "
-"operation maps the crystal onto itself, only reflections for which this phase factor "
-"equals 1 survive, namely :math:`h=4m` (where :math:`m` is an integer)."
+"On the other hand, no peak is observed for Si 200, even though the "
+"lattice allows these indices. The lattice sum adds constructively at 200 "
+"as well, so the reason for the absence lies in the motif factor "
+":math:`F^-`. Together with how the strengths of the individual "
+"reflections differ between Si and NaCl, this is explained from the atomic"
+" arrangement in \\ :ref:`Structure Factor and Diffraction Intensity <sf-"
+"silicon-salt-example>`\\ ."
 
-#: ../../solid/diffraction.rst:243
-#, python-brace-format
-msgid ""
-"**NaClの反射と強度の差**: NaClでは、各格子点に :math:`(0,0,0)` のNaと :math:`(1/2,1/2,1/2)` "
-"のClが付随し、両者の位相因子は :math:`(-1)^{h+k+l}` になる。 "
-"そのため、111ではNaとClの散乱振幅が逆位相で引き算されるのに対し、200では同位相で足し算される。"
-msgstr ""
-"**NaCl reflections and intensity differences**: In NaCl, each lattice point is "
-"associated with Na at :math:`(0,0,0)` and Cl at :math:`(1/2,1/2,1/2)`, giving a "
-"relative phase factor of :math:`(-1)^{h+k+l}`. Consequently, for 111 the scattering "
-"amplitudes of Na and Cl are out of phase and subtract, whereas for 200 they are in "
-"phase and add:"
-
-#: ../../solid/diffraction.rst:247
-#, python-brace-format
-msgid ""
-"F_{111}=4(f_{\\rm Na}-f_{\\rm Cl}),\\qquad F_{200}=4(f_{\\rm Na}+f_{\\rm "
-"Cl})."
-msgstr ""
-"F_{111}=4(f_{\\rm Na}-f_{\\rm Cl}),\\qquad F_{200}=4(f_{\\rm Na}+f_{\\rm "
-"Cl})."
-
-#: ../../solid/diffraction.rst:252
-#, python-brace-format
-msgid ""
-"表の値は国際表の係数 [ITCFormFactors]_ を用い、:math:`s=\\sin\\theta/\\lambda=1/(2d)` を "
-":math:`f(s)=\\sum_{i=1}^4 a_i\\exp(-b_i s^2)+c` に代入して計算した。 "
-"Siは中性原子、NaとClはそれぞれ1価の陽イオンと陰イオンとして散乱因子を求めている。 "
-"NaとClの散乱因子は111で8.983と13.607、200で8.683と12.742となり、差が現れる111の :math:`|F|^2` は200の約4.7 "
-"%にとどまる。"
-msgstr ""
-"The tabulated values were calculated using coefficients from the International Tables"
-" [ITCFormFactors]_ by substituting :math:`s=\\sin\\theta/\\lambda=1/(2d)` into "
-":math:`f(s)=\\sum_{i=1}^4 a_i\\exp(-b_i s^2)+c`. The scattering factors were "
-"evaluated for neutral Si, singly charged Na cations, and singly charged Cl anions. "
-"The Na and Cl scattering factors are 8.983 and 13.607 for 111, and 8.683 and 12.742 "
-"for 200; because 111 involves their difference, its :math:`|F|^2` is only about 4.7% "
-"of that for 200."
-
-#: ../../solid/diffraction.rst:260
+#: ../../solid/diffraction.rst:214
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../solid/diffraction.rst:262
+#: ../../solid/diffraction.rst:216
 msgid ""
-"Bragg反射が直接反映しているのは、空間と時間について平均した\\ :ref:`平均構造<fe-local-average>`\\ である。 原子の熱振動による変位を "
-":math:`\\boldsymbol u_j` とし、平均ゼロのガウス分布に従うと仮定すると、 各原子の平均散乱振幅にはDebye–Waller因子 "
-":math:`\\exp[-\\langle(\\boldsymbol q\\cdot\\boldsymbol u_j)^2\\rangle/2]` が掛かる。 "
-"散乱角が大きい（:math:`|\\boldsymbol q|` が大きい）反射ほど同じ変位が大きな位相差を生むため、Bragg強度はより強く減衰する。"
+"この記事の反射の条件は、無限に続く周期構造と運動学的近似に基づく。 有限の大きさの結晶では、\\ :ref:`Laue条件<laue-"
+"condition>`\\ の節で見たとおりピークに有限の幅が生じる。"
 msgstr ""
-"Bragg reflections directly reflect the :ref:`average structure <fe-local-average>` "
-"averaged over space and time. Assuming that the thermal vibrational displacement "
-":math:`\\boldsymbol u_j` of each atom follows a Gaussian distribution with zero mean,"
-" each atom's average scattering amplitude is multiplied by the Debye–Waller factor "
-":math:`\\exp[-\\langle(\\boldsymbol q\\cdot\\boldsymbol u_j)^2\\rangle/2]`. At larger"
-" scattering angles (larger :math:`|\\boldsymbol q|`), the same displacement produces "
-"a larger phase difference, so the Bragg intensity is attenuated more strongly."
+"The reflection conditions in this article rest on an infinitely extended "
+"periodic structure and the kinematical approximation. In a crystal of "
+"finite size, the peaks acquire a finite width, as seen in the section on "
+"the \\ :ref:`Laue condition <laue-condition>`\\ ."
 
-#: ../../solid/diffraction.rst:269
-msgid "一方、規則的に繰り返す平均構造からのずれも散乱強度に寄与する。瞬間の散乱振幅を :math:`\\mathcal A` と書くと、 平均強度は次の二つの項に分解できる。"
-msgstr ""
-"On the other hand, deviations from the periodic average structure also contribute to "
-"the scattering intensity. Writing the instantaneous scattering amplitude as "
-":math:`\\mathcal A`, the average intensity decomposes into two terms:"
-
-#: ../../solid/diffraction.rst:272
-msgid ""
-"\\langle|\\mathcal A|^2\\rangle\n"
-"=|\\langle\\mathcal A\\rangle|^2\n"
-" +\\langle|\\mathcal A-\\langle\\mathcal A\\rangle|^2\\rangle ."
-msgstr ""
-"\\langle|\\mathcal A|^2\\rangle\n"
-"=|\\langle\\mathcal A\\rangle|^2\n"
-" +\\langle|\\mathcal A-\\langle\\mathcal A\\rangle|^2\\rangle ."
-
-#: ../../solid/diffraction.rst:279
-msgid ""
-"第1項は平均の周期構造から生じるBragg反射を表す。第2項には原子変位や占有の揺らぎの空間相関が現れ、 逆格子点の間にも広がる\\ **散漫散乱**\\ "
-"を生じる。熱散漫散乱まで含めてこの式で比較する場合は、 散乱のエネルギー移行を積分して扱う（先のEwald球は弾性散乱に対する作図である）。"
-msgstr ""
-"The first term represents the Bragg reflections arising from the periodic average "
-"structure. The second term captures spatial correlations in fluctuations of atomic "
-"displacements or site occupancies, producing **diffuse scattering** that extends "
-"between reciprocal lattice points. When comparing with this expression while "
-"including thermal diffuse scattering, one integrates over the energy transfer in "
-"scattering (the Ewald sphere construction above is for elastic scattering)."
-
-#: ../../solid/diffraction.rst:283
+#: ../../solid/diffraction.rst:219
 msgid ""
 "また、厚い完全結晶による強いX線反射や、物質との相互作用が非常に強い電子線回折では、多重散乱によって "
 "運動学的近似の強度から大きくずれることがある。この場合の強度を正確に扱うには、結晶中での入射波と回折波の結合を解く動力学的回折理論が必要になる（Authierの教科書）。"
@@ -727,35 +592,29 @@ msgstr ""
 "transfer, and XAFS, which probes absorption structure near an absorption edge, are "
 "outside the scope of this article."
 
-#: ../../solid/diffraction.rst:288
+#: ../../solid/diffraction.rst:226
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../solid/diffraction.rst:290
+#: ../../solid/diffraction.rst:228
 msgid ":ref:`逆格子ベクトルと並進の位相<reciprocal-lattice-vectors>`"
 msgstr ""
 ":ref:`Reciprocal Lattice Vectors and Translation Phases <reciprocal-"
 "lattice-vectors>`"
 
-#: ../../solid/diffraction.rst:291
-msgid ":ref:`構造因子と反射条件<structure-factor>`"
-msgstr ":ref:`Structure Factor and Reflection Conditions <structure-factor>`"
+#: ../../solid/diffraction.rst:229
+msgid ":ref:`構造因子と回折強度<structure-factor>`"
+msgstr ":ref:`Structure Factor and Diffraction Intensity <structure-factor>`"
 
-#: ../../solid/diffraction.rst:294
+#: ../../solid/diffraction.rst:234
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/diffraction.rst:296
-msgid ""
-"IUCr, `Ewald sphere <https://dictionary.iucr.org/Ewald_sphere>`_ および "
-"`Zonal reflection conditions "
-"<https://dictionary.iucr.org/Zonal_reflection_conditions>`_."
-msgstr ""
-"IUCr, `Ewald sphere <https://dictionary.iucr.org/Ewald_sphere>`_ and "
-"`Zonal reflection conditions "
-"<https://dictionary.iucr.org/Zonal_reflection_conditions>`_."
+#: ../../solid/diffraction.rst:236
+msgid "IUCr, `Ewald sphere <https://dictionary.iucr.org/Ewald_sphere>`_."
+msgstr "IUCr, `Ewald sphere <https://dictionary.iucr.org/Ewald_sphere>`_."
 
-#: ../../solid/diffraction.rst:297
+#: ../../solid/diffraction.rst:237
 msgid ""
 "A\\. Authier, *Dynamical Theory of X-Ray Diffraction*, Oxford University "
 "Press (2001)."
@@ -763,7 +622,7 @@ msgstr ""
 "A\\. Authier, *Dynamical Theory of X-Ray Diffraction*, Oxford University "
 "Press (2001)."
 
-#: ../../solid/diffraction.rst:299
+#: ../../solid/diffraction.rst:239
 msgid ""
 "W. H. Bragg and W. L. Bragg, “The reflection of X-rays by crystals,” "
 "*Proceedings of the Royal Society A* **88**, 428–438 (1913), "
@@ -773,7 +632,7 @@ msgstr ""
 "*Proceedings of the Royal Society A* **88**, 428–438 (1913), "
 "`doi:10.1098/rspa.1913.0040 <https://doi.org/10.1098/rspa.1913.0040>`_."
 
-#: ../../solid/diffraction.rst:301
+#: ../../solid/diffraction.rst:241
 msgid ""
 "C. R. Hubbard, H. E. Swanson and F. A. Mauer, “A silicon powder "
 "diffraction standard reference material,” *Journal of Applied "
@@ -785,7 +644,7 @@ msgstr ""
 "Crystallography* **8**, 45–48 (1975), `doi:10.1107/S0021889875009508 "
 "<https://doi.org/10.1107/S0021889875009508>`_."
 
-#: ../../solid/diffraction.rst:303
+#: ../../solid/diffraction.rst:243
 msgid ""
 "M. C. Morris et al., `Standard X-ray Diffraction Powder Patterns, Section"
 " 13 "
@@ -797,7 +656,7 @@ msgstr ""
 "<https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-13.pdf>`_, "
 "NBS Monograph 25 (1976), “Silicon”."
 
-#: ../../solid/diffraction.rst:305
+#: ../../solid/diffraction.rst:245
 msgid ""
 "H. E. Swanson and R. K. Fuyat, `Standard X-ray Diffraction Powder "
 "Patterns, Vol. II "
@@ -809,13 +668,354 @@ msgstr ""
 "<https://www.govinfo.gov/content/pkg/GOVPUB-C13-36f79ebf26030752416fb2300339b5e5/pdf/GOVPUB-C13-36f79ebf26030752416fb2300339b5e5.pdf>`_,"
 " NBS Circular 539 (1953), “Sodium Chloride”."
 
-#: ../../solid/diffraction.rst:307
-#, python-format
-msgid ""
-"A. J. C. Wilson (ed.), *International Tables for Crystallography, Vol. C*"
-" (1992), Table 6.1.1.4. `IUCrによる係数の定義 "
-"<https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients>`_."
-msgstr ""
-"A\\. J. C. Wilson (ed.), *International Tables for Crystallography, Vol. "
-"C* (1992), Table 6.1.1.4. `IUCr definition of the coefficients "
-"<https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients>`_."
+#~ msgid "SiとNaClの反射を例に、反射の位置・消滅・強度の違いを説明できる。"
+#~ msgstr ""
+#~ "Use the reflections of Si and NaCl"
+#~ " to explain differences in reflection "
+#~ "positions, absences, and intensities."
+
+#~ msgid "原子散乱因子と反射強度"
+#~ msgstr "Atomic Scattering Factors and Reflection Intensities"
+
+#~ msgid ""
+#~ "非共鳴のX線回折では、一つの原子内に広がって分布する電子からの散乱波も、互いに位相をもって重なり合う。 "
+#~ "原子の中心から測った電子数密度を :math:`\\rho_j(\\boldsymbol r)` "
+#~ "とすると、電子1個の散乱振幅を単位とした\\ **原子散乱因子**\\ はそのフーリエ変換で与えられる。"
+#~ msgstr ""
+#~ "In nonresonant X-ray diffraction, the "
+#~ "scattered waves from electrons distributed "
+#~ "throughout a single atom also interfere"
+#~ " with one another with their "
+#~ "respective phases. Letting "
+#~ ":math:`\\rho_j(\\boldsymbol r)` denote the "
+#~ "electron number density measured from "
+#~ "the atomic center, the **atomic "
+#~ "scattering factor**, in units of the "
+#~ "scattering amplitude of a single "
+#~ "electron, is given by its Fourier "
+#~ "transform:"
+
+#~ msgid ""
+#~ "f_j(\\boldsymbol q)=\\int \\rho_j(\\boldsymbol "
+#~ "r)e^{-i\\boldsymbol q\\cdot\\boldsymbol r}\n"
+#~ "\\,d^3r,\\qquad f_j(\\boldsymbol "
+#~ "0)=\\int\\rho_j(\\boldsymbol r)\\,d^3r ."
+#~ msgstr ""
+#~ "f_j(\\boldsymbol q)=\\int \\rho_j(\\boldsymbol "
+#~ "r)e^{-i\\boldsymbol q\\cdot\\boldsymbol r}\n"
+#~ "\\,d^3r,\\qquad f_j(\\boldsymbol "
+#~ "0)=\\int\\rho_j(\\boldsymbol r)\\,d^3r ."
+
+#~ msgid ""
+#~ "前方散乱（:math:`\\boldsymbol q=\\boldsymbol "
+#~ "0`）では原子内のすべての電子からの波が同位相で足し合わされるため、原子散乱因子はその原子の電子数に等しい。 "
+#~ "散乱角が大きくなるにつれて原子内の異なる位置からの波が打ち消し合うため、通常は :math:`|\\boldsymbol "
+#~ "q|` の増加とともに振幅が減少する。 "
+#~ "なお、中性子の核散乱では電子密度の代わりに原子核の散乱長が振幅を決める。核の散乱長は同位体に依存し、通常の熱中性子回折では角度依存性が小さい。"
+#~ msgstr ""
+#~ "In forward scattering (:math:`\\boldsymbol "
+#~ "q=\\boldsymbol 0`), the waves from all"
+#~ " electrons in the atom add in "
+#~ "phase, so the atomic scattering factor"
+#~ " equals the number of electrons in"
+#~ " the atom. As the scattering angle"
+#~ " increases, waves from different positions"
+#~ " within the atom partially cancel, so"
+#~ " the amplitude usually decreases with "
+#~ "increasing :math:`|\\boldsymbol q|`. In "
+#~ "nuclear scattering of neutrons, the "
+#~ "nuclear scattering length determines the "
+#~ "amplitude instead of the electron "
+#~ "density. The nuclear scattering length "
+#~ "depends on the isotope and has "
+#~ "little angular dependence in ordinary "
+#~ "thermal neutron diffraction."
+
+#~ msgid ""
+#~ "各原子の中心位置 :math:`\\boldsymbol r_j` "
+#~ "による位相まで含めて単位胞内で足し合わせると、単位胞の散乱振幅は :math:`F^-=\\sum_j f_j"
+#~ " e^{-i\\boldsymbol q\\cdot\\boldsymbol r_j}` となる。"
+#~ " 球対称の独立原子を仮定し異常分散を無視すれば :math:`f_j` は実数であり、正の位相規約を用いる\\"
+#~ " :ref:`構造因子<scattering-structure-factor>` "
+#~ ":math:`F_{hkl}` は、反射位置において :math:`F^-` の複素共役に等しい。"
+#~ " 観測される回折強度は振幅の絶対値の2乗に比例するため、どちらの位相規約をとっても強度は同じ値になる。"
+#~ msgstr ""
+#~ "Summing over the unit cell while "
+#~ "including the phase from each atom's "
+#~ "center position :math:`\\boldsymbol r_j` gives"
+#~ " the unit-cell scattering amplitude "
+#~ ":math:`F^-=\\sum_j f_j e^{-i\\boldsymbol "
+#~ "q\\cdot\\boldsymbol r_j}`. Assuming spherically "
+#~ "symmetric independent atoms and neglecting "
+#~ "anomalous dispersion, :math:`f_j` is real, "
+#~ "and the :ref:`structure factor <scattering-"
+#~ "structure-factor>` :math:`F_{hkl}`, which uses"
+#~ " a positive phase convention, equals "
+#~ "the complex conjugate of :math:`F^-` at"
+#~ " a reflection. Because the observed "
+#~ "diffraction intensity is proportional to "
+#~ "the squared magnitude of the amplitude,"
+#~ " both phase conventions yield the "
+#~ "same intensity:"
+
+#~ msgid ""
+#~ "このように、同じ格子であっても単位胞内の原子配置を変えると反射強度が大きく変化する。 "
+#~ "ただし、回折強度（振幅の2乗）だけを測っても構造因子の位相情報は直接得られない。この制約を\\ **位相問題**\\ "
+#~ "と呼ぶ。"
+#~ msgstr ""
+#~ "Thus, even for the same lattice, "
+#~ "changing the atomic arrangement within "
+#~ "the unit cell greatly changes the "
+#~ "reflection intensities. However, measuring "
+#~ "only diffraction intensities (the squared "
+#~ "amplitudes) does not directly provide "
+#~ "the phase information of the structure"
+#~ " factors. This limitation is called "
+#~ "the **phase problem**."
+
+#~ msgid ""
+#~ "下の表の反射角は :math:`d=a/\\sqrt{h^2+k^2+l^2}` と式\\ :eq"
+#~ ":`diffraction-bragg`\\ から計算した。 "
+#~ "最終列には一つの反射に対する構造因子の2乗を示している。 "
+#~ "なお、実際の粉末回折で観測されるピーク強度には、等価な反射の多重度、偏光因子、測定幾何、熱振動などの影響も加わるが、表にはこれらの補正を含めていない。"
+#~ msgstr ""
+#~ "The reflection angles in the table "
+#~ "below were calculated from "
+#~ ":math:`d=a/\\sqrt{h^2+k^2+l^2}` and Equation :eq"
+#~ ":`diffraction-bragg`. The last column shows"
+#~ " the squared structure factor for a"
+#~ " single reflection. In actual powder "
+#~ "diffraction, observed peak intensities are "
+#~ "also affected by the multiplicity of "
+#~ "equivalent reflections, the polarization "
+#~ "factor, measurement geometry, and thermal "
+#~ "vibrations, among other effects, which "
+#~ "are omitted from the table."
+
+#~ msgid "Cu Kα₁線による反射の候補角と立方慣用胞あたりの構造因子の2乗（電子数を単位にした振幅の2乗）"
+#~ msgstr ""
+#~ "Candidate reflection angles for Cu Kα₁"
+#~ " radiation and squared structure factors"
+#~ " per conventional cell of each cubic"
+#~ " crystal (amplitudes measured in electron"
+#~ " units before squaring)"
+
+#~ msgid ":math:`|F_{hkl}|^2`"
+#~ msgstr ":math:`|F_{hkl}|^2`"
+
+#~ msgid "3552.2"
+#~ msgstr "3552.2"
+
+#~ msgid "0"
+#~ msgstr "0"
+
+#~ msgid "4864.1"
+#~ msgstr "4864.1"
+
+#~ msgid "342.0"
+#~ msgstr "342.0"
+
+#~ msgid "7344.3"
+#~ msgstr "7344.3"
+
+#~ msgid "5301.0"
+#~ msgstr "5301.0"
+
+#~ msgid ""
+#~ "**Siの反射と200の消滅**: 表の111と220の角度は、NBS標準粉末表 [Morris1976Si]_"
+#~ " の28.443°、47.303°と表示桁で一致する。 "
+#~ "一方、200はF中心の格子としては許される指数であるにもかかわらず、ピークは観測されない。 ダイヤモンド構造では、各F格子点に"
+#~ " :math:`(0,0,0)` と :math:`(1/4,1/4,1/4)` "
+#~ "の位置を占める等価な2個のSi原子が付随する。 F中心が許す指数では4つの格子点からの波が強め合うため、慣用胞の構造因子は"
+#~ msgstr ""
+#~ "**Si reflections and the absence of "
+#~ "200**: The 111 and 220 angles in"
+#~ " the table agree to the digits "
+#~ "shown with the NBS standard powder "
+#~ "values [Morris1976Si]_ of 28.443° and "
+#~ "47.303°. In contrast, although 200 is"
+#~ " allowed by the F-centered lattice, "
+#~ "no peak is observed. In the "
+#~ "diamond structure, each F lattice point"
+#~ " is associated with two equivalent Si"
+#~ " atoms at :math:`(0,0,0)` and "
+#~ ":math:`(1/4,1/4,1/4)`. For indices allowed by"
+#~ " F centering, the waves from the "
+#~ "four lattice points interfere constructively,"
+#~ " so the structure factor of the "
+#~ "conventional cell is"
+
+#~ msgid "F_{hkl}=4f_{\\rm Si}\\left[1+e^{2\\pi i(h+k+l)/4}\\right]."
+#~ msgstr "F_{hkl}=4f_{\\rm Si}\\left[1+e^{2\\pi i(h+k+l)/4}\\right]."
+
+#~ msgid ""
+#~ "となる。200では :math:`h+k+l=2` となり、2つの原子からの波の位相差が "
+#~ ":math:`\\pi` となって完全に打ち消し合う。 これは、空間群 "
+#~ ":math:`Fd\\bar3m` の :math:`d` 映進面による\\ "
+#~ ":ref:`系統消滅<systematic-absences>`\\ の例でもある。 例えば "
+#~ ":math:`(001)` に平行な映進面の面内並進の :math:`x` 成分は "
+#~ ":math:`1/4` であり、:math:`h00` 反射の位相を :math:`2\\pi "
+#~ "h/4` だけずらす。 対称操作によって結晶は自分自身に重なるため、この位相因子が1になる "
+#~ ":math:`h=4m`\\ （:math:`m` は整数）の反射だけが残る。"
+#~ msgstr ""
+#~ "For 200, :math:`h+k+l=2`, so the waves"
+#~ " from the two atoms differ in "
+#~ "phase by :math:`\\pi` and cancel "
+#~ "completely. This is also an example "
+#~ "of a :ref:`systematic absence <systematic-"
+#~ "absences>` caused by the :math:`d` glide"
+#~ " plane of space group :math:`Fd\\bar3m`."
+#~ " For example, for a glide plane "
+#~ "parallel to :math:`(001)`, the :math:`x` "
+#~ "component of the in-plane translation"
+#~ " is :math:`1/4`, which shifts the "
+#~ "phase of an :math:`h00` reflection by"
+#~ " :math:`2\\pi h/4`. Because the symmetry"
+#~ " operation maps the crystal onto "
+#~ "itself, only reflections for which this"
+#~ " phase factor equals 1 survive, "
+#~ "namely :math:`h=4m` (where :math:`m` is "
+#~ "an integer)."
+
+#~ msgid ""
+#~ "**NaClの反射と強度の差**: NaClでは、各格子点に :math:`(0,0,0)` のNaと"
+#~ " :math:`(1/2,1/2,1/2)` のClが付随し、両者の位相因子は "
+#~ ":math:`(-1)^{h+k+l}` になる。 "
+#~ "そのため、111ではNaとClの散乱振幅が逆位相で引き算されるのに対し、200では同位相で足し算される。"
+#~ msgstr ""
+#~ "**NaCl reflections and intensity "
+#~ "differences**: In NaCl, each lattice "
+#~ "point is associated with Na at "
+#~ ":math:`(0,0,0)` and Cl at "
+#~ ":math:`(1/2,1/2,1/2)`, giving a relative phase"
+#~ " factor of :math:`(-1)^{h+k+l}`. Consequently,"
+#~ " for 111 the scattering amplitudes of"
+#~ " Na and Cl are out of phase "
+#~ "and subtract, whereas for 200 they "
+#~ "are in phase and add:"
+
+#~ msgid ""
+#~ "F_{111}=4(f_{\\rm Na}-f_{\\rm Cl}),\\qquad "
+#~ "F_{200}=4(f_{\\rm Na}+f_{\\rm Cl})."
+#~ msgstr ""
+#~ "F_{111}=4(f_{\\rm Na}-f_{\\rm Cl}),\\qquad "
+#~ "F_{200}=4(f_{\\rm Na}+f_{\\rm Cl})."
+
+#~ msgid ""
+#~ "表の値は国際表の係数 [ITCFormFactors]_ "
+#~ "を用い、:math:`s=\\sin\\theta/\\lambda=1/(2d)` を "
+#~ ":math:`f(s)=\\sum_{i=1}^4 a_i\\exp(-b_i s^2)+c` "
+#~ "に代入して計算した。 Siは中性原子、NaとClはそれぞれ1価の陽イオンと陰イオンとして散乱因子を求めている。 "
+#~ "NaとClの散乱因子は111で8.983と13.607、200で8.683と12.742となり、差が現れる111の "
+#~ ":math:`|F|^2` は200の約4.7 %にとどまる。"
+#~ msgstr ""
+#~ "The tabulated values were calculated "
+#~ "using coefficients from the International "
+#~ "Tables [ITCFormFactors]_ by substituting "
+#~ ":math:`s=\\sin\\theta/\\lambda=1/(2d)` into "
+#~ ":math:`f(s)=\\sum_{i=1}^4 a_i\\exp(-b_i s^2)+c`. The"
+#~ " scattering factors were evaluated for "
+#~ "neutral Si, singly charged Na cations,"
+#~ " and singly charged Cl anions. The"
+#~ " Na and Cl scattering factors are "
+#~ "8.983 and 13.607 for 111, and "
+#~ "8.683 and 12.742 for 200; because "
+#~ "111 involves their difference, its "
+#~ ":math:`|F|^2` is only about 4.7% of "
+#~ "that for 200."
+
+#~ msgid ""
+#~ "Bragg反射が直接反映しているのは、空間と時間について平均した\\ :ref:`平均構造<fe-local-"
+#~ "average>`\\ である。 原子の熱振動による変位を :math:`\\boldsymbol"
+#~ " u_j` とし、平均ゼロのガウス分布に従うと仮定すると、 "
+#~ "各原子の平均散乱振幅にはDebye–Waller因子 :math:`\\exp[-\\langle(\\boldsymbol"
+#~ " q\\cdot\\boldsymbol u_j)^2\\rangle/2]` が掛かる。 "
+#~ "散乱角が大きい（:math:`|\\boldsymbol q|` "
+#~ "が大きい）反射ほど同じ変位が大きな位相差を生むため、Bragg強度はより強く減衰する。"
+#~ msgstr ""
+#~ "Bragg reflections directly reflect the "
+#~ ":ref:`average structure <fe-local-average>`"
+#~ " averaged over space and time. "
+#~ "Assuming that the thermal vibrational "
+#~ "displacement :math:`\\boldsymbol u_j` of each"
+#~ " atom follows a Gaussian distribution "
+#~ "with zero mean, each atom's average "
+#~ "scattering amplitude is multiplied by "
+#~ "the Debye–Waller factor "
+#~ ":math:`\\exp[-\\langle(\\boldsymbol q\\cdot\\boldsymbol "
+#~ "u_j)^2\\rangle/2]`. At larger scattering "
+#~ "angles (larger :math:`|\\boldsymbol q|`), the"
+#~ " same displacement produces a larger "
+#~ "phase difference, so the Bragg intensity"
+#~ " is attenuated more strongly."
+
+#~ msgid ""
+#~ "一方、規則的に繰り返す平均構造からのずれも散乱強度に寄与する。瞬間の散乱振幅を :math:`\\mathcal "
+#~ "A` と書くと、 平均強度は次の二つの項に分解できる。"
+#~ msgstr ""
+#~ "On the other hand, deviations from "
+#~ "the periodic average structure also "
+#~ "contribute to the scattering intensity. "
+#~ "Writing the instantaneous scattering amplitude"
+#~ " as :math:`\\mathcal A`, the average "
+#~ "intensity decomposes into two terms:"
+
+#~ msgid ""
+#~ "\\langle|\\mathcal A|^2\\rangle\n"
+#~ "=|\\langle\\mathcal A\\rangle|^2\n"
+#~ " +\\langle|\\mathcal A-\\langle\\mathcal A\\rangle|^2\\rangle ."
+#~ msgstr ""
+#~ "\\langle|\\mathcal A|^2\\rangle\n"
+#~ "=|\\langle\\mathcal A\\rangle|^2\n"
+#~ " +\\langle|\\mathcal A-\\langle\\mathcal A\\rangle|^2\\rangle ."
+
+#~ msgid ""
+#~ "第1項は平均の周期構造から生じるBragg反射を表す。第2項には原子変位や占有の揺らぎの空間相関が現れ、 "
+#~ "逆格子点の間にも広がる\\ **散漫散乱**\\ を生じる。熱散漫散乱まで含めてこの式で比較する場合は、 "
+#~ "散乱のエネルギー移行を積分して扱う（先のEwald球は弾性散乱に対する作図である）。"
+#~ msgstr ""
+#~ "The first term represents the Bragg "
+#~ "reflections arising from the periodic "
+#~ "average structure. The second term "
+#~ "captures spatial correlations in fluctuations"
+#~ " of atomic displacements or site "
+#~ "occupancies, producing **diffuse scattering** "
+#~ "that extends between reciprocal lattice "
+#~ "points. When comparing with this "
+#~ "expression while including thermal diffuse "
+#~ "scattering, one integrates over the "
+#~ "energy transfer in scattering (the Ewald"
+#~ " sphere construction above is for "
+#~ "elastic scattering)."
+
+#~ msgid ""
+#~ "IUCr, `Ewald sphere "
+#~ "<https://dictionary.iucr.org/Ewald_sphere>`_ および `Zonal"
+#~ " reflection conditions "
+#~ "<https://dictionary.iucr.org/Zonal_reflection_conditions>`_."
+#~ msgstr ""
+#~ "IUCr, `Ewald sphere "
+#~ "<https://dictionary.iucr.org/Ewald_sphere>`_ and `Zonal"
+#~ " reflection conditions "
+#~ "<https://dictionary.iucr.org/Zonal_reflection_conditions>`_."
+
+#~ msgid ""
+#~ "A. J. C. Wilson (ed.), *International"
+#~ " Tables for Crystallography, Vol. C* "
+#~ "(1992), Table 6.1.1.4. `IUCrによる係数の定義 "
+#~ "<https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients>`_."
+#~ msgstr ""
+#~ "A\\. J. C. Wilson (ed.), *International"
+#~ " Tables for Crystallography, Vol. C* "
+#~ "(1992), Table 6.1.1.4. `IUCr definition "
+#~ "of the coefficients "
+#~ "<https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients>`_."
+
+#~ msgid ""
+#~ "下の表の反射角は :math:`d=a/\\sqrt{h^2+k^2+l^2}` と式\\ :eq"
+#~ ":`diffraction-bragg`\\ から計算した。"
+#~ msgstr ""
+#~ "The reflection angles in the table "
+#~ "below were calculated from "
+#~ ":math:`d=a/\\sqrt{h^2+k^2+l^2}` and Equation \\ "
+#~ ":eq:`diffraction-bragg`\\ ."

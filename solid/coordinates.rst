@@ -1,147 +1,178 @@
-:orphan:
+.. _coordinates-and-structure:
 
-.. meta::
-   :http-equiv=refresh: 0; url=lattice.html#coordinates
+====================
+分率座標と結晶構造
+====================
 
-==============================
-格子座標
-==============================
+:ref:`格子<lattice-points>`\ は繰り返しの規則だけを与え、格子点は繰り返しの基準点であって原子の位置と一致するとは限らない。
+結晶構造を完全に指定するには、格子に加えて、単位構造をつくる原子の種類と、各原子の位置が必要になる。
+ここでは、単位胞内の位置を格子ベクトルの係数で表す「分率座標」を導入し、結晶構造を格子と原子の座標の組として書く。
+続いて、計量行列から原子間の距離と結合角を求め、最後に、ある並進が中心並進になるかを原子の種類まで含めて判定する。
 
-:ref:`格子座標（分率座標）<coordinates>`\ の説明へ移動する。
+**前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`基本単位胞と慣用単位胞<lattice-unit-cells>`、
+:ref:`中心並進<centring-translation>`、:ref:`計量行列<lattice-metric>` :math:`g`、:ref:`逆格子<reciprocal-lattice>` :math:`B`。
 
-.. .. math::
-..   \begin{pmatrix}
-..   x_1 \\
-..   x_2 \\
-..   x_3
-..   \end{pmatrix}
-..   =
-..   \begin{pmatrix}
-..   a_{11} & a_{12} & a_{13} \\
-..   a_{21} & a_{22} & a_{23} \\
-..   a_{31} & a_{32} & a_{33} \\
-..   \end{pmatrix}
-..   \begin{pmatrix}
-..   s_1  \\
-..   s_2 \\
-..   s_3
-..   \end{pmatrix}
+**学習目標**:
 
-.. 座標変換の行列 :math:`A` は、格子ベクトルのxyz成分
+* 分率座標とCartesian座標を、格子行列を使って相互に変換できる。
+* 結晶構造を、格子と各原子の種類・分率座標の組として書き表せる。
+* 計量行列を使い、周期像まで含めて原子間の距離と結合角を求められる。
+* 原子の種類まで含めて、ある並進が中心並進になるかを判定できる。
 
-.. .. math::
-..   \boldsymbol{a}_1 =
-..   \begin{pmatrix}
-..   a_{1}^x \\
-..   a_{1}^y \\
-..   a_{1}^z
-..   \end{pmatrix}
-..   \equiv
-..   \begin{pmatrix}
-..   a_{11} \\
-..   a_{21} \\
-..   a_{31}
-..   \end{pmatrix}
-..   , \quad
-..   \boldsymbol{a}_2 =
-..   \begin{pmatrix}
-..   a_{2}^x \\
-..   a_{2}^y \\
-..   a_{2}^z
-..   \end{pmatrix}
-..   \equiv
-..   \begin{pmatrix}
-..   a_{12} \\
-..   a_{22} \\
-..   a_{32}
-..   \end{pmatrix}
-..   , \quad
-..   \boldsymbol{a}_3 =
-..   \begin{pmatrix}
-..   a_{3}^x \\
-..   a_{3}^y \\
-..   a_{3}^z
-..   \end{pmatrix}
-..   \equiv
-..   \begin{pmatrix}
-..   a_{13} \\
-..   a_{23} \\
-..   a_{33}
-..   \end{pmatrix}
+.. _coordinates:
 
-.. を並べたものである。同様に逆格子ベクトルのxyz成分を並べた行列を考え、
+格子座標（分率座標）
+--------------------
 
-.. .. math::
-..   B \equiv
-..   \begin{pmatrix}
-..   b_{11} & b_{12} & b_{13} \\
-..   b_{21} & b_{22} & b_{23} \\
-..   b_{31} & b_{32} & b_{33} \\
-..   \end{pmatrix}
+結晶中の任意の位置は、直交座標（Cartesian座標、XYZ座標）の成分
 
-.. とおく。格子ベクトルと逆格子ベクトルは
+.. math::
+  \boldsymbol{r}
+  =
+  \begin{pmatrix}
+  x \\
+  y \\
+  z
+  \end{pmatrix}
+  :label: rpos
 
-.. .. math::
-..   \boldsymbol{a}_i \cdot \boldsymbol{b}_j = 2\pi\delta_{ij}
+で表すほかに、格子ベクトルを基底にとって
 
-.. という関係を満たすので
+.. math::
+  \boldsymbol{r}
+  =
+  s_1 \boldsymbol{a}_1 +
+  s_2 \boldsymbol{a}_2 +
+  s_3 \boldsymbol{a}_3
+  :label: rlat
 
-.. .. math::
-..   \begin{pmatrix}
-..   a_{11} & a_{21} & a_{31} \\
-..   a_{12} & a_{22} & a_{32} \\
-..   a_{13} & a_{23} & a_{33} \\
-..   \end{pmatrix}
-..   \begin{pmatrix}
-..   b_{11} & b_{12} & b_{13} \\
-..   b_{21} & b_{22} & b_{23} \\
-..   b_{31} & b_{32} & b_{33} \\
-..   \end{pmatrix}
-..   =
-..   A^\top B = 2\pi I
+と表すこともできる。このときの係数 :math:`s_i` を格子座標、または分率座標（fractional coordinates）と呼ぶ。
+列ベクトル :math:`\boldsymbol{s}=(s_1,s_2,s_3)^\top` にまとめれば、格子行列 :eq:`amat` を用いて
+直交座標と分率座標を次のように相互変換できる。
 
-.. .. math::
-..   \frac{1}{2\pi}A^\top = B^{-1}
-..   \\
-..   \frac{1}{2\pi}B^\top = A^{-1}
+.. math::
+  \boldsymbol r=A\boldsymbol s,\qquad
+  \boldsymbol s=A^{-1}\boldsymbol r
+  :label: fractional-cartesian-matrix
 
-.. のように、転置行列が互いの逆行列となることがわかる。
+本ノートでは格子ベクトルを格子行列の列に並べ、分率座標も列ベクトルで表す。そのため、\ :ref:`格子ベクトルを行に格納するAPI<lt-array-conventions>`\ へ渡す際は、
+格子行列を転置して扱う必要がある。
 
-.. RSDFTのプログラム内部では、原子座標やグリッド点は基本的に格子座標で扱っている。
-.. ただし基底を :math:`\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3` 
-.. そのものではなく、各方向の単位ベクトルにとっている場合もある。
+:numref:`fig-lattice-fractional-coordinates`\ は二次元での具体例であり、斜めの基底に沿った二つの成分を
+足し合わせて位置を決めている（点線はそれぞれの基底ベクトルに平行である）。
 
-.. ------------------------------------
-.. 微分演算子の変換
-.. ------------------------------------
+.. figure:: images/lattice_fractional_coordinates.svg
+   :name: fig-lattice-fractional-coordinates
+   :alt: 斜めに交わる格子ベクトルa1、a2を辺とする平行四辺形。a1の半分とa2の4分の3を足した位置を点で示す。
+   :width: 90%
+   :align: center
 
-.. RSDFTでは微分演算子に対して次の座標変換
+   二次元の例。矢印 :math:`\boldsymbol r` の終点は、分率座標 :math:`(1/2,3/4)` にある。
 
-.. .. math::
-..   \frac{\partial f}{\partial x_i}
-..   = \sum_{j=1}^3 \frac{\partial f}{\partial s_j}\frac{\partial s_j}{\partial x_i}
-..   = \sum_{j=1}^3 \frac{\partial f}{\partial s_j} \frac{b_{ij}}{2\pi}
+逆格子の関係 :math:`A^{-1}=B^\top/2\pi`\ （式\ :eq:`inverse`）を使うと、分率座標は :math:`\boldsymbol s=B^\top\boldsymbol r/2\pi` とも書ける。
+その第 :math:`i` 成分 :math:`s_i=\boldsymbol b_i\cdot\boldsymbol r/2\pi` は、位置と逆格子ベクトルとの内積で取り出せる。
 
-.. を行なった後 :math:`\frac{\partial f}{\partial s_i}` 等に対して差分化を行う。２階微分は
+結晶の周期性により、格子ベクトルだけ離れた点どうしは物理的に同等である。そのため、同等な点の中から
+単位胞内の代表点を1つだけ選ぶときは、\ :math:`s_i` の範囲を
 
-.. .. math::
-..   \frac{\partial^2 f}{\partial x_i^2}
-..   &=
-..   \frac{\partial}{\partial x_i}
-..   \left(
-..   \sum_{j=1}^3 \frac{\partial f}{\partial s_j} \frac{b_{ij}}{2\pi}
-..   \right) \\
-..   &=
-..   \sum_{k=1}^3 \frac{\partial}{\partial s_k}
-..   \left(
-..   \sum_{j=1}^3 \frac{\partial f}{\partial s_j} \frac{b_{ij}}{2\pi}
-..   \right)
-..   \frac{b_{ik}}{2\pi} \\
-..   &=
-..   \sum_{k=1}^3
-..   \sum_{j=1}^3 \frac{\partial^2 f}{\partial s_j \partial s_k} \frac{b_{ij}}{2\pi}
-..   \frac{b_{ik}}{2\pi} \\
+.. math::
+  0 \leq s_i < 1
+  :label: alpha
 
-.. となり、格子座標が斜交座標の場合クロスターム
-.. （ :math:`\frac{\partial^2 f}{\partial s_1 \partial s_2}`
-.. 等 ）が現れる。
+という半開区間にとる。\ :math:`s_i = 1` の点は :math:`s_i = 0` の点から :math:`\boldsymbol a_i` だけずれた同等な点にあたるため、
+重複を避ける目的で範囲から除いている。
+
+なお、分率座標の数値は「どの単位胞の辺を基準にするか」によって変わる。:math:`A` の代わりに慣用単位胞の辺を並べた行列を使えば、
+慣用単位胞を基準とした分率座標が得られる。
+
+.. _crystal-structure-coordinates:
+
+格子と原子の座標で結晶構造を書く
+--------------------------------
+
+選んだ単位胞の格子行列を :math:`A` とし、胞内の原子 :math:`j` の元素を :math:`X_j`、分率座標を :math:`\boldsymbol s_j` とする。
+結晶構造は、組 :math:`\{A;\ (X_j,\boldsymbol s_j)\}` で指定でき、結晶中のすべての原子は、各原子を胞の辺の整数結合だけ平行移動した
+
+.. math::
+  :label: crystal-structure-positions
+
+  \boldsymbol r_{j,\boldsymbol n}=A(\boldsymbol s_j+\boldsymbol n),\qquad \boldsymbol n\in\mathbb Z^3
+
+の位置にある。各 :math:`\boldsymbol s_j` は式\ :eq:`alpha`\ の範囲にとり、同じ原子を二度数えないようにする。
+
+基本単位胞を選べば、胞内の原子の組がそのまま1つの格子点に付随する単位構造になる。
+慣用単位胞を選んだ場合、胞内の原子は、単位構造を胞内の各格子点に置いた複製の集まりになる。
+例えばNaCl型構造の立方慣用単位胞（一辺 :math:`a`）には、F中心の4つの格子点 :math:`(0,0,0)`、:math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)` にNaが、
+それぞれから :math:`(1/2,0,0)` だけずれた位置にClがあり、計8原子が入る。
+格子点1つあたりの単位構造は、Naとそこから :math:`a/2` だけ離れたClの2原子である。
+同じ結晶を基本単位胞で書き直す手順は\ :ref:`原子座標の変換と超胞<act-cell-reduction>`\ で扱う。
+
+.. _interatomic-distance:
+
+原子間距離と結合角
+------------------
+
+2つの原子の分率座標の差 :math:`\Delta\boldsymbol s` は、直交座標では変位ベクトル :math:`A\Delta\boldsymbol s` に当たる。
+\ :ref:`計量行列<lattice-metric>`\ を使うと、その長さ（原子間距離）は
+
+.. math::
+  :label: interatomic-distance
+
+  d^2=|A\Delta\boldsymbol s|^2=\Delta\boldsymbol s^\top g\,\Delta\boldsymbol s
+
+で求まる。原子 :math:`j` から見た2つの原子への変位を :math:`\Delta\boldsymbol s_1`、:math:`\Delta\boldsymbol s_2` とすれば、結合角 :math:`\phi` は
+
+.. math::
+  :label: bond-angle
+
+  \cos\phi=\frac{\Delta\boldsymbol s_1^\top g\,\Delta\boldsymbol s_2}
+  {\sqrt{\Delta\boldsymbol s_1^\top g\,\Delta\boldsymbol s_1}\sqrt{\Delta\boldsymbol s_2^\top g\,\Delta\boldsymbol s_2}}
+
+である。どちらも格子定数だけで決まり、結晶が空間でどちらを向いているかによらない。
+
+ここで注意したいのは、単位胞内の代表点どうしの差が最も近い組を与えるとは限らないことである。
+周期像も含めると、同じ2つの原子の間の変位は :math:`\Delta\boldsymbol s+\boldsymbol n`\ （:math:`\boldsymbol n\in\mathbb Z^3`）のすべてで表され、
+最近接の距離はその中の最小値になる。
+
+NaCl型構造の基本単位胞（\ :ref:`FCCの基本並進ベクトル<lt-fcc-cell>`\ を辺とする、辺どうしが60°の胞）で確かめる。
+計量行列は
+
+.. math::
+
+  g=\frac{a^2}{4}
+  \begin{pmatrix}
+  2&1&1\\
+  1&2&1\\
+  1&1&2
+  \end{pmatrix}
+
+である。Naを原点に、Clを代表点 :math:`(1/2,1/2,1/2)` に置く（この座標は\ :ref:`胞の縮小と重なる原子<act-cell-reduction>`\ で慣用単位胞の座標から導く）と、式\ :eq:`interatomic-distance`\ から :math:`d^2=\tfrac{a^2}{16}(2\cdot3+1\cdot6)=3a^2/4`、
+すなわち :math:`d=\sqrt3\,a/2` になる。
+しかし、この代表点から :math:`(0,0,1)` を引いた周期像 :math:`(1/2,1/2,-1/2)` では :math:`d^2=a^2/4`、つまり :math:`d=a/2` となり、こちらが最近接のNa–Cl距離である。
+同じClの別の周期像 :math:`(1/2,-1/2,1/2)` も距離 :math:`a/2` にあり、二つの変位から式\ :eq:`bond-angle`\ で求めた余弦は0になる。
+Naを囲む最近接のClは互いに90°をなし、NaCl型構造の八面体配位に対応する。
+
+.. _atomic-motif:
+
+中心並進と原子の種類
+--------------------
+
+\ :ref:`中心並進<centring-translation>`\ は格子点についての性質である。
+単位胞の中心に原子があるだけでは中心並進とはいえず、その並進によって結晶構造全体（原子の種類も含めて）が
+自分自身に重ならなければならない。式\ :eq:`crystal-structure-positions`\ で書けば、並進 :math:`\boldsymbol\tau` が中心並進であるのは、
+すべての原子 :math:`j` について :math:`\boldsymbol s_j+\boldsymbol\tau`\ （成分から整数を引いて胞内に戻した位置）に同じ元素 :math:`X_j` の原子があるときに限られる。
+
+例えばCsCl型構造では、立方体の頂点 :math:`(0,0,0)` にCs、体心 :math:`(1/2,1/2,1/2)` にClが配置されている。
+頂点から体心へ並進するとCsの位置にClが移ってしまい結晶構造が保たれないため、この構造はBCCではなく\ **単純立方格子**\ に分類される。
+単位構造はCsとClの2原子で、格子点は立方体の頂点だけにある。
+
+これに対し、NaCl型構造で面心への並進 :math:`(0,1/2,1/2)` を施すと、Naは別のNaの位置へ、Clは別のClの位置へ移る。
+3つの面心並進のどれでも元素が保たれるので、NaCl型構造の格子はFCCであり、慣用単位胞の8原子は格子点4個分の単位構造（各2原子）からなる。
+
+関連資料
+--------
+
+* :ref:`lattice` — 格子と格子点、基本単位胞と慣用単位胞、中心並進。
+* :ref:`periodic` — 格子と同じ周期をもつ関数とフーリエ級数。
+* :ref:`crystal-symmetry-operations` — 分率座標で対称操作を表す。
+* :ref:`atomic-coordinate-transform` — 原点や胞を取り替えたときの原子座標。

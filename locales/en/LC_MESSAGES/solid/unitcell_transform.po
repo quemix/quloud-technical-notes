@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 07:14+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -26,41 +26,44 @@ msgstr "Changing the Unit Cell for FCC"
 #: ../../solid/unitcell_transform.rst:6
 msgid ""
 "面心立方（FCC）格子の面心は、慣用単位胞では原点とは異なる位置にあるが、基本単位胞では原点の周期像として重なる。 "
-"ここでは二つの胞を結ぶ変換行列を用いて、原子の分率座標・方向指数・反射指数がどう書き換わるかを確認する。あわせて、同じ指数をもつ方向と面法線が平行になるかどうかも基底ごとに調べ、"
-" 最後にNumPyで一連の変換と超胞を検算する。なお、胞の形とブラベー格子型の関係は「\\ :ref:`lt-cell-shape-bravais`\\ 」で扱う。"
+"ここでは二つの胞を結ぶ変換行列を用いて、格子点の位置・方向指数・反射指数がどう書き換わるかを確認する。あわせて、同じ指数をもつ方向と面法線が平行になるかどうかも基底ごとに調べ、"
+" 最後にNumPyで一連の変換を検算する。なお、胞の形とブラベー格子型の関係は「\\ :ref:`lt-cell-shape-bravais`\\"
+" 」で扱う。"
 msgstr ""
-"In a face-centered cubic (FCC) lattice, the face centers occupy positions distinct "
-"from the origin in the conventional cell, whereas in the primitive cell they coincide"
-" with the origin as its periodic images. Here, we use the transformation matrix "
-"relating the two cells to see how atomic fractional coordinates, direction indices, "
-"and reflection indices transform. We also check for each basis whether a direction "
-"and a plane normal with the same indices are parallel, and finally verify the "
-"transformations and a supercell numerically with NumPy. The relationship between cell"
-" shape and Bravais lattice type is covered in :ref:`lt-cell-shape-bravais`."
+"In a face-centered cubic (FCC) lattice, the face centers occupy positions"
+" distinct from the origin in the conventional cell, whereas in the "
+"primitive cell they coincide with the origin as its periodic images. "
+"Here, we use the transformation matrix relating the two cells to see how "
+"the positions of lattice points, direction indices, and reflection "
+"indices transform. We also check for each basis whether a direction and a"
+" plane normal with the same indices are parallel, and finally verify the "
+"series of transformations numerically with NumPy. The relationship "
+"between cell shape and Bravais lattice type is covered in “\\ :ref:`lt-"
+"cell-shape-bravais`\\ ”."
 
 #: ../../solid/unitcell_transform.rst:10
 msgid ""
-"**前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`超胞<lt-supercell>`、 "
-":ref:`逆格子の変換則<lt-reciprocal-transform>`、 :ref:`中心並進<centring-"
+"**前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、 :ref:`逆格子の変換則<lt-"
+"reciprocal-transform>`、 :ref:`中心並進<centring-"
 "translation>`、:ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`、 "
 ":ref:`方向と格子面<crystal-directions-planes>`。"
 msgstr ""
 "**Prerequisites**: :ref:`Lattice basis transformations <lt-primitive-"
-"basis>`, :ref:`supercells <lt-supercell>`, :ref:`reciprocal lattice "
-"transformation rules <lt-reciprocal-transform>`, :ref:`centering "
-"translations <centring-translation>`, :ref:`the reciprocal lattice of a "
-"centered cell <centred-reciprocal-lattice>`, and :ref:`directions and "
-"lattice planes <crystal-directions-planes>`."
+"basis>`, :ref:`reciprocal lattice transformation rules <lt-reciprocal-"
+"transform>`, :ref:`centering translations <centring-translation>`, "
+":ref:`the reciprocal lattice of a centered cell <centred-reciprocal-"
+"lattice>`, and :ref:`directions and lattice planes <crystal-directions-"
+"planes>`."
 
 #: ../../solid/unitcell_transform.rst:15
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
 #: ../../solid/unitcell_transform.rst:17
-msgid "FCCの慣用単位胞と基本単位胞の間で、原子位置・方向指数・反射指数を変換する。"
+msgid "FCCの慣用単位胞と基本単位胞の間で、格子点の位置・方向指数・反射指数を変換する。"
 msgstr ""
-"Transform atomic positions, direction indices, and reflection indices "
-"between the FCC conventional cell and primitive cell."
+"Transform the positions of lattice points, direction indices, and "
+"reflection indices between the FCC conventional cell and primitive cell."
 
 #: ../../solid/unitcell_transform.rst:18
 msgid "同じ指数の方向と面法線が、基底によっては平行にならないことを確かめる。"
@@ -69,8 +72,8 @@ msgstr ""
 "be parallel, depending on the basis."
 
 #: ../../solid/unitcell_transform.rst:19
-msgid "単位胞の変換と超胞を数値で検算する。"
-msgstr "Check unit cell transformations and supercell construction numerically."
+msgid "単位胞の変換を数値で検算する。"
+msgstr "Check unit cell transformations numerically."
 
 #: ../../solid/unitcell_transform.rst:24
 msgid "FCCの慣用単位胞と基本単位胞"
@@ -127,17 +130,20 @@ msgstr ""
 
 #: ../../solid/unitcell_transform.rst:44
 msgid ""
-"この体積比 :math:`1/4` は、各胞に含まれる格子点の数の違いに対応している。 慣用単位胞に含まれる格子点は、原点と\\ :ref:`中心並進<centring-"
-"translation>`\\ で移った 分率座標 :math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)`"
-" の計4点であるのに対し、 基本単位胞に含まれる格子点は1点だけである。各格子点に1原子を置いたFCCでは、胞内の原子数もこれに対応してそれぞれ4個と1個になる。"
+"この体積比 :math:`1/4` は、各胞に含まれる格子点の数の違いに対応している。 慣用単位胞に含まれる格子点は、原点と、原点を\\ "
+":ref:`中心並進<centring-translation>`\\ で移した3点 （慣用単位胞の辺の係数で "
+":math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)`）の計4点であるのに対し、 "
+"基本単位胞に含まれる格子点は1点だけである。各格子点に1原子を置いたFCCでは、胞内の原子数もこれに対応してそれぞれ4個と1個になる。"
 msgstr ""
-"This volume ratio of :math:`1/4` corresponds to the difference in the number of "
-"lattice points contained in each cell. The conventional cell contains four lattice "
-"points in total—the origin and the three points at fractional coordinates "
-":math:`(0,1/2,1/2)`, :math:`(1/2,0,1/2)`, and :math:`(1/2,1/2,0)` reached by "
-":ref:`centering translations <centring-translation>`—whereas the primitive cell "
-"contains only one lattice point. In an FCC structure with one atom at each lattice "
-"point, the number of atoms per cell correspondingly becomes four and one, "
+"This volume ratio of :math:`1/4` corresponds to the difference in the "
+"number of lattice points contained in each cell. The conventional cell "
+"contains four lattice points in total—the origin and the three points "
+"obtained by moving the origin by \\ :ref:`centering translations "
+"<centring-translation>`\\  (whose coefficients along the conventional-"
+"cell edges are :math:`(0,1/2,1/2)`, :math:`(1/2,0,1/2)`, and "
+":math:`(1/2,1/2,0)`)—whereas the primitive cell contains only one lattice"
+" point. In an FCC structure with one atom at each lattice point, the "
+"number of atoms per cell correspondingly becomes four and one, "
 "respectively."
 
 #: ../../solid/unitcell_transform.rst:49
@@ -161,18 +167,21 @@ msgstr ""
 
 #: ../../solid/unitcell_transform.rst:60
 msgid "|fcc-positions-and-directions|"
-msgstr "Transforming Atomic Positions and Crystal Directions in FCC"
+msgstr "Transforming FCC Lattice Points and Crystal Directions"
 
 #: ../../solid/unitcell_transform.rst:62
 #, python-brace-format
 msgid ""
-"同じ原子位置を基本単位胞の分率座標で表すには、慣用単位胞の分率座標に :math:`P_{\\rm F}^{-1}` を作用させる。 "
-"例えば、最初の基本並進ベクトルの先にある面心では、"
+"慣用単位胞の辺の係数で表した格子点の位置を基本単位胞の辺の係数に直すには、\\ :ref:`成分の変換<lt-primitive-"
+"basis>`\\ :math:`\\boldsymbol u'=P^{-1}\\boldsymbol u` のとおり "
+":math:`P_{\\rm F}^{-1}` を作用させる。 例えば、最初の基本並進ベクトルの先にある面心では、"
 msgstr ""
-"To express the same atomic position in fractional coordinates of the "
-"primitive cell, apply :math:`P_{\\rm F}^{-1}` to its fractional "
-"coordinates in the conventional cell. For the face center at the tip of "
-"the first primitive translation vector, for example, this gives"
+"To convert the position of a lattice point expressed by its coefficients "
+"along the conventional-cell edges into coefficients along the primitive-"
+"cell edges, apply :math:`P_{\\rm F}^{-1}` as in the \\ "
+":ref:`transformation of components <lt-primitive-basis>`\\  "
+":math:`\\boldsymbol u'=P^{-1}\\boldsymbol u`. For example, for the face "
+"center at the tip of the first primitive translation vector,"
 
 #: ../../solid/unitcell_transform.rst:65
 #, python-brace-format
@@ -188,13 +197,21 @@ msgstr ""
 "\\pmod{\\mathbb Z^3}."
 
 #: ../../solid/unitcell_transform.rst:72
-msgid "原点と整数格子並進だけ異なるため、基本単位胞内では同じ格子点に重なる。胞を小さくする際にはこの周期同値性を用いて重複を除く。"
+msgid ""
+"成分がすべて整数になるので、この面心は基本単位胞の基底では格子並進 :math:`\\boldsymbol a_1` "
+"そのものであり、基本単位胞の中では原点の格子点と重なる。 "
+"基本単位胞では中心並進を別に扱う必要がないのはこのためである。胞の中に原子を書き出すときに重なった原子をどう整理するかは、\\ "
+":ref:`原子座標の変換と超胞<atomic-coordinate-transform>`\\ で扱う。"
 msgstr ""
-"This point differs from the origin only by an integer lattice "
-"translation, so the two positions coincide in the primitive cell. Use "
-"this periodic equivalence to remove duplicates when reducing the cell."
+"Because all components become integers, this face center is, in the "
+"primitive-cell basis, the lattice translation :math:`\\boldsymbol a_1` "
+"itself and coincides with the lattice point at the origin within the "
+"primitive cell. This is why centering translations need not be treated "
+"separately in a primitive cell. How to sort out overlapping atoms when "
+"listing the atoms in a cell is treated in \\ :ref:`Atomic Coordinates in "
+"Transformed Cells and Supercells <atomic-coordinate-transform>`\\ ."
 
-#: ../../solid/unitcell_transform.rst:74
+#: ../../solid/unitcell_transform.rst:75
 #, python-brace-format
 msgid ""
 "方向の指数も基底に依存する。慣用立方軸に沿う方向 :math:`[001]_{\\rm c}` の旧基底成分は "
@@ -205,7 +222,7 @@ msgstr ""
 ":math:`\\boldsymbol u_{\\rm c}=(0,0,1)^{\\mathsf T}` in the old basis. In"
 " the basis of primitive translation vectors,"
 
-#: ../../solid/unitcell_transform.rst:76
+#: ../../solid/unitcell_transform.rst:77
 #, python-brace-format
 msgid ""
 "\\boldsymbol u_{\\rm p}=P_{\\rm F}^{-1}\\boldsymbol u_{\\rm c}\n"
@@ -214,7 +231,7 @@ msgstr ""
 "\\boldsymbol u_{\\rm p}=P_{\\rm F}^{-1}\\boldsymbol u_{\\rm c}\n"
 "=(1,1,-1)^{\\mathsf T}."
 
-#: ../../solid/unitcell_transform.rst:81
+#: ../../solid/unitcell_transform.rst:82
 #, python-brace-format
 msgid ""
 "したがって、慣用基底の :math:`[001]_{\\rm c}` と基本基底の :math:`[11\\bar{1}]_{\\rm p}` "
@@ -229,14 +246,14 @@ msgstr ""
 " third axis of the conventional cell and the red arrow lies along the third axis of "
 "the primitive cell, showing that the two are not parallel."
 
-#: ../../solid/unitcell_transform.rst:85
+#: ../../solid/unitcell_transform.rst:86
 msgid "慣用基底の[001]方向、Cartesianのz軸、基本並進ベクトルの組の[001]方向の違い"
 msgstr ""
 "Comparison of the [001] direction in the conventional basis, the "
 "Cartesian z axis, and the [001] direction in the basis of primitive "
 "translation vectors"
 
-#: ../../solid/unitcell_transform.rst:91
+#: ../../solid/unitcell_transform.rst:92
 #, python-brace-format
 msgid ""
 "青矢印は :math:`[001]_{\\rm c}` で、Cartesian :math:`z` 軸に平行。基本並進ベクトルの組では "
@@ -251,7 +268,7 @@ msgstr ""
 "arrow, :math:`[001]_{\\rm p}=\\boldsymbol a_3=\\frac a2(1,1,0)`, points "
 "in a different direction."
 
-#: ../../solid/unitcell_transform.rst:93
+#: ../../solid/unitcell_transform.rst:94
 #, python-brace-format
 msgid ""
 "また、同じ指数であっても、方向と面法線は基底の選び方によって平行になるとは限らない（\\ :ref:`方向と面法線が平行になる条件<direction-and-"
@@ -273,25 +290,25 @@ msgstr ""
 " cosine of the angle between them is :math:`3/\\sqrt{11}\\simeq0.905`, so they do not"
 " coincide."
 
-#: ../../solid/unitcell_transform.rst:101
+#: ../../solid/unitcell_transform.rst:102
 msgid "FCCの反射指数と基本単位胞"
 msgstr "FCC Reflection Indices and the Primitive Cell"
 
-#: ../../solid/unitcell_transform.rst:103
+#: ../../solid/unitcell_transform.rst:104
 #, python-brace-format
 msgid ""
-"原子位置や方向を基本基底で表すときは :math:`P_{\\rm F}^{-1}` を使った。反射指数は逆格子基底の係数なので、変換が異なる。 "
-"慣用基底と基本基底で同じ散乱ベクトルを表す条件を、\\ :ref:`逆格子の変換則<lt-reciprocal-transform>` "
-":math:`B'=BP^{-\\mathsf T}` で書くと、"
+"格子点の位置や方向を基本基底で表すときは :math:`P_{\\rm F}^{-1}` "
+"を使った。反射指数は逆格子基底の係数なので、変換が異なる。 慣用基底と基本基底で同じ散乱ベクトルを表す条件を、\\ :ref:`逆格子の変換則"
+"<lt-reciprocal-transform>` :math:`B'=BP^{-\\mathsf T}` で書くと、"
 msgstr ""
-"We used :math:`P_{\\rm F}^{-1}` to express atomic positions and "
-"directions in the primitive basis. Reflection indices transform "
-"differently because they are coefficients in the reciprocal lattice "
-"basis. For the conventional and primitive bases to describe the same "
-"scattering vector, the \\ :ref:`reciprocal lattice transformation rule "
-"<lt-reciprocal-transform>` :math:`B'=BP^{-\\mathsf T}` requires"
+"We used :math:`P_{\\rm F}^{-1}` to express the positions of lattice "
+"points and directions in the primitive basis. Reflection indices "
+"transform differently because they are coefficients in the reciprocal "
+"lattice basis. For the conventional and primitive bases to describe the "
+"same scattering vector, the \\ :ref:`reciprocal lattice transformation "
+"rule <lt-reciprocal-transform>` :math:`B'=BP^{-\\mathsf T}` requires"
 
-#: ../../solid/unitcell_transform.rst:106
+#: ../../solid/unitcell_transform.rst:107
 #, python-brace-format
 msgid ""
 "\\boldsymbol h_{\\rm p}=P_{\\rm F}^{\\mathsf T}\\boldsymbol h_{\\rm c},\n"
@@ -302,7 +319,7 @@ msgstr ""
 "\\qquad B_{\\rm c}\\boldsymbol h_{\\rm c}=B_{\\rm p}\\boldsymbol h_{\\rm "
 "p}."
 
-#: ../../solid/unitcell_transform.rst:111
+#: ../../solid/unitcell_transform.rst:112
 #, python-brace-format
 msgid ""
 "となる。基本単位胞では :math:`B_{\\rm p}` の列の整数結合がそのまま逆格子ベクトルを与えるため、:math:`\\boldsymbol h_{\\rm "
@@ -323,7 +340,7 @@ msgstr ""
 "translations in :ref:`the reciprocal lattice of a cell with centering translations "
 "<centred-reciprocal-lattice>`."
 
-#: ../../solid/unitcell_transform.rst:117
+#: ../../solid/unitcell_transform.rst:118
 #, python-brace-format
 msgid ""
 "例えば :math:`(100)_{\\rm c}` は :math:`\\boldsymbol h_{\\rm p}=(0,1/2,1/2)` "
@@ -336,28 +353,27 @@ msgstr ""
 ":math:`\\boldsymbol h_{\\rm p}=(0,1,1)` and does correspond to a "
 "reciprocal lattice vector."
 
-#: ../../solid/unitcell_transform.rst:125
+#: ../../solid/unitcell_transform.rst:126
 msgid "|numerical-check|"
-msgstr "Numerical Checks for FCC Unit Cell Transformations and a Supercell"
+msgstr "Numerical Checks for FCC Unit Cell Transformations"
 
-#: ../../solid/unitcell_transform.rst:127
+#: ../../solid/unitcell_transform.rst:128
 msgid ""
-"NumPyの例では、FCCの胞を取り直したときの体積と座標、回転の前後の計量行列、逆格子との双対関係、超胞内の周期像と原子間距離を検算する。 "
-"式と同じく格子ベクトルを行列の\\ **列**\\ に並べ、原子座標も列ベクトルとして扱う。 格子ベクトルを行に並べるAPIへ渡す場合は、\\ "
-":ref:`配列規約<lt-array-conventions>`\\ に合わせて転置する。"
+"NumPyの例では、FCCの胞を取り直したときの体積と格子点・方向の成分、回転の前後の計量行列、逆格子との双対関係を検算する。 "
+"式と同じく格子ベクトルを行列の\\ **列**\\ に並べ、格子点の係数と方向指数も列ベクトルとして扱う。 "
+"格子ベクトルを行に並べるAPIへ渡す場合は、\\ :ref:`配列規約<lt-array-conventions>`\\ に合わせて転置する。"
 msgstr ""
-"The NumPy example checks the volumes and coordinates for different "
-"choices of FCC cell, the metric tensor before and after rotation, the "
-"duality relation with the reciprocal lattice, and the periodic images and"
-" interatomic distances in a supercell. As in the equations, the lattice "
-"vectors form the \\ **columns**\\  of the matrix, and atomic coordinates "
-"are column vectors. Transpose the matrix to match the \\ :ref:`array "
-"convention <lt-array-conventions>`\\  of an API that expects lattice "
-"vectors as rows."
+"The NumPy example checks the volumes and the components of a lattice "
+"point and a direction for different choices of FCC cell, the metric "
+"tensor before and after rotation, and the duality relation with the "
+"reciprocal lattice. As in the equations, the lattice vectors form the \\ "
+"**columns**\\  of the matrix, and the coefficients of lattice points and "
+"direction indices are column vectors. Transpose the matrix to match the "
+"\\ :ref:`array convention <lt-array-conventions>`\\  of an API that "
+"expects lattice vectors as rows."
 
-#: ../../solid/unitcell_transform.rst:131
+#: ../../solid/unitcell_transform.rst:132
 msgid ""
-"from itertools import product\n"
 "import numpy as np\n"
 "\n"
 "a = 4.0  # Angstrom\n"
@@ -368,14 +384,14 @@ msgid ""
 "assert np.isclose(abs(np.linalg.det(Ap)), 16.0)\n"
 "\n"
 "# 基本並進ベクトルの長さと相互の角度\n"
-"G = Ap.T @ Ap\n"
-"assert np.allclose(np.sqrt(np.diag(G)), 2 * np.sqrt(2))\n"
-"assert np.isclose(np.degrees(np.arccos(G[0, 1] / G[0, 0])), 60.0)\n"
+"g = Ap.T @ Ap\n"
+"assert np.allclose(np.sqrt(np.diag(g)), 2 * np.sqrt(2))\n"
+"assert np.isclose(np.degrees(np.arccos(g[0, 1] / g[0, 0])), 60.0)\n"
 "\n"
-"# 面心位置と方向の基本並進ベクトルの組表示\n"
-"s_primitive = np.linalg.solve(P, np.array([0.0, 0.5, 0.5]))\n"
+"# 面心の格子点と方向の、基本並進ベクトルの組での成分\n"
+"n_primitive = np.linalg.solve(P, np.array([0.0, 0.5, 0.5]))\n"
 "u_primitive = np.linalg.solve(P, np.array([0.0, 0.0, 1.0]))\n"
-"assert np.allclose(s_primitive, [1, 0, 0])\n"
+"assert np.allclose(n_primitive, [1, 0, 0])\n"
 "assert np.allclose(u_primitive, [1, 1, -1])\n"
 "\n"
 "# 逆格子と、同じ指数の方向・面法線のなす角\n"
@@ -391,22 +407,8 @@ msgid ""
 "              [np.sin(theta),  np.cos(theta), 0],\n"
 "              [0, 0, 1]])\n"
 "assert np.allclose(Q.T @ Q, np.eye(3))\n"
-"assert np.allclose((Q @ Ap).T @ (Q @ Ap), G)\n"
-"\n"
-"# 超胞: 12個の周期像と、周期境界込みの最短原子間距離\n"
-"M = np.diag([2, 3, 2])\n"
-"As = Ap @ M\n"
-"assert np.isclose(abs(np.linalg.det(As)), 12 * 16.0)\n"
-"S = [np.linalg.solve(M, n) for n in product(range(2), range(3), "
-"range(2))]\n"
-"assert len(S) == 12\n"
-"d_min = min(np.linalg.norm(As @ (sj - si + np.array(n)))\n"
-"            for i, si in enumerate(S) for j, sj in enumerate(S)\n"
-"            for n in product(range(-1, 2), repeat=3)\n"
-"            if not (i == j and n == (0, 0, 0)))\n"
-"assert np.isclose(d_min, 2 * np.sqrt(2))"
+"assert np.allclose((Q @ Ap).T @ (Q @ Ap), g)"
 msgstr ""
-"from itertools import product\n"
 "import numpy as np\n"
 "\n"
 "a = 4.0  # Angstrom\n"
@@ -417,14 +419,15 @@ msgstr ""
 "assert np.isclose(abs(np.linalg.det(Ap)), 16.0)\n"
 "\n"
 "# Lengths and mutual angles of the primitive translation vectors\n"
-"G = Ap.T @ Ap\n"
-"assert np.allclose(np.sqrt(np.diag(G)), 2 * np.sqrt(2))\n"
-"assert np.isclose(np.degrees(np.arccos(G[0, 1] / G[0, 0])), 60.0)\n"
+"g = Ap.T @ Ap\n"
+"assert np.allclose(np.sqrt(np.diag(g)), 2 * np.sqrt(2))\n"
+"assert np.isclose(np.degrees(np.arccos(g[0, 1] / g[0, 0])), 60.0)\n"
 "\n"
-"# Face-center position and direction in the primitive basis\n"
-"s_primitive = np.linalg.solve(P, np.array([0.0, 0.5, 0.5]))\n"
+"# Components of a face-center lattice point and a direction in the "
+"primitive basis\n"
+"n_primitive = np.linalg.solve(P, np.array([0.0, 0.5, 0.5]))\n"
 "u_primitive = np.linalg.solve(P, np.array([0.0, 0.0, 1.0]))\n"
-"assert np.allclose(s_primitive, [1, 0, 0])\n"
+"assert np.allclose(n_primitive, [1, 0, 0])\n"
 "assert np.allclose(u_primitive, [1, 1, -1])\n"
 "\n"
 "# Reciprocal lattice and angle between a direction and a plane normal "
@@ -441,29 +444,15 @@ msgstr ""
 "              [np.sin(theta),  np.cos(theta), 0],\n"
 "              [0, 0, 1]])\n"
 "assert np.allclose(Q.T @ Q, np.eye(3))\n"
-"assert np.allclose((Q @ Ap).T @ (Q @ Ap), G)\n"
-"\n"
-"# Supercell: 12 periodic images and the shortest interatomic distance "
-"including periodic boundaries\n"
-"M = np.diag([2, 3, 2])\n"
-"As = Ap @ M\n"
-"assert np.isclose(abs(np.linalg.det(As)), 12 * 16.0)\n"
-"S = [np.linalg.solve(M, n) for n in product(range(2), range(3), "
-"range(2))]\n"
-"assert len(S) == 12\n"
-"d_min = min(np.linalg.norm(As @ (sj - si + np.array(n)))\n"
-"            for i, si in enumerate(S) for j, sj in enumerate(S)\n"
-"            for n in product(range(-1, 2), repeat=3)\n"
-"            if not (i == j and n == (0, 0, 0)))\n"
-"assert np.isclose(d_min, 2 * np.sqrt(2))"
+"assert np.allclose((Q @ Ap).T @ (Q @ Ap), g)"
 
-#: ../../solid/unitcell_transform.rst:180
+#: ../../solid/unitcell_transform.rst:168
 msgid ""
 "一辺 :math:`a=4\\,\\mathrm{\\mathring{A}}` の例では、慣用単位胞と基本単位胞の体積はそれぞれ "
 ":math:`64\\,\\mathrm{\\mathring{A}}^3`、:math:`16\\,\\mathrm{\\mathring{A}}^3`"
 " である。 基本並進ベクトルの長さは "
 ":math:`4/\\sqrt2=2\\sqrt2\\,\\mathrm{\\mathring{A}}`、相互の角度は "
-":math:`60^\\circ` になる。 基本基底で表すと、面心の分率座標は "
+":math:`60^\\circ` になる。 基本基底で表すと、面心の格子点の係数は "
 ":math:`(1,0,0)`、:math:`[001]_{\\rm c}` 方向の指数は :math:`(1,1,-1)` になる。"
 msgstr ""
 "For an edge length of :math:`a=4\\,\\mathrm{\\mathring{A}}`, the "
@@ -472,11 +461,11 @@ msgstr ""
 ":math:`16\\,\\mathrm{\\mathring{A}}^3`, respectively. Each primitive "
 "translation vector has length "
 ":math:`4/\\sqrt2=2\\sqrt2\\,\\mathrm{\\mathring{A}}`, and the angle "
-"between any two is :math:`60^\\circ`. In the primitive basis, the face "
-"center has fractional coordinates :math:`(1,0,0)`, and the "
-":math:`[001]_{\\rm c}` direction has indices :math:`(1,1,-1)`."
+"between any two is :math:`60^\\circ`. In the primitive basis, the "
+"coefficients of the face-center lattice point are :math:`(1,0,0)`, and "
+"the :math:`[001]_{\\rm c}` direction has indices :math:`(1,1,-1)`."
 
-#: ../../solid/unitcell_transform.rst:185
+#: ../../solid/unitcell_transform.rst:173
 #, python-brace-format
 msgid ""
 "回転で基底の向きを変えても、計量行列は保たれる（例では :math:`\\theta=0.37` rad）。 また、逆格子との双対関係 "
@@ -490,66 +479,56 @@ msgstr ""
 " the angle between the :math:`[11\\bar1]_{\\rm p}` direction and the "
 "normal to the :math:`(11\\bar1)_{\\rm p}` plane is :math:`3/\\sqrt{11}`."
 
-#: ../../solid/unitcell_transform.rst:189
+#: ../../solid/unitcell_transform.rst:177
 msgid ""
-"基本単位胞を :math:`2\\times3\\times2` 個並べた超胞では、体積は "
-":math:`192\\,\\mathrm{\\mathring{A}}^3`、原子数は12倍となる。 "
-"12個の周期像を入れ、超胞境界をまたぐ原子対も含めて求めた最短距離は "
-":math:`2\\sqrt2\\,\\mathrm{\\mathring{A}}` であり、元のFCC格子の最近接距離に一致する。"
+"なお、ここで検算したのは格子の基底変換の代数関係に限られる。 原子を置いた構造を別の胞で表したときの原子数と原子間距離の検算は、\\ "
+":ref:`原子座標の変換と超胞<act-numerical-check>`\\ で行う。"
 msgstr ""
-"A supercell made up of :math:`2\\times3\\times2` primitive cells has "
-"volume :math:`192\\,\\mathrm{\\mathring{A}}^3` and contains 12 times as "
-"many atoms as the primitive cell. With all 12 periodic images included, "
-"the shortest distance between atoms, including pairs across the supercell"
-" boundaries, is :math:`2\\sqrt2\\,\\mathrm{\\mathring{A}}`. This agrees "
-"with the nearest-neighbor distance in the original FCC lattice."
+"Note that what is checked here is limited to the algebraic relations of "
+"lattice basis transformations. The numbers of atoms and the interatomic "
+"distances for a structure with atoms represented in a different cell are "
+"checked in \\ :ref:`Atomic Coordinates in Transformed Cells and "
+"Supercells <act-numerical-check>`\\ ."
 
-#: ../../solid/unitcell_transform.rst:192
-msgid ""
-"なお、ここで検算したのは基底変換の代数関係と対角行列で作った超胞に限られる。 "
-"非対角行列による超胞での周期像の列挙や、特定の計算コードに読み込んだ構造の同一性については別途検証が必要である。 "
-"実際の計算入力として同じ結晶を表すには、格子と座標だけでなく、原子種・占有率・単位・境界条件もすべて整合していなければならない。"
-msgstr ""
-"Note that the checks here are limited to the algebraic relations for a change of "
-"basis and a supercell constructed with a diagonal matrix. Enumerating periodic images"
-" for a nondiagonal supercell or verifying the equivalence of structures read into a "
-"specific calculation code requires separate checks. To represent the same crystal as "
-"actual calculation input, not only the lattice and coordinates, but also the atomic "
-"species, occupancies, units, and boundary conditions must all be consistent."
-
-#: ../../solid/unitcell_transform.rst:199
+#: ../../solid/unitcell_transform.rst:183
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../solid/unitcell_transform.rst:201
+#: ../../solid/unitcell_transform.rst:185
 msgid ":ref:`lt-cell-shape-bravais` — 胞の形だけではブラベー格子型が決まらない例。"
 msgstr ""
 ":ref:`lt-cell-shape-bravais` — Examples in which the cell shape alone "
 "does not determine the Bravais lattice type."
 
-#: ../../solid/unitcell_transform.rst:202
+#: ../../solid/unitcell_transform.rst:186
 msgid ":ref:`pseudocubic-cell` — 歪んだ結晶を高対称相の軸で表す。"
 msgstr ""
 ":ref:`pseudocubic-cell` — Describing distorted crystals in terms of the "
 "axes of a high-symmetry phase."
 
-#: ../../solid/unitcell_transform.rst:203
+#: ../../solid/unitcell_transform.rst:187
+msgid ":ref:`atomic-coordinate-transform` — 原子を置いた構造を基本単位胞や超胞で表す。"
+msgstr ""
+":ref:`atomic-coordinate-transform` — Representing a structure with atoms "
+"in a primitive cell or a supercell."
+
+#: ../../solid/unitcell_transform.rst:188
 msgid ":ref:`lt-structure-input` — 格子還元と結晶学的標準化。"
 msgstr ""
 ":ref:`lt-structure-input` — Lattice reduction and crystallographic "
 "standardization."
 
-#: ../../solid/unitcell_transform.rst:204
+#: ../../solid/unitcell_transform.rst:189
 msgid ":ref:`periodic_boundary` — 超胞によるブリルアンゾーンとバンドの変化。"
 msgstr ""
 ":ref:`periodic_boundary` — How supercells change the Brillouin zone and "
 "bands."
 
-#: ../../solid/unitcell_transform.rst:209
+#: ../../solid/unitcell_transform.rst:194
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/unitcell_transform.rst:211
+#: ../../solid/unitcell_transform.rst:196
 msgid ""
 "IUCr, `Reflection conditions "
 "<https://dictionary.iucr.org/Reflection_conditions>`_."
@@ -579,6 +558,7 @@ msgstr ""
 #~ " cell alone does not determine the"
 #~ " Bravais lattice type."
 
+
 #~ msgid ""
 #~ "一辺 :math:`a` の立方慣用単位胞をCartesian軸に沿って置くと "
 #~ ":math:`A_{\\rm c}=aI` である。FCC（F中心立方）格子の基本並進ベクトルの組の一例は"
@@ -589,6 +569,7 @@ msgstr ""
 #~ "One choice of primitive translation "
 #~ "vectors for the FCC (face-centered "
 #~ "cubic) lattice is"
+
 
 #~ msgid ""
 #~ "F中心慣用単位胞には、原点に加えて分率座標 "
@@ -606,11 +587,13 @@ msgstr ""
 #~ "contains four lattice points and the "
 #~ "primitive cell contains one."
 
+
 #~ msgid "慣用単位胞の面心位置を基本単位胞座標へ移す例では"
 #~ msgstr ""
 #~ "Transforming a face center from the "
 #~ "conventional cell to primitive cell "
 #~ "coordinates gives"
+
 
 #~ msgid ""
 #~ "すなわち :math:`[001]_{\\rm c}` は "
@@ -631,6 +614,7 @@ msgstr ""
 #~ "Cartesian}` but is not parallel to "
 #~ ":math:`[001]_{\\rm p}` in the basis of"
 #~ " primitive translation vectors."
+
 
 #~ msgid ""
 #~ ":ref:`中心並進のある胞の逆格子<centred-reciprocal-lattice>`\\ "
@@ -653,6 +637,7 @@ msgstr ""
 #~ ":ref:`reciprocal lattice transformation rule "
 #~ "<lt-reciprocal-transform>` :math:`B'=BP^{-\\mathsf "
 #~ "T}` gives"
+
 
 #~ msgid ""
 #~ ":math:`B_{\\rm p}` の整数結合が逆格子なので、:math:`B_{\\rm "
@@ -680,6 +665,7 @@ msgstr ""
 #~ "fails the condition, whereas "
 #~ ":math:`(200)_{\\rm c}` gives :math:`\\boldsymbol "
 #~ "h_{\\rm p}=(0,1,1)` and satisfies it."
+
 
 #~ msgid ""
 #~ "行列式から慣用単位胞 :math:`64\\,\\mathrm{\\mathring{A}}^3`、基本単位胞 "
@@ -724,6 +710,7 @@ msgstr ""
 #~ "the original FCC nearest-neighbor "
 #~ "distance."
 
+
 #~ msgid "この例は代数恒等式を検算するものであり、特定の計算コードのファイル読込や、任意の非対角超胞での周期像列挙までは検証しない。実計算に接続するときは、原子種・占有率・単位・境界条件も含む構造全体で照合する。"
 #~ msgstr ""
 #~ "This example verifies algebraic identities "
@@ -735,3 +722,69 @@ msgstr ""
 #~ " check the entire structure, including "
 #~ "species, occupancies, units, and boundary "
 #~ "conditions."
+
+
+#~ msgid ""
+#~ "同じ原子位置を基本単位胞の分率座標で表すには、慣用単位胞の分率座標に :math:`P_{\\rm F}^{-1}`"
+#~ " を作用させる。 例えば、最初の基本並進ベクトルの先にある面心では、"
+#~ msgstr ""
+#~ "To express the same atomic position "
+#~ "in fractional coordinates of the "
+#~ "primitive cell, apply :math:`P_{\\rm F}^{-1}`"
+#~ " to its fractional coordinates in the"
+#~ " conventional cell. For the face "
+#~ "center at the tip of the first "
+#~ "primitive translation vector, for example, "
+#~ "this gives"
+
+
+#~ msgid "原点と整数格子並進だけ異なるため、基本単位胞内では同じ格子点に重なる。胞を小さくする際にはこの周期同値性を用いて重複を除く。"
+#~ msgstr ""
+#~ "This point differs from the origin "
+#~ "only by an integer lattice translation,"
+#~ " so the two positions coincide in "
+#~ "the primitive cell. Use this periodic"
+#~ " equivalence to remove duplicates when "
+#~ "reducing the cell."
+
+
+#~ msgid ""
+#~ "基本単位胞を :math:`2\\times3\\times2` 個並べた超胞では、体積は "
+#~ ":math:`192\\,\\mathrm{\\mathring{A}}^3`、原子数は12倍となる。 "
+#~ "12個の周期像を入れ、超胞境界をまたぐ原子対も含めて求めた最短距離は "
+#~ ":math:`2\\sqrt2\\,\\mathrm{\\mathring{A}}` "
+#~ "であり、元のFCC格子の最近接距離に一致する。"
+#~ msgstr ""
+#~ "A supercell made up of "
+#~ ":math:`2\\times3\\times2` primitive cells has "
+#~ "volume :math:`192\\,\\mathrm{\\mathring{A}}^3` and "
+#~ "contains 12 times as many atoms as"
+#~ " the primitive cell. With all 12 "
+#~ "periodic images included, the shortest "
+#~ "distance between atoms, including pairs "
+#~ "across the supercell boundaries, is "
+#~ ":math:`2\\sqrt2\\,\\mathrm{\\mathring{A}}`. This agrees"
+#~ " with the nearest-neighbor distance "
+#~ "in the original FCC lattice."
+
+
+#~ msgid ""
+#~ "なお、ここで検算したのは基底変換の代数関係と対角行列で作った超胞に限られる。 "
+#~ "非対角行列による超胞での周期像の列挙や、特定の計算コードに読み込んだ構造の同一性については別途検証が必要である。 "
+#~ "実際の計算入力として同じ結晶を表すには、格子と座標だけでなく、原子種・占有率・単位・境界条件もすべて整合していなければならない。"
+#~ msgstr ""
+#~ "Note that the checks here are "
+#~ "limited to the algebraic relations for"
+#~ " a change of basis and a "
+#~ "supercell constructed with a diagonal "
+#~ "matrix. Enumerating periodic images for "
+#~ "a nondiagonal supercell or verifying the"
+#~ " equivalence of structures read into "
+#~ "a specific calculation code requires "
+#~ "separate checks. To represent the same"
+#~ " crystal as actual calculation input, "
+#~ "not only the lattice and coordinates,"
+#~ " but also the atomic species, "
+#~ "occupancies, units, and boundary conditions"
+#~ " must all be consistent."
+

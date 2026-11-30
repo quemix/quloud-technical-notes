@@ -9,13 +9,12 @@
 最後に、中心並進をもつ慣用単位胞の辺から作ったベクトルのうち、どれが逆格子ベクトルになるかの条件を導く。
 この条件は、のちに学ぶ\ :ref:`回折<diffraction>`\ の反射条件にそのまま結びつく。
 
-**前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`分率座標<coordinates>`、
-:ref:`中心並進<centring-translation>`。
+**前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`中心並進<centring-translation>`。
 
 **学習目標**:
 
 * 逆格子の基本並進ベクトルを定義し、格子行列との関係 :math:`B=2\pi A^{-\mathsf T}` を導ける。
-* 格子と同じ周期をもつ関数が、逆格子ベクトルを波数とする平面波だけで展開できることを説明できる。
+* 格子並進で位相が変わらない平面波の波数が、逆格子ベクトルに限られることを示せる。
 * 中心並進のある慣用単位胞において、どの整数の指数が逆格子ベクトルを表すかを判定できる。
 
 .. _reciprocal-basis:
@@ -100,67 +99,31 @@
   :label: inverse
 
 が得られる。したがって、格子行列 :math:`A` から逆格子行列 :math:`B=2\pi A^{-\top}` が直ちに求まる。
-また、位置 :math:`\boldsymbol r` の分率座標（式\ :eq:`fractional-cartesian-matrix`）は
-:math:`\boldsymbol s=A^{-1}\boldsymbol r=B^\top\boldsymbol r/2\pi` と書けるため、その第 :math:`i` 成分は
-:math:`s_i=\boldsymbol b_i\cdot\boldsymbol r/2\pi` のように、逆格子ベクトルとの内積で取り出せる。
+また、任意のベクトル :math:`\boldsymbol v` を格子基底の成分 :math:`\boldsymbol u` で :math:`\boldsymbol v=A\boldsymbol u` と表すと、
+:math:`\boldsymbol u=A^{-1}\boldsymbol v=B^\top\boldsymbol v/2\pi` と書けるため、その第 :math:`i` 成分は
+:math:`u_i=\boldsymbol b_i\cdot\boldsymbol v/2\pi` のように、逆格子ベクトルとの内積で取り出せる。
 
 .. _reciprocal-lattice-vectors:
 
-逆格子ベクトルと周期関数
-------------------------
+逆格子ベクトルと並進の位相
+--------------------------
 
-逆格子の基本並進ベクトルの整数結合 :math:`\boldsymbol g=B\boldsymbol h`\ （:math:`\boldsymbol h\in\mathbb Z^3`）を\ **逆格子ベクトル**\ と呼び、その全体が逆格子をなす。
+逆格子の基本並進ベクトルの整数結合 :math:`\boldsymbol G=B\boldsymbol h`\ （:math:`\boldsymbol h\in\mathbb Z^3`）を\ **逆格子ベクトル**\ と呼び、その全体が逆格子をなす。
 実格子の並進ベクトルを :math:`\boldsymbol R=A\boldsymbol n`\ （:math:`\boldsymbol n\in\mathbb Z^3`）と書くと、両者の内積は式\ :eq:`abortho`\ より
 
 .. math::
-  \boldsymbol g\cdot\boldsymbol R=\boldsymbol h^\top B^\top A\,\boldsymbol n=2\pi\,\boldsymbol h^\top\boldsymbol n
+  \boldsymbol G\cdot\boldsymbol R=\boldsymbol h^\top B^\top A\,\boldsymbol n=2\pi\,\boldsymbol h^\top\boldsymbol n
 
-となり、必ず :math:`2\pi` の整数倍になる。したがって、波数 :math:`\boldsymbol g` の平面波に格子並進を施したときの位相因子は、
-どの :math:`\boldsymbol R` に対しても :math:`e^{i\boldsymbol g\cdot\boldsymbol R}=1` を満たす。
+となり、必ず :math:`2\pi` の整数倍になる。したがって、波数 :math:`\boldsymbol G` の平面波に格子並進を施したときの位相因子は、
+どの :math:`\boldsymbol R` に対しても :math:`e^{i\boldsymbol G\cdot\boldsymbol R}=1` を満たす。
 
 逆に、すべての格子並進に対して位相因子が1になる波数は、逆格子ベクトルに限られる。
-実際、:math:`B` は正則なので、任意の波数はまず実数成分のベクトル :math:`\boldsymbol h` を用いて :math:`\boldsymbol g=B\boldsymbol h` と表せる。
-ここで並進に :math:`\boldsymbol R=\boldsymbol a_i` を選ぶと、式\ :eq:`ortho`\ より :math:`\boldsymbol g\cdot\boldsymbol a_i=2\pi h_i` となる。
-位相因子 :math:`e^{i\boldsymbol g\cdot\boldsymbol a_i}` が1になるには :math:`h_i` が整数でなければならず、3本の基本並進ベクトルすべてにこの条件を課すことで、:math:`\boldsymbol h` の全成分が整数に確定する。
+実際、:math:`B` は正則なので、任意の波数はまず実数成分のベクトル :math:`\boldsymbol h` を用いて :math:`\boldsymbol G=B\boldsymbol h` と表せる。
+ここで並進に :math:`\boldsymbol R=\boldsymbol a_i` を選ぶと、式\ :eq:`ortho`\ より :math:`\boldsymbol G\cdot\boldsymbol a_i=2\pi h_i` となる。
+位相因子 :math:`e^{i\boldsymbol G\cdot\boldsymbol a_i}` が1になるには :math:`h_i` が整数でなければならず、3本の基本並進ベクトルすべてにこの条件を課すことで、:math:`\boldsymbol h` の全成分が整数に確定する。
 
-.. _periodic:
-
-結晶中の電子密度やポテンシャルは、任意の格子ベクトル :math:`\boldsymbol R` について
-
-.. math::
-   :label: periodic0
-
-   \rho(\boldsymbol r+\boldsymbol R)=\rho(\boldsymbol r)
-
-を満たす、格子と同じ周期の関数である。
-
-.. _periodic-fourier-series:
-
-このような周期関数を平面波の重ね合わせ（フーリエ級数）で表すと、格子並進で位相が変わらない波数だけが寄与する。
-したがって、和をとる範囲は逆格子ベクトル :math:`\boldsymbol g` の全体に限られ、
-
-.. math::
-   :label: periodic-fourier
-
-   \rho(\boldsymbol r)=\sum_{\boldsymbol g}\rho_{\boldsymbol g}\,e^{i\boldsymbol g\cdot\boldsymbol r}
-
-と展開できる。ここで :math:`\rho_{\boldsymbol g}` は、平面波 :math:`e^{i\boldsymbol g\cdot\boldsymbol r}` がどれだけ含まれるかを表すフーリエ係数である。
-:math:`\boldsymbol r` を格子ベクトル :math:`\boldsymbol R` だけ平行移動しても、各平面波に掛かる因子が :math:`e^{i\boldsymbol g\cdot\boldsymbol R}=1` となるため、和の各項は変わらず、式\ :eq:`periodic0`\ の周期性が保たれる。
-
-一次元の格子で格子定数を :math:`a` とした具体例を\ :numref:`fig-periodic-fourier-components`\ に示す。
-第2高調波は基本波の半分の周期をもつが、どちらも :math:`a` だけ平行移動すると元の値に戻る。
-このため、二つの波の成分と定数項を足し合わせた密度も、周期 :math:`a` ごとに同じ形を繰り返す。
-
-.. figure:: images/periodic_fourier_components.svg
-   :name: fig-periodic-fourier-components
-   :alt: 基本波は距離aで1周期、第2高調波は同じ距離で2周期を描く。二つの波と定数を足した密度も距離aごとに同じ形を繰り返す。
-   :width: 100%
-   :align: center
-
-   上段の :math:`0.35\cos(2\pi x/a)` は :math:`g=\pm2\pi/a`、
-   中段の :math:`0.2\cos(4\pi x/a)` は :math:`g=\pm4\pi/a` の平面波の組に対応する。
-   下段はこの二成分に :math:`g=0` の定数項1を足した密度の模式例。
-   縦の破線が周期一つ分の境界を示す。
+この性質から、格子と同じ周期をもつ関数は、逆格子ベクトルを波数とする平面波だけで展開できる。
+結晶中の電子密度やポテンシャルの展開は\ :ref:`周期関数とフーリエ級数<periodic>`\ で扱う。
 
 .. _centred-reciprocal-lattice:
 
@@ -168,16 +131,16 @@
 ------------------------
 
 慣用単位胞の辺 :math:`A_{\rm c}=(\boldsymbol c_1,\boldsymbol c_2,\boldsymbol c_3)` を使って周期性を表す場合、どの並進に対して位相因子が1になる必要があるだろうか。
-胞の辺から式\ :eq:`bvec`\ と同様に :math:`B_{\rm c}=2\pi A_{\rm c}^{-\top}` を作れば、その列の整数結合は胞の辺に沿う並進の条件を満たす。
+胞の辺から式\ :eq:`bvec`\ と同様に :math:`B_{\rm c}=2\pi A_{\rm c}^{-\top}` を作れば、その列の整数結合を波数とする平面波は、胞の辺の整数結合で表される並進に対して位相因子が1になる。
 しかし、\ :ref:`中心並進<centring-translation>`\ をもつ格子には、辺の整数結合だけでは表せない並進が存在する。
 そのため、:math:`B_{\rm c}` の列をそのまま逆格子の基本並進ベクトルとみなすことはできない。
 
-中心並進の分率座標に原点を含めた集合を :math:`T` とおくと、格子ベクトルは式\ :eq:`centred-lattice`\ のとおり
+原点への並進と中心並進を慣用単位胞の辺の係数の組で表した集合を :math:`T` とおくと、格子ベクトルは式\ :eq:`centred-lattice`\ のとおり
 :math:`\boldsymbol R=A_{\rm c}(\boldsymbol n+\boldsymbol\tau)`\ （:math:`\boldsymbol n\in\mathbb Z^3`、:math:`\boldsymbol\tau\in T`）と書ける。
-ここで波数を :math:`\boldsymbol g=B_{\rm c}\boldsymbol h_{\rm c}` と表せば、:math:`A_{\rm c}^\top B_{\rm c}=2\pi I` より
+ここで波数を :math:`\boldsymbol G=B_{\rm c}\boldsymbol h_{\rm c}` と表せば、:math:`A_{\rm c}^\top B_{\rm c}=2\pi I` より
 
 .. math::
-  \boldsymbol g\cdot\boldsymbol R=2\pi\,\boldsymbol h_{\rm c}^\top(\boldsymbol n+\boldsymbol\tau)
+  \boldsymbol G\cdot\boldsymbol R=2\pi\,\boldsymbol h_{\rm c}^\top(\boldsymbol n+\boldsymbol\tau)
 
 となる。これがすべての :math:`\boldsymbol n` と :math:`\boldsymbol\tau` について :math:`2\pi` の整数倍になるのは、:math:`\boldsymbol h_{\rm c}` が整数であり、かつ
 
@@ -199,3 +162,7 @@
 --------
 
 * IUCr, `Reflection conditions <https://dictionary.iucr.org/Reflection_conditions>`_.
+
+.. raw:: html
+
+   <script src="../_static/js/legacy-anchors.js" defer></script>

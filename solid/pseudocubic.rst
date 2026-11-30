@@ -10,7 +10,7 @@ BaTiO\ :sub:`3`\ の立方晶相と直方晶相のように相が変わると、
 
 **前提知識**: :ref:`格子の基底変換<lt-primitive-basis>`、:ref:`方向と面の指数の変換<lt-index-transform>`、
 :ref:`等価な方向と面の族<equivalent-directions>`、:ref:`空間群<crystal-space-group>`、
-:ref:`R格子の六方軸表示<lt-rhombohedral-hexagonal>`。
+:ref:`Hermann–Mauguin記号<hermann-mauguin-symbols>`、:ref:`R格子の六方軸表示<lt-rhombohedral-hexagonal>`。
 
 **学習目標**:
 
@@ -106,7 +106,7 @@ BaTiO\ :sub:`3`\ の正方晶・直方（斜方）晶・菱面体晶の相は、
    :math:`\boldsymbol b_{\rm orth}`、:math:`\boldsymbol c_{\rm orth}` を示す。白抜きの丸はA中心並進による格子点。
    ひし形の2辺がなす角 :math:`\alpha_{\rm pc}` は、歪みが見えるように76°に誇張した（BaTiO\ :sub:`3`\ では約89.9°）。
 
-直方晶の胞の3辺は互いに直交するため、その計量行列 :math:`G_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}G_{\rm pc}P_{\rm pc,orth}` は対角行列になる。これを逆算して :math:`G_{\rm pc}=P_{\rm pc,orth}^{-\mathsf T}G_{\rm orth}P_{\rm pc,orth}^{-1}` を求めると、擬立方胞では :math:`b_{\rm pc}=c_{\rm pc}`、:math:`\beta_{\rm pc}=\gamma_{\rm pc}=90^\circ` となり、:math:`\alpha_{\rm pc}` だけが90°からずれることが分かる。このように擬立方胞の形自体は単斜になるが、同じ格子を取り直しただけなので結晶の対称性は直方のままである。このとき
+直方晶の胞の3辺は互いに直交するため、その計量行列 :math:`g_{\rm orth}=P_{\rm pc,orth}^{\mathsf T}g_{\rm pc}P_{\rm pc,orth}` は対角行列になる。これを逆算して :math:`g_{\rm pc}=P_{\rm pc,orth}^{-\mathsf T}g_{\rm orth}P_{\rm pc,orth}^{-1}` を求めると、擬立方胞では :math:`b_{\rm pc}=c_{\rm pc}`、:math:`\beta_{\rm pc}=\gamma_{\rm pc}=90^\circ` となり、:math:`\alpha_{\rm pc}` だけが90°からずれることが分かる。このように擬立方胞の形自体は単斜になるが、同じ格子を取り直しただけなので結晶の対称性は直方のままである。このとき
 
 .. math::
 

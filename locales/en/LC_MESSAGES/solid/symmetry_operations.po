@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 07:14+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -74,7 +74,7 @@ msgstr ""
 msgid "回転・鏡映・反転・並進"
 msgstr "Rotations, Reflections, Inversions, and Translations"
 
-#: ../../solid/symmetry_operations.rst:21
+#: ../../solid/symmetry_operations.rst:23
 msgid ""
 "Cartesian座標では位置 :math:`\\boldsymbol r` への操作を 直交行列 :math:`Q` と並進ベクトル "
 ":math:`\\boldsymbol t` の組で表す。"
@@ -83,7 +83,7 @@ msgstr ""
 ":math:`\\boldsymbol r` by pairing an orthogonal matrix :math:`Q` with a "
 "translation vector :math:`\\boldsymbol t`:"
 
-#: ../../solid/symmetry_operations.rst:24
+#: ../../solid/symmetry_operations.rst:26
 #, python-brace-format
 msgid ""
 "g=\\{Q\\mid\\boldsymbol t\\},\\qquad\n"
@@ -117,7 +117,7 @@ msgstr ""
 "through the origin (right) corresponds to :math:`Q=-I` and changes the signs of all "
 "three components. A pure translation corresponds to :math:`Q=I`."
 
-#: ../../solid/symmetry_operations.rst:38
+#: ../../solid/symmetry_operations.rst:41
 msgid "左の90度回転ではzが変わらず、中央の鏡映ではzだけ符号が変わる。右の原点での反転ではx、y、zの符号がすべて変わり、xz面では右上から左下へ移る。"
 msgstr ""
 "In the 90° rotation on the left, z stays the same. In the reflection in "
@@ -125,7 +125,7 @@ msgstr ""
 " right, x, y, and z all change sign, and the point moves from upper right"
 " to lower left in the xz plane."
 
-#: ../../solid/symmetry_operations.rst:44
+#: ../../solid/symmetry_operations.rst:47
 msgid ""
 "白抜きの丸が変換前、塗りつぶした丸が変換後の点。左は :math:`z` 軸回りの90度回転を :math:`xy` 面に投影した図。中央と右は "
 ":math:`xz` 面への投影で、中央の水平の破線は 鏡映面との交線である。右の反転では :math:`z` の符号も変わる。"
@@ -137,7 +137,7 @@ msgstr ""
 " the middle panel is its intersection with the mirror plane. In the "
 "inversion on the right, :math:`z` also changes sign."
 
-#: ../../solid/symmetry_operations.rst:48
+#: ../../solid/symmetry_operations.rst:51
 msgid ""
 "同じ線形部分でも、回転軸や反転中心の位置によって並進部分が変わる。 例えば :math:`\\boldsymbol c` "
 "を中心とする反転では、中心からの変位 :math:`\\boldsymbol r-\\boldsymbol c` の符号が変わる。移った先は "
@@ -153,7 +153,7 @@ msgstr ""
 "c-\\boldsymbol r`, so :math:`Q=-I` and :math:`\\boldsymbol "
 "t=2\\boldsymbol c`."
 
-#: ../../solid/symmetry_operations.rst:55
+#: ../../solid/symmetry_operations.rst:58
 msgid "操作の合成と逆操作"
 msgstr "Composition of Operations and Inverse Operations"
 
@@ -175,7 +175,7 @@ msgstr ""
 "applying :math:`Q^{-1}`. Written in the notation of Equation :eq:`crystal-symmetry-"
 "affine`, the composition and inverse operation are"
 
-#: ../../solid/symmetry_operations.rst:63
+#: ../../solid/symmetry_operations.rst:66
 msgid ""
 "g_1g_2=\\{Q_1Q_2\\mid Q_1\\boldsymbol t_2+\\boldsymbol t_1\\},\\qquad\n"
 "g^{-1}=\\{Q^{-1}\\mid -Q^{-1}\\boldsymbol t\\}"
@@ -183,8 +183,7 @@ msgstr ""
 "g_1g_2=\\{Q_1Q_2\\mid Q_1\\boldsymbol t_2+\\boldsymbol t_1\\},\\qquad\n"
 "g^{-1}=\\{Q^{-1}\\mid -Q^{-1}\\boldsymbol t\\}"
 
-#: ../../solid/symmetry_operations.rst:69
-#, python-brace-format
+#: ../../solid/symmetry_operations.rst:72
 msgid ""
 "となる。 結晶を保つ操作を合成しても結晶は保たれ、どの操作にも逆操作がある。 これらの操作全体が結晶の\\ :ref:`空間群<crystal-"
 "space-group>`\\ をなす。"
@@ -194,11 +193,11 @@ msgstr ""
 "operation. Together these operations form the \\ :ref:`space group "
 "<crystal-space-group>`\\  of the crystal."
 
-#: ../../solid/symmetry_operations.rst:74
+#: ../../solid/symmetry_operations.rst:77
 msgid "分率座標での対称操作"
 msgstr "Symmetry Operations in Fractional Coordinates"
 
-#: ../../solid/symmetry_operations.rst:76
+#: ../../solid/symmetry_operations.rst:79
 #, python-brace-format
 msgid ""
 "格子行列 :math:`A` に対し、操作の前後の位置を分率座標でそれぞれ :math:`\\boldsymbol "
@@ -212,42 +211,45 @@ msgstr ""
 "  becomes :math:`A\\boldsymbol s'=QA\\boldsymbol s+\\boldsymbol t`. "
 "Multiplying both sides on the left by :math:`A^{-1}` gives"
 
-#: ../../solid/symmetry_operations.rst:80
+#: ../../solid/symmetry_operations.rst:83
 #, python-brace-format
 msgid ""
-"\\boldsymbol s'=W\\boldsymbol s+\\boldsymbol u,\\qquad\n"
+"\\boldsymbol s'=W\\boldsymbol s+\\boldsymbol w,\\qquad\n"
 "W=A^{-1}QA,\\qquad\n"
-"\\boldsymbol u=A^{-1}\\boldsymbol t"
+"\\boldsymbol w=A^{-1}\\boldsymbol t"
 msgstr ""
-"\\boldsymbol s'=W\\boldsymbol s+\\boldsymbol u,\\qquad\n"
+"\\boldsymbol s'=W\\boldsymbol s+\\boldsymbol w,\\qquad\n"
 "W=A^{-1}QA,\\qquad\n"
-"\\boldsymbol u=A^{-1}\\boldsymbol t"
+"\\boldsymbol w=A^{-1}\\boldsymbol t"
 
-#: ../../solid/symmetry_operations.rst:87
-msgid "を得る。:math:`W` は線形部分、:math:`\\boldsymbol u` は並進部分を分率座標で表したものである。"
+#: ../../solid/symmetry_operations.rst:90
+msgid "を得る。:math:`W` は線形部分、:math:`\\boldsymbol w` は並進部分を分率座標で表したものである。"
 msgstr ""
 "In fractional coordinates, :math:`W` represents the linear part and "
-":math:`\\boldsymbol u` the translation part."
+":math:`\\boldsymbol w` the translation part."
 
 #: ../../solid/symmetry_operations.rst:92
 #, python-brace-format
 msgid ""
 "格子を保つ操作は、各基本並進ベクトルを基本並進ベクトルの整数線形結合（同じ格子のベクトル）に移す。 :math:`A` "
-"の列に基本並進ベクトルを選ぶと、その整数係数がそのまま :math:`W` の各列に並ぶため、:math:`W` は整数行列になる。 逆操作の行列 "
-":math:`W^{-1}` も整数行列であり、両者の行列式はともに整数で積が1になるため、:math:`\\det W=\\pm1` である。 "
-"また、距離を保つので、\\ :ref:`計量行列<lattice-metric>` :math:`G=A^{\\mathsf T}A` に対して "
-":math:`W^{\\mathsf T}GW=G` が成り立つ。"
+"の列に基本並進ベクトルを選ぶと、その整数係数がそのまま :math:`W` の各列に並ぶため、:math:`W` は整数行列になる。 逆操作の行列"
+" :math:`W^{-1}` も整数行列であり、両者の行列式はともに整数で積が1になるため、:math:`\\det W=\\pm1` である。"
+" また、距離を保つので、\\ :ref:`計量行列<lattice-metric>` :math:`g=A^{\\mathsf T}A`\\ "
+"（ここでの :math:`g` は対称操作ではなく計量行列）に対して :math:`W^{\\mathsf T}gW=g` が成り立つ。"
 msgstr ""
-"An operation that preserves the lattice maps each primitive translation vector to an "
-"integer linear combination of primitive translation vectors (a vector of the same "
-"lattice). When the columns of :math:`A` are chosen as primitive translation vectors, "
-"those integer coefficients form the columns of :math:`W`, so :math:`W` is an integer "
-"matrix. The matrix :math:`W^{-1}` of the inverse operation is also an integer matrix;"
-" because both determinants are integers whose product is 1, :math:`\\det W=\\pm1`. "
-"Furthermore, because the operation preserves distances, the :ref:`metric tensor "
-"<lattice-metric>` :math:`G=A^{\\mathsf T}A` satisfies :math:`W^{\\mathsf T}GW=G`."
+"An operation that preserves the lattice maps each primitive translation "
+"vector to an integer linear combination of primitive translation vectors "
+"(a vector of the same lattice). When the columns of :math:`A` are chosen "
+"as primitive translation vectors, those integer coefficients form the "
+"columns of :math:`W`, so :math:`W` is an integer matrix. The matrix "
+":math:`W^{-1}` of the inverse operation is also an integer matrix; "
+"because both determinants are integers whose product is 1, :math:`\\det "
+"W=\\pm1`. Furthermore, because the operation preserves distances, the \\ "
+":ref:`metric tensor <lattice-metric>` :math:`g=A^{\\mathsf T}A`\\  (here "
+":math:`g` denotes the metric tensor, not a symmetry operation) satisfies "
+":math:`W^{\\mathsf T}gW=g`."
 
-#: ../../solid/symmetry_operations.rst:95
+#: ../../solid/symmetry_operations.rst:98
 msgid ""
 "これらの条件で線形部分の候補を絞れる。結晶の対称操作かどうかは、並進部分も含めた 式\\ :eq:`crystal-symmetry-"
 "fractional`\\ で全原子を移したとき、元素ごとの配置が周期像まで含めて重なるかで決まる。"
@@ -272,11 +274,11 @@ msgstr ""
 "arrangement if an atom of the same element occupies this position and every other "
 "atom corresponds to an atom of the same element in the same way."
 
-#: ../../solid/symmetry_operations.rst:104
+#: ../../solid/symmetry_operations.rst:108
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/symmetry_operations.rst:106
+#: ../../solid/symmetry_operations.rst:110
 msgid ""
 "IUCr, `Definition of symmetry elements in space groups and point groups "
 "<https://www.iucr.org/who-we-are/commissions/commission-on-"
@@ -286,7 +288,7 @@ msgstr ""
 "<https://www.iucr.org/who-we-are/commissions/commission-on-"
 "crystallographic-nomenclature/published-reports/symel>`_."
 
-#: ../../solid/symmetry_operations.rst:107
+#: ../../solid/symmetry_operations.rst:111
 msgid ""
 "IUCr, `The structure of space groups "
 "<https://it.iucr.org/Ac/ch1o3v0001/sec1o3o3/>`_."
@@ -304,6 +306,7 @@ msgstr ""
 #~ "a point change under rotation, "
 #~ "reflection, and inversion."
 
+
 #~ msgid ""
 #~ ":math:`g_2` のあとに :math:`g_1` を施すと、後から行う線形変換は "
 #~ "先に行った並進にも作用する。式 :eq:`crystal-symmetry-affine` "
@@ -315,6 +318,7 @@ msgstr ""
 #~ "well. Applying Equation :eq:`crystal-"
 #~ "symmetry-affine` in sequence gives"
 
+
 #~ msgid ""
 #~ "分率座標 :math:`\\boldsymbol s` では "
 #~ ":math:`\\boldsymbol r=A\\boldsymbol s` である。 式"
@@ -324,6 +328,7 @@ msgstr ""
 #~ "s`, the position is :math:`\\boldsymbol "
 #~ "r=A\\boldsymbol s`. Substitution into Equation"
 #~ " :eq:`crystal-symmetry-affine` gives"
+
 
 #~ msgid ""
 #~ "となる。基本並進ベクトルを列にもつ :math:`A` を使う場合、対称操作の線形部分は "
@@ -351,3 +356,4 @@ msgstr ""
 #~ "symmetry-fractional` and check whether the"
 #~ " positions of each species coincide, "
 #~ "including periodic images."
+
