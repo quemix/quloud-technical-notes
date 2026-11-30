@@ -26,15 +26,15 @@ msgstr "Lattice Constants and the Metric"
 #: ../../solid/lattice_metric.rst:7
 msgid ""
 "単位胞の3辺の長さと3つの角が分かれば、結晶が空間でどちらを向いていても、分率座標から原子間の距離や結合角を求められる。 "
-"この6つの格子定数を内積の形でまとめたものが計量行列である。ここでは、計量行列から距離・角度・体積を求め、さらに胞の向きを一つ選んで格子ベクトルを直交座標で表す。"
+"この6つの格子定数を内積の形でひとまとめにしたものが\\ **計量行列**\\ である。 "
+"ここでは、計量行列を用いて距離・角度・体積を求める方法を学び、さらに胞の向きを一つ定めて、 格子定数から直交座標の格子ベクトルを組み立てる手順を確認する。"
 msgstr ""
-"The three edge lengths and three angles of a unit cell suffice to "
-"determine interatomic distances and bond angles from fractional "
-"coordinates, whatever the orientation of the crystal in space. The metric"
-" tensor collects these six lattice constants in the form of dot products."
-" We use the metric tensor to obtain distances, angles, and volume, then "
-"choose an orientation for the cell and express the lattice vectors in "
-"Cartesian coordinates."
+"If the three edge lengths and three angles of a unit cell are known, interatomic "
+"distances and bond angles can be determined from fractional coordinates regardless of"
+" how the crystal is oriented in space. The **metric tensor** collects these six "
+"lattice constants in the form of dot products. Here, we learn how to use the metric "
+"tensor to find distances, angles, and volume, and then fix an orientation for the "
+"cell to construct Cartesian lattice vectors from the lattice constants."
 
 #: ../../solid/lattice_metric.rst:10
 msgid ""
@@ -48,52 +48,51 @@ msgstr ""
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/lattice_metric.rst:14
-msgid "格子定数から計量行列を作り、その行列を使って分率座標で表した変位の長さと変位どうしの角度を求める。胞の体積を計量行列の行列式から求める。"
-msgstr ""
-"Construct the metric tensor from the lattice constants and use it to find"
-" the lengths of displacements expressed in fractional coordinates and the"
-" angles between them. Obtain the cell volume from the determinant of the "
-"metric tensor."
-
-#: ../../solid/lattice_metric.rst:15
-msgid "格子ベクトルの9つの直交座標成分に含まれる自由度を、胞の形と大きさを決める6自由度と、空間での向きを決める3自由度に分けて説明する。"
-msgstr ""
-"Explain how the nine Cartesian components of the lattice vectors encode "
-"six degrees of freedom for cell shape and size and three for orientation "
-"in space."
-
 #: ../../solid/lattice_metric.rst:16
-msgid "格子定数から直交座標の格子ベクトルを組み立てる。"
-msgstr "Construct Cartesian lattice vectors from the lattice constants."
+msgid "格子定数から計量行列を組み立て、分率座標で表した変位の長さ・変位どうしの角度・胞の体積を求められるようになる。"
+msgstr ""
+"Construct the metric tensor from the lattice constants and use it to calculate the "
+"lengths of displacements expressed in fractional coordinates, the angles between "
+"displacements, and the cell volume."
+
+#: ../../solid/lattice_metric.rst:17
+msgid "格子ベクトルの9つの直交座標成分に含まれる自由度を、胞の形と大きさを決める6自由度と、空間での向きを決める3自由度に分けて説明できる。"
+msgstr ""
+"Explain how the degrees of freedom in the nine Cartesian components of the lattice "
+"vectors split into six degrees of freedom for cell shape and size and three for "
+"orientation in space."
+
+#: ../../solid/lattice_metric.rst:18
+msgid "格子定数から、直交座標における格子ベクトルの成分を求められる。"
+msgstr "Determine the Cartesian components of the lattice vectors from the lattice constants."
 
 #: ../../solid/lattice_metric.rst:21
 msgid "格子定数と計量行列"
 msgstr "Lattice Constants and the Metric Tensor"
 
-#: ../../solid/lattice_metric.rst:23
+#: ../../solid/lattice_metric.rst:25
 msgid ""
-"単位胞の辺の長さ :math:`a,b,c` と辺のなす角 :math:`\\alpha,\\beta,\\gamma` を格子定数と呼ぶ。角は "
-":math:`\\alpha=\\angle(\\boldsymbol a_2,\\boldsymbol "
+"単位胞の3辺の長さ :math:`a,b,c` と、各辺のなす角 :math:`\\alpha,\\beta,\\gamma` を合わせて\\ **格子定数**\\ "
+"と呼ぶ。 角度は、辺の組ごとに :math:`\\alpha=\\angle(\\boldsymbol a_2,\\boldsymbol "
 "a_3)`、:math:`\\beta=\\angle(\\boldsymbol a_3,\\boldsymbol "
 "a_1)`、:math:`\\gamma=\\angle(\\boldsymbol a_1,\\boldsymbol a_2)` と定める。"
 msgstr ""
-"The unit cell edge lengths :math:`a,b,c` and the angles between the edges"
-" :math:`\\alpha,\\beta,\\gamma` are called lattice constants. Define the "
-"angles as :math:`\\alpha=\\angle(\\boldsymbol a_2,\\boldsymbol a_3)`, "
+"The three edge lengths :math:`a,b,c` of a unit cell and the angles "
+":math:`\\alpha,\\beta,\\gamma` between its edges are together called the **lattice "
+"constants**. The angles are defined for each pair of edges as "
+":math:`\\alpha=\\angle(\\boldsymbol a_2,\\boldsymbol a_3)`, "
 ":math:`\\beta=\\angle(\\boldsymbol a_3,\\boldsymbol a_1)`, and "
 ":math:`\\gamma=\\angle(\\boldsymbol a_1,\\boldsymbol a_2)`."
 
-#: ../../solid/lattice_metric.rst:25
+#: ../../solid/lattice_metric.rst:28
 msgid ""
-"分率座標の差 :math:`\\Delta\\boldsymbol s` は、直交座標では変位 "
-":math:`A\\Delta\\boldsymbol s` に当たる。 この変位の長さが2点間の距離 :math:`d` "
-"である。その2乗を内積で書くと、"
+"分率座標の差 :math:`\\Delta\\boldsymbol s` は、直交座標では変位ベクトル :math:`A\\Delta\\boldsymbol s` "
+"に当たる。 この変位の長さが2点間の距離 :math:`d` であり、その2乗を内積で書き下すと"
 msgstr ""
-"A difference in fractional coordinates :math:`\\Delta\\boldsymbol s` "
-"corresponds to a Cartesian displacement :math:`A\\Delta\\boldsymbol s`. "
-"The length of this displacement is the distance :math:`d` between the "
-"points. Writing its square as a dot product gives"
+"A difference in fractional coordinates :math:`\\Delta\\boldsymbol s` corresponds to "
+"the Cartesian displacement vector :math:`A\\Delta\\boldsymbol s`. The length of this "
+"displacement is the distance :math:`d` between the two points, and writing its square"
+" as a dot product gives"
 
 #: ../../solid/lattice_metric.rst:28
 msgid ""
@@ -107,13 +106,14 @@ msgstr ""
 "=\\Delta\\boldsymbol s^\\top G\\,\\Delta\\boldsymbol s\n"
 "\n"
 
-#: ../../solid/lattice_metric.rst:32
+#: ../../solid/lattice_metric.rst:35
 msgid ""
-"となる。ここで :math:`G` は格子ベクトルどうしの内積を並べた計量行列（metric tensor）である。 単位胞の体積を "
-":math:`V` とすると、"
+"となる。ここで現れた行列 :math:`G` が、格子ベクトルどうしの内積を並べた\\ **計量行列（metric tensor）**\\ である。 単位胞の体積を "
+":math:`V` とすると、計量行列と体積は次のように表せる。"
 msgstr ""
-"Here :math:`G` is the metric tensor, whose entries are the dot products "
-"of the lattice vectors. Denoting the unit cell volume by :math:`V` gives"
+"Here, the matrix :math:`G` is the **metric tensor**, whose entries are the dot "
+"products of the lattice vectors. Letting :math:`V` be the unit cell volume, the "
+"metric tensor and volume can be written as"
 
 #: ../../solid/lattice_metric.rst:35
 #, python-brace-format
@@ -126,54 +126,59 @@ msgstr ""
 "\\qquad V=|\\det A|=\\sqrt{\\det G}\n"
 "\n"
 
-#: ../../solid/lattice_metric.rst:40
-msgid ""
-"である。対角成分は各辺の長さの2乗であり、非対角成分は2辺の長さとその間の角の余弦の積である。 一般に、分率座標で表した二つの変位 "
-":math:`\\boldsymbol u,\\boldsymbol v` の内積は :math:`(A\\boldsymbol "
-"u)\\cdot(A\\boldsymbol v)=\\boldsymbol u^\\top G\\boldsymbol v` になる。 "
-"どちらの変位も長さがゼロでなければ、この内積を両者の長さの積で割ると、なす角の余弦が得られる。"
+#: ../../solid/lattice_metric.rst:43
+msgid "計量行列 :math:`G` の対角成分は各辺の長さの2乗、非対角成分は2辺の長さとその間の角の余弦の積になっている。"
 msgstr ""
-"Each diagonal entry is the square of an edge length. Each off-diagonal "
-"entry is the product of two edge lengths and the cosine of the angle "
-"between them. In general, for two displacements with fractional "
-"coordinates :math:`\\boldsymbol u,\\boldsymbol v`, the dot product is "
-":math:`(A\\boldsymbol u)\\cdot(A\\boldsymbol v)=\\boldsymbol u^\\top "
-"G\\boldsymbol v`. If both lengths are nonzero, dividing this dot product "
-"by the product of their lengths gives the cosine of the angle between "
-"them."
+"The diagonal entries of the metric tensor :math:`G` are the squares of the edge "
+"lengths, and the off-diagonal entries are the products of two edge lengths and the "
+"cosine of the angle between them."
 
 #: ../../solid/lattice_metric.rst:45
 msgid ""
-"体積の式は :math:`\\det G=\\det(A^\\top A)=(\\det A)^2` から従う。 どの胞の体積が得られるかは "
-":math:`A` の選び方で決まり、慣用単位胞の辺を使えば慣用単位胞の体積が得られる。"
+"この計量行列を使うと、2点間の距離だけでなく角度も計算できる。 一般に、分率座標で表した二つの変位 :math:`\\boldsymbol u,\\boldsymbol "
+"v` の内積は :math:`(A\\boldsymbol u)\\cdot(A\\boldsymbol v)=\\boldsymbol u^\\top "
+"G\\boldsymbol v` となる。 したがって、どちらの変位も長さがゼロでなければ、この内積を両者の長さの積で割ることで、なす角の余弦が得られる。"
 msgstr ""
-"The volume formula follows from :math:`\\det G=\\det(A^\\top A)=(\\det "
-"A)^2`. The choice of :math:`A` determines which cell volume it gives. "
-"Using the edges of the conventional cell gives its volume."
+"The metric tensor can be used to calculate not only distances between two points, but"
+" also angles. In general, the dot product of two displacements :math:`\\boldsymbol "
+"u,\\boldsymbol v` expressed in fractional coordinates is :math:`(A\\boldsymbol "
+"u)\\cdot(A\\boldsymbol v)=\\boldsymbol u^\\top G\\boldsymbol v`. Therefore, if both "
+"displacements have nonzero length, dividing this dot product by the product of their "
+"lengths gives the cosine of the angle between them."
+
+#: ../../solid/lattice_metric.rst:50
+#, python-brace-format
+msgid ""
+"また、体積の式 :math:`V=\\sqrt{\\det G}` は、行列式の性質 :math:`\\det G=\\det(A^\\top A)=(\\det "
+"A)^2` から直接導かれる。 なお、どの胞の体積が得られるかは :math:`A` の選び方で決まり、慣用単位胞の辺を並べた行列を使えば慣用単位胞の体積が求まる。"
+msgstr ""
+"The volume formula :math:`V=\\sqrt{\\det G}` follows directly from the determinant "
+"identity :math:`\\det G=\\det(A^\\top A)=(\\det A)^2`. Which cell volume is obtained "
+"depends on the choice of :math:`A`; using the matrix formed by the edges of the "
+"conventional cell gives the volume of the conventional cell."
 
 #: ../../solid/lattice_metric.rst:51
 msgid "格子ベクトルの独立な成分"
 msgstr "Independent Components of the Lattice Vectors"
 
-#: ../../solid/lattice_metric.rst:53
+#: ../../solid/lattice_metric.rst:58
 msgid ""
-"3本の格子ベクトル（式\\ :eq:`avec`）には合わせて9つの直交座標成分があるが、胞の形と大きさは6つの格子定数で決まる。 "
-"残りの3自由度は、格子全体を空間でどの向きに置くかを表す。原点を移しても辺のベクトルは変わらないので、原点の位置はこの9成分に含まれない。"
+"3本の格子ベクトル（式\\ :eq:`avec`）は、直交座標で表すと合わせて9つの成分をもつ。 "
+"このうち、胞の形と大きさを決めるのは6つの格子定数であり、残りの3自由度は「格子全体を空間のどの向きに置くか」に対応する。 "
+"なお、原点を平行移動しても辺のベクトル自体は変わらないため、原点の位置はこの9成分には含まれない。"
 msgstr ""
-"The three lattice vectors (Equation \\ :eq:`avec`) have nine Cartesian "
-"components in all, but the six lattice constants determine the shape and "
-"size of the cell. The other three degrees of freedom specify the "
-"orientation of the whole lattice in space. Shifting the origin leaves the"
-" edge vectors unchanged, so the nine components carry no information "
-"about the position of the origin."
+"The three lattice vectors (Equation :eq:`avec`) have nine Cartesian components in "
+"total. Six of these degrees of freedom are the lattice constants, which determine the"
+" shape and size of the cell, while the remaining three correspond to the orientation "
+"of the entire lattice in space. Because translating the origin leaves the edge "
+"vectors unchanged, the position of the origin is not included in these nine "
+"components."
 
-#: ../../solid/lattice_metric.rst:56
-msgid ""
-"結晶構造データの国際的な形式であるCIF（Crystallographic Information "
-"File）は、次のように6つの格子定数を記録する。"
+#: ../../solid/lattice_metric.rst:62
+msgid "結晶構造データの国際的な標準形式であるCIF（Crystallographic Information File）では、これら6つの格子定数を次のように記録する。"
 msgstr ""
-"CIF (Crystallographic Information File), an international format for "
-"crystal structure data, records the six lattice constants as follows."
+"CIF (Crystallographic Information File), an international standard format for crystal"
+" structure data, records these six lattice constants as follows."
 
 #: ../../solid/lattice_metric.rst:58
 msgid ""
@@ -191,12 +196,12 @@ msgstr ""
 "_cell_angle_beta    60.00000\n"
 "_cell_angle_gamma   60.00000"
 
-#: ../../solid/lattice_metric.rst:67
-msgid "最初の3項目は辺の長さ、後の3項目は辺どうしの角度である。格子ベクトルの成分（式\\ :eq:`avec`）を使って書けば、"
+#: ../../solid/lattice_metric.rst:73
+msgid "最初の3項目が辺の長さ、後の3項目が辺どうしの角度である。 格子ベクトルの成分（式\\ :eq:`avec`）が与えられているとき、6つの格子定数は次のように計算できる。"
 msgstr ""
-"The first three entries give the edge lengths and the last three give the"
-" angles between edges. In terms of the lattice vector components "
-"(Equation \\ :eq:`avec`), these quantities are"
+"The first three entries give the edge lengths, and the last three give the angles "
+"between the edges. When the components of the lattice vectors (Equation :eq:`avec`) "
+"are given, the six lattice constants can be calculated as follows."
 
 #: ../../solid/lattice_metric.rst:69
 #, python-brace-format
@@ -243,11 +248,11 @@ msgstr ""
 "\\end{aligned}\n"
 "\n"
 
-#: ../../solid/lattice_metric.rst:84
-msgid "となる。逆に6つの格子定数から、計量行列 :eq:`lattice-metric-volume` は"
+#: ../../solid/lattice_metric.rst:91
+msgid "逆に、6つの格子定数から計量行列 :eq:`lattice-metric-volume` を書き下すと、"
 msgstr ""
-"Conversely, the six lattice constants determine the metric tensor in "
-"Equation :eq:`lattice-metric-volume` as"
+"Conversely, writing out the metric tensor in Equation :eq:`lattice-metric-volume` "
+"from the six lattice constants gives"
 
 #: ../../solid/lattice_metric.rst:86
 #, python-brace-format
@@ -268,37 +273,39 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../solid/lattice_metric.rst:94
+#: ../../solid/lattice_metric.rst:101
 msgid ""
-"と決まる。格子全体を直交行列 :math:`Q` で回した :math:`QA` も :math:`(QA)^\\top QA=A^\\top "
-"A=G` を与えるので、:math:`G` "
-"からは向きが決まらない。これが除いた3自由度に当たる。格子定数から直交座標での格子ベクトルを組み立てるには、\\ :ref:`軸の向きを一つ選ぶ"
-"<cell-parameters-cartesian>`。"
+"と一意に決まる。 ここで、格子全体を回転させて :math:`QA` としても（:math:`Q` は回転を表す直交行列）、 :math:`(QA)^\\top "
+"QA=A^\\top A=G` となり同じ計量行列を与える。 つまり、\\ :math:`G`\\ "
+"（および格子定数）の情報だけでは空間での向きまでは決まらず、これが先ほど除いた3自由度に当たる。 "
+"したがって、格子定数から直交座標の格子ベクトルを組み立てるには、次に述べるように\\ :ref:`軸の向きを一つ選ぶ<cell-parameters-"
+"cartesian>`\\ 必要がある。"
 msgstr ""
-"Rotating the entire lattice by the orthogonal matrix :math:`Q` gives "
-":math:`QA`, which yields :math:`(QA)^\\top QA=A^\\top A=G` as well, so "
-":math:`G` does not determine the orientation. This accounts for the three"
-" degrees of freedom removed. To construct Cartesian lattice vectors from "
-"lattice constants, \\ :ref:`choose an orientation for the axes <cell-"
-"parameters-cartesian>`."
+"which is uniquely determined. Rotating the entire lattice to :math:`QA` (where "
+":math:`Q` is an orthogonal matrix representing a rotation) yields :math:`(QA)^\\top "
+"QA=A^\\top A=G`, giving the same metric tensor. Thus, :math:`G` (and the lattice "
+"constants) alone do not determine the orientation in space; this corresponds to the "
+"three degrees of freedom removed earlier. Therefore, to construct Cartesian lattice "
+"vectors from the lattice constants, we must :ref:`choose an orientation for the axes "
+"<cell-parameters-cartesian>`, as described next."
 
 #: ../../solid/lattice_metric.rst:99
 msgid "格子定数から格子ベクトルを求める"
 msgstr "Calculating Lattice Vectors from Lattice Constants"
 
-#: ../../solid/lattice_metric.rst:101
+#: ../../solid/lattice_metric.rst:112
 msgid ""
-"格子定数から直交座標の成分を求めるには、まず軸の向きを選ぶ。:math:`\\boldsymbol a=\\boldsymbol a_1` を正の"
-" :math:`x` 軸に沿わせ、 :math:`\\boldsymbol b=\\boldsymbol a_2` を :math:`xy` 面の"
-" :math:`y>0` の側に置く。右手系になるように :math:`\\boldsymbol c=\\boldsymbol a_3` の "
-":math:`z` 成分を正にとると、各成分は次のように表せる。"
+"格子定数から直交座標の成分を求めるには、まず空間に対する軸の向きを1つ固定する。 ここでは代表的な取り方として、:math:`\\boldsymbol "
+"a=\\boldsymbol a_1` を正の :math:`x` 軸に沿わせ、 :math:`\\boldsymbol b=\\boldsymbol a_2` を "
+":math:`xy` 面の :math:`y>0` の側に置く。 さらに、右手系になるように :math:`\\boldsymbol c=\\boldsymbol "
+"a_3` の :math:`z` 成分を正にとると、各ベクトルの成分は次のように表せる。"
 msgstr ""
-"To find Cartesian components from the lattice constants, first choose an "
-"orientation. Place :math:`\\boldsymbol a=\\boldsymbol a_1` along the "
-"positive :math:`x` axis and :math:`\\boldsymbol b=\\boldsymbol a_2` in "
-"the :math:`xy` plane on the :math:`y>0` side. Choose :math:`\\boldsymbol "
-"c=\\boldsymbol a_3` with a positive :math:`z` component to give a right-"
-"handed system. The Cartesian components are then as follows."
+"To obtain Cartesian components from the lattice constants, first fix an orientation "
+"of the axes in space. As a standard choice, align :math:`\\boldsymbol a=\\boldsymbol "
+"a_1` along the positive :math:`x` axis and place :math:`\\boldsymbol b=\\boldsymbol "
+"a_2` in the :math:`xy` plane on the :math:`y>0` side. Taking the :math:`z` component "
+"of :math:`\\boldsymbol c=\\boldsymbol a_3` to be positive so that the system is "
+"right-handed, the components of each vector can be written as follows."
 
 #: ../../solid/lattice_metric.rst:104
 #, python-brace-format
@@ -321,24 +328,42 @@ msgstr ""
 "c_z=\\sqrt{c^2-c_x^2-c_y^2}>0.\n"
 "\\end{aligned}"
 
-#: ../../solid/lattice_metric.rst:115
-msgid ""
-"ここで :math:`c_x` は :math:`\\boldsymbol a\\cdot\\boldsymbol "
-"c=ac\\cos\\beta` から決まる。 :math:`\\boldsymbol b\\cdot\\boldsymbol "
-"c=b\\cos\\gamma\\,c_x+b\\sin\\gamma\\,c_y=bc\\cos\\alpha` にこの値を入れると "
-":math:`c_y` が求まり、辺の長さ :math:`c` と右手系の条件で :math:`c_z` が決まる。 "
-"この座標の取り方は、体積がゼロでなく :math:`\\sin\\gamma\\ne0` "
-"であることを仮定する。得られるのは格子定数と両立する一つの配置であり、結晶の絶対方位を知るには格子定数だけでは足りない。"
+#: ../../solid/lattice_metric.rst:128
+msgid ":math:`\\boldsymbol c` の各成分は、次の順に内積と長さの条件から決まる。"
 msgstr ""
-"The component :math:`c_x` follows from :math:`\\boldsymbol "
-"a\\cdot\\boldsymbol c=ac\\cos\\beta`. Substituting this value into "
+"The components of :math:`\\boldsymbol c` are determined in the following order from "
+"the dot-product and length conditions:"
+
+#: ../../solid/lattice_metric.rst:130
+msgid ":math:`\\boldsymbol a\\cdot\\boldsymbol c=ac\\cos\\beta` より、:math:`c_x` が決まる。"
+msgstr ""
+"From :math:`\\boldsymbol a\\cdot\\boldsymbol c=ac\\cos\\beta`, :math:`c_x` is "
+"determined."
+
+#: ../../solid/lattice_metric.rst:131
+msgid ""
 ":math:`\\boldsymbol b\\cdot\\boldsymbol "
-"c=b\\cos\\gamma\\,c_x+b\\sin\\gamma\\,c_y=bc\\cos\\alpha` gives "
-":math:`c_y`. The edge length :math:`c` and the requirement of a right-"
-"handed system then determine :math:`c_z`. This choice of coordinates "
-"assumes nonzero volume and :math:`\\sin\\gamma\\ne0`. It gives one "
-"arrangement consistent with the lattice constants. The lattice constants "
-"alone cannot determine the absolute orientation of the crystal."
+"c=b\\cos\\gamma\\,c_x+b\\sin\\gamma\\,c_y=bc\\cos\\alpha` にこの :math:`c_x` "
+"を代入すると、:math:`c_y` が求まる。"
+msgstr ""
+"Substituting this :math:`c_x` into :math:`\\boldsymbol b\\cdot\\boldsymbol "
+"c=b\\cos\\gamma\\,c_x+b\\sin\\gamma\\,c_y=bc\\cos\\alpha` yields :math:`c_y`."
+
+#: ../../solid/lattice_metric.rst:132
+msgid "辺の長さ :math:`c` と右手系の条件（:math:`c_z>0`）から、残る :math:`c_z` が決まる。"
+msgstr ""
+"The edge length :math:`c` and the right-handedness condition (:math:`c_z>0`) "
+"determine the remaining component :math:`c_z`."
+
+#: ../../solid/lattice_metric.rst:134
+msgid ""
+"なお、この座標の取り方は、単位胞の体積がゼロでなく :math:`\\sin\\gamma\\ne0` であることを仮定している。 "
+"また、ここで得られるのは与えられた格子定数と両立する配置の一つにすぎず、結晶の絶対方位を知るには格子定数だけでは足りない。"
+msgstr ""
+"Note that this choice of coordinates assumes that the unit cell volume is nonzero and"
+" :math:`\\sin\\gamma\\ne0`. Moreover, the result is only one arrangement consistent "
+"with the given lattice constants; the lattice constants alone are not sufficient to "
+"determine the absolute orientation of the crystal."
 
 #~ msgid ""
 #~ "単位胞の形と大きさは、3本の辺の長さと3つの角で決まる。ここでは、これらの格子定数から "
@@ -438,4 +463,3 @@ msgstr ""
 #~ "nondegenerate metric and :math:`\\sin\\gamma\\ne0`."
 #~ " It does not specify a measured "
 #~ "absolute orientation."
-

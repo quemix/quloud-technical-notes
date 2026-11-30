@@ -25,19 +25,19 @@ msgstr "Reciprocal Lattice"
 
 #: ../../solid/reciprocal_lattice.rst:7
 msgid ""
-"結晶中の波や回折を扱うときには、実空間の格子に対応する逆格子（reciprocal lattice）を使う。 "
-"ここでは逆格子の基本並進ベクトルを定義し、格子と同じ周期をもつ平面波の波数が逆格子ベクトルに "
-"限られることを示す。最後に、中心並進のある慣用単位胞の辺から作ったベクトルのうち、どれが 逆格子ベクトルになるかの条件を導く。この条件は\\ "
-":ref:`回折<diffraction>`\\ の反射条件になる。"
+"結晶中の波や回折を扱うときには、実空間の格子に対応する\\ **逆格子（reciprocal lattice）**\\ を用いる。 "
+"ここでは、まず逆格子の基本並進ベクトルを定義し、格子と同じ周期をもつ平面波の波数が逆格子ベクトルに限られることを示す。 "
+"最後に、中心並進をもつ慣用単位胞の辺から作ったベクトルのうち、どれが逆格子ベクトルになるかの条件を導く。 この条件は、のちに学ぶ\\ "
+":ref:`回折<diffraction>`\\ の反射条件にそのまま結びつく。"
 msgstr ""
-"The reciprocal lattice is the counterpart of the real-space lattice used "
-"to describe waves and diffraction in crystals. We define its primitive "
-"translation vectors and show that a plane wave with the periodicity of "
-"the lattice must have a reciprocal lattice vector as its wave vector. "
-"Finally, for a conventional cell with centering translations, we derive "
-"which combinations of the vectors constructed from the cell edges are "
-"reciprocal lattice vectors. This gives the reflection conditions for \\ "
-":ref:`diffraction <diffraction>`\\ ."
+"When treating waves and diffraction in crystals, we use the **reciprocal lattice**, "
+"which corresponds to the real-space lattice. Here, we first define the primitive "
+"translation vectors of the reciprocal lattice and show that a plane wave with the "
+"periodicity of the lattice must have a reciprocal lattice vector as its wave vector. "
+"Finally, for a conventional cell with centering translations, we derive the condition"
+" determining which vectors formed from the cell edges are reciprocal lattice vectors."
+" This condition directly yields the reflection conditions for :ref:`diffraction "
+"<diffraction>` discussed later."
 
 #: ../../solid/reciprocal_lattice.rst:12
 msgid ""
@@ -54,23 +54,22 @@ msgstr "**Learning objectives**:"
 
 #: ../../solid/reciprocal_lattice.rst:17
 #, python-brace-format
-msgid "逆格子の基本並進ベクトルを定義し、格子行列との関係 :math:`B=2\\pi A^{-\\mathsf T}` を導く。"
+msgid "逆格子の基本並進ベクトルを定義し、格子行列との関係 :math:`B=2\\pi A^{-\\mathsf T}` を導ける。"
 msgstr ""
-"Define the primitive translation vectors of the reciprocal lattice and "
-"derive their relation :math:`B=2\\pi A^{-\\mathsf T}` to the lattice "
-"matrix."
+"Define the primitive translation vectors of the reciprocal lattice and derive their "
+"relation :math:`B=2\\pi A^{-\\mathsf T}` to the lattice matrix."
 
 #: ../../solid/reciprocal_lattice.rst:18
-msgid "格子と同じ周期の関数が、逆格子ベクトルを波数とする平面波だけで展開できることを示す。"
+msgid "格子と同じ周期をもつ関数が、逆格子ベクトルを波数とする平面波だけで展開できることを説明できる。"
 msgstr ""
-"Show that a function with the periodicity of the lattice can be expanded "
-"using only plane waves with reciprocal lattice vectors as wave vectors."
+"Explain why a function with the periodicity of the lattice can be expanded using only"
+" plane waves whose wave vectors are reciprocal lattice vectors."
 
 #: ../../solid/reciprocal_lattice.rst:19
-msgid "中心並進のある慣用単位胞で、どの整数の指数が逆格子ベクトルを表すかを判定する。"
+msgid "中心並進のある慣用単位胞において、どの整数の指数が逆格子ベクトルを表すかを判定できる。"
 msgstr ""
-"Determine which integer indices represent reciprocal lattice vectors in a"
-" conventional cell with centering translations."
+"Determine which integer indices represent reciprocal lattice vectors in a "
+"conventional cell with centering translations."
 
 #: ../../solid/reciprocal_lattice.rst:24
 msgid "逆格子の基本並進ベクトル"
@@ -79,15 +78,14 @@ msgstr "Primitive Translation Vectors of the Reciprocal Lattice"
 #: ../../solid/reciprocal_lattice.rst:26
 msgid ""
 "実格子の基本並進ベクトル :math:`\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3` "
-"から、逆格子の基本並進ベクトルを次の外積で定める。ここでは固体物理で一般的な :math:`2\\pi` を含む規約を使う（結晶学では "
-":math:`2\\pi` を含めない定義も使われる）。"
+"から、逆格子の基本並進ベクトルを次の外積で定める。 ここでは固体物理で一般的な :math:`2\\pi` を含む規約を用いる（結晶学では :math:`2\\pi` "
+"を含めない定義も使われる）。"
 msgstr ""
-"Starting from the real-space primitive translation vectors "
-":math:`\\boldsymbol a_1,\\boldsymbol a_2,\\boldsymbol a_3`, define the "
-"primitive translation vectors of the reciprocal lattice by the following "
-"cross products. We use the convention common in solid-state physics, "
-"which includes :math:`2\\pi`. Crystallography also uses a definition "
-"without :math:`2\\pi`."
+"From the primitive translation vectors :math:`\\boldsymbol a_1,\\boldsymbol "
+"a_2,\\boldsymbol a_3` of the real-space lattice, we define the primitive translation "
+"vectors of the reciprocal lattice by the following cross products. Here we use the "
+"convention common in solid-state physics that includes :math:`2\\pi` (crystallography"
+" also uses a definition without :math:`2\\pi`)."
 
 #: ../../solid/reciprocal_lattice.rst:28
 msgid ""
@@ -123,22 +121,20 @@ msgstr ""
 "\\end{aligned}\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:39
+#: ../../solid/reciprocal_lattice.rst:40
 #, python-brace-format
 msgid ""
-"例えば、外積の向きから :math:`\\boldsymbol b_1` は :math:`\\boldsymbol "
-"a_2,\\boldsymbol a_3` の両方に垂直である。 一方、:math:`\\boldsymbol a_1` "
-"との内積では分子のスカラー三重積が分母と等しくなり、:math:`2\\pi` が残る。 "
-"添字を巡回させれば、3組の関係をまとめて次のように書ける（:math:`\\delta_{ij}` は :math:`i=j` "
-"で1、それ以外で0）。"
+"この定義から、外積の性質により :math:`\\boldsymbol b_1` は :math:`\\boldsymbol a_2,\\boldsymbol a_3` "
+"の両方に垂直になる。 一方、:math:`\\boldsymbol a_1` との内積をとると分子のスカラー三重積が分母と等しくなり、:math:`2\\pi` が残る。"
+" 添字を巡回させれば、3組の関係はクロネッカーのデルタ（:math:`\\delta_{ij}` は :math:`i=j` "
+"で1、それ以外で0）を用いて次のようにまとめられる。"
 msgstr ""
-"For example, the direction of the cross product makes :math:`\\boldsymbol"
-" b_1` perpendicular to both vectors :math:`\\boldsymbol a_2,\\boldsymbol "
-"a_3`. In the dot product with :math:`\\boldsymbol a_1`, however, the "
-"scalar triple product in the numerator equals the denominator, leaving "
-":math:`2\\pi`. Cycling the indices gives the following relation for all "
-"three pairs, where :math:`\\delta_{ij}` equals one for :math:`i=j` and "
-"zero otherwise."
+"From this definition, the properties of the cross product make :math:`\\boldsymbol "
+"b_1` perpendicular to both :math:`\\boldsymbol a_2,\\boldsymbol a_3`. Taking the dot "
+"product with :math:`\\boldsymbol a_1`, on the other hand, yields a scalar triple "
+"product in the numerator equal to the denominator, leaving :math:`2\\pi`. Cycling the"
+" indices summarizes all three pairs using the Kronecker delta (where "
+":math:`\\delta_{ij}` is 1 for :math:`i=j` and 0 otherwise):"
 
 #: ../../solid/reciprocal_lattice.rst:43
 #, python-brace-format
@@ -149,21 +145,20 @@ msgstr ""
 "\\boldsymbol{a}_i \\cdot \\boldsymbol{b}_j = 2\\pi\\delta_{ij}\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:47
+#: ../../solid/reciprocal_lattice.rst:48
 msgid ""
-":numref:`fig-lattice-reciprocal-vectors`\\ の二次元の例では、:math:`\\boldsymbol "
-"b_1` は :math:`\\boldsymbol a_2` に垂直である。隣り合う平行線の間で :math:`\\boldsymbol "
-"b_1\\cdot\\boldsymbol r` は :math:`2\\pi` ずつ変わる。この平行線の組は、格子点をすべて含む\\ "
-":ref:`格子面<lattice-planes-miller>`\\ の 二次元版で、逆格子ベクトルが面の法線を向く。"
+":numref:`fig-lattice-reciprocal-vectors`\\ に二次元の例を示す。:math:`\\boldsymbol b_1` は "
+":math:`\\boldsymbol a_2` に垂直であり、隣り合う平行線の間で内積 :math:`\\boldsymbol "
+"b_1\\cdot\\boldsymbol r` が :math:`2\\pi` ずつ変化する。この平行線の組は、格子点をすべて含む\\ :ref:`格子面"
+"<lattice-planes-miller>`\\ の 二次元版に当たり、逆格子ベクトルはその面の法線方向を向く。"
 msgstr ""
-"In the two-dimensional example in :numref:`fig-lattice-reciprocal-"
-"vectors`\\ , :math:`\\boldsymbol b_1` is perpendicular to "
-":math:`\\boldsymbol a_2`. The value of :math:`\\boldsymbol "
-"b_1\\cdot\\boldsymbol r` changes by :math:`2\\pi` from one parallel line "
-"to the next. This family of lines is the two-dimensional counterpart of "
-"the \\ :ref:`lattice planes <lattice-planes-miller>`\\  that together "
-"contain all lattice points. The reciprocal lattice vector is normal to "
-"the planes."
+":numref:`fig-lattice-reciprocal-vectors` shows a two-dimensional example. The vector "
+":math:`\\boldsymbol b_1` is perpendicular to :math:`\\boldsymbol a_2`, and the dot "
+"product :math:`\\boldsymbol b_1\\cdot\\boldsymbol r` changes by :math:`2\\pi` between"
+" adjacent parallel lines. This family of parallel lines is the two-dimensional "
+"counterpart of the :ref:`lattice planes <lattice-planes-miller>` that contain all "
+"lattice points, and the reciprocal lattice vector points along the normal to these "
+"planes."
 
 #: ../../solid/reciprocal_lattice.rst:52
 msgid "斜めの格子点列をa2に平行な線で結んだ図。原点からの逆格子ベクトルb1が各線に垂直である。"
@@ -184,11 +179,11 @@ msgstr ""
 "product by :math:`2\\pi`. The arrow indicates only the direction of the "
 "reciprocal lattice vector."
 
-#: ../../solid/reciprocal_lattice.rst:62
-msgid "逆格子ベクトルも、式 :eq:`amat` の :math:`A` と同じように列に並べて"
+#: ../../solid/reciprocal_lattice.rst:63
+msgid "次に、実格子の格子行列 :eq:`amat` と同様に、逆格子の基本並進ベクトルを列に並べた行列"
 msgstr ""
-"Arrange the reciprocal lattice vectors as columns, just as for :math:`A` "
-"in Equation :eq:`amat`, and define"
+"Next, just as in the real-space lattice matrix :eq:`amat`, we arrange the primitive "
+"translation vectors of the reciprocal lattice as columns to define the matrix"
 
 #: ../../solid/reciprocal_lattice.rst:64
 #, python-brace-format
@@ -213,11 +208,14 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:75
-msgid "とおく。積 :math:`A^\\top B` の :math:`(i,j)` 成分は式\\ :eq:`ortho`\\ の内積なので、"
+#: ../../solid/reciprocal_lattice.rst:76
+msgid ""
+"を定義する。行列積 :math:`A^\\top B` の :math:`(i,j)` 成分は式\\ :eq:`ortho`\\ の内積 "
+":math:`\\boldsymbol a_i\\cdot\\boldsymbol b_j` に等しいため、単位行列 :math:`I` を用いて"
 msgstr ""
-"In the product :math:`A^\\top B`, the entry with indices :math:`(i,j)` is"
-" the dot product in Equation \\ :eq:`ortho`\\ , so"
+"Because the :math:`(i,j)` entry of the matrix product :math:`A^\\top B` equals the "
+"dot product :math:`\\boldsymbol a_i\\cdot\\boldsymbol b_j` in Equation :eq:`ortho`, "
+"using the identity matrix :math:`I` we have"
 
 #: ../../solid/reciprocal_lattice.rst:77
 #, python-brace-format
@@ -252,11 +250,9 @@ msgstr ""
 "= 2\\pi I\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:93
-msgid "となる（:math:`I` は単位行列）。この式を逆行列について解くと、"
-msgstr ""
-"where :math:`I` is the identity matrix. Solving this equation for the "
-"inverse matrices gives"
+#: ../../solid/reciprocal_lattice.rst:94
+msgid "が成り立つ。この関係を逆行列について解くと、"
+msgstr "Solving this relation for the inverse matrices yields"
 
 #: ../../solid/reciprocal_lattice.rst:95
 #, python-brace-format
@@ -271,42 +267,39 @@ msgstr ""
 "B^{-1} = \\frac{1}{2\\pi}A^\\top\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:101
+#: ../../solid/reciprocal_lattice.rst:102
 #, python-brace-format
 msgid ""
-"を得る。したがって格子行列 :math:`A` から逆格子行列 :math:`B=2\\pi A^{-\\top}` が求まる。 また、位置 "
+"が得られる。したがって、格子行列 :math:`A` から逆格子行列 :math:`B=2\\pi A^{-\\top}` が直ちに求まる。 また、位置 "
 ":math:`\\boldsymbol r` の分率座標（式\\ :eq:`fractional-cartesian-matrix`）は "
-":math:`\\boldsymbol s=A^{-1}\\boldsymbol r=B^\\top\\boldsymbol r/2\\pi` "
-"である。第 :math:`i` 成分は :math:`s_i=\\boldsymbol b_i\\cdot\\boldsymbol "
-"r/2\\pi` と、逆格子ベクトルとの内積で取り出せる。"
+":math:`\\boldsymbol s=A^{-1}\\boldsymbol r=B^\\top\\boldsymbol r/2\\pi` と書けるため、その第 "
+":math:`i` 成分は :math:`s_i=\\boldsymbol b_i\\cdot\\boldsymbol r/2\\pi` "
+"のように、逆格子ベクトルとの内積で取り出せる。"
 msgstr ""
-"Thus, the lattice matrix :math:`A` determines the reciprocal lattice "
-"matrix :math:`B=2\\pi A^{-\\top}`. For a position :math:`\\boldsymbol r`,"
-" the fractional coordinates (Equation \\ :eq:`fractional-cartesian-"
-"matrix`) are :math:`\\boldsymbol s=A^{-1}\\boldsymbol "
-"r=B^\\top\\boldsymbol r/2\\pi`. The component with index :math:`i` is "
-":math:`s_i=\\boldsymbol b_i\\cdot\\boldsymbol r/2\\pi`, so each component"
-" follows from a dot product with the corresponding reciprocal lattice "
-"vector."
+"Thus, the reciprocal lattice matrix :math:`B=2\\pi A^{-\\top}` follows immediately "
+"from the lattice matrix :math:`A`. Moreover, because the fractional coordinates of a "
+"position :math:`\\boldsymbol r` (Equation :eq:`fractional-cartesian-matrix`) can be "
+"written as :math:`\\boldsymbol s=A^{-1}\\boldsymbol r=B^\\top\\boldsymbol r/2\\pi`, "
+"the :math:`i`-th component is extracted as the dot product with the corresponding "
+"reciprocal lattice vector, :math:`s_i=\\boldsymbol b_i\\cdot\\boldsymbol r/2\\pi`."
 
 #: ../../solid/reciprocal_lattice.rst:109
 msgid "逆格子ベクトルと周期関数"
 msgstr "Reciprocal Lattice Vectors and Periodic Functions"
 
-#: ../../solid/reciprocal_lattice.rst:111
+#: ../../solid/reciprocal_lattice.rst:112
 msgid ""
-"逆格子の基本並進ベクトルの整数結合 :math:`\\boldsymbol g=B\\boldsymbol h`\\ "
-"（:math:`\\boldsymbol h\\in\\mathbb Z^3`）を逆格子ベクトルと呼び、その全体が逆格子である。 実格子の並進を "
-":math:`\\boldsymbol R=A\\boldsymbol n`\\ （:math:`\\boldsymbol "
-"n\\in\\mathbb Z^3`）と書くと、両者の内積は"
+"逆格子の基本並進ベクトルの整数結合 :math:`\\boldsymbol g=B\\boldsymbol h`\\ （:math:`\\boldsymbol "
+"h\\in\\mathbb Z^3`）を\\ **逆格子ベクトル**\\ と呼び、その全体が逆格子をなす。 実格子の並進ベクトルを :math:`\\boldsymbol"
+" R=A\\boldsymbol n`\\ （:math:`\\boldsymbol n\\in\\mathbb Z^3`）と書くと、両者の内積は式\\ "
+":eq:`abortho`\\ より"
 msgstr ""
-"An integer combination of primitive translation vectors of the reciprocal"
-" lattice, :math:`\\boldsymbol g=B\\boldsymbol h`\\  with "
-":math:`\\boldsymbol h\\in\\mathbb Z^3`, is called a reciprocal lattice "
-"vector. The set of all such vectors is the reciprocal lattice. Writing a "
-"real-space lattice translation as :math:`\\boldsymbol R=A\\boldsymbol "
-"n`\\  with :math:`\\boldsymbol n\\in\\mathbb Z^3`, we obtain their dot "
-"product,"
+"An integer linear combination of the primitive translation vectors of the reciprocal "
+"lattice, :math:`\\boldsymbol g=B\\boldsymbol h` (:math:`\\boldsymbol h\\in\\mathbb "
+"Z^3`), is called a **reciprocal lattice vector**, and the set of all such vectors "
+"forms the reciprocal lattice. Writing a real-space lattice translation vector as "
+":math:`\\boldsymbol R=A\\boldsymbol n` (:math:`\\boldsymbol n\\in\\mathbb Z^3`), "
+"Equation :eq:`abortho` gives their dot product as"
 
 #: ../../solid/reciprocal_lattice.rst:114
 msgid ""
@@ -318,42 +311,43 @@ msgstr ""
 "A\\,\\boldsymbol n=2\\pi\\,\\boldsymbol h^\\top\\boldsymbol n\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:117
+#: ../../solid/reciprocal_lattice.rst:118
 #, python-brace-format
 msgid ""
-"と :math:`2\\pi` の整数倍になる。したがって、波数が :math:`\\boldsymbol g` "
-"の平面波に格子並進を施したときの位相因子は、どの :math:`\\boldsymbol R` についても "
-":math:`e^{i\\boldsymbol g\\cdot\\boldsymbol R}=1` である。"
+"となり、必ず :math:`2\\pi` の整数倍になる。したがって、波数 :math:`\\boldsymbol g` の平面波に格子並進を施したときの位相因子は、 "
+"どの :math:`\\boldsymbol R` に対しても :math:`e^{i\\boldsymbol g\\cdot\\boldsymbol R}=1` "
+"を満たす。"
 msgstr ""
-"which is an integer multiple of :math:`2\\pi`. Thus, a plane wave with "
-"wave vector :math:`\\boldsymbol g` acquires a phase factor of one under "
-"any lattice translation :math:`\\boldsymbol R`, since "
-":math:`e^{i\\boldsymbol g\\cdot\\boldsymbol R}=1`."
+"which is always an integer multiple of :math:`2\\pi`. Consequently, when a lattice "
+"translation is applied to a plane wave with wave vector :math:`\\boldsymbol g`, the "
+"phase factor satisfies :math:`e^{i\\boldsymbol g\\cdot\\boldsymbol R}=1` for every "
+":math:`\\boldsymbol R`."
 
-#: ../../solid/reciprocal_lattice.rst:119
+#: ../../solid/reciprocal_lattice.rst:121
+#, python-brace-format
 msgid ""
-"逆に、すべての格子並進で位相因子が1になる波数は、逆格子ベクトルに限られる。:math:`B` は正則なので、任意の波数をまず実数成分の "
-":math:`\\boldsymbol h` で :math:`\\boldsymbol g=B\\boldsymbol h` と書ける。 並進に"
-" :math:`\\boldsymbol R=\\boldsymbol a_i` を選ぶと、式\\ :eq:`ortho`\\ より "
-":math:`\\boldsymbol g\\cdot\\boldsymbol a_i=2\\pi h_i` である。 位相因子が1になるには "
-":math:`h_i` が整数でなければならない。3本の基本並進ベクトルのそれぞれにこの条件を課すと、:math:`\\boldsymbol h`"
-" の全成分が整数になる。"
+"逆に、すべての格子並進に対して位相因子が1になる波数は、逆格子ベクトルに限られる。 実際、:math:`B` は正則なので、任意の波数はまず実数成分のベクトル "
+":math:`\\boldsymbol h` を用いて :math:`\\boldsymbol g=B\\boldsymbol h` と表せる。 ここで並進に "
+":math:`\\boldsymbol R=\\boldsymbol a_i` を選ぶと、式\\ :eq:`ortho`\\ より :math:`\\boldsymbol"
+" g\\cdot\\boldsymbol a_i=2\\pi h_i` となる。 位相因子 :math:`e^{i\\boldsymbol "
+"g\\cdot\\boldsymbol a_i}` が1になるには :math:`h_i` "
+"が整数でなければならず、3本の基本並進ベクトルすべてにこの条件を課すことで、:math:`\\boldsymbol h` の全成分が整数に確定する。"
 msgstr ""
-"Conversely, only reciprocal lattice vectors have a phase factor of one "
-"for every lattice translation. Because :math:`B` is invertible, we can "
-"start with real coefficients :math:`\\boldsymbol h` and write any wave "
-"vector as :math:`\\boldsymbol g=B\\boldsymbol h`. For the translation "
-":math:`\\boldsymbol R=\\boldsymbol a_i`, Equation \\ :eq:`ortho`\\  gives"
-" :math:`\\boldsymbol g\\cdot\\boldsymbol a_i=2\\pi h_i`. For the phase "
-"factor to equal one, :math:`h_i` must be an integer. Imposing this "
-"condition for each of the three primitive translation vectors makes every"
-" component of :math:`\\boldsymbol h` an integer."
+"Conversely, only reciprocal lattice vectors have a phase factor of 1 for all lattice "
+"translations. Indeed, because :math:`B` is invertible, any wave vector can first be "
+"written as :math:`\\boldsymbol g=B\\boldsymbol h` using a vector :math:`\\boldsymbol "
+"h` with real components. Choosing the translation :math:`\\boldsymbol R=\\boldsymbol "
+"a_i`, Equation :eq:`ortho` gives :math:`\\boldsymbol g\\cdot\\boldsymbol a_i=2\\pi "
+"h_i`. For the phase factor :math:`e^{i\\boldsymbol g\\cdot\\boldsymbol a_i}` to equal"
+" 1, :math:`h_i` must be an integer, and imposing this condition for all three "
+"primitive translation vectors fixes every component of :math:`\\boldsymbol h` to be "
+"an integer."
 
-#: ../../solid/reciprocal_lattice.rst:125
-msgid "結晶の電子密度やポテンシャルは、任意の格子ベクトル :math:`\\boldsymbol R` について"
+#: ../../solid/reciprocal_lattice.rst:128
+msgid "結晶中の電子密度やポテンシャルは、任意の格子ベクトル :math:`\\boldsymbol R` について"
 msgstr ""
-"The electron density and potential of a crystal satisfy the relation "
-"below for any lattice vector :math:`\\boldsymbol R`:"
+"The electron density and potential in a crystal satisfy, for any lattice vector "
+":math:`\\boldsymbol R`,"
 
 #: ../../solid/reciprocal_lattice.rst:127
 msgid "\\rho(\\boldsymbol r+\\boldsymbol R)=\\rho(\\boldsymbol r)"
@@ -363,15 +357,15 @@ msgstr "\\rho(\\boldsymbol r+\\boldsymbol R)=\\rho(\\boldsymbol r)"
 msgid "を満たす、格子と同じ周期の関数である。"
 msgstr "They are functions with the periodicity of the lattice."
 
-#: ../../solid/reciprocal_lattice.rst:136
+#: ../../solid/reciprocal_lattice.rst:139
 msgid ""
-"格子と同じ周期の関数を平面波の重ね合わせ（フーリエ級数）で表すと、格子並進で位相が変わらない波数だけが現れる。 "
-"したがって和を取る範囲は逆格子ベクトル :math:`\\boldsymbol g` の全体であり、"
+"このような周期関数を平面波の重ね合わせ（フーリエ級数）で表すと、格子並進で位相が変わらない波数だけが寄与する。 したがって、和をとる範囲は逆格子ベクトル "
+":math:`\\boldsymbol g` の全体に限られ、"
 msgstr ""
-"When a function with the periodicity of the lattice is expressed as a "
-"superposition of plane waves (a Fourier series), only waves whose phase "
-"is unchanged by lattice translations occur. The sum therefore runs over "
-"all reciprocal lattice vectors :math:`\\boldsymbol g`, giving"
+"When such a periodic function is expressed as a superposition of plane waves (a "
+"Fourier series), only wave vectors whose phase is unchanged by lattice translations "
+"contribute. Thus, the sum runs only over all reciprocal lattice vectors "
+":math:`\\boldsymbol g`:"
 
 #: ../../solid/reciprocal_lattice.rst:139
 #, python-brace-format
@@ -382,33 +376,32 @@ msgstr ""
 "\\rho(\\boldsymbol r)=\\sum_{\\boldsymbol g}\\rho_{\\boldsymbol "
 "g}\\,e^{i\\boldsymbol g\\cdot\\boldsymbol r}"
 
-#: ../../solid/reciprocal_lattice.rst:144
+#: ../../solid/reciprocal_lattice.rst:147
 #, python-brace-format
 msgid ""
-"と書ける。:math:`\\rho_{\\boldsymbol g}` は、平面波 :math:`e^{i\\boldsymbol "
-"g\\cdot\\boldsymbol r}` がどれだけ含まれるかを表すフーリエ係数である。 格子ベクトル "
-":math:`\\boldsymbol R` だけ平行移動すると、各平面波に :math:`e^{i\\boldsymbol "
-"g\\cdot\\boldsymbol R}=1` が掛かるので、和の各項が元に戻り、式\\ :eq:`periodic0`\\ が成り立つ。"
+"と展開できる。ここで :math:`\\rho_{\\boldsymbol g}` は、平面波 :math:`e^{i\\boldsymbol "
+"g\\cdot\\boldsymbol r}` がどれだけ含まれるかを表すフーリエ係数である。 :math:`\\boldsymbol r` を格子ベクトル "
+":math:`\\boldsymbol R` だけ平行移動しても、各平面波に掛かる因子が :math:`e^{i\\boldsymbol "
+"g\\cdot\\boldsymbol R}=1` となるため、和の各項は変わらず、式\\ :eq:`periodic0`\\ の周期性が保たれる。"
 msgstr ""
-"The Fourier coefficient :math:`\\rho_{\\boldsymbol g}` specifies the "
-"contribution of the plane wave :math:`e^{i\\boldsymbol "
-"g\\cdot\\boldsymbol r}`. Translating by a lattice vector "
-":math:`\\boldsymbol R` multiplies each plane wave by "
-":math:`e^{i\\boldsymbol g\\cdot\\boldsymbol R}=1`, so every term in the "
-"sum retains its value and Equation \\ :eq:`periodic0`\\  holds."
+"Here :math:`\\rho_{\\boldsymbol g}` is the Fourier coefficient representing the "
+"contribution of the plane wave :math:`e^{i\\boldsymbol g\\cdot\\boldsymbol r}`. Even "
+"if :math:`\\boldsymbol r` is translated by a lattice vector :math:`\\boldsymbol R`, "
+"each plane wave is multiplied by :math:`e^{i\\boldsymbol g\\cdot\\boldsymbol R}=1`, "
+"so every term in the sum remains unchanged and the periodicity of Equation "
+":eq:`periodic0` is preserved."
 
-#: ../../solid/reciprocal_lattice.rst:147
+#: ../../solid/reciprocal_lattice.rst:150
 msgid ""
-"一次元の格子で、格子定数を :math:`a` とした例が\\ :numref:`fig-periodic-fourier-"
-"components`\\ である。第2高調波は基本波の 半分の周期をもつが、どちらも :math:`a` だけ平行移動すると元の値に戻る。 "
-"このため、二つの成分と定数項を足した密度も :math:`a` ごとに繰り返す。"
+"一次元の格子で格子定数を :math:`a` とした具体例を\\ :numref:`fig-periodic-fourier-components`\\ に示す。 "
+"第2高調波は基本波の半分の周期をもつが、どちらも :math:`a` だけ平行移動すると元の値に戻る。 このため、二つの波の成分と定数項を足し合わせた密度も、周期 "
+":math:`a` ごとに同じ形を繰り返す。"
 msgstr ""
-"A one-dimensional lattice with lattice constant :math:`a` is shown in \\ "
-":numref:`fig-periodic-fourier-components`\\ . The second harmonic has "
-"half the period of the fundamental, but both return to their original "
-"values after a translation by :math:`a`. The density obtained by adding "
-"these two components and a constant term therefore also repeats every "
-":math:`a`."
+":numref:`fig-periodic-fourier-components` shows a concrete example for a one-"
+"dimensional lattice with lattice constant :math:`a`. Although the second harmonic has"
+" half the period of the fundamental, both return to their original values under a "
+"translation by :math:`a`. Therefore, the density obtained by summing these two wave "
+"components and a constant term also repeats the same shape with period :math:`a`."
 
 #: ../../solid/reciprocal_lattice.rst:151
 msgid "基本波は距離aで1周期、第2高調波は同じ距離で2周期を描く。二つの波と定数を足した密度も距離aごとに同じ形を繰り返す。"
@@ -434,44 +427,41 @@ msgstr ""
 msgid "中心並進のある胞の逆格子"
 msgstr "Reciprocal Lattice of a Cell with Centering Translations"
 
-#: ../../solid/reciprocal_lattice.rst:167
+#: ../../solid/reciprocal_lattice.rst:170
 #, python-brace-format
 msgid ""
-"慣用単位胞の辺 :math:`A_{\\rm c}=(\\boldsymbol c_1,\\boldsymbol c_2,\\boldsymbol"
-" c_3)` で周期性を表すときには、どの並進で位相因子が1になる必要があるだろうか。 辺から式\\ :eq:`bvec`\\ と同様に "
-":math:`B_{\\rm c}=2\\pi A_{\\rm c}^{-\\top}` "
-"を作れば、その列の整数結合は胞の辺に沿う並進の条件を満たす。 ただし、\\ :ref:`中心並進<centring-translation>`\\"
-" がある格子では、辺の整数結合だけでは表せない並進がある。したがって :math:`B_{\\rm c}` "
-"の列をそのまま逆格子の基本並進ベクトルにはできない。"
+"慣用単位胞の辺 :math:`A_{\\rm c}=(\\boldsymbol c_1,\\boldsymbol c_2,\\boldsymbol c_3)` "
+"を使って周期性を表す場合、どの並進に対して位相因子が1になる必要があるだろうか。 胞の辺から式\\ :eq:`bvec`\\ と同様に :math:`B_{\\rm "
+"c}=2\\pi A_{\\rm c}^{-\\top}` を作れば、その列の整数結合は胞の辺に沿う並進の条件を満たす。 しかし、\\ :ref:`中心並進"
+"<centring-translation>`\\ をもつ格子には、辺の整数結合だけでは表せない並進が存在する。 そのため、:math:`B_{\\rm c}` "
+"の列をそのまま逆格子の基本並進ベクトルとみなすことはできない。"
 msgstr ""
-"When we describe periodicity using the edges :math:`A_{\\rm "
-"c}=(\\boldsymbol c_1,\\boldsymbol c_2,\\boldsymbol c_3)` of a "
-"conventional cell, under which translations must the phase factor equal "
-"one? Using the edges as in Equation \\ :eq:`bvec`\\  gives :math:`B_{\\rm"
-" c}=2\\pi A_{\\rm c}^{-\\top}`. Integer combinations of its columns "
-"satisfy the condition for translations along the cell edges. In a lattice"
-" with \\ :ref:`centering translations <centring-translation>`\\ , "
-"however, some translations are not integer combinations of those edges. "
-"The columns of :math:`B_{\\rm c}` therefore cannot themselves serve as "
-"primitive translation vectors of the reciprocal lattice."
+"When describing periodicity using the edges :math:`A_{\\rm c}=(\\boldsymbol "
+"c_1,\\boldsymbol c_2,\\boldsymbol c_3)` of a conventional unit cell, under which "
+"translations must the phase factor equal 1? Constructing :math:`B_{\\rm c}=2\\pi "
+"A_{\\rm c}^{-\\top}` from the cell edges just as in Equation :eq:`bvec`, integer "
+"combinations of its columns satisfy the condition for translations along the cell "
+"edges. However, a lattice with :ref:`centering translations <centring-translation>` "
+"has translations that cannot be expressed as integer combinations of the edges alone."
+" Therefore, the columns of :math:`B_{\\rm c}` cannot simply be taken as the primitive"
+" translation vectors of the reciprocal lattice."
 
-#: ../../solid/reciprocal_lattice.rst:171
+#: ../../solid/reciprocal_lattice.rst:175
 #, python-brace-format
 msgid ""
-"中心並進の分率座標に原点を含めた集合を :math:`T` とする。格子ベクトルは式\\ :eq:`centred-lattice`\\ のとおり"
-" :math:`\\boldsymbol R=A_{\\rm c}(\\boldsymbol n+\\boldsymbol\\tau)`\\ "
-"（:math:`\\boldsymbol n\\in\\mathbb Z^3`、:math:`\\boldsymbol\\tau\\in "
-"T`）と書ける。 波数を :math:`\\boldsymbol g=B_{\\rm c}\\boldsymbol h_{\\rm c}` "
-"と書くと、:math:`A_{\\rm c}^\\top B_{\\rm c}=2\\pi I` から"
+"中心並進の分率座標に原点を含めた集合を :math:`T` とおくと、格子ベクトルは式\\ :eq:`centred-lattice`\\ のとおり "
+":math:`\\boldsymbol R=A_{\\rm c}(\\boldsymbol n+\\boldsymbol\\tau)`\\ "
+"（:math:`\\boldsymbol n\\in\\mathbb Z^3`、:math:`\\boldsymbol\\tau\\in T`）と書ける。 ここで波数を "
+":math:`\\boldsymbol g=B_{\\rm c}\\boldsymbol h_{\\rm c}` と表せば、:math:`A_{\\rm c}^\\top"
+" B_{\\rm c}=2\\pi I` より"
 msgstr ""
-"Let :math:`T` be the set of fractional coordinates of the centering "
-"translations, including the origin. By Equation \\ :eq:`centred-"
-"lattice`\\ , each lattice vector can be written as :math:`\\boldsymbol "
-"R=A_{\\rm c}(\\boldsymbol n+\\boldsymbol\\tau)`\\  with "
-":math:`\\boldsymbol n\\in\\mathbb Z^3` and :math:`\\boldsymbol\\tau\\in "
-"T`. Writing the wave vector as :math:`\\boldsymbol g=B_{\\rm "
-"c}\\boldsymbol h_{\\rm c}` and using :math:`A_{\\rm c}^\\top B_{\\rm "
-"c}=2\\pi I` gives"
+"Let :math:`T` be the set of fractional coordinates of the centering translations "
+"including the origin; then, as in Equation :eq:`centred-lattice`, each lattice vector"
+" can be written as :math:`\\boldsymbol R=A_{\\rm c}(\\boldsymbol "
+"n+\\boldsymbol\\tau)` (:math:`\\boldsymbol n\\in\\mathbb Z^3`, "
+":math:`\\boldsymbol\\tau\\in T`). Expressing the wave vector as :math:`\\boldsymbol "
+"g=B_{\\rm c}\\boldsymbol h_{\\rm c}`, the relation :math:`A_{\\rm c}^\\top B_{\\rm "
+"c}=2\\pi I` yields"
 
 #: ../../solid/reciprocal_lattice.rst:175
 #, python-brace-format
@@ -484,15 +474,15 @@ msgstr ""
 "c}^\\top(\\boldsymbol n+\\boldsymbol\\tau)\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:178
+#: ../../solid/reciprocal_lattice.rst:182
 #, python-brace-format
 msgid ""
-"となる。これがすべての :math:`\\boldsymbol n` と :math:`\\boldsymbol\\tau` について "
-":math:`2\\pi` の整数倍になるのは、:math:`\\boldsymbol h_{\\rm c}` が整数で、かつ"
+"となる。これがすべての :math:`\\boldsymbol n` と :math:`\\boldsymbol\\tau` について :math:`2\\pi` "
+"の整数倍になるのは、:math:`\\boldsymbol h_{\\rm c}` が整数であり、かつ"
 msgstr ""
-"This is an integer multiple of :math:`2\\pi` for all :math:`\\boldsymbol "
-"n` and :math:`\\boldsymbol\\tau` if and only if :math:`\\boldsymbol "
-"h_{\\rm c}` has integer components and"
+"This is an integer multiple of :math:`2\\pi` for all :math:`\\boldsymbol n` and "
+":math:`\\boldsymbol\\tau` if and only if :math:`\\boldsymbol h_{\\rm c}` has integer "
+"components and"
 
 #: ../../solid/reciprocal_lattice.rst:180
 #, python-brace-format
@@ -505,56 +495,59 @@ msgstr ""
 "Z\\qquad\\text{for all }\\boldsymbol\\tau\\in T\n"
 "\n"
 
-#: ../../solid/reciprocal_lattice.rst:184
+#: ../../solid/reciprocal_lattice.rst:188
 #, python-brace-format
 msgid ""
-"が成り立つときである。:math:`\\boldsymbol h_{\\rm c}` が整数でも、この条件を満たさなければ "
-":math:`B_{\\rm c}\\boldsymbol h_{\\rm c}` は逆格子ベクトルではない。"
+"が成り立つときに限られる。したがって、:math:`\\boldsymbol h_{\\rm c}` が整数であっても、式\\ :eq:`centred-"
+"reciprocal-condition`\\ を満たさない :math:`B_{\\rm c}\\boldsymbol h_{\\rm c}` "
+"は逆格子ベクトルではない。"
 msgstr ""
-"Even when the components of :math:`\\boldsymbol h_{\\rm c}` are integers,"
-" :math:`B_{\\rm c}\\boldsymbol h_{\\rm c}` is a reciprocal lattice vector"
-" only if this condition holds."
+"Therefore, even if :math:`\\boldsymbol h_{\\rm c}` has integer components, "
+":math:`B_{\\rm c}\\boldsymbol h_{\\rm c}` is not a reciprocal lattice vector unless "
+"it satisfies Equation :eq:`centred-reciprocal-condition`."
 
-#: ../../solid/reciprocal_lattice.rst:186
+#: ../../solid/reciprocal_lattice.rst:190
 #, python-brace-format
-msgid ""
-"指数を :math:`\\boldsymbol h_{\\rm c}=(h,k,l)^\\top` と書く。体心立方格子（BCC）では "
-":math:`T=\\{(0,0,0),(1/2,1/2,1/2)\\}` である。 体心並進との内積は :math:`(h+k+l)/2` "
-"なので、:math:`h+k+l` が偶数のときに逆格子ベクトルが得られる。"
+msgid "指数を :math:`\\boldsymbol h_{\\rm c}=(h,k,l)^\\top` と書くと、代表的な立方格子における条件は次の通りである。"
 msgstr ""
-"Write the indices as :math:`\\boldsymbol h_{\\rm c}=(h,k,l)^\\top`. For a"
-" body-centered cubic lattice (BCC), "
-":math:`T=\\{(0,0,0),(1/2,1/2,1/2)\\}`. The dot product with the body-"
-"centering translation is :math:`(h+k+l)/2`, so we obtain a reciprocal "
-"lattice vector when :math:`h+k+l` is even."
-
-#: ../../solid/reciprocal_lattice.rst:189
-#, python-brace-format
-msgid ""
-"面心立方格子（FCC）では3つの面心並進から :math:`k+l`、:math:`h+l`、:math:`h+k` "
-"がすべて偶数という条件が得られる。 したがって :math:`h,k,l` はすべて偶数か、すべて奇数である。例えば :math:`B_{\\rm"
-" c}(1,0,0)^\\top` は条件を満たさず、:math:`B_{\\rm c}(2,0,0)^\\top` と "
-":math:`B_{\\rm c}(1,1,1)^\\top` は逆格子ベクトルになる。"
-msgstr ""
-"For a face-centered cubic lattice (FCC), the three face-centering "
-"translations require :math:`k+l`, :math:`h+l`, and :math:`h+k` all to be "
-"even. Thus, :math:`h,k,l` must be either all even or all odd. For "
-"example, :math:`B_{\\rm c}(1,0,0)^\\top` fails the condition, whereas "
-":math:`B_{\\rm c}(2,0,0)^\\top` and :math:`B_{\\rm c}(1,1,1)^\\top` are "
-"reciprocal lattice vectors."
+"Writing the indices as :math:`\\boldsymbol h_{\\rm c}=(h,k,l)^\\top`, the conditions "
+"for representative cubic lattices are as follows."
 
 #: ../../solid/reciprocal_lattice.rst:192
+#, python-brace-format
 msgid ""
-"条件 :eq:`centred-reciprocal-condition` "
-"は、回折で中心並進が許す反射の指数の条件（反射条件）と一致する。中心並進で移り合う原子からの散乱波の位相和から同じ条件を導く過程は、\\ "
-":ref:`中心並進による打ち消し<sf-centring-extinction>`\\ で示す。"
+"**体心立方格子（BCC）**: :math:`T=\\{(0,0,0),(1/2,1/2,1/2)\\}` である。体心並進との内積は "
+":math:`(h+k+l)/2` となるため、:math:`h+k+l` が偶数のときに逆格子ベクトルが得られる。"
 msgstr ""
-"The condition in Equation :eq:`centred-reciprocal-condition` is the "
-"reflection condition on the indices allowed by the centering translations"
-" in diffraction. The section \\ :ref:`Cancellation by Centering "
-"Translations <sf-centring-extinction>`\\  derives the same condition from"
-" the sum of the phases of scattered waves from atoms related by centering"
-" translations."
+"**Body-centered cubic lattice (BCC)**: :math:`T=\\{(0,0,0),(1/2,1/2,1/2)\\}`. Because"
+" the dot product with the body-centering translation is :math:`(h+k+l)/2`, a "
+"reciprocal lattice vector is obtained when :math:`h+k+l` is even."
+
+#: ../../solid/reciprocal_lattice.rst:193
+#, python-brace-format
+msgid ""
+"**面心立方格子（FCC）**: 3つの面心並進から、:math:`k+l`、:math:`h+l`、:math:`h+k` "
+"がすべて偶数という条件が得られる。したがって、:math:`h,k,l` がすべて偶数、またはすべて奇数でなければならない。例えば :math:`B_{\\rm "
+"c}(1,0,0)^\\top` は条件を満たさず、:math:`B_{\\rm c}(2,0,0)^\\top` や :math:`B_{\\rm "
+"c}(1,1,1)^\\top` が逆格子ベクトルになる。"
+msgstr ""
+"**Face-centered cubic lattice (FCC)**: The three face-centering translations require "
+":math:`k+l`, :math:`h+l`, and :math:`h+k` all to be even. Therefore, :math:`h,k,l` "
+"must be either all even or all odd. For example, :math:`B_{\\rm c}(1,0,0)^\\top` does"
+" not satisfy the condition, whereas :math:`B_{\\rm c}(2,0,0)^\\top` and "
+":math:`B_{\\rm c}(1,1,1)^\\top` are reciprocal lattice vectors."
+
+#: ../../solid/reciprocal_lattice.rst:195
+msgid ""
+"このようにして得られる条件 :eq:`centred-reciprocal-condition` は、回折において中心並進が許す反射の指数条件（反射条件）と一致する。 "
+"中心並進で移り合う原子からの散乱波の位相和から同じ条件を導く過程は、\\ :ref:`中心並進による打ち消し<sf-centring-extinction>`\\ "
+"で詳しく示す。"
+msgstr ""
+"The condition :eq:`centred-reciprocal-condition` obtained in this way agrees with the"
+" index condition (reflection condition) allowed by centering translations in "
+"diffraction. The derivation of the same condition from the phase sum of scattered "
+"waves from atoms related by centering translations is shown in detail in "
+":ref:`Cancellation by Centering Translations <sf-centring-extinction>`."
 
 #: ../../solid/reciprocal_lattice.rst:195
 msgid "参考文献"
@@ -597,4 +590,3 @@ msgstr ""
 #~ " reciprocal lattice vectors as wave "
 #~ "vectors. This expansion is a Fourier "
 #~ "series."
-
