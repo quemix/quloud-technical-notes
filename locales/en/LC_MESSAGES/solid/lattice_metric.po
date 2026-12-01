@@ -210,11 +210,11 @@ msgstr ""
 "_cell_angle_gamma   60.00000"
 
 #: ../../solid/lattice_metric.rst:75
-msgid "最初の3項目が辺の長さ、後の3項目が辺どうしの角度である。 格子ベクトルの成分（式\\ :eq:`avec`）が与えられているとき、6つの格子定数は次のように計算できる。"
+msgid "最初の3つが辺の長さ、残りの3つが辺どうしの角度である。 格子ベクトルの成分（式\\ :eq:`avec`）が与えられているとき、6つの格子定数は次のように計算できる。"
 msgstr ""
-"The first three entries give the edge lengths, and the last three give the angles "
-"between the edges. When the components of the lattice vectors (Equation :eq:`avec`) "
-"are given, the six lattice constants can be calculated as follows."
+"The first three are the edge lengths, and the remaining three are the angles between "
+"the edges. When the components of the lattice vectors (Equation :eq:`avec`) are "
+"given, the six lattice constants can be calculated as follows."
 
 #: ../../solid/lattice_metric.rst:78
 #, python-brace-format
@@ -288,20 +288,20 @@ msgstr ""
 
 #: ../../solid/lattice_metric.rst:103
 msgid ""
-"と一意に決まる。 ここで、格子全体を回転させて :math:`QA` としても（:math:`Q` は回転を表す直交行列）、 "
-":math:`(QA)^\\top QA=A^\\top A=g` となり同じ計量行列を与える。 つまり、\\ :math:`g`\\ "
-"（および格子定数）の情報だけでは空間での向きまでは決まらず、これが先ほど除いた3自由度に当たる。 "
-"したがって、格子定数から直交座標の格子ベクトルを組み立てるには、次に述べるように\\ :ref:`軸の向きを一つ選ぶ<cell-"
-"parameters-cartesian>`\\ 必要がある。"
+"と一意に決まる。 格子全体を回転させて :math:`QA` としたとき（:math:`Q` は回転を表す直交行列）、 :math:`(QA)^\\top "
+"QA=A^\\top A=g` となり同じ計量行列を与える。 つまり、\\ :math:`g`\\ "
+"（や格子定数）だけでは空間での向きまでは決まらず、これが先ほど除いた3自由度に当たる。 "
+"したがって、格子定数から直交座標の格子ベクトルを組み立てるには、次に述べるように\\ :ref:`軸の向きを一つ選ぶ<cell-parameters-"
+"cartesian>`\\ 必要がある。"
 msgstr ""
-"which is uniquely determined. Rotating the entire lattice to :math:`QA` "
-"(where :math:`Q` is an orthogonal matrix representing a rotation) yields "
-":math:`(QA)^\\top QA=A^\\top A=g`, giving the same metric tensor. Thus, "
-":math:`g` (and the lattice constants) alone do not determine the "
-"orientation in space; this corresponds to the three degrees of freedom "
-"removed earlier. Therefore, to construct Cartesian lattice vectors from "
-"the lattice constants, we must :ref:`choose an orientation for the axes "
-"<cell-parameters-cartesian>`, as described next."
+"which is uniquely determined. When the entire lattice is rotated to :math:`QA` (where"
+" :math:`Q` is an orthogonal matrix representing a rotation), :math:`(QA)^\\top "
+"QA=A^\\top A=g`, giving the same metric tensor. That is, \\ :math:`g`\\  (or the "
+"lattice constants) alone does not determine the spatial orientation, which "
+"corresponds to the three degrees of freedom removed earlier. Therefore, to construct "
+"Cartesian lattice vectors from the lattice constants, it is necessary to \\ "
+":ref:`choose an orientation for the axes <cell-parameters-cartesian>`\\ , as "
+"described next."
 
 #: ../../solid/lattice_metric.rst:112
 msgid "格子定数から格子ベクトルを求める"
@@ -398,14 +398,12 @@ msgstr ""
 #~ " construct Cartesian lattice vectors from"
 #~ " the lattice constants."
 
-
 #~ msgid "格子定数から計量行列を作り、分率座標の差から距離・角度と胞の体積を求める。"
 #~ msgstr ""
 #~ "Construct the metric tensor from lattice"
 #~ " constants, use differences in fractional"
 #~ " coordinates to find lengths and "
 #~ "angles, and calculate the cell volume."
-
 
 #~ msgid ""
 #~ "原子の位置を分率座標で表したとき、2点の分率座標の差 :math:`\\Delta\\boldsymbol s`"
@@ -417,13 +415,11 @@ msgstr ""
 #~ "coordinates between two points gives the"
 #~ " distance :math:`d` through"
 
-
 #~ msgid "となり、格子ベクトルどうしの内積を並べた行列"
 #~ msgstr ""
 #~ "so the distance is determined solely "
 #~ "by the matrix of dot products "
 #~ "between the lattice vectors,"
-
 
 #~ msgid ""
 #~ "だけで決まる。この :math:`G` を計量行列（metric "
@@ -442,7 +438,6 @@ msgstr ""
 #~ " in :math:`A`, then :math:`V` gives "
 #~ "the volume of that cell, not the"
 #~ " volume of a primitive cell."
-
 
 #~ msgid ""
 #~ "式 :eq:`avec` "
@@ -465,7 +460,6 @@ msgstr ""
 #~ "crystal structure data, uses entries "
 #~ "such as"
 
-
 #~ msgid ""
 #~ "のように、格子ベクトルの長さと、それぞれのベクトルのなす角度を記録する。この6項目から、胞の形と大きさが分かる。式 "
 #~ ":eq:`avec` との対応を明示すれば"
@@ -477,14 +471,12 @@ msgstr ""
 #~ " terms of the vectors in Equation "
 #~ ":eq:`avec`,"
 
-
 #~ msgid "これは非退化な計量と :math:`\\sin\\gamma\\ne0` を仮定した座標選択であり、測定された絶対方位ではない。"
 #~ msgstr ""
 #~ "This choice of coordinates assumes a "
 #~ "nondegenerate metric and :math:`\\sin\\gamma\\ne0`."
 #~ " It does not specify a measured "
 #~ "absolute orientation."
-
 
 #~ msgid ""
 #~ "分率座標の差 :math:`\\Delta\\boldsymbol s` は、直交座標では変位ベクトル"
@@ -499,4 +491,3 @@ msgstr ""
 #~ ":math:`d` between the two points, and"
 #~ " writing its square as a dot "
 #~ "product gives"
-
