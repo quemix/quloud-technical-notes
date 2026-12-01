@@ -7,7 +7,7 @@
 :ref:`格子<lattice-points>`\ は繰り返しの規則だけを与え、格子点は繰り返しの基準点であって原子の位置と一致するとは限らない。
 結晶構造を完全に指定するには、格子に加えて、単位構造をつくる原子の種類と、各原子の位置が必要になる。
 ここでは、単位胞内の位置を格子ベクトルの係数で表す「分率座標」を導入し、結晶構造を格子と原子の座標の組として書く。
-続いて、計量行列から原子間の距離と結合角を求め、最後に、ある並進が中心並進になるかを原子の種類まで含めて判定する。
+続いて、分率変位と計量行列から原子間の距離と結合角を求め、最後に、ある並進が中心並進になるかを原子の種類まで含めて判定する。
 
 **前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`基本単位胞と慣用単位胞<lattice-unit-cells>`、
 :ref:`中心並進<centring-translation>`、:ref:`計量行列<lattice-metric>` :math:`g`、:ref:`逆格子<reciprocal-lattice>` :math:`B`。
@@ -91,7 +91,7 @@
 --------------------------------
 
 選んだ単位胞の格子行列を :math:`A` とし、胞内の原子 :math:`j` の元素を :math:`X_j`、分率座標を :math:`\boldsymbol s_j` とする。
-結晶構造は、組 :math:`\{A;\ (X_j,\boldsymbol s_j)\}` で指定でき、結晶中のすべての原子は、各原子を胞の辺の整数結合だけ平行移動した
+結晶構造は組 :math:`\{A;\ (X_j,\boldsymbol s_j)\}` で指定でき、結晶中のすべての原子は、各原子を胞の辺の整数結合だけ平行移動した
 
 .. math::
   :label: crystal-structure-positions
@@ -128,7 +128,7 @@
   \cos\phi=\frac{\Delta\boldsymbol s_1^\top g\,\Delta\boldsymbol s_2}
   {\sqrt{\Delta\boldsymbol s_1^\top g\,\Delta\boldsymbol s_1}\sqrt{\Delta\boldsymbol s_2^\top g\,\Delta\boldsymbol s_2}}
 
-である。どちらも格子定数だけで決まり、結晶が空間でどちらを向いているかによらない。
+である。どちらも分率変位と計量行列（格子定数）から決まり、結晶が空間でどちらを向いているかによらない。
 
 ここで注意したいのは、単位胞内の代表点どうしの差が最も近い組を与えるとは限らないことである。
 周期像も含めると、同じ2つの原子の間の変位は :math:`\Delta\boldsymbol s+\boldsymbol n`\ （:math:`\boldsymbol n\in\mathbb Z^3`）のすべてで表され、
@@ -150,7 +150,7 @@ NaCl型構造の基本単位胞（\ :ref:`FCCの基本並進ベクトル<lt-fcc-
 すなわち :math:`d=\sqrt3\,a/2` になる。
 しかし、この代表点から :math:`(0,0,1)` を引いた周期像 :math:`(1/2,1/2,-1/2)` では :math:`d^2=a^2/4`、つまり :math:`d=a/2` となり、こちらが最近接のNa–Cl距離である。
 同じClの別の周期像 :math:`(1/2,-1/2,1/2)` も距離 :math:`a/2` にあり、二つの変位から式\ :eq:`bond-angle`\ で求めた余弦は0になる。
-Naを囲む最近接のClは互いに90°をなし、NaCl型構造の八面体配位に対応する。
+Naを囲む六つの最近接Clは八面体の頂点をなす。Cl–Na–Clの角度は、隣り合うClの組では90°、Naを挟んで向かい合う組では180°である。
 
 .. _atomic-motif:
 

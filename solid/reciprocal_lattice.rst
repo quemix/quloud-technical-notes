@@ -108,7 +108,7 @@
 逆格子ベクトルと並進の位相
 --------------------------
 
-逆格子の基本並進ベクトルの整数結合 :math:`\boldsymbol G=B\boldsymbol h`\ （:math:`\boldsymbol h\in\mathbb Z^3`）を\ **逆格子ベクトル**\ と呼び、その全体が逆格子をなす。
+逆格子の基本並進ベクトルの整数結合 :math:`\boldsymbol G=B\boldsymbol h`\ （:math:`\boldsymbol h\in\mathbb Z^3`）を\ **逆格子ベクトル**\ と呼び、その全体が逆格子を作る。
 実格子の並進ベクトルを :math:`\boldsymbol R=A\boldsymbol n`\ （:math:`\boldsymbol n\in\mathbb Z^3`）と書くと、両者の内積は式\ :eq:`abortho`\ より
 
 .. math::
@@ -120,7 +120,7 @@
 逆に、すべての格子並進に対して位相因子が1になる波数は、逆格子ベクトルに限られる。
 実際、:math:`B` は正則なので、任意の波数はまず実数成分のベクトル :math:`\boldsymbol h` を用いて :math:`\boldsymbol G=B\boldsymbol h` と表せる。
 ここで並進に :math:`\boldsymbol R=\boldsymbol a_i` を選ぶと、式\ :eq:`ortho`\ より :math:`\boldsymbol G\cdot\boldsymbol a_i=2\pi h_i` となる。
-位相因子 :math:`e^{i\boldsymbol G\cdot\boldsymbol a_i}` が1になるには :math:`h_i` が整数でなければならず、3本の基本並進ベクトルすべてにこの条件を課すことで、:math:`\boldsymbol h` の全成分が整数に確定する。
+位相因子 :math:`e^{i\boldsymbol G\cdot\boldsymbol a_i}` が1になるには :math:`h_i` が整数でなければならず、3本の基本並進ベクトルすべてにこの条件を課すと :math:`\boldsymbol h` の全成分が整数に決まる。
 
 この性質から、格子と同じ周期をもつ関数は、逆格子ベクトルを波数とする平面波だけで展開できる。
 結晶中の電子密度やポテンシャルの展開は\ :ref:`周期関数とフーリエ級数<periodic>`\ で扱う。
@@ -133,7 +133,7 @@
 慣用単位胞の辺 :math:`A_{\rm c}=(\boldsymbol c_1,\boldsymbol c_2,\boldsymbol c_3)` を使って周期性を表す場合、どの並進に対して位相因子が1になる必要があるだろうか。
 胞の辺から式\ :eq:`bvec`\ と同様に :math:`B_{\rm c}=2\pi A_{\rm c}^{-\top}` を作れば、その列の整数結合を波数とする平面波は、胞の辺の整数結合で表される並進に対して位相因子が1になる。
 しかし、\ :ref:`中心並進<centring-translation>`\ をもつ格子には、辺の整数結合だけでは表せない並進が存在する。
-そのため、:math:`B_{\rm c}` の列をそのまま逆格子の基本並進ベクトルとみなすことはできない。
+そのため、:math:`B_{\rm c}` の列をそのまま逆格子の基本並進ベクトルとはみなせない。
 
 原点への並進と中心並進を慣用単位胞の辺の係数の組で表した集合を :math:`T` とおくと、格子ベクトルは式\ :eq:`centred-lattice`\ のとおり
 :math:`\boldsymbol R=A_{\rm c}(\boldsymbol n+\boldsymbol\tau)`\ （:math:`\boldsymbol n\in\mathbb Z^3`、:math:`\boldsymbol\tau\in T`）と書ける。
@@ -150,7 +150,7 @@
 
 が成り立つときに限られる。したがって、:math:`\boldsymbol h_{\rm c}` が整数であっても、式\ :eq:`centred-reciprocal-condition`\ を満たさない :math:`B_{\rm c}\boldsymbol h_{\rm c}` は逆格子ベクトルではない。
 
-指数を :math:`\boldsymbol h_{\rm c}=(h,k,l)^\top` と書くと、代表的な立方格子における条件は次の通りである。
+指数を :math:`\boldsymbol h_{\rm c}=(h,k,l)^\top` とすると、代表的な立方格子での条件は次の通りである。
 
 * **体心立方格子（BCC）**: :math:`T=\{(0,0,0),(1/2,1/2,1/2)\}` である。体心並進との内積は :math:`(h+k+l)/2` となるため、:math:`h+k+l` が偶数のときに逆格子ベクトルが得られる。
 * **面心立方格子（FCC）**: 3つの面心並進から、:math:`k+l`、:math:`h+l`、:math:`h+k` がすべて偶数という条件が得られる。したがって、:math:`h,k,l` がすべて偶数、またはすべて奇数でなければならない。例えば :math:`B_{\rm c}(1,0,0)^\top` は条件を満たさず、:math:`B_{\rm c}(2,0,0)^\top` や :math:`B_{\rm c}(1,1,1)^\top` が逆格子ベクトルになる。

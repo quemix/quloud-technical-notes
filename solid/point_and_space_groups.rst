@@ -77,7 +77,7 @@
 **点群** :math:`\mathcal P` が得られる。同じ :math:`Q` をもつ空間群の操作を
 :math:`g_1`、:math:`g_2` とすると、合成 :math:`g_1g_2^{-1}` の線形部分は
 :math:`QQ^{-1}=I` となる（式\ :eq:`crystal-symmetry-composition`）。この合成も結晶を保つため、並進部分群 :math:`\mathcal T` に属する。
-つまり、同じ線形部分をもつ空間群の操作どうしは格子並進の違いしかない。この格子並進の違いを同一視してひとまとめにすると、
+つまり、同じ線形部分をもつ空間群の操作どうしは格子並進の違いだけである。この格子並進の違いを同一視してまとめると、
 点群の一つの操作に対応する。この関係を剰余群の表記で :math:`\mathcal G/\mathcal T\simeq\mathcal P` と書く。
 三次元の結晶学的な点群は32種類である。
 
@@ -96,7 +96,7 @@
 :ref:`方向指数<crystal-direction-index>` :math:`[uvw]` は1本の方向、\ :ref:`Miller指数<lattice-planes-miller>` :math:`(hkl)` は1組の平行な格子面を指す。
 結晶の対称操作で移り合う方向をまとめたものが方向の族であり、面についても同様に族を作る
 （:numref:`lt-index-brackets`。International Tables for Crystallography, Vol. A (2006), `§1.1.4 <https://it.iucr.org/Ab/ch1o1v0001/sec1o1o4.pdf>`__）。
-同じ族の二つの方向に沿って見ると、原子の並びは対称性で対応する。外場や磁気秩序を含め、測定時の結晶の状態も
+同じ族の2方向に沿って見ると、原子の並びは対称性で対応する。外場や磁気秩序を含め、測定時の結晶の状態も
 この対称操作を保つなら、対応する方向に沿って測る物性は等しい。
 
 .. list-table:: 方向と面の指数の括弧
@@ -136,7 +136,7 @@
    \langle uvw\rangle=\{\,W\boldsymbol u\mid W\in\mathcal W\,\},\qquad
    \{hkl\}=\{\,W^{-\mathsf T}\boldsymbol h\mid W\in\mathcal W\,\}.
 
-並進が作用しないので、らせん軸や映進面は、対応する回転や鏡映と同じ族を作る。
+並進は作用しないため、らせん軸や映進面は対応する回転や鏡映と同じ族を作る。
 
 族に含まれる方向の数は、点群にどの操作があるかによって変わる。
 
@@ -157,7 +157,7 @@
 
 一方、六方晶の基底（:math:`\gamma=120^\circ`）は直交基底ではないため :math:`W^{-\mathsf T}\neq W` となり、
 :math:`c` 軸まわりの60度回転は :math:`\boldsymbol a_1` を :math:`\boldsymbol a_1+\boldsymbol a_2` へ移す。
-このように斜交した基底では、族の要素はもとの指数の並べ替えと符号の反転だけでは求まらない。
+このように斜交した基底では、族の要素は元の指数の並べ替えや符号の反転だけでは求まらない。
 実際、点群 :math:`6/mmm` の :math:`\langle100\rangle` は :math:`\pm[100]`、:math:`\pm[010]`、:math:`\pm[110]` の6方向であるのに対し、
 :math:`\{100\}` は :math:`\pm(100)`、:math:`\pm(010)`、:math:`\pm(1\bar10)` の6組となり、三つ目の指数の組が異なる。
 
@@ -175,7 +175,7 @@
 :math:`(x,y,z)\mapsto(-x,-y,-z)` を施すと、単位胞の外の :math:`(-1/4,-1/4,0)` に移る。
 ここに格子並進 :math:`(1,1,0)` を加えて単位胞内に戻すと、:math:`(3/4,3/4,0)` を得る。
 格子並進は結晶全体の配置を保つので、胞内に戻した点も代表原子と対称性で等価である。
-一方、反転中心 :math:`(0,0,0)` にある原子に反転を施すと元と同じ位置に戻るため、重複して数えず1個として扱う。
+一方、反転中心 :math:`(0,0,0)` にある原子に反転を施すと元の位置に戻るため、重複して数えず1個とする。
 
 .. figure:: images/asymmetric_unit_inversion.svg
    :name: fig-asymmetric-unit-inversion
