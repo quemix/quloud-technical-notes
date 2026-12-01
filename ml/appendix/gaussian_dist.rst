@@ -21,9 +21,9 @@
   \exp{\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)}
   :label: gd1
 
-実数成分をもつ\ :math:`N`\ 次元の列ベクトル\ :math:`\boldsymbol{x}`\ では、平均もベクトル\ :math:`\boldsymbol{\mu}`\ になる。
-共分散行列\ :math:`\boldsymbol{\Sigma}`\ の対角成分は各変数の分散、非対角成分は異なる変数間の共分散である。
-次式は共分散行列が正定値の場合の密度を表す。
+実数成分をもつ\ :math:`N`\ 次元の確率列ベクトル\ :math:`\boldsymbol{x}`\ では、平均も同じ次元のベクトル\ :math:`\boldsymbol{\mu}`\ になる。
+共分散行列\ :math:`\boldsymbol{\Sigma}`\ の対角成分は各変数の分散、非対角成分は異なる変数どうしの共分散を表す。
+次式は共分散行列が正定値の場合の同時確率密度である。
 
 .. math::
   \mathcal{N}(\boldsymbol{x}|\boldsymbol{\mu}, \boldsymbol{\Sigma})
@@ -36,7 +36,8 @@
   \right)}
   :label: gd2
 
-指数では、平均からのずれに逆行列\ :math:`\boldsymbol{\Sigma}^{-1}`\ が作用する。
-手前の係数にある\ :math:`|\boldsymbol{\Sigma}|`\ は行列式で、密度の規格化に必要な因子である。
-\ :math:`N=1`\ とすれば、行列の唯一の成分は\ :math:`\sigma^2`\ となり、式\ :eq:`gd1`\ に戻る。
+指数の二次形式には、平均からのずれと、共分散行列の逆行列\ :math:`\boldsymbol{\Sigma}^{-1}`\ が現れる。
+手前の規格化係数に含まれる\ :math:`|\boldsymbol{\Sigma}|`\ は共分散行列の行列式である。
+この係数で、全空間での密度の積分を1にそろえる。
+\ :math:`N=1`\ とすれば、行列の唯一の成分は\ :math:`\sigma^2`\ となり、式\ :eq:`gd1`\ に一致する。
 

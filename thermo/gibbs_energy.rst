@@ -4,9 +4,9 @@
 ギブス自由エネルギー
 ==============================
 
-温度と圧力が一定のとき、自発的な反応は系のギブス自由エネルギーが下がる向きに進む。
+温度と圧力が一定のとき、化学反応は系のギブス自由エネルギーが下がる向きに自発的に進む。
 各物質を標準状態にとったときの反応ギブスエネルギーは、熱力学の表から求められる。
-実際の組成や分圧で反応の向きや相平衡を考えるには、成分ごとの化学ポテンシャルを使う。
+一方、実際の組成や分圧で反応の向きや相平衡を考えるには、その条件での各成分の化学ポテンシャルを使う。
 
 **前提知識**: :ref:`標準反応エンタルピーと標準生成エンタルピー<enthalpy>`、\ :ref:`標準反応エントロピー<entropy>`、偏微分。
 
@@ -86,21 +86,20 @@
 
 を得る。純物質では :math:`\mu=G/n` で、化学ポテンシャルは1 molあたりのギブス自由エネルギーに等しい。
 
-**反応ギブスエネルギー。** 反応 :math:`\sum_i\nu_i\mathrm A_i=0`\ （:math:`\nu_i` は生成物で正、反応物で負の
-化学量論係数）の進み具合を反応進行度 :math:`\xi`\ （単位はmol）で表すと、反応が :math:`d\xi` だけ進むとき
-各成分の物質量は :math:`dn_i=\nu_i\,d\xi` だけ変わる。これを\ :eq:`thermo-gibbs-differential`\ に入れると、
-温度と圧力が一定のもとで
+**反応ギブスエネルギー。** 反応 :math:`\sum_i\nu_i\mathrm A_i=0`\ （:math:`\nu_i` は生成物で正、反応物で負の化学量論係数）の進み具合を、反応進行度 :math:`\xi`\ （単位はmol）で表す。
+反応が微小量 :math:`d\xi` だけ進むと、各成分の物質量は :math:`dn_i=\nu_i\,d\xi` だけ変わる。
+これを\ :eq:`thermo-gibbs-differential`\ に代入すると、温度と圧力が一定のもとで
 
 .. math::
    :label: thermo-reaction-gibbs
 
    \Delta_r G\equiv\left(\frac{\partial G}{\partial\xi}\right)_{T,p}=\sum_i\nu_i\mu_i
 
-を得る。:math:`\Delta_r G` は、その時点の組成で反応を微小に進めたときの :math:`G` の変化率である。
-反応が有限量進むと組成が変わり、各 :math:`\mu_i` も変わるので、:math:`G` の有限の変化は
-:eq:`thermo-reaction-gibbs`\ を :math:`\xi` について積分したものになる。
-各成分が\ :ref:`標準状態<standard_state>`\ にあるときの\ :eq:`thermo-reaction-gibbs`\ の値が、
-:ref:`標準反応ギブスエネルギー<thermo-standard-reaction-gibbs>`\ であり、\ :math:`\Delta_r G^o=\sum_i\nu_i\mu_i^o`\ と書ける。
+を得る。
+:math:`\Delta_r G` は、現在の組成で反応を微小に進めたときの :math:`G` の変化率である。
+反応が有限量進むと、組成とともに各成分の化学ポテンシャル :math:`\mu_i` も変わる。
+そのため、:math:`G` の有限の変化は、:eq:`thermo-reaction-gibbs`\ を反応進行度 :math:`\xi` について積分して求める。
+各成分をそれぞれの\ :ref:`標準状態<standard_state>`\ にとったときの\ :eq:`thermo-reaction-gibbs`\ の値が、:ref:`標準反応ギブスエネルギー<thermo-standard-reaction-gibbs>`\ であり、\ :math:`\Delta_r G^o=\sum_i\nu_i\mu_i^o`\ と書ける。
 
 **相平衡の条件。** 同じ温度・圧力の2つの相 :math:`\alpha`、:math:`\beta` の間で、成分 :math:`i` を
 :math:`dn` だけ :math:`\alpha` から :math:`\beta` へ移すと、:eq:`thermo-gibbs-differential`\ から

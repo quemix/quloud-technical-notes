@@ -35,8 +35,9 @@
 ブロック行列の逆行列
 ==============================
 
-右下の正方ブロック\ :math:`\boldsymbol{D}`\ と、\ :math:`\boldsymbol{D}`\ を使って消去した後に残る\ :math:`\boldsymbol{A}-\boldsymbol{B}\boldsymbol{D}^{-1}\boldsymbol{C}`\ がともに正則なら、ブロック行列全体の逆行列が求まる。
-後者の逆行列を\ :math:`\boldsymbol{M}`\ と書く [#mf1]_\ 。
+右下の正方ブロック\ :math:`\boldsymbol{D}`\ を使って消去すると、左上に\ :math:`\boldsymbol{D}`\ に関するシューア補行列\ :math:`\boldsymbol{A}-\boldsymbol{B}\boldsymbol{D}^{-1}\boldsymbol{C}`\ が残る。
+右下のブロックとこの補行列がともに正則なら、ブロック行列全体の逆行列が求まる。
+シューア補行列の逆行列を\ :math:`\boldsymbol{M}`\ と書く [#mf1]_\ 。
 
 .. math::
     \begin{pmatrix}
@@ -119,8 +120,8 @@
     \boldsymbol{A-BD^{-1}C}
     \end{vmatrix}
 
-ガウス分布を周辺化するときには、同じ行列式をこの二通りに分解できる。
-ノイズの精度を\ :math:`\beta`、\ :math:`N`\ 行の計画行列を\ :math:`\boldsymbol{\Phi}`\ とし、更新前後の重みの共分散を\ :math:`\boldsymbol{S}_0,\boldsymbol{S}_1`\ と書く。
+ガウス分布を周辺化するときに現れる行列の行列式も、左上のブロックを使う方法と右下のブロックを使う方法の二通りで分解できる。
+ノイズの精度を\ :math:`\beta`、\ :math:`N`\ 行の計画行列を\ :math:`\boldsymbol{\Phi}`\ とし、更新前後の重みの共分散行列を\ :math:`\boldsymbol{S}_0,\boldsymbol{S}_1`\ と書く。
 
 .. math::
     \begin{vmatrix}
@@ -194,8 +195,8 @@
 .. math::
     \boldsymbol{\Phi}^\top\boldsymbol{\Phi}\boldsymbol{w} = \boldsymbol{\Phi}^\top\boldsymbol{t}
 
-計画行列の列が線形独立なら、\ :math:`\boldsymbol{\Phi}^\top\boldsymbol{\Phi}`\ は正則である。
-式\ :eq:`mat_pinv`\ を使うと解は次の形になる。
+計画行列の列が線形独立なら、グラム行列\ :math:`\boldsymbol{\Phi}^\top\boldsymbol{\Phi}`\ は正則である。
+この場合、式\ :eq:`mat_pinv`\ を使うと、最小二乗解は次の形になる。
 
 .. math::
     \boldsymbol{w}

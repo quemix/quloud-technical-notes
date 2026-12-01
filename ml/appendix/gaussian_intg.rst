@@ -25,8 +25,9 @@
   }
   :label: gi1
 
-実数の\ :math:`N`\ 次元ベクトル\ :math:`\boldsymbol{x}`\ では、\ :math:`\boldsymbol{x}^\top\boldsymbol{x}`\ は各成分の二乗和である。
-指数関数が成分ごとの積に分かれるので、全空間での積分は式\ :eq:`gi1`\ を\ :math:`N`\ 個掛けた値になる。
+実数の\ :math:`N`\ 次元ベクトル\ :math:`\boldsymbol{x}`\ について、内積\ :math:`\boldsymbol{x}^\top\boldsymbol{x}`\ は各成分の二乗和である。
+その和が指数に入るので、指数関数は成分ごとの因子の積に分かれる。
+したがって、全空間での積分は、一次元の積分の値（式\ :eq:`gi1`\ ）を\ :math:`N`\ 個掛け合わせた値になる。
 
 .. math::
   \int d\boldsymbol{x}
@@ -53,8 +54,8 @@
   \right)^N}
   :label: gi3
 
-この行列式の因子は変数変換から生じる。
+この行列式の因子は、変数変換で積分要素が変わることから生じる。
 \ :math:`\boldsymbol{K}=\boldsymbol{L}\boldsymbol{L}^\top`\ とコレスキー分解し、\ :math:`\boldsymbol{u}=\boldsymbol{L}^\top\boldsymbol{x}`\ と置くと、指数の二次形式は\ :math:`\boldsymbol{u}^\top\boldsymbol{u}`\ となる。
-積分要素は\ :math:`d\boldsymbol{x}=|\det\boldsymbol{L}|^{-1}d\boldsymbol{u}`\ に変わる。
+一方、同じ変数変換で積分要素は\ :math:`d\boldsymbol{x}=|\det\boldsymbol{L}|^{-1}d\boldsymbol{u}`\ に変わる。
 \ :math:`\det\boldsymbol{K}=(\det\boldsymbol{L})^2`\ なので、式\ :eq:`gi2`\ に掛かる因子は\ :math:`1/\sqrt{\det\boldsymbol{K}}=\sqrt{|\boldsymbol{K}^{-1}|}`\ である。
 
