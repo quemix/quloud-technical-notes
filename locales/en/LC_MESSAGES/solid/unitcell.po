@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:09+0900\n"
+"POT-Creation-Date: 2026-12-01 18:02+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,15 +25,18 @@ msgstr "Bravais Lattices and Crystal Systems"
 
 #: ../../solid/unitcell.rst:7
 msgid ""
-"ここでは、格子を対称性によって分類した14種類のブラベー格子型と、「格子系」および「結晶系」の関係を整理する。 "
-"続く7つの節では、結晶系ごとに、そこに現れる格子の慣用単位胞を3次元の図で示す。"
+"14種類のブラベー格子型は、格子系の名前と慣用単位胞の中心化の記号で読み分けられる。 "
+"ここでは、記号から胞内の格子点の位置と数を読み取り、格子系と結晶系がどう対応するかを調べる。 "
+"立体図では、7つの結晶系ごとに、そこに現れる格子の慣用単位胞を示す。"
 msgstr ""
-"Here, we review the 14 Bravais lattice types, which classify lattices by symmetry, "
-"along with the relationship between lattice systems and crystal systems. The next "
-"seven sections show three-dimensional views of the conventional cells of the lattices"
-" that occur in each crystal system."
+"Each of the 14 Bravais lattice types can be identified by the name of its"
+" lattice system and the centering symbol of its conventional cell. We use"
+" the symbol to determine the positions and number of lattice points in "
+"the cell, then examine how lattice systems correspond to crystal systems."
+" The three-dimensional diagrams show the conventional cells of the "
+"lattices that occur in each of the seven crystal systems."
 
-#: ../../solid/unitcell.rst:10
+#: ../../solid/unitcell.rst:11
 msgid ""
 "**前提知識**: :ref:`基本並進ベクトル<lattice-translations>`、:ref:`格子定数<lattice-"
 "metric>`、 :ref:`慣用単位胞<lattice-unit-cells>`、:ref:`中心並進<centring-"
@@ -44,255 +47,533 @@ msgstr ""
 ":ref:`conventional cells <lattice-unit-cells>`, and :ref:`centering "
 "translations <centring-translation>`."
 
-#: ../../solid/unitcell.rst:13
+#: ../../solid/unitcell.rst:14
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/unitcell.rst:15
+#: ../../solid/unitcell.rst:16
 msgid "ブラベー格子型が格子の何を分類したものかを説明でき、14の型を格子系と中心並進の記号（P、I、F、C、R）で読み取れる。"
 msgstr ""
-"Explain what Bravais lattice types classify, and identify the 14 types from the "
-"lattice system and the centering translation symbol (P, I, F, C, R)."
+"Explain what Bravais lattice types classify, and identify the 14 types "
+"from the lattice system and the centering translation symbol (P, I, F, C,"
+" R)."
 
-#: ../../solid/unitcell.rst:16
+#: ../../solid/unitcell.rst:17
 msgid "格子系と結晶系の違いを、三方晶系に菱面体格子と六方格子の両方が現れる例を用いて説明できる。"
 msgstr ""
-"Explain the difference between lattice systems and crystal systems using the example "
-"of the trigonal crystal system, in which both rhombohedral and hexagonal lattices "
-"occur."
+"Explain the difference between lattice systems and crystal systems using "
+"the example of the trigonal crystal system, in which both rhombohedral "
+"and hexagonal lattices occur."
 
-#: ../../solid/unitcell.rst:21
+#: ../../solid/unitcell.rst:22
 msgid "格子の分類"
 msgstr "Classification of Lattices"
 
-#: ../../solid/unitcell.rst:23
+#: ../../solid/unitcell.rst:24
 msgid ""
-"格子は、\\ :ref:`基本並進ベクトル<lattice-translations>`\\ の長さや角度（\\ :ref:`格子定数<lattice-"
-"metric>`）を連続的に変えると無数に作れる。 これらを、格子が持つ対称性――すなわち、格子点の集合を自分自身に重ねる回転・鏡映と、 \\ :ref:`慣用単位胞"
-"<lattice-unit-cells>`\\ の\\ :ref:`中心並進<centring-translation>`\\ の種類――によって分類したものが\\ "
-"**ブラベー（Bravais）格子型**\\ である。 3次元空間では14種類が存在する。ここでいう14は格子の個数ではなく、対称性による「型」の数である。 "
-"なお、格子に置いた原子の配置まで含めた対称性は、結晶の\\ :ref:`空間群<crystal-space-group>`\\ で表す。"
+"格子は、\\ :ref:`基本並進ベクトル<lattice-translations>`\\ の長さや角度（\\ :ref:`格子定数"
+"<lattice-metric>`）を連続的に変えると無数に作れる。 "
+"格子点の集合を自分自身に重ねる回転・鏡映などの対称性で格子を分類したものが\\ **格子系**\\ である。 さらに\\ :ref:`慣用単位胞"
+"<lattice-unit-cells>`\\ の\\ :ref:`中心並進<centring-translation>`\\ "
+"の種類まで区別すると、三次元の格子は14の\\ **ブラベー（Bravais）格子型**\\ に分かれる。 "
+"ここでいう14は格子の個数ではなく、対称性による「型」の数である。"
 msgstr ""
-"Infinitely many lattices can be constructed by continuously varying the lengths and "
-"angles of the \\ :ref:`primitive translation vectors <lattice-translations>`\\  (the "
-"\\ :ref:`lattice constants <lattice-metric>`). Classifying these lattices by their "
-"symmetry—namely, the rotations and reflections that map the set of lattice points "
-"onto itself and the types of \\ :ref:`centering translations <centring-"
-"translation>`\\  of the \\ :ref:`conventional cell <lattice-unit-cells>`—yields the "
-"\\ **Bravais lattice types**\\ . In three-dimensional space, 14 types exist. Here, 14"
-" refers not to the number of lattices, but to the number of symmetry \"types.\" Note "
-"that the symmetry including the arrangement of atoms placed on the lattice is "
-"described by the crystal's \\ :ref:`space group <crystal-space-group>`."
+"Varying the lengths of the \\ :ref:`primitive translation vectors "
+"<lattice-translations>`\\  and the angles between them (the \\ "
+":ref:`lattice constants <lattice-metric>`) continuously gives infinitely "
+"many lattices. Rotations, reflections, and other symmetries that map the "
+"set of lattice points onto itself determine the \\ **lattice system**\\ ."
+" Within each system, we distinguish lattices further by choosing a \\ "
+":ref:`conventional cell <lattice-unit-cells>`\\  and identifying its \\ "
+":ref:`centering translations <centring-translation>`\\ . In three "
+"dimensions this gives 14 \\ **Bravais lattice types**\\ . Individual "
+"lattices are infinite in number, but there are only 14 symmetry types."
 
 #: ../../solid/unitcell.rst:29
 msgid ""
-"下の表の行は格子そのものの対称性に基づく\\ **格子系**\\ を示し、続く3次元の図を載せた各節の見出しは、 原子配置の対称性をもとに分類した\\ **結晶系**\\"
-" を示している。 両者の多くは一対一に対応するが、菱面体格子系・六方格子系と三方晶系・六方晶系の組では、 一つの結晶系に複数の格子系が現れる。"
+"表の各行が一つの格子系に当たり、その行に並ぶ記号が異なる格子型を表す。例えば、立方格子系の行にはP、I、Fの3種類がある。 "
+"立体図の見出しに使う結晶系と、表の行に使う格子系との対応は「\\ :ref:`格子系と結晶系<lattice-systems>`」で述べる。"
 msgstr ""
-"The rows of the table below show the **lattice systems**, which are based on the "
-"symmetry of the lattice itself, whereas the headings of the following sections with "
-"three-dimensional figures show the **crystal systems**, which are classified by the "
-"symmetry of the atomic arrangement. Most correspond one-to-one, but for the pair of "
-"rhombohedral and hexagonal lattice systems and trigonal and hexagonal crystal "
-"systems, more than one lattice system occurs within a single crystal system."
+"Each row of the table represents one lattice system, and each symbol in "
+"the row represents a different lattice type. For example, the cubic row "
+"contains P, I, and F. The section on \\ :ref:`lattice systems and crystal"
+" systems <lattice-systems>` explains how the crystal systems in the "
+"diagram headings correspond to the lattice systems in the table."
 
-#: ../../solid/unitcell.rst:33
+#: ../../solid/unitcell.rst:32
 msgid "3次元の14ブラベー格子型"
 msgstr "The 14 Bravais lattice types in three dimensions"
 
-#: ../../solid/unitcell.rst:36
+#: ../../solid/unitcell.rst:35
 msgid "格子系"
 msgstr "Lattice system"
 
-#: ../../solid/unitcell.rst:37
+#: ../../solid/unitcell.rst:36
 msgid "慣用単位胞の中心化"
 msgstr "Centering of the conventional cell"
 
-#: ../../solid/unitcell.rst:38
+#: ../../solid/unitcell.rst:37
 msgid "種類数"
 msgstr "Number of types"
 
-#: ../../solid/unitcell.rst:39
+#: ../../solid/unitcell.rst:38
 msgid "三斜"
 msgstr "Triclinic"
 
-#: ../../solid/unitcell.rst:40 ../../solid/unitcell.rst:55
+#: ../../solid/unitcell.rst:39 ../../solid/unitcell.rst:54
 msgid "P"
 msgstr "P"
 
-#: ../../solid/unitcell.rst:41 ../../solid/unitcell.rst:53
-#: ../../solid/unitcell.rst:56
+#: ../../solid/unitcell.rst:40 ../../solid/unitcell.rst:52
+#: ../../solid/unitcell.rst:55 ../../solid/unitcell.rst:85
 msgid "1"
 msgstr "1"
 
-#: ../../solid/unitcell.rst:42
+#: ../../solid/unitcell.rst:41
 msgid "単斜"
 msgstr "Monoclinic"
 
-#: ../../solid/unitcell.rst:43
+#: ../../solid/unitcell.rst:42
 msgid "P, C"
 msgstr "P, C"
 
-#: ../../solid/unitcell.rst:44 ../../solid/unitcell.rst:50
+#: ../../solid/unitcell.rst:43 ../../solid/unitcell.rst:49
+#: ../../solid/unitcell.rst:90 ../../solid/unitcell.rst:100
 msgid "2"
 msgstr "2"
 
-#: ../../solid/unitcell.rst:45
+#: ../../solid/unitcell.rst:44
 msgid "直方（斜方）"
 msgstr "Orthorhombic"
 
-#: ../../solid/unitcell.rst:46
+#: ../../solid/unitcell.rst:45
 msgid "P, C, I, F"
 msgstr "P, C, I, F"
 
-#: ../../solid/unitcell.rst:47
+#: ../../solid/unitcell.rst:46 ../../solid/unitcell.rst:97
 msgid "4"
 msgstr "4"
 
-#: ../../solid/unitcell.rst:48
+#: ../../solid/unitcell.rst:47
 msgid "正方"
 msgstr "Tetragonal"
 
-#: ../../solid/unitcell.rst:49
+#: ../../solid/unitcell.rst:48
 msgid "P, I"
 msgstr "P, I"
 
-#: ../../solid/unitcell.rst:51
+#: ../../solid/unitcell.rst:50
 msgid "菱面体"
 msgstr "Rhombohedral"
 
-#: ../../solid/unitcell.rst:52
+#: ../../solid/unitcell.rst:51
 msgid "R"
 msgstr "R"
 
-#: ../../solid/unitcell.rst:54
+#: ../../solid/unitcell.rst:53
 msgid "六方"
 msgstr "Hexagonal"
 
-#: ../../solid/unitcell.rst:57
+#: ../../solid/unitcell.rst:56
 msgid "立方"
 msgstr "Cubic"
 
-#: ../../solid/unitcell.rst:58
+#: ../../solid/unitcell.rst:57
 msgid "P, I, F"
 msgstr "P, I, F"
 
-#: ../../solid/unitcell.rst:59
+#: ../../solid/unitcell.rst:58 ../../solid/unitcell.rst:103
 msgid "3"
 msgstr "3"
 
-#: ../../solid/unitcell.rst:60
+#: ../../solid/unitcell.rst:59
 msgid "合計"
 msgstr "Total"
 
-#: ../../solid/unitcell.rst:62
+#: ../../solid/unitcell.rst:61
 msgid "14"
 msgstr "14"
 
-#: ../../solid/unitcell.rst:65
-msgid "表中の記号は慣用単位胞における中心並進の種類を表し、その意味と慣用単位胞に含まれる格子点の数は次の通りである。"
-msgstr ""
-"The symbols in the table denote the types of centering translations in the "
-"conventional cell; their meanings and the number of lattice points contained in the "
-"conventional cell are as follows."
-
-#: ../../solid/unitcell.rst:67
-msgid "**P（単純）**: 中心並進を持たない（格子点1個）。"
-msgstr "**P (primitive)**: No centering translation (1 lattice point)."
-
 #: ../../solid/unitcell.rst:68
-msgid "**I（体心）**: 単位胞の中心に格子点を持つ（格子点2個）。"
-msgstr "**I (body-centered)**: A lattice point at the center of the cell (2 lattice points)."
-
-#: ../../solid/unitcell.rst:69
-msgid "**F（面心）**: すべての面の中心に格子点を持つ（格子点4個）。"
-msgstr "**F (face-centered)**: Lattice points at the centers of all faces (4 lattice points)."
+msgid "|centring-and-points|"
+msgstr "Centering Symbols and Lattice Point Counts"
 
 #: ../../solid/unitcell.rst:70
-msgid "**C（底心）**: 1組の向かい合う面の中心に格子点を持つ（格子点2個。軸の選び方によりA、Bとも書く）。"
-msgstr ""
-"**C (base-centered)**: Lattice points at the centers of one pair of opposite faces (2"
-" lattice points; also written A or B depending on the choice of axes)."
-
-#: ../../solid/unitcell.rst:71
 msgid ""
-"**R（菱面体）**: 菱面体格子を表す。基本単位胞は菱面体であり、\\ :ref:`六方軸の慣用単位胞<lt-rhombohedral-hexagonal>`\\ "
-"をとると格子点3個を含む。"
+"中心化の記号を読むと、慣用単位胞の辺の整数結合で並ぶ格子点に、どの位置の格子点を加えるかが分かる。 原点を頂点の一つに置き、中心並進 "
+":math:`\\boldsymbol\\tau` を胞の3辺の係数で表す。 "
+"向かい合う面の中心どうしは胞の辺だけ離れた同等な点なので、各組から一方だけを数える。原点の1個に、表の各行で挙げた位置の数を加えたものが胞内の格子点の総数である。"
 msgstr ""
-"**R (rhombohedral)**: Denotes the rhombohedral lattice. Its primitive cell is a "
-"rhombohedron, and its :ref:`conventional cell with hexagonal axes <lt-rhombohedral-"
-"hexagonal>` contains 3 lattice points."
+"The centering symbol tells us which lattice points to add to those "
+"generated by integer combinations of the conventional cell edge vectors. "
+"Place the origin at one corner and express the centering translation "
+":math:`\\boldsymbol\\tau` in coordinates along the three cell edges. The "
+"centers of opposite faces are equivalent because they differ by one cell "
+"edge, so only one center from each pair counts. For each row, count one "
+"point at the origin and one at each additional position listed. Their sum"
+" is the number of lattice points per cell."
 
-#: ../../solid/unitcell.rst:73
+#: ../../solid/unitcell.rst:74
+msgid "慣用単位胞の中心化と格子点"
+msgstr ""
+"Each centering symbol specifies the positions and number of lattice "
+"points in the conventional cell."
+
+#: ../../solid/unitcell.rst:78
+msgid "記号と呼び名"
+msgstr "Symbol and name"
+
+#: ../../solid/unitcell.rst:79
+msgid "原点以外に加える格子点の位置"
+msgstr "Lattice point positions other than the origin"
+
+#: ../../solid/unitcell.rst:80
+msgid "胞内の格子点の総数"
+msgstr "Total lattice points per cell"
+
+#: ../../solid/unitcell.rst:81
+msgid "P（単純）"
+msgstr "P (primitive)"
+
+#: ../../solid/unitcell.rst:83
+msgid "立方では単純立方"
+msgstr "Simple cubic in the cubic system"
+
+#: ../../solid/unitcell.rst:84
+msgid "なし"
+msgstr "None"
+
+#: ../../solid/unitcell.rst:86
+msgid "I（体心）"
+msgstr "I (body-centered)"
+
+#: ../../solid/unitcell.rst:88
+msgid "立方では体心立方（BCC）"
+msgstr "Body-centered cubic (BCC) in the cubic system"
+
+#: ../../solid/unitcell.rst:89
+msgid "体心 :math:`(1/2,1/2,1/2)`"
+msgstr "Body center :math:`(1/2,1/2,1/2)`"
+
+#: ../../solid/unitcell.rst:91
+msgid "F（面心）"
+msgstr "F (face-centered)"
+
+#: ../../solid/unitcell.rst:93
+msgid "立方では面心立方（FCC）"
+msgstr "Face-centered cubic (FCC) in the cubic system"
+
+#: ../../solid/unitcell.rst:94
+msgid "向かい合う面の各組から1点ずつ"
+msgstr "One face center from each pair of opposite faces"
+
+#: ../../solid/unitcell.rst:96
+msgid ":math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)`"
+msgstr ":math:`(0,1/2,1/2)`, :math:`(1/2,0,1/2)`, :math:`(1/2,1/2,0)`"
+
+#: ../../solid/unitcell.rst:98
+msgid "C（底心）"
+msgstr "C (base-centered)"
+
+#: ../../solid/unitcell.rst:99
+msgid "底面の中心 :math:`(1/2,1/2,0)`"
+msgstr "Center of the base at :math:`(1/2,1/2,0)`"
+
+#: ../../solid/unitcell.rst:101
+msgid "R（菱面体）"
+msgstr "R (rhombohedral)"
+
+#: ../../solid/unitcell.rst:102
+msgid "六方軸の標準設定（obverse）で :math:`(2/3,1/3,1/3)`、:math:`(1/3,2/3,2/3)`"
+msgstr ""
+"In the standard setting with hexagonal axes (obverse setting), "
+":math:`(2/3,1/3,1/3)` and :math:`(1/3,2/3,2/3)`"
+
+#: ../../solid/unitcell.rst:105
 msgid ""
-"格子系と結晶系の対応で特に注意が必要なのが三方晶系と六方晶系である。 "
-"菱面体格子（R）を持つ結晶はすべて三方晶系に属するが、三方晶系にはα石英のように六方格子（P）を持つ結晶もある。 "
-"これに対し、六方晶系の結晶が持つ格子は六方格子（P）に限られる。"
+"同じ中心化の記号でも、格子系によって格子型の呼び名は変わる。例えばIは、立方格子系では体心立方格子（BCC）、正方格子系では体心正方格子である。 "
+"底心の記号は、中心に格子点をもつ面の組によって変わる。第1・第2の辺が張る面ならC、第2・第3の辺ならA、第3・第1の辺ならBである。"
 msgstr ""
-"Particular care is required when relating lattice systems to crystal systems for the "
-"trigonal and hexagonal crystal systems. All crystals with a rhombohedral lattice (R) "
-"belong to the trigonal crystal system, whereas the trigonal crystal system also "
-"includes crystals with a hexagonal lattice (P), such as α-quartz. In contrast, "
-"crystals in the hexagonal crystal system are restricted to a hexagonal lattice (P)."
+"Even for the same centering symbol, the name of the lattice type depends "
+"on the lattice system. For example, I denotes a body-centered cubic (BCC)"
+" lattice in the cubic lattice system and a body-centered tetragonal "
+"lattice in the tetragonal lattice system. In a base-centered lattice, the"
+" symbol identifies the pair of faces with a lattice point at each face "
+"center. The symbol is C if the first and second edges span these faces, A"
+" for the second and third edges, and B for the third and first edges."
 
-#: ../../solid/unitcell.rst:71
+#: ../../solid/unitcell.rst:108
+msgid ""
+"Rの行は、菱面体格子を\\ :ref:`六方軸の慣用単位胞<lt-rhombohedral-hexagonal>`\\ で表したものである。 "
+"原点のある層に対して、高さが胞の :math:`1/3` と :math:`2/3` "
+"の層では格子点が横にずれる。菱面体の基本単位胞を選べば、同じ格子を胞あたり1格子点で書ける。 中心並進の設定と位置は\\ `Hahn（2006） "
+"<https://doi.org/10.1107/97809553602060000501>`__\\ の表による。"
+msgstr ""
+"The R row describes a rhombohedral lattice in a \\ :ref:`conventional "
+"cell with hexagonal axes <lt-rhombohedral-hexagonal>`\\ . Relative to the"
+" layer containing the origin, the lattice points in the layers at "
+":math:`1/3` and :math:`2/3` of the cell height are shifted sideways. A "
+"rhombohedral primitive cell describes the same lattice with one lattice "
+"point per cell. The setting and positions for the centering translations "
+"follow the table in \\ `Hahn (2006) "
+"<https://doi.org/10.1107/97809553602060000501>`__\\ ."
+
+#: ../../solid/unitcell.rst:117
+msgid "|lattice-and-crystal-systems|"
+msgstr "Lattice Systems and Crystal Systems"
+
+#: ../../solid/unitcell.rst:119
+msgid ""
+"格子系を決めるには、一つの格子点を固定し、格子点の集合全体を自分自身に重ねる回転・鏡映などの操作をすべて集める。 "
+"これが格子の点群であり、その型をホロヘドリーと呼ぶ。同じ型の点群をもつ格子が一つの格子系に属する。"
+msgstr ""
+"To determine the lattice system, fix one lattice point and collect all "
+"operations, such as rotations and reflections, that map the entire set of"
+" lattice points onto itself. These operations form the point group of the"
+" lattice. The type of this point group is called the holohedry. Lattices "
+"whose point groups are of the same type belong to the same lattice "
+"system."
+
+#: ../../solid/unitcell.rst:122
+msgid ""
+"結晶系を決めるには、原子の種類と位置まで含めて結晶全体を自分自身に重ねる操作を調べる。 "
+"これらの操作全体を空間群といい、各操作から並進成分を除いて回転・鏡映などの部分を集めたものが結晶の点群である。 "
+"結晶の点群がどのブラベー格子型と両立するかに基づいて空間群を分類したものが、七つの\\ **結晶系**\\ である （\\ "
+"`Souvignier（2016） "
+"<https://doi.org/10.1107/97809553602060000921>`__）。空間群から点群を取り出す手順は\\ "
+":ref:`点群と空間群<point-and-space-groups>`\\ で扱う。"
+msgstr ""
+"To determine the crystal system, consider the operations that map the "
+"entire crystal onto itself, including the species and positions of the "
+"atoms. Together these operations form the space group. Removing the "
+"translation component of each operation leaves rotations, reflections, "
+"and other point operations. Together these form the crystal point group. "
+"Space groups fall into seven \\ **crystal systems**\\  according to which"
+" Bravais lattice types are compatible with the crystal point group (\\ "
+"`Souvignier, 2016 <https://doi.org/10.1107/97809553602060000921>`__). The"
+" section on \\ :ref:`point groups and space groups <point-and-space-"
+"groups>`\\  shows how to obtain the point group from the space group."
+
+#: ../../solid/unitcell.rst:127
+msgid ""
+"格子系と結晶系は多くの場合に一対一に対応するが、三方晶系には二つの格子系が現れる。 "
+"菱面体格子（R）をもつ結晶はすべて三方晶系に属する。六方格子（P）をもつ三方晶系の例がα石英である。 "
+"その格子点は主軸のまわりに60°回すと重なる。SiとOの配列は、主軸のまわりの120°の回転に軸に沿う並進を組み合わせると重なる。並進成分を除くと、結晶の点群でこの主軸は3回軸である（\\"
+" `Sutterら（2022） <https://doi.org/10.1107/S1600576722005945>`__）。 "
+"六方晶系の結晶がもつ格子は六方格子（P）に限られる。"
+msgstr ""
+"Lattice systems and crystal systems often correspond one to one, but two "
+"lattice systems occur in the trigonal crystal system. All crystals with a"
+" rhombohedral (R) lattice are trigonal. The other case is illustrated by "
+"α-quartz, a trigonal crystal with a hexagonal (P) lattice. A 60° rotation"
+" about its principal axis maps the set of lattice points onto itself. The"
+" arrangement of Si and O atoms maps onto itself under a 120° rotation "
+"about that axis combined with a translation along it. Once the "
+"translation component is removed, the principal axis is a threefold axis "
+"of the crystal point group (\\ `Sutter et al., 2022 "
+"<https://doi.org/10.1107/S1600576722005945>`__). Crystals in the "
+"hexagonal crystal system can have only a hexagonal (P) lattice."
+
+#: ../../solid/unitcell.rst:134
 msgid "三斜晶系"
 msgstr "Triclinic Crystal System"
 
-#: ../../solid/unitcell.rst:73
+#: ../../solid/unitcell.rst:136
 msgid "三斜格子（P）を含む。"
 msgstr "This system includes the triclinic lattice (P)."
 
-#: ../../solid/unitcell.rst:86
+#: ../../solid/unitcell.rst:149
 msgid "単斜晶系"
 msgstr "Monoclinic Crystal System"
 
-#: ../../solid/unitcell.rst:96
+#: ../../solid/unitcell.rst:151
 msgid "単純単斜格子（P）、底心単斜格子（C）を含む。"
-msgstr "This system includes the primitive (P) and base-centered (C) monoclinic lattices."
+msgstr ""
+"This system includes the primitive (P) and base-centered (C) monoclinic "
+"lattices."
 
-#: ../../solid/unitcell.rst:101
+#: ../../solid/unitcell.rst:164
 msgid "直方晶系"
 msgstr "Orthorhombic Crystal System"
 
-#: ../../solid/unitcell.rst:111
+#: ../../solid/unitcell.rst:166
 msgid "斜方晶系と呼ばれることもある。単純直方格子（P）、底心直方格子（C）、体心直方格子（I）、面心直方格子（F）を含む。"
 msgstr ""
-"This system includes the primitive (P), base-centered (C), body-centered (I), and "
-"face-centered (F) orthorhombic lattices."
+"This system includes the primitive (P), base-centered (C), body-centered "
+"(I), and face-centered (F) orthorhombic lattices."
 
-#: ../../solid/unitcell.rst:116
+#: ../../solid/unitcell.rst:179
 msgid "正方晶系"
 msgstr "Tetragonal Crystal System"
 
-#: ../../solid/unitcell.rst:126
+#: ../../solid/unitcell.rst:181
 msgid "単純正方格子（P）、体心正方格子（I）を含む。"
-msgstr "This system includes the primitive (P) and body-centered (I) tetragonal lattices."
+msgstr ""
+"This system includes the primitive (P) and body-centered (I) tetragonal "
+"lattices."
 
-#: ../../solid/unitcell.rst:131
+#: ../../solid/unitcell.rst:194
 msgid "三方晶系"
 msgstr "Trigonal Crystal System"
 
-#: ../../solid/unitcell.rst:133
+#: ../../solid/unitcell.rst:196
 msgid "菱面体格子（rhombohedral lattice、R）を含む。三方晶系の結晶には、六方格子（P）を持つものもある。"
 msgstr ""
 "This system includes the rhombohedral lattice (R). Some crystals in the "
 "trigonal crystal system have a hexagonal lattice (P)."
 
-#: ../../solid/unitcell.rst:146
+#: ../../solid/unitcell.rst:209
 msgid "六方晶系"
 msgstr "Hexagonal Crystal System"
 
-#: ../../solid/unitcell.rst:148
+#: ../../solid/unitcell.rst:211
 msgid "六方格子（P）を含む。"
 msgstr "This system includes the hexagonal lattice (P)."
 
-#: ../../solid/unitcell.rst:161
+#: ../../solid/unitcell.rst:224
 msgid "立方晶系"
 msgstr "Cubic Crystal System"
 
-#: ../../solid/unitcell.rst:171
+#: ../../solid/unitcell.rst:226
 msgid "単純立方格子（P）、体心立方格子（I）、面心立方格子（F）を含む。"
 msgstr ""
-"This system includes the simple cubic (P), body-centered cubic (I), and face-centered"
-" cubic (F) lattices."
+"This system includes the simple cubic (P), body-centered cubic (I), and "
+"face-centered cubic (F) lattices."
+
+#: ../../solid/unitcell.rst:240
+msgid "|unitcell-references|"
+msgstr "References"
+
+#: ../../solid/unitcell.rst:242
+msgid ""
+"Th. Hahn, “Printed symbols for conventional centring types,” "
+"*International Tables for Crystallography*, Vol. A (2006), §1.2.1, p. 4. "
+"`doi:10.1107/97809553602060000501 "
+"<https://doi.org/10.1107/97809553602060000501>`__."
+msgstr ""
+"Th. Hahn, “Printed symbols for conventional centring types,” "
+"*International Tables for Crystallography*, Vol. A (2006), §1.2.1, p. 4. "
+"`doi:10.1107/97809553602060000501 "
+"<https://doi.org/10.1107/97809553602060000501>`__."
+
+#: ../../solid/unitcell.rst:243
+msgid ""
+"B\\. Souvignier, “A general introduction to space groups,” *International"
+" Tables for Crystallography*, Vol. A (2016), §§1.3.1, 1.3.2.4, "
+"1.3.4.4.2–4, Tables 1.3.4.1–3, pp. 22–41. "
+"`doi:10.1107/97809553602060000921 "
+"<https://doi.org/10.1107/97809553602060000921>`__."
+msgstr ""
+"B\\. Souvignier, “A general introduction to space groups,” *International"
+" Tables for Crystallography*, Vol. A (2016), §§1.3.1, 1.3.2.4, "
+"1.3.4.4.2–4, Tables 1.3.4.1–3, pp. 22–41. "
+"`doi:10.1107/97809553602060000921 "
+"<https://doi.org/10.1107/97809553602060000921>`__."
+
+#: ../../solid/unitcell.rst:244
+msgid ""
+"J\\. P. Sutter, J. Pittard, J. Filik, and A. Q. R. Baron, “Calculating "
+"temperature-dependent X-ray structure factors of α-quartz with an "
+"extensible Python 3 package,” *Journal of Applied Crystallography* "
+"**55**, 1011–1028 (2022), §2. `doi:10.1107/S1600576722005945 "
+"<https://doi.org/10.1107/S1600576722005945>`__."
+msgstr ""
+"J\\. P. Sutter, J. Pittard, J. Filik, and A. Q. R. Baron, “Calculating "
+"temperature-dependent X-ray structure factors of α-quartz with an "
+"extensible Python 3 package,” *Journal of Applied Crystallography* "
+"**55**, 1011–1028 (2022), §2. `doi:10.1107/S1600576722005945 "
+"<https://doi.org/10.1107/S1600576722005945>`__."
+
+#~ msgid ""
+#~ "ここでは、格子を対称性によって分類した14種類のブラベー格子型と、「格子系」および「結晶系」の関係を整理する。 "
+#~ "続く7つの節では、結晶系ごとに、そこに現れる格子の慣用単位胞を3次元の図で示す。"
+#~ msgstr ""
+#~ "Here, we review the 14 Bravais "
+#~ "lattice types, which classify lattices "
+#~ "by symmetry, along with the relationship"
+#~ " between lattice systems and crystal "
+#~ "systems. The next seven sections show"
+#~ " three-dimensional views of the "
+#~ "conventional cells of the lattices that"
+#~ " occur in each crystal system."
+
+#~ msgid ""
+#~ "下の表の行は格子そのものの対称性に基づく\\ **格子系**\\ を示し、続く3次元の図を載せた各節の見出しは、"
+#~ " 原子配置の対称性をもとに分類した\\ **結晶系**\\ を示している。 "
+#~ "両者の多くは一対一に対応するが、菱面体格子系・六方格子系と三方晶系・六方晶系の組では、 一つの結晶系に複数の格子系が現れる。"
+#~ msgstr ""
+#~ "The rows of the table below show"
+#~ " the **lattice systems**, which are "
+#~ "based on the symmetry of the "
+#~ "lattice itself, whereas the headings of"
+#~ " the following sections with three-"
+#~ "dimensional figures show the **crystal "
+#~ "systems**, which are classified by the"
+#~ " symmetry of the atomic arrangement. "
+#~ "Most correspond one-to-one, but "
+#~ "for the pair of rhombohedral and "
+#~ "hexagonal lattice systems and trigonal "
+#~ "and hexagonal crystal systems, more than"
+#~ " one lattice system occurs within a"
+#~ " single crystal system."
+
+#~ msgid "表中の記号は慣用単位胞における中心並進の種類を表し、その意味と慣用単位胞に含まれる格子点の数は次の通りである。"
+#~ msgstr ""
+#~ "The symbols in the table denote "
+#~ "the types of centering translations in"
+#~ " the conventional cell; their meanings "
+#~ "and the number of lattice points "
+#~ "contained in the conventional cell are"
+#~ " as follows."
+
+#~ msgid "**P（単純）**: 中心並進を持たない（格子点1個）。"
+#~ msgstr "**P (primitive)**: No centering translation (1 lattice point)."
+
+#~ msgid "**I（体心）**: 単位胞の中心に格子点を持つ（格子点2個）。"
+#~ msgstr ""
+#~ "**I (body-centered)**: A lattice point"
+#~ " at the center of the cell (2"
+#~ " lattice points)."
+
+#~ msgid "**F（面心）**: すべての面の中心に格子点を持つ（格子点4個）。"
+#~ msgstr ""
+#~ "**F (face-centered)**: Lattice points at"
+#~ " the centers of all faces (4 "
+#~ "lattice points)."
+
+#~ msgid "**C（底心）**: 1組の向かい合う面の中心に格子点を持つ（格子点2個。軸の選び方によりA、Bとも書く）。"
+#~ msgstr ""
+#~ "**C (base-centered)**: Lattice points at"
+#~ " the centers of one pair of "
+#~ "opposite faces (2 lattice points; also"
+#~ " written A or B depending on "
+#~ "the choice of axes)."
+
+#~ msgid ""
+#~ "**R（菱面体）**: 菱面体格子を表す。基本単位胞は菱面体であり、\\ :ref:`六方軸の慣用単位胞"
+#~ "<lt-rhombohedral-hexagonal>`\\ をとると格子点3個を含む。"
+#~ msgstr ""
+#~ "**R (rhombohedral)**: Denotes the rhombohedral"
+#~ " lattice. Its primitive cell is a "
+#~ "rhombohedron, and its :ref:`conventional cell"
+#~ " with hexagonal axes <lt-rhombohedral-"
+#~ "hexagonal>` contains 3 lattice points."
+
+#~ msgid ""
+#~ "格子系と結晶系の対応で特に注意が必要なのが三方晶系と六方晶系である。 "
+#~ "菱面体格子（R）を持つ結晶はすべて三方晶系に属するが、三方晶系にはα石英のように六方格子（P）を持つ結晶もある。 "
+#~ "これに対し、六方晶系の結晶が持つ格子は六方格子（P）に限られる。"
+#~ msgstr ""
+#~ "Particular care is required when "
+#~ "relating lattice systems to crystal "
+#~ "systems for the trigonal and hexagonal"
+#~ " crystal systems. All crystals with a"
+#~ " rhombohedral lattice (R) belong to "
+#~ "the trigonal crystal system, whereas the"
+#~ " trigonal crystal system also includes "
+#~ "crystals with a hexagonal lattice (P),"
+#~ " such as α-quartz. In contrast, "
+#~ "crystals in the hexagonal crystal system"
+#~ " are restricted to a hexagonal "
+#~ "lattice (P)."
+

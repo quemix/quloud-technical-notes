@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 11:00+0900\n"
+"POT-Creation-Date: 2026-12-01 17:42+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -204,17 +204,19 @@ msgstr ""
 #, python-brace-format
 msgid ""
 "力定数は二つの性質をもつ。第一に、結晶は格子並進で不変なので、:math:`\\Phi` は :math:`l` と :math:`l'` の差 "
-":math:`\\boldsymbol R_{l'}-\\boldsymbol R_l` だけに依存する。 第二に、すべての原子を同じだけ動かす剛体並進では力が生じない。"
-" :eq:`ph-force` に :math:`u_{l'\\kappa'\\beta}=\\epsilon\\,\\delta_{\\beta\\gamma}`\\ "
+":math:`\\boldsymbol R_{l'}-\\boldsymbol R_l` だけに依存する。 "
+"第二に、すべての原子を同じだけ動かす剛体並進では力が生じない。 :eq:`ph-force` に "
+":math:`u_{l'\\kappa'\\beta}=\\epsilon\\,\\delta_{\\beta\\gamma}`\\ "
 "（:math:`\\gamma` 方向へ一様に :math:`\\epsilon` だけ移動）を入れて 力を0とおくと"
 msgstr ""
-"The force constants have two properties. First, the crystal is invariant under "
-"lattice translations, so :math:`\\Phi` depends on :math:`l` and :math:`l'` only "
-"through their difference :math:`\\boldsymbol R_{l'}-\\boldsymbol R_l`. Second, a "
-"rigid translation that moves every atom by the same amount produces no force. "
-"Substituting :math:`u_{l'\\kappa'\\beta}=\\epsilon\\,\\delta_{\\beta\\gamma}` (a "
-"uniform translation by :math:`\\epsilon` in direction :math:`\\gamma`) into Equation "
-":eq:`ph-force` and setting the force to zero gives"
+"The force constants have two properties. First, the crystal is invariant "
+"under lattice translations, so :math:`\\Phi` depends on :math:`l` and "
+":math:`l'` only through their difference :math:`\\boldsymbol "
+"R_{l'}-\\boldsymbol R_l`. Second, a rigid translation that moves every "
+"atom by the same amount produces no force. Substituting "
+":math:`u_{l'\\kappa'\\beta}=\\epsilon\\,\\delta_{\\beta\\gamma}` (a "
+"uniform translation by :math:`\\epsilon` in direction :math:`\\gamma`) "
+"into Equation :eq:`ph-force` and setting the force to zero gives"
 
 #: ../../solid/phonon.rst:78
 #, python-brace-format
@@ -305,37 +307,43 @@ msgstr ""
 
 #: ../../solid/phonon.rst:123
 msgid ""
-"を得る。:math:`D(\\boldsymbol k)` を **動的行列** と呼ぶ。これにより、全原子についての連立方程式 :eq:`ph-eom` は、波数ごとの"
-" :math:`3n\\times3n` （胞内の :math:`n` 原子 :math:`\\times` 3方向）の固有値問題に分かれる。 :math:`\\Phi`"
-" は実対称なので :math:`D(\\boldsymbol k)` はエルミートであり、固有値 :math:`\\omega^2` は実数になる。固有値を小さい順に "
+"を得る。:math:`D(\\boldsymbol k)` を **動的行列** と呼ぶ。これにより、全原子についての連立方程式 :eq:`ph-"
+"eom` は、波数ごとの :math:`3n\\times3n` （胞内の :math:`n` 原子 :math:`\\times` "
+"3方向）の固有値問題に分かれる。 :math:`\\Phi` は実対称なので :math:`D(\\boldsymbol k)` "
+"はエルミートであり、固有値 :math:`\\omega^2` は実数になる。固有値を小さい順に "
 ":math:`\\omega_s^2(\\boldsymbol k)`\\ （:math:`s=1,\\ldots,3n`） "
-"と並べ、:math:`\\boldsymbol k` の関数として描いたものを **フォノン分散** と呼び、 各 :math:`s` を分枝と呼ぶ。"
+"と並べ、:math:`\\boldsymbol k` の関数として描いたものを **フォノン分散** と呼び、 各 :math:`s` "
+"を分枝と呼ぶ。"
 msgstr ""
-"We call :math:`D(\\boldsymbol k)` the **dynamical matrix**. This reduces the coupled "
-"equations for all atoms, Equation :eq:`ph-eom`, to a :math:`3n\\times3n` (:math:`n` "
-"atoms in the cell :math:`\\times` 3 directions) eigenvalue problem for each "
-"wavevector. Because :math:`\\Phi` is real and symmetric, :math:`D(\\boldsymbol k)` is"
-" Hermitian and its eigenvalues :math:`\\omega^2` are real. The eigenvalues are "
-"ordered from smallest to largest as :math:`\\omega_s^2(\\boldsymbol k)` "
-"(:math:`s=1,\\ldots,3n`). Plotting them as a function of :math:`\\boldsymbol k` gives"
-" the **phonon dispersion**, and each :math:`s` labels a branch."
+"We call :math:`D(\\boldsymbol k)` the **dynamical matrix**. This reduces "
+"the coupled equations for all atoms, Equation :eq:`ph-eom`, to a "
+":math:`3n\\times3n` (:math:`n` atoms in the cell :math:`\\times` 3 "
+"directions) eigenvalue problem for each wavevector. Because :math:`\\Phi`"
+" is real and symmetric, :math:`D(\\boldsymbol k)` is Hermitian and its "
+"eigenvalues :math:`\\omega^2` are real. The eigenvalues are ordered from "
+"smallest to largest as :math:`\\omega_s^2(\\boldsymbol k)` "
+"(:math:`s=1,\\ldots,3n`). Plotting them as a function of "
+":math:`\\boldsymbol k` gives the **phonon dispersion**, and each "
+":math:`s` labels a branch."
 
 #: ../../solid/phonon.rst:130
 #, python-brace-format
 msgid ""
 "また、:math:`D(\\boldsymbol k+\\boldsymbol G)=D(\\boldsymbol k)` なので、 "
-":math:`\\boldsymbol k` は第1ブリルアンゾーンの中だけを考えればよい。 単位胞を :math:`N_{\\mathrm c}` 個並べた\\ "
-":ref:`周期境界条件<pbc-allowed-wavevectors>`\\ では許される波数が :math:`N_{\\mathrm c}` "
-"個あるので、モードの総数は :math:`3nN_{\\mathrm c}` となり、全原子の自由度の数に等しい。"
+":math:`\\boldsymbol k` は第1ブリルアンゾーンの中だけを考えればよい。 単位胞を :math:`N_{\\mathrm "
+"c}` 個並べた\\ :ref:`周期境界条件<pbc-allowed-wavevectors>`\\ では許される波数が "
+":math:`N_{\\mathrm c}` 個あるので、モードの総数は :math:`3nN_{\\mathrm c}` "
+"となり、全原子の自由度の数に等しい。"
 msgstr ""
-"Moreover, because :math:`D(\\boldsymbol k+\\boldsymbol G)=D(\\boldsymbol k)`, we need"
-" only consider :math:`\\boldsymbol k` in the first Brillouin zone. With "
-":math:`N_{\\mathrm c}` unit cells under :ref:`periodic boundary conditions <pbc-"
-"allowed-wavevectors>`, there are :math:`N_{\\mathrm c}` allowed wavevectors, so the "
-"total number of modes is :math:`3nN_{\\mathrm c}`, equal to the number of degrees of "
-"freedom of all atoms."
+"Moreover, because :math:`D(\\boldsymbol k+\\boldsymbol G)=D(\\boldsymbol "
+"k)`, we need only consider :math:`\\boldsymbol k` in the first Brillouin "
+"zone. With :math:`N_{\\mathrm c}` unit cells under :ref:`periodic "
+"boundary conditions <pbc-allowed-wavevectors>`, there are "
+":math:`N_{\\mathrm c}` allowed wavevectors, so the total number of modes "
+"is :math:`3nN_{\\mathrm c}`, equal to the number of degrees of freedom of"
+" all atoms."
 
-#: ../../solid/phonon.rst:133
+#: ../../solid/phonon.rst:135
 #, python-brace-format
 msgid ""
 "固有ベクトル :math:`\\boldsymbol e_s(\\boldsymbol k)` は、そのモードで胞内の各原子がどの向きに、 "
@@ -354,11 +362,11 @@ msgstr ""
 "division by the square root of the mass and the resulting displacements "
 "[Ghosez1999]_."
 
-#: ../../solid/phonon.rst:144
+#: ../../solid/phonon.rst:146
 msgid "|acoustic-optical-branches|"
 msgstr "Acoustic Branches and Optical Branches"
 
-#: ../../solid/phonon.rst:146
+#: ../../solid/phonon.rst:148
 #, python-brace-format
 msgid ""
 "ブリルアンゾーンの中心 :math:`\\boldsymbol k=0`\\ （\\ :ref:`Γ点<gamma-point>`）では、音響和則"
@@ -381,11 +389,11 @@ msgstr ""
 "within the cell move in opposite directions. These are called **optical "
 "branches**."
 
-#: ../../solid/phonon.rst:156
+#: ../../solid/phonon.rst:158
 msgid "1次元二原子鎖"
 msgstr "One-Dimensional Diatomic Chain"
 
-#: ../../solid/phonon.rst:158
+#: ../../solid/phonon.rst:160
 #, python-brace-format
 msgid ""
 "質量 :math:`m_{\\mathrm A}` の原子Aと :math:`m_{\\mathrm B}` の原子Bを、間隔 "
@@ -402,7 +410,7 @@ msgstr ""
 " preceding cell, and B is pulled by A in its own cell and in the next "
 "cell. The equations of motion are"
 
-#: ../../solid/phonon.rst:162
+#: ../../solid/phonon.rst:164
 #, python-brace-format
 msgid ""
 "m_{\\mathrm A}\\ddot u_l=C\\,(v_l+v_{l-1}-2u_l),\\qquad\n"
@@ -411,7 +419,7 @@ msgstr ""
 "m_{\\mathrm A}\\ddot u_l=C\\,(v_l+v_{l-1}-2u_l),\\qquad\n"
 "m_{\\mathrm B}\\ddot v_l=C\\,(u_{l+1}+u_l-2v_l)"
 
-#: ../../solid/phonon.rst:168
+#: ../../solid/phonon.rst:170
 msgid ""
 "である。:eq:`ph-ansatz` に従って :math:`u_l=e_{\\mathrm A}e^{i(kla-\\omega "
 "t)}/\\sqrt{m_{\\mathrm A}}`、 :math:`v_l=e_{\\mathrm B}e^{i(kla-\\omega "
@@ -424,7 +432,7 @@ msgstr ""
 ":math:`v_{l-1}=v_le^{-ika}` and :math:`u_{l+1}=u_le^{ika}` gives the "
 "dynamical matrix"
 
-#: ../../solid/phonon.rst:172
+#: ../../solid/phonon.rst:174
 msgid ""
 "D(k)=\n"
 "\\begin{pmatrix}\n"
@@ -444,7 +452,7 @@ msgstr ""
 "\\dfrac{2C}{m_{\\mathrm B}}\n"
 "\\end{pmatrix}"
 
-#: ../../solid/phonon.rst:181
+#: ../../solid/phonon.rst:183
 #, python-brace-format
 msgid ""
 "になる。固有値は :math:`\\det\\bigl(D(k)-\\omega^2I\\bigr)=0` から求まる。 "
@@ -453,7 +461,7 @@ msgstr ""
 "The eigenvalues follow from :math:`\\det\\bigl(D(k)-\\omega^2I\\bigr)=0`."
 " Using :math:`|1+e^{ika}|^2=2+2\\cos ka=4\\cos^2(ka/2)` gives"
 
-#: ../../solid/phonon.rst:184
+#: ../../solid/phonon.rst:186
 msgid ""
 "\\omega^4-2C\\left(\\frac{1}{m_{\\mathrm A}}+\\frac{1}{m_{\\mathrm "
 "B}}\\right)\\omega^2\n"
@@ -465,13 +473,13 @@ msgstr ""
 "+\\frac{4C^2}{m_{\\mathrm A}m_{\\mathrm "
 "B}}\\left(1-\\cos^2\\frac{ka}{2}\\right)=0"
 
-#: ../../solid/phonon.rst:189
+#: ../../solid/phonon.rst:191
 msgid "となり、:math:`1-\\cos^2(ka/2)=\\sin^2(ka/2)` に注意して2次方程式を解くと"
 msgstr ""
 "Solving this quadratic equation using "
 ":math:`1-\\cos^2(ka/2)=\\sin^2(ka/2)` gives"
 
-#: ../../solid/phonon.rst:191
+#: ../../solid/phonon.rst:193
 msgid ""
 "\\omega_\\pm^2(k)=C\\left(\\frac{1}{m_{\\mathrm A}}+\\frac{1}{m_{\\mathrm"
 " B}}\\right)\n"
@@ -485,13 +493,13 @@ msgstr ""
 "B}}\\right)^2\n"
 "-\\frac{4\\sin^2(ka/2)}{m_{\\mathrm A}m_{\\mathrm B}}}"
 
-#: ../../solid/phonon.rst:198
+#: ../../solid/phonon.rst:200
 msgid "を得る。:math:`\\omega_-` が音響分枝、:math:`\\omega_+` が光学分枝である。"
 msgstr ""
 "Here :math:`\\omega_-` is the acoustic branch and :math:`\\omega_+` is "
 "the optical branch."
 
-#: ../../solid/phonon.rst:200
+#: ../../solid/phonon.rst:202
 msgid ""
 "Γ点（:math:`k=0`）では :math:`\\omega_-=0` で、固有ベクトルは :math:`u_l=v_l`\\ "
 "（AとBが同じだけ動く並進）である。 :math:`\\omega_+=\\sqrt{2C(1/m_{\\mathrm "
@@ -511,7 +519,7 @@ msgstr ""
 "a\\sqrt{C/\\{2(m_{\\mathrm A}+m_{\\mathrm B})\\}}\\,|k|`, so the slope of"
 " the acoustic branch gives the speed of sound."
 
-#: ../../solid/phonon.rst:206
+#: ../../solid/phonon.rst:208
 msgid ""
 "ゾーン境界（:math:`k=\\pi/a`）では :math:`1+e^{\\pm i\\pi}=0` なので :eq:`ph-chain-"
 "dmat` の 非対角要素が消え、二つの固有値は :math:`2C/m_{\\mathrm A}` と "
@@ -532,9 +540,9 @@ msgstr ""
 
 #: ../../solid/phonon.rst:214
 msgid ""
-":numref:`fig-phonon-diatomic-chain`\\ は :math:`m_{\\mathrm B}=2m_{\\mathrm A}` "
-"の場合の分散（左）と、 代表的な4点(1)〜(4)の変位パターン（右）である。 :math:`\\omega_0=\\sqrt{C/m_{\\mathrm A}}` "
-"を単位にすると、左図のΓ点の光学モードは "
+":numref:`fig-phonon-diatomic-chain`\\ は :math:`m_{\\mathrm "
+"B}=2m_{\\mathrm A}` の場合の分散（左）と、 代表的な4点(1)〜(4)の変位パターン（右）である。 "
+":math:`\\omega_0=\\sqrt{C/m_{\\mathrm A}}` を単位にすると、左図のΓ点の光学モードは "
 ":math:`\\sqrt3\\,\\omega_0\\approx1.73\\,\\omega_0`、ゾーン境界では音響分枝の上端が "
 ":math:`\\omega_0`\\ （重いBだけが動く）、光学分枝の下端が "
 ":math:`\\sqrt2\\,\\omega_0\\approx1.41\\,\\omega_0`\\ （軽いAだけが動く）、 音速は "
@@ -542,21 +550,24 @@ msgid ""
 "右図を見ると、Γ点のモード(1)(2)ではすべての胞の原子が同じように動き、(2)では軽いAが重いBの2倍の振幅で "
 "逆向きに動いている。一方、ゾーン境界のモード(3)(4)では隣の胞と逆向きに動くため、 変位した構造の周期は :math:`2a` になる。"
 msgstr ""
-":numref:`fig-phonon-diatomic-chain` shows the dispersion for :math:`m_{\\mathrm "
-"B}=2m_{\\mathrm A}` (left) and the displacement patterns at four representative "
-"points (1)–(4) (right). Using :math:`\\omega_0=\\sqrt{C/m_{\\mathrm A}}` as the "
-"frequency unit, in the left panel the optical mode at the Γ point is at "
-":math:`\\sqrt3\\,\\omega_0\\approx1.73\\,\\omega_0`. At the zone boundary, the top of"
-" the acoustic branch is at :math:`\\omega_0` (only the heavier B moves) and the "
-"bottom of the optical branch is at "
-":math:`\\sqrt2\\,\\omega_0\\approx1.41\\,\\omega_0` (only the lighter A moves). The "
-"speed of sound is :math:`a\\omega_0/\\sqrt6\\approx0.408\\,a\\omega_0`. In the right "
-"panel, the atoms move in the same way in every cell in the Γ-point modes (1) and (2),"
-" and in (2) the lighter A moves opposite to the heavier B with twice its amplitude. "
-"In contrast, in the zone-boundary modes (3) and (4), atoms in adjacent cells move in "
-"opposite directions, so the period of the displaced structure is :math:`2a`."
+":numref:`fig-phonon-diatomic-chain` shows the dispersion for "
+":math:`m_{\\mathrm B}=2m_{\\mathrm A}` (left) and the displacement "
+"patterns at four representative points (1)–(4) (right). Using "
+":math:`\\omega_0=\\sqrt{C/m_{\\mathrm A}}` as the frequency unit, in the "
+"left panel the optical mode at the Γ point is at "
+":math:`\\sqrt3\\,\\omega_0\\approx1.73\\,\\omega_0`. At the zone "
+"boundary, the top of the acoustic branch is at :math:`\\omega_0` (only "
+"the heavier B moves) and the bottom of the optical branch is at "
+":math:`\\sqrt2\\,\\omega_0\\approx1.41\\,\\omega_0` (only the lighter A "
+"moves). The speed of sound is "
+":math:`a\\omega_0/\\sqrt6\\approx0.408\\,a\\omega_0`. In the right panel,"
+" the atoms move in the same way in every cell in the Γ-point modes (1) "
+"and (2), and in (2) the lighter A moves opposite to the heavier B with "
+"twice its amplitude. In contrast, in the zone-boundary modes (3) and (4),"
+" atoms in adjacent cells move in opposite directions, so the period of "
+"the displaced structure is :math:`2a`."
 
-#: ../../solid/phonon.rst:220
+#: ../../solid/phonon.rst:224
 msgid "左は二原子鎖の音響分枝と光学分枝。Γ点で音響分枝は0、光学分枝はルート3。ゾーン境界で音響分枝は1、光学分枝はルート2で、その間がギャップ。右は四つのモードの原子の変位を矢印で示す。"
 msgstr ""
 "Left: The acoustic branch and optical branch of a diatomic chain. At the "
@@ -565,7 +576,7 @@ msgstr ""
 "at √2, with a gap between them. Right: Arrows show the atomic "
 "displacements for the four modes."
 
-#: ../../solid/phonon.rst:226
+#: ../../solid/phonon.rst:230
 #, python-brace-format
 msgid ""
 ":math:`m_{\\mathrm B}=2m_{\\mathrm A}` の二原子鎖（式 :eq:`ph-chain-"
@@ -580,11 +591,11 @@ msgstr ""
 ":math:`e_{\\kappa}/\\sqrt{m_\\kappa}`). Small blue circles are A and "
 "large red circles are B. Three cells are shown."
 
-#: ../../solid/phonon.rst:233
+#: ../../solid/phonon.rst:237
 msgid "基準振動とフォノン"
 msgstr "Normal Modes and Phonons"
 
-#: ../../solid/phonon.rst:235
+#: ../../solid/phonon.rst:239
 msgid ""
 "固有ベクトル :math:`\\boldsymbol e_s(\\boldsymbol k)` は正規直交系をなすので、任意の変位を "
 "各モードの振幅 :math:`Q_s(\\boldsymbol k)` で展開できる。この振幅を **基準座標** と呼ぶ。 "
@@ -597,7 +608,7 @@ msgstr ""
 " plus the quadratic term in Equation :eq:`ph-expansion`) separates into a"
 " sum over modes:"
 
-#: ../../solid/phonon.rst:240
+#: ../../solid/phonon.rst:244
 msgid ""
 "H_{\\mathrm{harm}}=\\sum_{\\boldsymbol k,s}\\left(\\frac12\\bigl|\\dot "
 "Q_s(\\boldsymbol k)\\bigr|^2\n"
@@ -609,7 +620,7 @@ msgstr ""
 "+\\frac12\\,\\omega_s^2(\\boldsymbol k)\\bigl|Q_s(\\boldsymbol "
 "k)\\bigr|^2\\right)"
 
-#: ../../solid/phonon.rst:246
+#: ../../solid/phonon.rst:250
 msgid ""
 "各項は振動数 :math:`\\omega_s(\\boldsymbol k)` の独立な調和振動子であり、量子力学では エネルギーが "
 ":math:`\\hbar\\omega_s(\\boldsymbol k)\\,(n+1/2)`\\ "
@@ -633,72 +644,78 @@ msgstr ""
 #: ../../solid/phonon.rst:257
 #, python-brace-format
 msgid ""
-"どの波数のモードが構造の変化に関わるかで、新しい構造の単位胞が元の胞と同じか、大きくなるかが決まる。 :eq:`ph-ansatz` のとおり、格子ベクトル "
-":math:`\\boldsymbol R` だけ離れた胞の変位には位相因子 :math:`e^{i\\boldsymbol k\\cdot\\boldsymbol "
-"R}` が掛かるからである。"
+"どの波数のモードが構造の変化に関わるかで、新しい構造の単位胞が元の胞と同じか、大きくなるかが決まる。 :eq:`ph-ansatz` "
+"のとおり、格子ベクトル :math:`\\boldsymbol R` だけ離れた胞の変位には位相因子 "
+":math:`e^{i\\boldsymbol k\\cdot\\boldsymbol R}` が掛かるからである。"
 msgstr ""
-"Which wavevector mode is involved in a structural change determines whether the new "
-"unit cell remains the same size as the original cell or becomes larger. This is "
-"because, as Equation :eq:`ph-ansatz` shows, the displacement in a cell shifted by a "
-"lattice vector :math:`\\boldsymbol R` is multiplied by the phase factor "
-":math:`e^{i\\boldsymbol k\\cdot\\boldsymbol R}`."
+"Which wavevector mode is involved in a structural change determines "
+"whether the new unit cell remains the same size as the original cell or "
+"becomes larger. This is because, as Equation :eq:`ph-ansatz` shows, the "
+"displacement in a cell shifted by a lattice vector :math:`\\boldsymbol R`"
+" is multiplied by the phase factor :math:`e^{i\\boldsymbol "
+"k\\cdot\\boldsymbol R}`."
 
 #: ../../solid/phonon.rst:260
 #, python-brace-format
 msgid ""
-"Γ点のモードではこの因子が1なので、すべての単位胞で原子が同じように動き、変位した後も元の単位胞の 並進対称性が保たれる（変わるのは胞内の原子配置だけである）。 "
-"これに対し、:math:`\\boldsymbol k\\cdot\\boldsymbol R` が :math:`\\pi` の奇数倍になる並進では因子が "
-":math:`-1` になり、 その並進で移った胞では動きが逆になる。1次元鎖のゾーン境界 :math:`k=\\pi/a` や、立方晶のX・M・R点がこの場合で、 "
-"符号が反転する並進は変位した構造の並進対称性でなくなり、単位胞の体積は元の2倍になる。 同様に、六方格子のK点のように因子が :math:`e^{\\pm2\\pi "
-"i/3}` になる波数では、 変位が3胞ごとに繰り返し、単位胞の体積は3倍になる。"
+"Γ点のモードではこの因子が1なので、すべての単位胞で原子が同じように動き、変位した後も元の単位胞の "
+"並進対称性が保たれる（変わるのは胞内の原子配置だけである）。 これに対し、:math:`\\boldsymbol "
+"k\\cdot\\boldsymbol R` が :math:`\\pi` の奇数倍になる並進では因子が :math:`-1` になり、 "
+"その並進で移った胞では動きが逆になる。1次元鎖のゾーン境界 :math:`k=\\pi/a` や、立方晶のX・M・R点がこの場合で、 "
+"符号が反転する並進は変位した構造の並進対称性でなくなり、単位胞の体積は元の2倍になる。 同様に、六方格子のK点のように因子が "
+":math:`e^{\\pm2\\pi i/3}` になる波数では、 変位が3胞ごとに繰り返し、単位胞の体積は3倍になる。"
 msgstr ""
-"For a Γ-point mode, this factor is 1, so the atoms move in the same way in every unit"
-" cell and the displaced structure retains the original unit cell's translational "
-"symmetry (only the arrangement of atoms within the cell changes). By contrast, for a "
-"translation where :math:`\\boldsymbol k\\cdot\\boldsymbol R` is an odd multiple of "
-":math:`\\pi`, the factor is :math:`-1` and the motion is reversed in the translated "
-"cell. The zone boundary :math:`k=\\pi/a` of a one-dimensional chain and the X, M, and"
-" R points of a cubic crystal are examples: translations that reverse the sign cease "
-"to be translational symmetries of the displaced structure, and the unit-cell volume "
-"doubles. Similarly, for wavevectors with a factor of :math:`e^{\\pm2\\pi i/3}`, such "
-"as the K point of a hexagonal lattice, the displacement repeats every three cells and"
-" the unit-cell volume triples."
+"For a Γ-point mode, this factor is 1, so the atoms move in the same way "
+"in every unit cell and the displaced structure retains the original unit "
+"cell's translational symmetry (only the arrangement of atoms within the "
+"cell changes). By contrast, for a translation where :math:`\\boldsymbol "
+"k\\cdot\\boldsymbol R` is an odd multiple of :math:`\\pi`, the factor is "
+":math:`-1` and the motion is reversed in the translated cell. The zone "
+"boundary :math:`k=\\pi/a` of a one-dimensional chain and the X, M, and R "
+"points of a cubic crystal are examples: translations that reverse the "
+"sign cease to be translational symmetries of the displaced structure, and"
+" the unit-cell volume doubles. Similarly, for wavevectors with a factor "
+"of :math:`e^{\\pm2\\pi i/3}`, such as the K point of a hexagonal lattice,"
+" the displacement repeats every three cells and the unit-cell volume "
+"triples."
 
-#: ../../solid/phonon.rst:264
+#: ../../solid/phonon.rst:271
 msgid "虚数振動数と動的安定性"
 msgstr "Imaginary Frequencies and Dynamical Stability"
 
-#: ../../solid/phonon.rst:266
+#: ../../solid/phonon.rst:273
 #, python-brace-format
 msgid ""
-"一つのモードの固有ベクトルに沿って原子を動かしたときのエネルギーを考える。 Γ点の実の固有ベクトル :math:`\\boldsymbol e_s` を使い、振幅 "
-":math:`Q` に対して 各胞の原子を "
-":math:`u_{l\\kappa\\alpha}=Q\\,e_{s,\\kappa\\alpha}/\\sqrt{m_\\kappa}` だけ動かす。 :eq"
-":`ph-expansion` の2次の項に代入すると、:eq:`ph-dmat` と :eq:`ph-eigen` から 単位胞あたりのエネルギー変化は"
+"一つのモードの固有ベクトルに沿って原子を動かしたときのエネルギーを考える。 Γ点の実の固有ベクトル :math:`\\boldsymbol "
+"e_s` を使い、振幅 :math:`Q` に対して 各胞の原子を "
+":math:`u_{l\\kappa\\alpha}=Q\\,e_{s,\\kappa\\alpha}/\\sqrt{m_\\kappa}` "
+"だけ動かす。 :eq:`ph-expansion` の2次の項に代入すると、:eq:`ph-dmat` と :eq:`ph-eigen` から "
+"単位胞あたりのエネルギー変化は"
 msgstr ""
-"Consider the energy when the atoms move along the eigenvector of one mode. Use a real"
-" Γ-point eigenvector :math:`\\boldsymbol e_s` and, for amplitude :math:`Q`, displace "
-"the atoms in each cell by "
-":math:`u_{l\\kappa\\alpha}=Q\\,e_{s,\\kappa\\alpha}/\\sqrt{m_\\kappa}`. Substituting "
-"this into the quadratic term of Equation :eq:`ph-expansion` and using Equations :eq"
-":`ph-dmat` and :eq:`ph-eigen` gives the energy change per unit cell:"
-
-#: ../../solid/phonon.rst:272
-#, python-brace-format
-msgid ""
-"\\Delta "
-"E(Q)=\\frac12\\,Q^2\\sum_{\\kappa\\alpha,\\kappa'\\beta}e_{s,\\kappa\\alpha}\\,"
-"\n"
-"D_{\\kappa\\alpha,\\kappa'\\beta}(\\boldsymbol 0)\\,e_{s,\\kappa'\\beta}\n"
-"=\\frac12\\,\\omega_s^2\\,Q^2"
-msgstr ""
-"\\Delta "
-"E(Q)=\\frac12\\,Q^2\\sum_{\\kappa\\alpha,\\kappa'\\beta}e_{s,\\kappa\\alpha}\\,"
-"\n"
-"D_{\\kappa\\alpha,\\kappa'\\beta}(\\boldsymbol 0)\\,e_{s,\\kappa'\\beta}\n"
-"=\\frac12\\,\\omega_s^2\\,Q^2"
+"Consider the energy when the atoms move along the eigenvector of one "
+"mode. Use a real Γ-point eigenvector :math:`\\boldsymbol e_s` and, for "
+"amplitude :math:`Q`, displace the atoms in each cell by "
+":math:`u_{l\\kappa\\alpha}=Q\\,e_{s,\\kappa\\alpha}/\\sqrt{m_\\kappa}`. "
+"Substituting this into the quadratic term of Equation :eq:`ph-expansion` "
+"and using Equations :eq:`ph-dmat` and :eq:`ph-eigen` gives the energy "
+"change per unit cell:"
 
 #: ../../solid/phonon.rst:279
+#, python-brace-format
+msgid ""
+"\\Delta "
+"E(Q)=\\frac12\\,Q^2\\sum_{\\kappa\\alpha,\\kappa'\\beta}e_{s,\\kappa\\alpha}\\,"
+"\n"
+"D_{\\kappa\\alpha,\\kappa'\\beta}(\\boldsymbol 0)\\,e_{s,\\kappa'\\beta}\n"
+"=\\frac12\\,\\omega_s^2\\,Q^2"
+msgstr ""
+"\\Delta "
+"E(Q)=\\frac12\\,Q^2\\sum_{\\kappa\\alpha,\\kappa'\\beta}e_{s,\\kappa\\alpha}\\,"
+"\n"
+"D_{\\kappa\\alpha,\\kappa'\\beta}(\\boldsymbol 0)\\,e_{s,\\kappa'\\beta}\n"
+"=\\frac12\\,\\omega_s^2\\,Q^2"
+
+#: ../../solid/phonon.rst:286
 msgid ""
 "となる。:math:`\\omega_s^2` は、このモードに沿ったエネルギー曲線の曲率である。 "
 "Γ点以外の波数では固有ベクトルが複素数になるが、:math:`\\boldsymbol k` と :math:`-\\boldsymbol k` "
@@ -711,7 +728,7 @@ msgstr ""
 ":math:`-\\boldsymbol k` gives a real displacement whose energy is "
 "likewise proportional to :math:`\\omega_s^2(\\boldsymbol k)`."
 
-#: ../../solid/phonon.rst:284
+#: ../../solid/phonon.rst:291
 msgid ""
 "力が0の構造で、すべての :math:`\\boldsymbol k` と :math:`s` について "
 ":math:`\\omega_s^2(\\boldsymbol k)\\ge0` なら、どの方向に "
@@ -733,7 +750,7 @@ msgstr ""
 "strain is also required (conditions on the elastic constants "
 "[MouhatCoudert2014]_)."
 
-#: ../../solid/phonon.rst:290
+#: ../../solid/phonon.rst:297
 #, python-brace-format
 msgid ""
 "ある :math:`\\omega_s^2` が負なら、そのモードに沿ってエネルギーが下がる。振動数は "
@@ -752,7 +769,7 @@ msgstr ""
 "convention for negative curvature and does not mean that the frequency "
 "itself has a negative value."
 
-#: ../../solid/phonon.rst:296
+#: ../../solid/phonon.rst:303
 msgid ""
 "高い対称性をもつ構造では、対称性のために各原子に働く力がちょうど0になることがある。 そのような構造は :eq:`ph-expansion` "
 "の1次の項が消える停留点ではあるが、エネルギーの極小とは 限らず、虚数振動数をもつ鞍点のこともある。\\ "
@@ -775,49 +792,51 @@ msgstr ""
 "well, the structure must also be stable against strain as described "
 "above."
 
-#: ../../solid/phonon.rst:306
+#: ../../solid/phonon.rst:313
 msgid "力定数を第一原理計算で求める方法"
 msgstr "Calculating Force Constants from First Principles"
 
 #: ../../solid/phonon.rst:315
 msgid "力定数 :eq:`ph-force-constants` を第一原理計算で求める方法は、主に有限変位法と密度汎関数摂動論（DFPT）の二つがある。"
 msgstr ""
-"There are two main methods for calculating the force constants in Equation :eq:`ph-"
-"force-constants` from first principles: the finite displacement method and density "
-"functional perturbation theory (DFPT)."
+"There are two main methods for calculating the force constants in "
+"Equation :eq:`ph-force-constants` from first principles: the finite "
+"displacement method and density functional perturbation theory (DFPT)."
 
 #: ../../solid/phonon.rst:317
 msgid ""
-"**有限変位法** では、単位胞を並べた超胞の中で一つの原子を小さく動かし、 各原子に働く力から :eq:`ph-force` を使って :math:`\\Phi` "
-"の列を読み取る [Parlinski1997]_ [Togo2015]_。 :math:`L_1\\times L_2\\times L_3` の超胞で得た力定数は、\\"
-" :ref:`超胞に折り返される波数<pbc-band-folding>`\\ 、 つまり :math:`\\boldsymbol "
-"k\\cdot(L_i\\boldsymbol a_i)` が :math:`2\\pi` の整数倍になる波数では動的行列を正しく与え、 "
-"それ以外の波数では補間になる。超胞の中で一つの原子を動かすと、その周期像も同時に動くので、 "
+"**有限変位法** では、単位胞を並べた超胞の中で一つの原子を小さく動かし、 各原子に働く力から :eq:`ph-force` を使って "
+":math:`\\Phi` の列を読み取る [Parlinski1997]_ [Togo2015]_。 :math:`L_1\\times "
+"L_2\\times L_3` の超胞で得た力定数は、\\ :ref:`超胞に折り返される波数<pbc-band-folding>`\\ 、 "
+"つまり :math:`\\boldsymbol k\\cdot(L_i\\boldsymbol a_i)` が :math:`2\\pi` "
+"の整数倍になる波数では動的行列を正しく与え、 それ以外の波数では補間になる。超胞の中で一つの原子を動かすと、その周期像も同時に動くので、 "
 "読み取った力には周期像からの寄与が足し合わされている。そのため、力定数が超胞の大きさの半分程度より 遠くまで及ぶ場合、補間した分散には誤差が残る。"
 msgstr ""
-"In the **finite displacement method**, one atom in a supercell made up of replicated "
-"unit cells is displaced slightly, and the forces on the atoms are used in Equation "
-":eq:`ph-force` to obtain a column of :math:`\\Phi` [Parlinski1997]_ [Togo2015]_. The "
-"force constants obtained in an :math:`L_1\\times L_2\\times L_3` supercell give the "
-"correct dynamical matrix at :ref:`wavevectors that fold into the supercell <pbc-band-"
-"folding>`, where :math:`\\boldsymbol k\\cdot(L_i\\boldsymbol a_i)` is an integer "
-"multiple of :math:`2\\pi`, while at other wavevectors the result is an interpolation."
-" Displacing one atom in the supercell displaces its periodic images at the same time,"
-" so the calculated forces include the sum of their contributions. Therefore, if the "
-"force constants extend beyond about half the supercell size, error remains in the "
-"interpolated dispersion."
+"In the **finite displacement method**, one atom in a supercell made up of"
+" replicated unit cells is displaced slightly, and the forces on the atoms"
+" are used in Equation :eq:`ph-force` to obtain a column of :math:`\\Phi` "
+"[Parlinski1997]_ [Togo2015]_. The force constants obtained in an "
+":math:`L_1\\times L_2\\times L_3` supercell give the correct dynamical "
+"matrix at :ref:`wavevectors that fold into the supercell <pbc-band-"
+"folding>`, where :math:`\\boldsymbol k\\cdot(L_i\\boldsymbol a_i)` is an "
+"integer multiple of :math:`2\\pi`, while at other wavevectors the result "
+"is an interpolation. Displacing one atom in the supercell displaces its "
+"periodic images at the same time, so the calculated forces include the "
+"sum of their contributions. Therefore, if the force constants extend "
+"beyond about half the supercell size, error remains in the interpolated "
+"dispersion."
 
 #: ../../solid/phonon.rst:325
 msgid ""
-"一方、 **密度汎関数摂動論** （DFPT）では、原子変位に対する電子状態の線形応答を任意の波数で直接求め、 超胞を作らずに :math:`D(\\boldsymbol"
-" k)` を計算する [Baroni2001]_。"
+"一方、 **密度汎関数摂動論** （DFPT）では、原子変位に対する電子状態の線形応答を任意の波数で直接求め、 超胞を作らずに "
+":math:`D(\\boldsymbol k)` を計算する [Baroni2001]_。"
 msgstr ""
-"By contrast, **density functional perturbation theory** (DFPT) evaluates the linear "
-"response of the electronic state to atomic displacements directly at any wavevector "
-"and computes :math:`D(\\boldsymbol k)` without constructing a supercell "
-"[Baroni2001]_."
+"By contrast, **density functional perturbation theory** (DFPT) evaluates "
+"the linear response of the electronic state to atomic displacements "
+"directly at any wavevector and computes :math:`D(\\boldsymbol k)` without"
+" constructing a supercell [Baroni2001]_."
 
-#: ../../solid/phonon.rst:319
+#: ../../solid/phonon.rst:328
 msgid ""
 "固有ベクトルに沿ってエネルギーそのものを計算し、:eq:`ph-mode-energy` の曲率から 振動数を読む方法もある "
 "[Kunc1982]_。この方法は、虚数振動数をもつモードに沿って エネルギーがどこまで下がるかを調べるときにも使われる。"
@@ -827,41 +846,46 @@ msgstr ""
 "energy` [Kunc1982]_. This method is also used to find how far the energy "
 "drops along a mode with an imaginary frequency."
 
-#: ../../solid/phonon.rst:326
+#: ../../solid/phonon.rst:335
 msgid "LO–TO分裂"
 msgstr "LO–TO Splitting"
 
 #: ../../solid/phonon.rst:337
 msgid ""
-"イオン結晶では、正負のイオンが逆向きに動く光学モードが電気双極子を生む。波数が小さい長波長のモードのうち、 変位が波数の方向に平行な縦波（longitudinal "
-"optical, LO）では、生じた分極が巨視的な電場を伴い、 この電場が変位を押し戻す追加の復元力として働く。一方、変位が波数に垂直な横波（transverse "
-"optical, TO）では、 このような電場は生じない。そのため、Γ点に近づく極限でLOモードの振動数はTOモードより高くなり、 二つが分かれる。これを "
-"**LO–TO分裂** と呼ぶ。"
+"イオン結晶では、正負のイオンが逆向きに動く光学モードが電気双極子を生む。波数が小さい長波長のモードのうち、 "
+"変位が波数の方向に平行な縦波（longitudinal optical, LO）では、生じた分極が巨視的な電場を伴い、 "
+"この電場が変位を押し戻す追加の復元力として働く。一方、変位が波数に垂直な横波（transverse optical, TO）では、 "
+"このような電場は生じない。そのため、Γ点に近づく極限でLOモードの振動数はTOモードより高くなり、 二つが分かれる。これを **LO–TO分裂**"
+" と呼ぶ。"
 msgstr ""
-"In an ionic crystal, an optical mode in which positive and negative ions move in "
-"opposite directions creates an electric dipole. Among long-wavelength modes with "
-"small wavevector magnitude, a longitudinal optical (LO) mode has displacement "
-"parallel to the wavevector; the resulting polarization is accompanied by a "
-"macroscopic electric field that acts as an additional restoring force pushing back "
-"against the displacement. By contrast, in a transverse optical (TO) mode, the "
-"displacement is perpendicular to the wavevector and no such field is generated. "
-"Consequently, in the limit approaching the Γ point, the LO frequency is higher than "
-"the TO frequency and the two split. This is called **LO–TO splitting**."
+"In an ionic crystal, an optical mode in which positive and negative ions "
+"move in opposite directions creates an electric dipole. Among long-"
+"wavelength modes with small wavevector magnitude, a longitudinal optical "
+"(LO) mode has displacement parallel to the wavevector; the resulting "
+"polarization is accompanied by a macroscopic electric field that acts as "
+"an additional restoring force pushing back against the displacement. By "
+"contrast, in a transverse optical (TO) mode, the displacement is "
+"perpendicular to the wavevector and no such field is generated. "
+"Consequently, in the limit approaching the Γ point, the LO frequency is "
+"higher than the TO frequency and the two split. This is called **LO–TO "
+"splitting**."
 
 #: ../../solid/phonon.rst:343
 msgid ""
 "分裂の大きさは、\\ :ref:`Born有効電荷<fo-born-charge>`\\ と、電子の分極による遮蔽を表す高周波の誘電率で決まる。 "
-"極性モードが一つの場合は、静的な誘電率との比が\\ :ref:`Lyddane–Sachs–Tellerの関係<polar-soft-mode>`\\ （式 :eq"
-":`sm-lst`）で :math:`\\omega_{\\mathrm{LO}}` と :math:`\\omega_{\\mathrm{TO}}` に結びつく。"
+"極性モードが一つの場合は、静的な誘電率との比が\\ :ref:`Lyddane–Sachs–Tellerの関係<polar-soft-"
+"mode>`\\ （式 :eq:`sm-lst`）で :math:`\\omega_{\\mathrm{LO}}` と "
+":math:`\\omega_{\\mathrm{TO}}` に結びつく。"
 msgstr ""
-"The size of the splitting is determined by the :ref:`Born effective charges <fo-born-"
-"charge>` and the high-frequency permittivity, which describes screening by electronic"
-" polarization. When there is a single polar mode, the ratio of the static to the "
-"high-frequency permittivity is related to :math:`\\omega_{\\mathrm{LO}}` and "
-":math:`\\omega_{\\mathrm{TO}}` by the :ref:`Lyddane–Sachs–Teller relation <polar-"
-"soft-mode>` (Equation :eq:`sm-lst`)."
+"The size of the splitting is determined by the :ref:`Born effective "
+"charges <fo-born-charge>` and the high-frequency permittivity, which "
+"describes screening by electronic polarization. When there is a single "
+"polar mode, the ratio of the static to the high-frequency permittivity is"
+" related to :math:`\\omega_{\\mathrm{LO}}` and "
+":math:`\\omega_{\\mathrm{TO}}` by the :ref:`Lyddane–Sachs–Teller relation"
+" <polar-soft-mode>` (Equation :eq:`sm-lst`)."
 
-#: ../../solid/phonon.rst:336
+#: ../../solid/phonon.rst:347
 msgid ""
 "この巨視的な電場は、遠くの胞まで :math:`1/R^3` で及ぶ双極子どうしの相互作用から生じる。そのため、短距離の力定数だけで作った "
 "動的行列 :eq:`ph-dmat` ではLO–TO分裂を表せず、Γ点に近づく向きによって値が変わる補正項を加える必要がある "
@@ -876,27 +900,31 @@ msgstr ""
 "constants from the finite displacement method, check whether this "
 "correction was included."
 
-#: ../../solid/phonon.rst:343
+#: ../../solid/phonon.rst:354
 msgid "説明用の事例：立方晶BaTiO\\ :sub:`3`\\ の不安定なΓ点モード"
 msgstr "Worked Example: Unstable Γ-Point Mode of Cubic BaTiO\\ :sub:`3`\\ "
 
 #: ../../solid/phonon.rst:356
 msgid ""
-"立方晶BaTiO\\ :sub:`3`\\ は、対称性の高い構造が虚数振動数をもつ代表例である。ペロブスカイト型のBaTiO\\ :sub:`3`\\ は、 "
+"立方晶BaTiO\\ :sub:`3`\\ は、対称性の高い構造が虚数振動数をもつ代表例である。\\ :ref:`ペロブスカイト型"
+"<perovskite-structure>`\\ のBaTiO\\ :sub:`3`\\ は、 "
 "高温の立方晶相（単位胞に5原子）で15本のフォノン分枝をもつ。Ghosezらは立方晶の実験格子定数（4.00 Å）で "
-"DFPTを使って全分枝を計算し、最も不安定なモードがΓ点にあり、Tiが周りの酸素に対して逆向きに動くモードであることを示した [Ghosez1999]_ （BaTiO\\"
-" :sub:`3`\\ の計算方法と実験の体積で計算する選択は、同じグループの1998年の論文 [GhosezGonzeMichenaud1998]_ に従っている）。 "
-"このモードが凍結すると、\\ :ref:`強誘電相の構造<batio3-four-phases>`\\ になる。"
+"DFPTを使って全分枝を計算し、最も不安定なモードがΓ点にあり、Tiが周りの酸素に対して逆向きに動くモードであることを示した "
+"[Ghosez1999]_ （BaTiO\\ :sub:`3`\\ の計算方法と実験の体積で計算する選択は、同じグループの1998年の論文 "
+"[GhosezGonzeMichenaud1998]_ に従っている）。 このモードが凍結すると、\\ :ref:`強誘電相の構造<batio3"
+"-four-phases>`\\ になる。"
 msgstr ""
-"Cubic BaTiO\\ :sub:`3` is a representative example of a high-symmetry structure with "
-"an imaginary frequency. Perovskite BaTiO\\ :sub:`3` has 15 phonon branches in its "
-"high-temperature cubic phase (five atoms per unit cell). Using DFPT at the "
-"experimental cubic lattice constant (4.00 Å), Ghosez and colleagues calculated all "
-"branches and showed that the most unstable mode lies at the Γ point and involves Ti "
-"moving opposite to the surrounding oxygen atoms [Ghosez1999]_ (the computational "
-"method for BaTiO\\ :sub:`3` and the choice of the experimental volume follow the same"
-" group's 1998 paper [GhosezGonzeMichenaud1998]_). Freezing in this mode produces the "
-":ref:`structure of the ferroelectric phase <batio3-four-phases>`."
+"Cubic BaTiO\\ :sub:`3`\\  is a representative example of a high-symmetry "
+"structure with an imaginary frequency. \\ :ref:`Perovskite <perovskite-"
+"structure>`\\  BaTiO\\ :sub:`3`\\  has 15 phonon branches in its high-"
+"temperature cubic phase (five atoms per unit cell). Using DFPT at the "
+"experimental cubic lattice constant (4.00 Å), Ghosez and colleagues "
+"calculated all branches and showed that the most unstable mode lies at "
+"the Γ point and involves Ti moving opposite to the surrounding oxygen "
+"atoms [Ghosez1999]_ (the computational method for BaTiO\\ :sub:`3`\\  and"
+" the choice of the experimental volume follow the same group's 1998 paper"
+" [GhosezGonzeMichenaud1998]_). Freezing in this mode produces the \\ "
+":ref:`structure of the ferroelectric phase <batio3-four-phases>`\\ ."
 
 #: ../../solid/phonon.rst:362
 msgid ""
@@ -904,14 +932,15 @@ msgid ""
 "逆格子空間では不安定な領域がΓ点で交わる3枚の板状の領域に限られ、実空間ではTiの変位がTi–O–Tiの鎖に沿ってそろう傾向を表す （理由は\\ "
 ":ref:`双極子どうしの相互作用<ferroelectric-instability-origin>`）。これ以外の分枝はすべて安定である。"
 msgstr ""
-"This unstable branch is flat and extends beyond the Γ point toward X and M, but "
-"becomes stable abruptly toward R. In reciprocal space, the instability is confined to"
-" three sheet-like regions that intersect at the Γ point; in real space, this "
-"indicates a tendency for Ti displacements to align along Ti–O–Ti chains (for the "
-"reason, see :ref:`dipole–dipole interactions <ferroelectric-instability-origin>`). "
-"All other branches are stable."
+"This unstable branch is flat and extends beyond the Γ point toward X and "
+"M, but becomes stable abruptly toward R. In reciprocal space, the "
+"instability is confined to three sheet-like regions that intersect at the"
+" Γ point; in real space, this indicates a tendency for Ti displacements "
+"to align along Ti–O–Ti chains (for the reason, see :ref:`dipole–dipole "
+"interactions <ferroelectric-instability-origin>`). All other branches are"
+" stable."
 
-#: ../../solid/phonon.rst:354
+#: ../../solid/phonon.rst:366
 msgid ""
 "CohenとKrakauerは線形化補強平面波（LAPW）法の全エネルギー計算で、立方晶BaTiO\\ :sub:`3`\\ が "
 "Γ点の極性モードに対して不安定であることを示し、その固有ベクトルを求めた [CohenKrakauer1990]_。 "
@@ -932,7 +961,7 @@ msgstr ""
 "the eigenvector. The minus sign is the convention for an \\ "
 ":ref:`imaginary frequency <imaginary-frequency>`\\ ."
 
-#: ../../solid/phonon.rst:360
+#: ../../solid/phonon.rst:372
 msgid ""
 "`計算事例「安定基底状態」 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/stability.html>`_\\ は、 対称性を保って最適化した4相の0 "
@@ -959,7 +988,7 @@ msgstr ""
 " evaluation of zero-point vibrations as tasks that remain after ranking "
 "the phases at 0 K."
 
-#: ../../solid/phonon.rst:368
+#: ../../solid/phonon.rst:380
 msgid ""
 "同じ事例集の `「二重井戸ポテンシャル Part 1」 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`_\\ でも、 "
@@ -978,11 +1007,11 @@ msgstr ""
 "Lattice Vibrations <phonon-thermal>`\\ ”, in the \\ :ref:`worked example "
 "<phonon-thermal-batio3-example>`\\ ."
 
-#: ../../solid/phonon.rst:377
+#: ../../solid/phonon.rst:389
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../solid/phonon.rst:379
+#: ../../solid/phonon.rst:391
 msgid ""
 "動的安定性の判定は、力が0の停留点で力定数を求めることを前提とする。緩和が不十分で力が残る構造では :eq:`ph-expansion` "
 "の1次の項が残り、残った力の向きに原子を少し動かすだけでエネルギーが下がる。 "
@@ -997,7 +1026,7 @@ msgstr ""
 "frequencies obtained for a structure with residual forces cannot "
 "determine whether the relaxed structure is stable."
 
-#: ../../solid/phonon.rst:384
+#: ../../solid/phonon.rst:396
 msgid ""
 "力が0の構造でも、計算で虚数振動数が出たとき、それが構造の不安定性を表すとは限らない。 "
 "有限変位法の超胞が小さく力定数が打ち切られている場合や、電子状態計算の収束が不十分な場合は、 "
@@ -1017,7 +1046,7 @@ msgstr ""
 "computational conditions change and whether the energy really decreases "
 "along the eigenvector."
 
-#: ../../solid/phonon.rst:390
+#: ../../solid/phonon.rst:402
 msgid ""
 "調和近似の振動数は、静止した構造のまわりの小さな振動のものである。不安定なモードをもつ 高温相（立方晶BaTiO\\ :sub:`3`\\ "
 "など）が有限温度で存在できるのは、大きな振幅の非調和な運動で 平均構造が対称になるためであり、調和近似の範囲では説明できない。"
@@ -1028,39 +1057,39 @@ msgstr ""
 "amplitude anharmonic motion makes the average structure symmetric. This "
 "behavior is beyond the harmonic approximation."
 
-#: ../../solid/phonon.rst:397
+#: ../../solid/phonon.rst:409
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../solid/phonon.rst:399
+#: ../../solid/phonon.rst:411
 msgid ":ref:`blochstheorem`"
 msgstr ":ref:`blochstheorem`"
 
-#: ../../solid/phonon.rst:400
+#: ../../solid/phonon.rst:412
 msgid ":ref:`periodic_boundary`"
 msgstr ":ref:`periodic_boundary`"
 
-#: ../../solid/phonon.rst:401
+#: ../../solid/phonon.rst:413
 msgid ":ref:`phonon-thermal`"
 msgstr ":ref:`phonon-thermal`"
 
-#: ../../solid/phonon.rst:402
+#: ../../solid/phonon.rst:414
 msgid ":ref:`soft-mode`"
 msgstr ":ref:`soft-mode`"
 
-#: ../../solid/phonon.rst:403
+#: ../../solid/phonon.rst:415
 msgid ":ref:`ferroelectricity`"
 msgstr ":ref:`ferroelectricity`"
 
-#: ../../solid/phonon.rst:404
+#: ../../solid/phonon.rst:416
 msgid ":ref:`peierls-instability`"
 msgstr ":ref:`peierls-instability`"
 
-#: ../../solid/phonon.rst:411
+#: ../../solid/phonon.rst:423
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/phonon.rst:413
+#: ../../solid/phonon.rst:425
 msgid ""
 "N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Holt, Rinehart "
 "and Winston, 1976), Chaps. 22, 23."
@@ -1068,7 +1097,7 @@ msgstr ""
 "N. W. Ashcroft and N. D. Mermin, *Solid State Physics* (Holt, Rinehart "
 "and Winston, 1976), Chaps. 22, 23."
 
-#: ../../solid/phonon.rst:416
+#: ../../solid/phonon.rst:428
 msgid ""
 "Ph. Ghosez, E. Cockayne, U. V. Waghmare, and K. M. Rabe, “Lattice "
 "dynamics of BaTiO\\ :sub:`3`, PbTiO\\ :sub:`3`, and PbZrO\\ :sub:`3`: A "
@@ -1082,7 +1111,7 @@ msgstr ""
 "(1999), `doi:10.1103/PhysRevB.60.836 "
 "<https://doi.org/10.1103/PhysRevB.60.836>`_."
 
-#: ../../solid/phonon.rst:420
+#: ../../solid/phonon.rst:432
 msgid ""
 "Ph. Ghosez, X. Gonze, and J.-P. Michenaud, “*Ab initio* phonon dispersion"
 " curves and interatomic force constants of barium titanate,” "
@@ -1094,7 +1123,7 @@ msgstr ""
 "*Ferroelectrics* **206**, 205–217 (1998), `doi:10.1080/00150199808009159 "
 "<https://doi.org/10.1080/00150199808009159>`_."
 
-#: ../../solid/phonon.rst:423
+#: ../../solid/phonon.rst:435
 msgid ""
 "R. E. Cohen and H. Krakauer, “Lattice dynamics and origin of "
 "ferroelectricity in BaTiO\\ :sub:`3`: Linearized-augmented-plane-wave "
@@ -1108,7 +1137,7 @@ msgstr ""
 " `doi:10.1103/PhysRevB.42.6416 "
 "<https://doi.org/10.1103/PhysRevB.42.6416>`_."
 
-#: ../../solid/phonon.rst:427
+#: ../../solid/phonon.rst:439
 msgid ""
 "K. Parlinski, Z. Q. Li, and Y. Kawazoe, “First-principles determination "
 "of the soft mode in cubic ZrO\\ :sub:`2`,” *Physical Review Letters* "
@@ -1120,7 +1149,7 @@ msgstr ""
 "**78**, 4063–4066 (1997), `doi:10.1103/PhysRevLett.78.4063 "
 "<https://doi.org/10.1103/PhysRevLett.78.4063>`_."
 
-#: ../../solid/phonon.rst:430
+#: ../../solid/phonon.rst:442
 msgid ""
 "A. Togo and I. Tanaka, “First principles phonon calculations in materials"
 " science,” *Scripta Materialia* **108**, 1–5 (2015), "
@@ -1132,7 +1161,7 @@ msgstr ""
 "`doi:10.1016/j.scriptamat.2015.07.021 "
 "<https://doi.org/10.1016/j.scriptamat.2015.07.021>`_."
 
-#: ../../solid/phonon.rst:433
+#: ../../solid/phonon.rst:445
 msgid ""
 "S. Baroni, S. de Gironcoli, A. Dal Corso, and P. Giannozzi, “Phonons and "
 "related crystal properties from density-functional perturbation theory,” "
@@ -1146,7 +1175,7 @@ msgstr ""
 "`doi:10.1103/RevModPhys.73.515 "
 "<https://doi.org/10.1103/RevModPhys.73.515>`_."
 
-#: ../../solid/phonon.rst:437
+#: ../../solid/phonon.rst:449
 msgid ""
 "K. Kunc and R. M. Martin, “*Ab initio* force constants of GaAs: A new "
 "approach to calculation of phonons and dielectric properties,” *Physical "
@@ -1158,7 +1187,7 @@ msgstr ""
 "Review Letters* **48**, 406–409 (1982), `doi:10.1103/PhysRevLett.48.406 "
 "<https://doi.org/10.1103/PhysRevLett.48.406>`_."
 
-#: ../../solid/phonon.rst:440
+#: ../../solid/phonon.rst:452
 msgid ""
 "F. Mouhat and F.-X. Coudert, “Necessary and sufficient elastic stability "
 "conditions in various crystal systems,” *Physical Review B* **90**, "
@@ -1169,3 +1198,4 @@ msgstr ""
 "conditions in various crystal systems,” *Physical Review B* **90**, "
 "224104 (2014), `doi:10.1103/PhysRevB.90.224104 "
 "<https://doi.org/10.1103/PhysRevB.90.224104>`_."
+

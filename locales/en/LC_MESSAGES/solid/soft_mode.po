@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 11:00+0900\n"
+"POT-Creation-Date: 2026-12-01 17:42+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -132,31 +132,33 @@ msgstr ""
 #: ../../solid/soft_mode.rst:42
 #, python-brace-format
 msgid ""
-":math:`T_0` は転移温度 :math:`T_{\\mathrm c}` と同じとは限らない。転移が連続的に起こる理想的な場合（2次転移）は、 "
-":math:`T_0` で復元力が消え、モードの変位がそこから育つので、:math:`T_{\\mathrm c}=T_0` である。"
+":math:`T_0` は転移温度 :math:`T_{\\mathrm c}` "
+"と同じとは限らない。転移が連続的に起こる理想的な場合（2次転移）は、 :math:`T_0` "
+"で復元力が消え、モードの変位がそこから育つので、:math:`T_{\\mathrm c}=T_0` である。"
 msgstr ""
-":math:`T_0` need not equal the transition temperature :math:`T_{\\mathrm c}`. In the "
-"ideal case of a continuous transition (a second-order transition), the restoring "
-"force vanishes at :math:`T_0` and the mode displacement grows from that point, so "
-":math:`T_{\\mathrm c}=T_0`."
+":math:`T_0` need not equal the transition temperature :math:`T_{\\mathrm "
+"c}`. In the ideal case of a continuous transition (a second-order "
+"transition), the restoring force vanishes at :math:`T_0` and the mode "
+"displacement grows from that point, so :math:`T_{\\mathrm c}=T_0`."
 
 #: ../../solid/soft_mode.rst:45
 #, python-brace-format
 msgid ""
-"これに対し、BaTiO\\ :sub:`3`\\ の立方晶–正方晶転移 [Merz1953]_ のような1次転移では、温度が :math:`T_0` に下がる前に、 "
-"変位した構造の自由エネルギーが高温相と等しくなる。そのため :math:`T_0<T_{\\mathrm c}` で、:math:`\\omega_{\\mathrm "
-"s}` は :math:`T_{\\mathrm c}` で有限のまま転移が起こる（:math:`T_{\\mathrm c}-T_0` は、\\ "
-":ref:`Landau理論<first-order-transition>`\\ で自由エネルギーの展開から導く）。"
+"これに対し、BaTiO\\ :sub:`3`\\ の立方晶–正方晶転移 [Merz1953]_ のような1次転移では、温度が "
+":math:`T_0` に下がる前に、 変位した構造の自由エネルギーが高温相と等しくなる。そのため :math:`T_0<T_{\\mathrm "
+"c}` で、:math:`\\omega_{\\mathrm s}` は :math:`T_{\\mathrm c}` "
+"で有限のまま転移が起こる（:math:`T_{\\mathrm c}-T_0` は、\\ :ref:`Landau理論<first-order-"
+"transition>`\\ で自由エネルギーの展開から導く）。"
 msgstr ""
-"By contrast, in a first-order transition such as the cubic-to-tetragonal transition "
-"in BaTiO\\ :sub:`3` [Merz1953]_, the free energy of the displaced structure equals "
-"that of the high-temperature phase before the temperature reaches :math:`T_0`. Thus "
-":math:`T_0<T_{\\mathrm c}`, and the transition takes place with "
-":math:`\\omega_{\\mathrm s}` still finite at :math:`T_{\\mathrm c}` "
-"(:math:`T_{\\mathrm c}-T_0` is derived from the free-energy expansion in :ref:`Landau"
-" theory <first-order-transition>`)."
+"By contrast, in a first-order transition such as the cubic-to-tetragonal "
+"transition in BaTiO\\ :sub:`3` [Merz1953]_, the free energy of the "
+"displaced structure equals that of the high-temperature phase before the "
+"temperature reaches :math:`T_0`. Thus :math:`T_0<T_{\\mathrm c}`, and the"
+" transition takes place with :math:`\\omega_{\\mathrm s}` still finite at"
+" :math:`T_{\\mathrm c}` (:math:`T_{\\mathrm c}-T_0` is derived from the "
+"free-energy expansion in :ref:`Landau theory <first-order-transition>`)."
 
-#: ../../solid/soft_mode.rst:48
+#: ../../solid/soft_mode.rst:49
 msgid ""
 "0 Kの調和近似で高温相の構造のフォノンを計算したとき、ソフトモードが :ref:`虚数振動数<imaginary-frequency>`\\ "
 "として現れるのは、その計算条件（\\ :ref:`交換相関汎関数<exchange-correlation-"
@@ -178,7 +180,7 @@ msgstr ""
 "the average restoring force through \\ :ref:`anharmonic terms "
 "<anharmonicity>`\\ ."
 
-#: ../../solid/soft_mode.rst:54
+#: ../../solid/soft_mode.rst:55
 #, python-brace-format
 msgid ""
 "ソフトモードの波数 :math:`\\boldsymbol k` によって、低温相の単位胞が決まる。格子ベクトル "
@@ -207,7 +209,7 @@ msgstr ""
 "instability>`\\  in a one-dimensional chain also produces a distortion "
 "with twice the original period."
 
-#: ../../solid/soft_mode.rst:62
+#: ../../solid/soft_mode.rst:63
 msgid ""
 "Γ点のモードのうち、正負のイオンが逆向きに動いて電気双極子モーメントを生むものを **極性ソフトモード** "
 "と呼ぶ。これが凍結すると、結晶全体に\\ :ref:`自発分極<spontaneous-polarization>`\\ が生じる。 "
@@ -225,11 +227,11 @@ msgstr ""
 " longitudinal optical frequencies :math:`\\omega_{\\mathrm{TO}}` and "
 ":math:`\\omega_{\\mathrm{LO}}` as"
 
-#: ../../solid/soft_mode.rst:67
+#: ../../solid/soft_mode.rst:68
 msgid "\\frac{\\varepsilon(0)}{\\varepsilon(\\infty)}=\\frac{\\omega_{\\mathrm{LO}}^2}{\\omega_{\\mathrm{TO}}^2}"
 msgstr "\\frac{\\varepsilon(0)}{\\varepsilon(\\infty)}=\\frac{\\omega_{\\mathrm{LO}}^2}{\\omega_{\\mathrm{TO}}^2}"
 
-#: ../../solid/soft_mode.rst:72
+#: ../../solid/soft_mode.rst:73
 msgid ""
 "と表される（Lyddane–Sachs–Tellerの関係） [LST1941]_。ソフトモードが横波の光学モードなら、 "
 ":math:`\\omega_{\\mathrm{TO}}\\to0` で :math:`\\varepsilon(0)` が発散する。:eq"
@@ -248,11 +250,11 @@ msgstr ""
 "(Equation :eq:`fe-curie-weiss`). In a first-order transition the "
 "permittivity also remains finite at :math:`T_{\\mathrm c}`."
 
-#: ../../solid/soft_mode.rst:80
+#: ../../solid/soft_mode.rst:81
 msgid "秩序変数としてのモードの振幅"
 msgstr "Mode Amplitude as an Order Parameter"
 
-#: ../../solid/soft_mode.rst:82
+#: ../../solid/soft_mode.rst:83
 msgid ""
 "ソフトモードの振幅を :math:`Q` とする。:eq:`ph-mode-energy` と同じく、:ref:`動的行列<dynamical-"
 "matrix>`\\ の規格化した実の固有ベクトル :math:`\\boldsymbol e`\\ （:math:`3n` "
@@ -264,7 +266,7 @@ msgstr ""
 " components). The vector :math:`\\boldsymbol u`, which collects the "
 "atomic displacements within the cell, is related to :math:`Q` by"
 
-#: ../../solid/soft_mode.rst:85
+#: ../../solid/soft_mode.rst:86
 #, python-brace-format
 msgid ""
 "\\boldsymbol u=Q\\,M^{-1/2}\\boldsymbol e,\\qquad Q=\\boldsymbol "
@@ -273,7 +275,7 @@ msgstr ""
 "\\boldsymbol u=Q\\,M^{-1/2}\\boldsymbol e,\\qquad Q=\\boldsymbol "
 "e^{\\mathsf T}M^{1/2}\\boldsymbol u"
 
-#: ../../solid/soft_mode.rst:90
+#: ../../solid/soft_mode.rst:91
 #, python-brace-format
 msgid ""
 "で結ぶ。:math:`M` は各原子の質量 :math:`m_\\kappa` を対角に並べた :math:`3n\\times3n` "
@@ -300,27 +302,28 @@ msgid ""
 "高温相では :math:`Q=0`、低温相では :math:`Q\\ne0` となるため、:math:`Q` は相を区別する **秩序変数** "
 "の役割をもつ。そこで、高温相の構造のまわりで単位胞あたりのエネルギーを :math:`Q` で展開すると"
 msgstr ""
-"Because :math:`Q=0` in the high-temperature phase and :math:`Q\\ne0` in the low-"
-"temperature phase, :math:`Q` serves as an **order parameter** that distinguishes the "
-"phases. Expanding the energy per unit cell about the high-temperature structure in "
-"powers of :math:`Q` therefore gives"
+"Because :math:`Q=0` in the high-temperature phase and :math:`Q\\ne0` in "
+"the low-temperature phase, :math:`Q` serves as an **order parameter** "
+"that distinguishes the phases. Expanding the energy per unit cell about "
+"the high-temperature structure in powers of :math:`Q` therefore gives"
 
-#: ../../solid/soft_mode.rst:98
+#: ../../solid/soft_mode.rst:99
 msgid "E(Q)=E_0+\\frac12\\kappa\\,Q^2+\\frac14\\beta\\,Q^4+O(Q^6)"
 msgstr "E(Q)=E_0+\\frac12\\kappa\\,Q^2+\\frac14\\beta\\,Q^4+O(Q^6)"
 
 #: ../../solid/soft_mode.rst:104
 #, python-brace-format
 msgid ""
-"と書ける。ここで、:math:`\\kappa` は :eq:`ph-mode-energy` の :math:`\\omega_{\\mathrm s}^2` "
-"に等しく、 :math:`\\beta>0` とする。奇数次の項がないのは、:ref:`+Qと−Qの等価性<sm-inversion-equivalence>`\\ "
-"による。"
+"と書ける。ここで、:math:`\\kappa` は :eq:`ph-mode-energy` の "
+":math:`\\omega_{\\mathrm s}^2` に等しく、 :math:`\\beta>0` "
+"とする。奇数次の項がないのは、:ref:`+Qと−Qの等価性<sm-inversion-equivalence>`\\ による。"
 msgstr ""
-"Here :math:`\\kappa` equals :math:`\\omega_{\\mathrm s}^2` in Equation :eq:`ph-mode-"
-"energy`, and we assume :math:`\\beta>0`. The odd-order terms vanish because of the "
-":ref:`equivalence of +Q and −Q <sm-inversion-equivalence>`."
+"Here :math:`\\kappa` equals :math:`\\omega_{\\mathrm s}^2` in Equation "
+":eq:`ph-mode-energy`, and we assume :math:`\\beta>0`. The odd-order terms"
+" vanish because of the :ref:`equivalence of +Q and −Q <sm-inversion-"
+"equivalence>`."
 
-#: ../../solid/soft_mode.rst:105
+#: ../../solid/soft_mode.rst:107
 msgid ""
 ":math:`\\kappa>0` なら極小は :math:`Q=0` だけで、高温相の構造が安定である。:math:`\\kappa<0` "
 "（虚数振動数）なら、:math:`dE/dQ=\\kappa Q+\\beta Q^3=0` の :math:`Q\\ne0` の解として"
@@ -330,18 +333,18 @@ msgstr ""
 "frequency), solving :math:`dE/dQ=\\kappa Q+\\beta Q^3=0` for "
 ":math:`Q\\ne0` gives minima at"
 
-#: ../../solid/soft_mode.rst:108
+#: ../../solid/soft_mode.rst:110
 #, python-brace-format
 msgid "Q_0=\\pm\\sqrt{-\\kappa/\\beta}"
 msgstr "Q_0=\\pm\\sqrt{-\\kappa/\\beta}"
 
-#: ../../solid/soft_mode.rst:113
+#: ../../solid/soft_mode.rst:115
 msgid "に極小が現れる。:eq:`sm-landau` に代入すると、極小の :math:`Q=0` から測った深さは"
 msgstr ""
 "Substituting these positions into Equation :eq:`sm-landau` gives the "
 "depth of the minima measured from :math:`Q=0`:"
 
-#: ../../solid/soft_mode.rst:115
+#: ../../solid/soft_mode.rst:117
 #, python-brace-format
 msgid ""
 "\\Delta "
@@ -354,7 +357,7 @@ msgstr ""
 "\n"
 "=-\\frac{\\kappa^2}{4\\beta}"
 
-#: ../../solid/soft_mode.rst:121
+#: ../../solid/soft_mode.rst:123
 #, python-brace-format
 msgid ""
 "である。極小での曲率は :math:`E''(Q_0)=\\kappa+3\\beta Q_0^2=-2\\kappa>0` で、低温相の構造は "
@@ -369,20 +372,20 @@ msgstr ""
 
 #: ../../solid/soft_mode.rst:127
 msgid ""
-":numref:`fig-soft-mode-double-well` に、式 :eq:`sm-landau` の二重井戸（青の実線）と、 2次の項 "
-":math:`\\kappa Q^2/2` だけの放物線（赤の破線）を示す。"
+":numref:`fig-soft-mode-double-well` に、式 :eq:`sm-landau` の二重井戸（青の実線）と、 "
+"2次の項 :math:`\\kappa Q^2/2` だけの放物線（赤の破線）を示す。"
 msgstr ""
-":numref:`fig-soft-mode-double-well` shows the double well of Equation :eq:`sm-landau`"
-" (solid blue curve) and the parabola from the quadratic term :math:`\\kappa Q^2/2` "
-"alone (dashed red curve)."
+":numref:`fig-soft-mode-double-well` shows the double well of Equation :eq"
+":`sm-landau` (solid blue curve) and the parabola from the quadratic term "
+":math:`\\kappa Q^2/2` alone (dashed red curve)."
 
-#: ../../solid/soft_mode.rst:127
+#: ../../solid/soft_mode.rst:130
 msgid "二重井戸のエネルギー曲線と、原点で負の曲率をもつ放物線。極小はマイナスQ0とQ0にあり、深さをΔEで示す。"
 msgstr ""
 "Energy curve of a double well and a parabola of negative curvature at the"
 " origin. The minima are at −Q0 and Q0, and ΔE indicates the depth."
 
-#: ../../solid/soft_mode.rst:133
+#: ../../solid/soft_mode.rst:136
 msgid ""
 ":math:`\\kappa<0`、:math:`\\beta>0` の式 :eq:`sm-landau`\\ "
 "（青の実線）と、その2次の項だけの放物線 :math:`\\kappa Q^2/2`\\ （赤の破線）。点は極小 :math:`\\pm "
@@ -397,7 +400,7 @@ msgstr ""
 " coefficients are illustrative and do not represent any particular "
 "material."
 
-#: ../../solid/soft_mode.rst:137
+#: ../../solid/soft_mode.rst:140
 msgid ""
 "ここまでは0 Kのエネルギーである。温度の効果は、:eq:`sm-landau` を自由エネルギーと読み替え、:math:`\\kappa` が "
 ":math:`\\kappa=\\Omega a(T-T_0)`\\ （:math:`\\Omega` は単位胞の体積、:math:`a` "
@@ -417,11 +420,11 @@ msgstr ""
 "transition. All three transitions in BaTiO\\ :sub:`3`\\  are first-order "
 "transitions [Zhong1995]_."
 
-#: ../../solid/soft_mode.rst:146
+#: ../../solid/soft_mode.rst:149
 msgid "+Qと−Qの等価性と反転対称性"
 msgstr "Equivalence of +Q and −Q and Inversion Symmetry"
 
-#: ../../solid/soft_mode.rst:148
+#: ../../solid/soft_mode.rst:151
 msgid ""
 "高温相の構造に、変位パターンを :math:`\\boldsymbol e\\to-\\boldsymbol e` に写す対称操作があるとする。 "
 "対称操作で移り合う構造はエネルギーが等しいので :math:`E(Q)=E(-Q)` が成り立ち、 :eq:`sm-landau` "
@@ -434,26 +437,27 @@ msgstr ""
 "vanish. The minima at :math:`+Q_0` and :math:`-Q_0` are then equivalent "
 "and have the same depth."
 
-#: ../../solid/soft_mode.rst:152
+#: ../../solid/soft_mode.rst:155
 msgid ""
-"極性ソフトモードでは、この操作は反転である。立方晶ペロブスカイトの反転中心にBサイトの原子を置くと、 "
-"反転は各副格子を同じ副格子へ写し、各原子の変位の向きを逆にする。全原子が同じパターンで動くΓ点の 極性モードでは、反転によって :math:`Q`"
-" が :math:`-Q` に変わる。\\ :ref:`自発分極は反転で符号を変える<inversion-and-polarization>`\\"
-" ので、 二つの極小は大きさが等しく向きが反対の分極をもつ。結晶の中で異なる極小を選んだ領域（:ref:`分域<ferroelectric-"
+"極性ソフトモードでは、この操作は反転である。\\ :ref:`立方晶ペロブスカイト<perovskite-structure>`\\ "
+"の反転中心にBサイトの原子を置くと、 反転は各副格子を同じ副格子へ写し、各原子の変位の向きを逆にする。全原子が同じパターンで動くΓ点の "
+"極性モードでは、反転によって :math:`Q` が :math:`-Q` に変わる。\\ :ref:`自発分極は反転で符号を変える"
+"<inversion-and-polarization>`\\ ので、 "
+"二つの極小は大きさが等しく向きが反対の分極をもつ。結晶の中で異なる極小を選んだ領域（:ref:`分域<ferroelectric-"
 "domains>`）が共存しうるのも、 この等価性による。"
 msgstr ""
 "For a polar soft mode, the operation is inversion. With a B-site atom at "
-"the inversion center of a cubic perovskite, inversion maps each "
-"sublattice onto itself and reverses each atom's displacement. For a polar"
-" Γ-point mode, in which all atoms follow the same displacement pattern, "
-"inversion changes :math:`Q` to :math:`-Q`. Because \\ :ref:`spontaneous "
-"polarization reverses sign under inversion <inversion-and-"
-"polarization>`\\ , the minima have polarizations of equal magnitude and "
-"opposite direction. This equivalence also allows regions of a crystal "
-"that select different minima (:ref:`domains <ferroelectric-domains>`) to "
-"coexist."
+"the inversion center of a \\ :ref:`cubic perovskite <perovskite-"
+"structure>`\\ , inversion maps each sublattice onto itself and reverses "
+"each atom's displacement. For a polar Γ-point mode, in which all atoms "
+"follow the same displacement pattern, inversion changes :math:`Q` to "
+":math:`-Q`. Because \\ :ref:`spontaneous polarization reverses sign under"
+" inversion <inversion-and-polarization>`\\ , the minima have "
+"polarizations of equal magnitude and opposite direction. This equivalence"
+" also allows regions of a crystal that select different minima "
+"(:ref:`domains <ferroelectric-domains>`) to coexist."
 
-#: ../../solid/soft_mode.rst:158
+#: ../../solid/soft_mode.rst:161
 #, python-brace-format
 msgid ""
 "ゾーン境界のモードでは、高温相の格子並進が同じ役割をもつことがある。格子ベクトル :math:`\\boldsymbol R` "
@@ -479,7 +483,7 @@ msgstr ""
 "translation does not map :math:`Q` to :math:`-Q`. Other symmetry "
 "operations determine whether :math:`+Q` and :math:`-Q` are equivalent."
 
-#: ../../solid/soft_mode.rst:164
+#: ../../solid/soft_mode.rst:167
 msgid ""
 ":math:`\\boldsymbol e\\to-\\boldsymbol e` "
 "に写す操作がないモードでは、3次の項は対称性で禁じられず、現れうる。その係数が0でなければ、 :math:`+Q` と :math:`-Q` "
@@ -490,11 +494,11 @@ msgstr ""
 "appear. If its coefficient is nonzero, the minima at :math:`+Q` and "
 ":math:`-Q` are inequivalent."
 
-#: ../../solid/soft_mode.rst:170
+#: ../../solid/soft_mode.rst:173
 msgid "二重井戸ポテンシャル"
 msgstr "Double-Well Potential"
 
-#: ../../solid/soft_mode.rst:172
+#: ../../solid/soft_mode.rst:175
 #, python-brace-format
 msgid ""
 ":math:`\\kappa<0` の :eq:`sm-landau` のように、対称な位置 :math:`Q=0` "
@@ -514,7 +518,7 @@ msgstr ""
 "order anharmonic terms raise the energy and form the outer walls of the "
 "wells."
 
-#: ../../solid/soft_mode.rst:177
+#: ../../solid/soft_mode.rst:180
 msgid ""
 ":eq:`sm-q0` と :eq:`sm-depth` が示すように、極小の位置と深さは :math:`\\kappa` と "
 ":math:`\\beta` の両方で決まる。 同じ曲率 :math:`\\kappa` でも、壁の立ち上がり :math:`\\beta` "
@@ -531,53 +535,57 @@ msgstr ""
 "large displacements separately. Agreement in one does not guarantee "
 "agreement in the other."
 
-#: ../../solid/soft_mode.rst:182
-msgid ""
-"井戸の深さは、格子のひずみとの結合でも変わる。ひずみ :math:`\\eta` と弾性定数 :math:`C_{\\mathrm{el}}` を使い、 "
-"対称性から許される最低次の結合 :math:`\\lambda\\eta Q^2` を加えると"
-msgstr ""
-"Coupling to lattice strain also changes the well depth. Let :math:`\\eta` denote the "
-"strain and :math:`C_{\\mathrm{el}}` the elastic constant. The lowest-order coupling "
-"allowed by symmetry is :math:`\\lambda\\eta Q^2`. With this term included, the energy"
-" is"
-
 #: ../../solid/soft_mode.rst:185
+msgid ""
+"井戸の深さは、格子のひずみとの結合でも変わる。ひずみ :math:`\\eta` と弾性定数 :math:`C_{\\mathrm{el}}` "
+"を使い、 対称性から許される最低次の結合 :math:`\\lambda\\eta Q^2` を加えると"
+msgstr ""
+"Coupling to lattice strain also changes the well depth. Let :math:`\\eta`"
+" denote the strain and :math:`C_{\\mathrm{el}}` the elastic constant. The"
+" lowest-order coupling allowed by symmetry is :math:`\\lambda\\eta Q^2`. "
+"With this term included, the energy is"
+
+#: ../../solid/soft_mode.rst:188
 msgid "E(Q,\\eta)=\\frac12\\kappa\\,Q^2+\\frac14\\beta\\,Q^4+\\lambda\\,\\eta\\,Q^2+\\frac12C_{\\mathrm{el}}\\,\\eta^2"
 msgstr "E(Q,\\eta)=\\frac12\\kappa\\,Q^2+\\frac14\\beta\\,Q^4+\\lambda\\,\\eta\\,Q^2+\\frac12C_{\\mathrm{el}}\\,\\eta^2"
 
 #: ../../solid/soft_mode.rst:193
 msgid "となる。"
-msgstr "This expression includes both the strain energy and its coupling to the mode."
+msgstr ""
+"This expression includes both the strain energy and its coupling to the "
+"mode."
 
 #: ../../solid/soft_mode.rst:195
 msgid ""
-"ひずみを固定した場合は、2次の係数が :math:`\\kappa_{\\mathrm{eff}}=\\kappa+2\\lambda\\eta` に変わり、 "
-":math:`\\lambda\\eta<0` の向きのひずみは井戸を深くする。一方、ひずみも緩和させると、 :math:`\\partial "
-"E/\\partial\\eta=0` から :math:`\\eta=-\\lambda Q^2/C_{\\mathrm{el}}` となり、 代入すると4次の係数が"
+"ひずみを固定した場合は、2次の係数が :math:`\\kappa_{\\mathrm{eff}}=\\kappa+2\\lambda\\eta`"
+" に変わり、 :math:`\\lambda\\eta<0` の向きのひずみは井戸を深くする。一方、ひずみも緩和させると、 "
+":math:`\\partial E/\\partial\\eta=0` から :math:`\\eta=-\\lambda "
+"Q^2/C_{\\mathrm{el}}` となり、 代入すると4次の係数が"
 msgstr ""
 "At fixed strain, the quadratic coefficient becomes "
-":math:`\\kappa_{\\mathrm{eff}}=\\kappa+2\\lambda\\eta`, and a strain with "
-":math:`\\lambda\\eta<0` deepens the well. By contrast, if the strain is allowed to "
-"relax as well, :math:`\\partial E/\\partial\\eta=0` gives :math:`\\eta=-\\lambda "
-"Q^2/C_{\\mathrm{el}}`, and substituting this back reduces the quartic coefficient to"
+":math:`\\kappa_{\\mathrm{eff}}=\\kappa+2\\lambda\\eta`, and a strain with"
+" :math:`\\lambda\\eta<0` deepens the well. By contrast, if the strain is "
+"allowed to relax as well, :math:`\\partial E/\\partial\\eta=0` gives "
+":math:`\\eta=-\\lambda Q^2/C_{\\mathrm{el}}`, and substituting this back "
+"reduces the quartic coefficient to"
 
-#: ../../solid/soft_mode.rst:194
+#: ../../solid/soft_mode.rst:200
 msgid "\\beta_{\\mathrm{eff}}=\\beta-\\frac{2\\lambda^2}{C_{\\mathrm{el}}}"
 msgstr "\\beta_{\\mathrm{eff}}=\\beta-\\frac{2\\lambda^2}{C_{\\mathrm{el}}}"
 
 #: ../../solid/soft_mode.rst:205
 msgid ""
-"に下がる。このようにひずみとの結合は壁を低くし、井戸を深くする（:math:`\\beta_{\\mathrm{eff}}<0` になれば \\ :ref:`1次転移"
-"<first-order-transition>`\\ になる）。また、体積も同じように :math:`\\kappa` を変えるので、 "
-"二重井戸の深さは計算に使う格子定数に敏感である。"
+"に下がる。このようにひずみとの結合は壁を低くし、井戸を深くする（:math:`\\beta_{\\mathrm{eff}}<0` になれば \\ "
+":ref:`1次転移<first-order-transition>`\\ になる）。また、体積も同じように :math:`\\kappa` "
+"を変えるので、 二重井戸の深さは計算に使う格子定数に敏感である。"
 msgstr ""
 "Thus, coupling to strain lowers the walls and deepens the well (if "
-":math:`\\beta_{\\mathrm{eff}}<0`, the result is a :ref:`first-order transition "
-"<first-order-transition>`). Volume also changes :math:`\\kappa` in a similar way, so "
-"the depth of the double well is sensitive to the lattice constant used in the "
-"calculation."
+":math:`\\beta_{\\mathrm{eff}}<0`, the result is a :ref:`first-order "
+"transition <first-order-transition>`). Volume also changes "
+":math:`\\kappa` in a similar way, so the depth of the double well is "
+"sensitive to the lattice constant used in the calculation."
 
-#: ../../solid/soft_mode.rst:203
+#: ../../solid/soft_mode.rst:209
 msgid ""
 "ソフトモードが縮退している場合、秩序変数はベクトルになる。立方晶の結晶のΓ点の極性モードは、 :math:`x,y,z` "
 "の3方向に縮退している。振幅を :math:`\\boldsymbol Q=(Q_x,Q_y,Q_z)` "
@@ -589,7 +597,7 @@ msgstr ""
 "Q=(Q_x,Q_y,Q_z)`, the terms allowed by cubic symmetry up to fourth order "
 "are"
 
-#: ../../solid/soft_mode.rst:206
+#: ../../solid/soft_mode.rst:212
 msgid ""
 "E(\\boldsymbol Q)=\\frac12\\kappa|\\boldsymbol "
 "Q|^2+\\frac14\\beta|\\boldsymbol Q|^4\n"
@@ -599,7 +607,7 @@ msgstr ""
 "Q|^2+\\frac14\\beta|\\boldsymbol Q|^4\n"
 "+\\frac14\\beta'\\left(Q_x^2Q_y^2+Q_y^2Q_z^2+Q_z^2Q_x^2\\right)"
 
-#: ../../solid/soft_mode.rst:212
+#: ../../solid/soft_mode.rst:218
 msgid ""
 "である [Devonshire1949]_。:math:`|\\boldsymbol Q|` を固定すると、最後の括弧は "
 ":math:`\\langle001\\rangle` 方向で0、 :math:`\\langle110\\rangle` で "
@@ -622,11 +630,11 @@ msgstr ""
 "are needed for the :math:`\\langle110\\rangle` direction (orthorhombic) "
 "to have the lowest energy."
 
-#: ../../solid/soft_mode.rst:221
+#: ../../solid/soft_mode.rst:227
 msgid "固有ベクトルに沿ってエネルギーを調べる方法"
 msgstr "Exploring the Energy Along an Eigenvector"
 
-#: ../../solid/soft_mode.rst:223
+#: ../../solid/soft_mode.rst:229
 msgid ""
 "二重井戸の形は、ソフトモードの変位パターンに沿って原子を動かした構造の全エネルギーを、 振幅ごとに計算すれば得られる。この方法を **frozen"
 " phonon法** と呼ぶ。小さい振幅での曲率から振動数を読めば、\\ :ref:`力定数を求める方法<phonon-force-"
@@ -640,14 +648,14 @@ msgstr ""
 "force constants <phonon-force-constant-calculation>`\\ . The procedure is"
 " as follows."
 
-#: ../../solid/soft_mode.rst:227
+#: ../../solid/soft_mode.rst:233
 msgid "高温相の構造（例えば立方晶）を用意し、ソフトモードの固有ベクトルを、フォノン計算か文献から得る。"
 msgstr ""
 "Prepare the high-temperature structure (for example, the cubic phase) and"
 " obtain the soft-mode eigenvector from a phonon calculation or the "
 "literature."
 
-#: ../../solid/soft_mode.rst:228
+#: ../../solid/soft_mode.rst:234
 #, python-brace-format
 msgid ""
 "振幅 :math:`Q` を何点か選び、各原子 :math:`\\kappa` を、固有ベクトルの成分を質量の平方根で割った "
@@ -664,7 +672,7 @@ msgstr ""
 "masses. If the program outputs displacements after division by the mass "
 "factor, use those ratios directly."
 
-#: ../../solid/soft_mode.rst:232
+#: ../../solid/soft_mode.rst:238
 msgid ""
 "各構造で、原子座標とセルを固定したまま全エネルギーを計算する（\\ :ref:`単点計算<structure-optimization>`）。 "
 "構造を緩和させると、原子は指定した変位から別の方向へ動き、:math:`Q` の値が保てない。"
@@ -675,7 +683,7 @@ msgstr ""
 "away from the prescribed displacements and the value of :math:`Q` cannot "
 "be maintained."
 
-#: ../../solid/soft_mode.rst:234
+#: ../../solid/soft_mode.rst:240
 msgid ""
 "同じ体積の :math:`Q=0` を基準に :math:`\\Delta E(Q)=E(Q)-E(0)` を\\ :ref:`化学式単位あたり"
 "<energy-reference>`\\ で求め、 :eq:`sm-landau` のような多項式で当てはめる。"
@@ -685,7 +693,7 @@ msgstr ""
 "energy \\ :ref:`per formula unit <energy-reference>`\\ , and fit it to a "
 "polynomial such as Equation :eq:`sm-landau`."
 
-#: ../../solid/soft_mode.rst:237
+#: ../../solid/soft_mode.rst:243
 msgid ""
 "Γ点のモードでは、どれか一つの原子を固定してもよい。:math:`\\boldsymbol "
 "e_\\kappa/\\sqrt{m_\\kappa}` に比例する変位から、 "
@@ -713,7 +721,7 @@ msgstr ""
 " relation in Equation :eq:`sm-mode-amplitude` gives the normal coordinate"
 " :math:`Q=\\sqrt{M_{\\mathrm{eff}}}\\,x`, with"
 
-#: ../../solid/soft_mode.rst:245
+#: ../../solid/soft_mode.rst:251
 msgid ""
 "M_{\\mathrm{eff}}=\\sum_\\kappa m_\\kappa\\tilde r_\\kappa^2,\\qquad\n"
 "\\omega_{\\mathrm s}^2=\\frac{k_x}{M_{\\mathrm{eff}}}"
@@ -721,7 +729,7 @@ msgstr ""
 "M_{\\mathrm{eff}}=\\sum_\\kappa m_\\kappa\\tilde r_\\kappa^2,\\qquad\n"
 "\\omega_{\\mathrm s}^2=\\frac{k_x}{M_{\\mathrm{eff}}}"
 
-#: ../../solid/soft_mode.rst:251
+#: ../../solid/soft_mode.rst:257
 msgid ""
 "となる。一様な並進は位置エネルギーを変えないが、運動エネルギーは変えるからである。 :ref:`1次元二原子鎖<ph-diatomic-"
 "chain>`\\ のΓ点の光学モードで確かめると、Bを固定してAだけを :math:`x` 動かす パターンでは、各Aの両側のばねが "
@@ -755,7 +763,7 @@ msgstr ""
 ":math:`\\sqrt{m_\\kappa}`. Since the well depth :math:`\\Delta E` depends"
 " only on potential energy, it is unaffected by this correction."
 
-#: ../../solid/soft_mode.rst:261
+#: ../../solid/soft_mode.rst:267
 msgid ""
 "frozen phonon法が調べるのは、配置空間の中の一本の直線の上のエネルギーである。他のモードやひずみを "
 "緩和させるとエネルギーはさらに下がりうるので、得られる井戸の深さは、すべての自由度を最適化した "
@@ -769,11 +777,11 @@ msgstr ""
 " decrease can also differ from those of the small-displacement "
 "eigenvector."
 
-#: ../../solid/soft_mode.rst:269
+#: ../../solid/soft_mode.rst:275
 msgid "変位型と秩序–無秩序型の相転移"
 msgstr "Displacive and Order–Disorder Phase Transitions"
 
-#: ../../solid/soft_mode.rst:271
+#: ../../solid/soft_mode.rst:277
 #, python-brace-format
 msgid ""
 "二重井戸をもつ結晶の相転移は、単位胞ごとの井戸の深さ :math:`|\\Delta E|` と、隣の胞の変位どうしの "
@@ -792,7 +800,7 @@ msgstr ""
 " E|/k_{\\mathrm B}T_{\\mathrm c}` (:numref:`fig-soft-mode-displacive-"
 "order-disorder`)."
 
-#: ../../solid/soft_mode.rst:277
+#: ../../solid/soft_mode.rst:283
 #, python-brace-format
 msgid ""
 "**変位型** （:math:`|\\Delta E|\\ll k_{\\mathrm B}T_{\\mathrm "
@@ -815,7 +823,7 @@ msgstr ""
 "to a small region, for example near the Γ point in the Brillouin zone "
 "[Zhong1995]_."
 
-#: ../../solid/soft_mode.rst:284
+#: ../../solid/soft_mode.rst:290
 #, python-brace-format
 msgid ""
 "**秩序–無秩序型** （:math:`|\\Delta E|\\gg k_{\\mathrm B}T_{\\mathrm "
@@ -836,7 +844,7 @@ msgstr ""
 "independently, fluctuations spread throughout the Brillouin zone "
 "[Zhong1995]_."
 
-#: ../../solid/soft_mode.rst:291
+#: ../../solid/soft_mode.rst:297
 msgid "左は浅い二重井戸で、熱エネルギーの線が山より上にあり、二つの井戸を一続きに覆う。右は深い二重井戸で、熱エネルギーの線が山より下にあり、二つの井戸の底だけを別々に覆う。"
 msgstr ""
 "Left: In the shallow double well, the thermal energy line lies above the "
@@ -844,7 +852,7 @@ msgstr ""
 " double well, the line lies below the barrier and covers only the bottoms"
 " of the two wells in separate ranges."
 
-#: ../../solid/soft_mode.rst:297
+#: ../../solid/soft_mode.rst:303
 #, python-brace-format
 msgid ""
 "単位胞あたりのエネルギー曲線（青）と、極小から :math:`k_{\\mathrm B}T` だけ上の高さ（赤の点線）。 "
@@ -864,18 +872,19 @@ msgid ""
 "Kで計算した井戸の深さだけでは型は決まらず、胞どうしの相互作用の強さとの比が型を決める。 "
 "なお、Zhongらは計算した揺らぎがブリルアンゾーンのどの範囲まで広がっているかを、 型を判定する基準に使った [Zhong1995]_。"
 msgstr ""
-"The displacive and order–disorder types above are limiting cases, and many materials "
-"lie between them. The well depth calculated at 0 K alone does not determine the type;"
-" what determines it is the ratio of that depth to the strength of the interactions "
-"between cells. Note that Zhong and colleagues used the extent of the calculated "
-"fluctuations across the Brillouin zone as a criterion for classifying the transition "
-"type [Zhong1995]_."
+"The displacive and order–disorder types above are limiting cases, and "
+"many materials lie between them. The well depth calculated at 0 K alone "
+"does not determine the type; what determines it is the ratio of that "
+"depth to the strength of the interactions between cells. Note that Zhong "
+"and colleagues used the extent of the calculated fluctuations across the "
+"Brillouin zone as a criterion for classifying the transition type "
+"[Zhong1995]_."
 
-#: ../../solid/soft_mode.rst:308
+#: ../../solid/soft_mode.rst:315
 msgid "極性をもたないソフトモード：SrTiO\\ :sub:`3`\\ の八面体回転"
 msgstr "Nonpolar Soft Mode: Octahedral Rotation in SrTiO\\ :sub:`3`\\ "
 
-#: ../../solid/soft_mode.rst:310
+#: ../../solid/soft_mode.rst:317
 msgid ""
 "ソフトモードは強誘電性に限らない。ペロブスカイト型のSrTiO\\ :sub:`3`\\ は、室温では立方晶である。 約105 "
 "K（初期の文献では110 K）で、TiO\\ :sub:`6`\\ "
@@ -900,7 +909,7 @@ msgstr ""
 "mode frequency measured by Raman scattering approaches zero as the "
 "temperature approaches the transition [Fleury1968]_."
 
-#: ../../solid/soft_mode.rst:317
+#: ../../solid/soft_mode.rst:324
 msgid ""
 "隣り合う八面体は頂点の酸素を共有しているので、一つの八面体が回ると、同じ面内の隣の八面体は 逆向きに回る（:numref:`fig-soft-"
 "mode-octahedral-rotation`）。SrTiO\\ :sub:`3`\\ では回転軸の方向に隣り合う八面体も "
@@ -918,7 +927,7 @@ msgstr ""
 "resulting structure has space group :math:`I4/mcm` [ZhongVanderbilt1995]_"
 " [HowardStokes1998]_."
 
-#: ../../solid/soft_mode.rst:323
+#: ../../solid/soft_mode.rst:330
 msgid "回転軸の方向から見た頂点共有の八面体の網目。左の立方晶では正方形が45度傾いて並ぶ。右では八面体が交互に逆向きに回り、ルート2倍の新しい単位胞が破線で示される。"
 msgstr ""
 "Network of corner-sharing octahedra viewed along the rotation axis. Left:"
@@ -926,7 +935,7 @@ msgstr ""
 "Neighboring octahedra rotate in opposite directions. A dashed outline "
 "marks the new unit cell, enlarged by a factor of √2."
 
-#: ../../solid/soft_mode.rst:329
+#: ../../solid/soft_mode.rst:336
 msgid ""
 "回転軸の方向から見たTiO\\ :sub:`6`\\ 八面体の網目（Srは省略）。青丸がTi、赤丸が赤道面のO、 "
 "薄い四角形が八面体の投影である。左は立方晶で、黒の正方形が元の単位胞の断面。右は回転角を誇張した図で、 ＋と−は回転の向き、緑の破線は面内で "
@@ -941,7 +950,7 @@ msgstr ""
 "marks the cross section of the unit cell enlarged by a factor of "
 ":math:`\\sqrt2` in the plane."
 
-#: ../../solid/soft_mode.rst:333
+#: ../../solid/soft_mode.rst:340
 msgid ""
 "八面体の回転は、各八面体の中心を動かさず、正負の電荷の重心もずらさないので、分極を生まない。 秩序変数は回転角 :math:`\\phi` "
 "で、隣の胞へ一つ並進すると :math:`\\phi` が :math:`-\\phi` になるので、 :ref:`ゾーン境界のモードの等価性"
@@ -963,7 +972,7 @@ msgstr ""
 "perovskites. Materials with :math:`\\kappa_R<0` are unstable against this"
 " rotation [ZhongVanderbilt1995]_."
 
-#: ../../solid/soft_mode.rst:337
+#: ../../solid/soft_mode.rst:344
 msgid ""
 "SrTiO\\ :sub:`3`\\ では、Γ点の極性モードも冷やすと低くなる [Cowley1964]_。それでも、最低温度まで強誘電相には "
 "移らない。誘電率は低温で大きな値に飽和し、MüllerとBurkardはこれを量子常誘電と呼んだ [MullerBurkard1979]_。 "
@@ -979,11 +988,11 @@ msgstr ""
 "wells. A material can thus have both polar and nonpolar soft modes, and "
 "one instability can suppress the other [ZhongVanderbilt1995]_."
 
-#: ../../solid/soft_mode.rst:344
+#: ../../solid/soft_mode.rst:351
 msgid "説明用の事例：BaTiO\\ :sub:`3`\\ の極性ソフトモード"
 msgstr "Worked Example: Polar Soft Mode in BaTiO\\ :sub:`3`\\ "
 
-#: ../../solid/soft_mode.rst:346
+#: ../../solid/soft_mode.rst:353
 msgid ""
 "BaTiO\\ :sub:`3`\\ の立方晶相では、Γ点の極性モードがソフトモードであり、Harada、Axe、Shiraneが中性子散乱で "
 "観測した [Harada1971]_。0 Kの第一原理計算では、このモードは\\ :ref:`虚数振動数<imaginary-"
@@ -995,7 +1004,7 @@ msgstr ""
 "\\ :ref:`imaginary frequency <imaginary-frequency>`\\  (see "
 "[CohenKrakauer1990]_)."
 
-#: ../../solid/soft_mode.rst:349
+#: ../../solid/soft_mode.rst:356
 msgid ""
 "`計算事例「二重井戸ポテンシャル Part 2」 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy.html>`_\\ "
@@ -1013,7 +1022,7 @@ msgstr ""
 "but holding Ba fixed does not affect the result if the goal is only to "
 "determine the well depth."
 
-#: ../../solid/soft_mode.rst:353
+#: ../../solid/soft_mode.rst:360
 msgid ""
 "同じ体積の :math:`Q=0` を基準にすると、立方晶の格子で〈001〉方向にも〈111〉方向にも二重井戸が現れ、 :math:`\\pm "
 "Q` の二つの極小は反対向きの分極をもつ。〈111〉方向の井戸のほうが深いことは、4次までの模型 :eq:`sm-cubic-quartic` "
@@ -1033,7 +1042,7 @@ msgstr ""
 "ratios and numerical well depths are given in the example along with the "
 "calculation conditions."
 
-#: ../../solid/soft_mode.rst:359
+#: ../../solid/soft_mode.rst:366
 msgid ""
 "`計算事例「二重井戸ポテンシャル Part 1」 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`_\\ "
@@ -1058,7 +1067,7 @@ msgstr ""
 "the average structure remains cubic, but Ti can momentarily move off "
 "center and produce local polarity."
 
-#: ../../solid/soft_mode.rst:365
+#: ../../solid/soft_mode.rst:372
 msgid ""
 "有限温度の相転移の型については、Zhong、Vanderbilt、Rabeが第一原理計算からパラメータを決めた有効ハミルトニアンを "
 "モンテカルロ法で解いた [Zhong1994]_ "
@@ -1089,11 +1098,11 @@ msgstr ""
 "Instability of BaTiO₃ <ferroelectric-origin>`\\ ”, in the section on \\ "
 ":ref:`finite-temperature calculations <fo-finite-temperature>`\\ ."
 
-#: ../../solid/soft_mode.rst:375
+#: ../../solid/soft_mode.rst:382
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../solid/soft_mode.rst:377
+#: ../../solid/soft_mode.rst:384
 msgid ""
 "0 Kの計算で高温相の構造に虚数振動数が出ることは、その近似のもとで高温相の構造が局所的に不安定で "
 "あることを示す。転移温度や低温相の順序までは決まらない。 `計算事例「二重井戸ポテンシャル Part 2」の有限温度MD計算への接続 "
@@ -1116,7 +1125,7 @@ msgstr ""
 " requires statistical calculations such as \\ :ref:`molecular dynamics "
 "<molecular-dynamics>`\\  or Monte Carlo."
 
-#: ../../solid/soft_mode.rst:383
+#: ../../solid/soft_mode.rst:390
 msgid ""
 ":math:`\\kappa` は体積に敏感なので、二重井戸の深さは計算に使う格子定数に強く依存する。\\ :ref:`交換相関汎関数"
 "<exchange-correlation-functional>`\\ によって "
@@ -1136,36 +1145,37 @@ msgid ""
 "最後に適用範囲の注意点として、ソフトモードの描像は転移の前後で同じ原子配置の連続的な変形が "
 "たどれる場合に使える。原子の大きな再配列を伴う転移や、秩序–無秩序型の極限では、 振動数が0に近づくモードが観測されないこともある。"
 msgstr ""
-"Finally, as a caveat on applicability, the soft-mode picture applies when the atomic "
-"configuration can be continuously deformed from one side of the transition to the "
-"other. In transitions involving large atomic rearrangements or in the order–disorder "
-"limit, a mode whose frequency approaches zero may not be observed."
+"Finally, as a caveat on applicability, the soft-mode picture applies when"
+" the atomic configuration can be continuously deformed from one side of "
+"the transition to the other. In transitions involving large atomic "
+"rearrangements or in the order–disorder limit, a mode whose frequency "
+"approaches zero may not be observed."
 
-#: ../../solid/soft_mode.rst:391
+#: ../../solid/soft_mode.rst:399
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../solid/soft_mode.rst:393
+#: ../../solid/soft_mode.rst:401
 msgid ":ref:`phonon`"
 msgstr ":ref:`phonon`"
 
-#: ../../solid/soft_mode.rst:394
+#: ../../solid/soft_mode.rst:402
 msgid ":ref:`point-and-space-groups`"
 msgstr ":ref:`point-and-space-groups`"
 
-#: ../../solid/soft_mode.rst:395
+#: ../../solid/soft_mode.rst:403
 msgid ":ref:`ferroelectricity`"
 msgstr ":ref:`ferroelectricity`"
 
-#: ../../solid/soft_mode.rst:396
+#: ../../solid/soft_mode.rst:404
 msgid ":ref:`peierls-instability`"
 msgstr ":ref:`peierls-instability`"
 
-#: ../../solid/soft_mode.rst:399
+#: ../../solid/soft_mode.rst:407
 msgid "参考文献"
 msgstr "References"
 
-#: ../../solid/soft_mode.rst:401
+#: ../../solid/soft_mode.rst:409
 msgid ""
 "W. Cochran, “Crystal stability and the theory of ferroelectricity,” "
 "*Physical Review Letters* **3**, 412–414 (1959), "
@@ -1177,7 +1187,7 @@ msgstr ""
 "`doi:10.1103/PhysRevLett.3.412 "
 "<https://doi.org/10.1103/PhysRevLett.3.412>`_."
 
-#: ../../solid/soft_mode.rst:404
+#: ../../solid/soft_mode.rst:412
 msgid ""
 "W. Cochran, “Crystal stability and the theory of ferroelectricity,” "
 "*Advances in Physics* **9**, 387–423 (1960), "
@@ -1189,7 +1199,7 @@ msgstr ""
 "`doi:10.1080/00018736000101229 "
 "<https://doi.org/10.1080/00018736000101229>`_."
 
-#: ../../solid/soft_mode.rst:407
+#: ../../solid/soft_mode.rst:415
 msgid ""
 "J. F. Scott, “Soft-mode spectroscopy: Experimental studies of structural "
 "phase transitions,” *Reviews of Modern Physics* **46**, 83–128 (1974), "
@@ -1201,7 +1211,7 @@ msgstr ""
 "`doi:10.1103/RevModPhys.46.83 "
 "<https://doi.org/10.1103/RevModPhys.46.83>`_."
 
-#: ../../solid/soft_mode.rst:410
+#: ../../solid/soft_mode.rst:418
 msgid ""
 "R. H. Lyddane, R. G. Sachs, and E. Teller, “On the polar vibrations of "
 "alkali halides,” *Physical Review* **59**, 673–676 (1941), "
@@ -1211,7 +1221,7 @@ msgstr ""
 "alkali halides,” *Physical Review* **59**, 673–676 (1941), "
 "`doi:10.1103/PhysRev.59.673 <https://doi.org/10.1103/PhysRev.59.673>`_."
 
-#: ../../solid/soft_mode.rst:413
+#: ../../solid/soft_mode.rst:421
 msgid ""
 "A. F. Devonshire, “XCVI. Theory of barium titanate,” *The London, "
 "Edinburgh, and Dublin Philosophical Magazine and Journal of Science* "
@@ -1223,7 +1233,7 @@ msgstr ""
 "**40**, 1040–1063 (1949), `doi:10.1080/14786444908561372 "
 "<https://doi.org/10.1080/14786444908561372>`_."
 
-#: ../../solid/soft_mode.rst:416
+#: ../../solid/soft_mode.rst:424
 msgid ""
 "M. T. Dove, “Theory of displacive phase transitions in minerals,” "
 "*American Mineralogist* **82**, 213–244 (1997), "
@@ -1233,7 +1243,7 @@ msgstr ""
 "*American Mineralogist* **82**, 213–244 (1997), "
 "`doi:10.2138/am-1997-3-401 <https://doi.org/10.2138/am-1997-3-401>`_."
 
-#: ../../solid/soft_mode.rst:419
+#: ../../solid/soft_mode.rst:427
 msgid ""
 "H. Unoki and T. Sakudo, “Electron spin resonance of Fe\\ :sup:`3+` in "
 "SrTiO\\ :sub:`3` with special reference to the 110°K phase transition,” "
@@ -1245,7 +1255,7 @@ msgstr ""
 "*Journal of the Physical Society of Japan* **23**, 546–552 (1967), "
 "`doi:10.1143/JPSJ.23.546 <https://doi.org/10.1143/JPSJ.23.546>`_."
 
-#: ../../solid/soft_mode.rst:422
+#: ../../solid/soft_mode.rst:430
 msgid ""
 "G. Shirane and Y. Yamada, “Lattice-dynamical study of the 110°K phase "
 "transition in SrTiO\\ :sub:`3`,” *Physical Review* **177**, 858–863 "
@@ -1257,7 +1267,7 @@ msgstr ""
 "(1969), `doi:10.1103/PhysRev.177.858 "
 "<https://doi.org/10.1103/PhysRev.177.858>`_."
 
-#: ../../solid/soft_mode.rst:425
+#: ../../solid/soft_mode.rst:433
 msgid ""
 "P. A. Fleury, J. F. Scott, and J. M. Worlock, “Soft phonon modes and the "
 "110°K phase transition in SrTiO\\ :sub:`3`,” *Physical Review Letters* "
@@ -1269,7 +1279,7 @@ msgstr ""
 "**21**, 16–19 (1968), `doi:10.1103/PhysRevLett.21.16 "
 "<https://doi.org/10.1103/PhysRevLett.21.16>`_."
 
-#: ../../solid/soft_mode.rst:428
+#: ../../solid/soft_mode.rst:436
 msgid ""
 "W. Zhong and D. Vanderbilt, “Competing structural instabilities in cubic "
 "perovskites,” *Physical Review Letters* **74**, 2587–2590 (1995), "
@@ -1281,7 +1291,7 @@ msgstr ""
 "`doi:10.1103/PhysRevLett.74.2587 "
 "<https://doi.org/10.1103/PhysRevLett.74.2587>`_."
 
-#: ../../solid/soft_mode.rst:431
+#: ../../solid/soft_mode.rst:439
 msgid ""
 "C. J. Howard and H. T. Stokes, “Group-theoretical analysis of octahedral "
 "tilting in perovskites,” *Acta Crystallographica Section B* **54**, "
@@ -1293,7 +1303,7 @@ msgstr ""
 "782–789 (1998), `doi:10.1107/S0108768198004200 "
 "<https://doi.org/10.1107/S0108768198004200>`_."
 
-#: ../../solid/soft_mode.rst:434
+#: ../../solid/soft_mode.rst:442
 msgid ""
 "R. A. Cowley, “Lattice dynamics and phase transitions of strontium "
 "titanate,” *Physical Review* **134**, A981–A997 (1964), "
@@ -1305,7 +1315,7 @@ msgstr ""
 "`doi:10.1103/PhysRev.134.A981 "
 "<https://doi.org/10.1103/PhysRev.134.A981>`_."
 
-#: ../../solid/soft_mode.rst:437
+#: ../../solid/soft_mode.rst:445
 msgid ""
 "K. A. Müller and H. Burkard, “SrTiO\\ :sub:`3`: An intrinsic quantum "
 "paraelectric below 4 K,” *Physical Review B* **19**, 3593–3602 (1979), "
@@ -1317,7 +1327,7 @@ msgstr ""
 "`doi:10.1103/PhysRevB.19.3593 "
 "<https://doi.org/10.1103/PhysRevB.19.3593>`_."
 
-#: ../../solid/soft_mode.rst:440
+#: ../../solid/soft_mode.rst:448
 msgid ""
 "J. Harada, J. D. Axe, and G. Shirane, “Neutron-scattering study of soft "
 "modes in cubic BaTiO\\ :sub:`3`,” *Physical Review B* **4**, 155–162 "
@@ -1329,7 +1339,7 @@ msgstr ""
 "(1971), `doi:10.1103/PhysRevB.4.155 "
 "<https://doi.org/10.1103/PhysRevB.4.155>`_."
 
-#: ../../solid/soft_mode.rst:443
+#: ../../solid/soft_mode.rst:451
 msgid ""
 "W. Zhong, D. Vanderbilt, and K. M. Rabe, “Phase transitions in BaTiO\\ "
 ":sub:`3` from first principles,” *Physical Review Letters* **73**, "
@@ -1341,7 +1351,7 @@ msgstr ""
 "1861–1864 (1994), `doi:10.1103/PhysRevLett.73.1861 "
 "<https://doi.org/10.1103/PhysRevLett.73.1861>`_."
 
-#: ../../solid/soft_mode.rst:446
+#: ../../solid/soft_mode.rst:454
 msgid ""
 "R. Comès, M. Lambert, and A. Guinier, “The chain structure of BaTiO\\ "
 ":sub:`3` and KNbO\\ :sub:`3`,” *Solid State Communications* **6**, "
@@ -1353,7 +1363,7 @@ msgstr ""
 "715–719 (1968), `doi:10.1016/0038-1098(68)90571-1 "
 "<https://doi.org/10.1016/0038-1098(68)90571-1>`_."
 
-#: ../../solid/soft_mode.rst:449
+#: ../../solid/soft_mode.rst:457
 msgid ""
 "E. A. Stern, “Character of order-disorder and displacive components in "
 "barium titanate,” *Physical Review Letters* **93**, 037601 (2004), "
@@ -1364,3 +1374,4 @@ msgstr ""
 "barium titanate,” *Physical Review Letters* **93**, 037601 (2004), "
 "`doi:10.1103/PhysRevLett.93.037601 "
 "<https://doi.org/10.1103/PhysRevLett.93.037601>`_."
+

@@ -82,7 +82,7 @@ CohenとKrakauerは、立方晶BaTiO\ :sub:`3`\ のLAPW法の全エネルギー�
 混成は、Born有効電荷を通じてクーロン相互作用の側にも効く。Ghosezらは、Tiの大きなBorn有効電荷の主な部分がO 2pのバンドから生じ、Tiが動くとO 2pの\ :ref:`Wannier関数の中心<fo-berry-phase>`\ が逆向きに動くことを示した。Ti–Oの距離が縮むとO 2pとTi 3dの混成が変わり、電子がOからTiへ移るためである
 [GhosezMichenaudGonze1998]_。有効電荷が大きくなれば、:eq:`fo-dipole` の係数も大きくなる。
 
-同じペロブスカイト型のPbTiO\ :sub:`3`\ では、Pb–Oの混成も加わり、大きなひずみを伴って正方晶が安定になる。BaTiO\ :sub:`3`\ ではBa–Oの結合が
+同じ\ :ref:`ペロブスカイト型<perovskite-structure>`\ のPbTiO\ :sub:`3`\ では、Pb–Oの混成も加わり、大きなひずみを伴って正方晶が安定になる。BaTiO\ :sub:`3`\ ではBa–Oの結合が
 ほぼイオン的で、菱面体晶が最も安定になる [PdosCohen1992]_。Aサイトの原子の結合の性質が、どの相が低温で現れるかを左右する。
 
 .. _fo-finite-temperature:

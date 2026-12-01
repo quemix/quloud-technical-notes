@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 07:14+0900\n"
+"POT-Creation-Date: 2026-12-01 18:02+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -26,23 +26,27 @@ msgstr "Fractional Coordinates and Crystal Structure"
 
 #: ../../solid/coordinates.rst:7
 msgid ""
-":ref:`格子<lattice-points>`\\ は繰り返しの規則だけを与え、格子点は繰り返しの基準点であって原子の位置と一致するとは限らない。 "
+":ref:`格子<lattice-points>`\\ "
+"は繰り返しの規則だけを与え、格子点は繰り返しの基準点であって原子の位置と一致するとは限らない。 "
 "結晶構造を完全に指定するには、格子に加えて、単位構造をつくる原子の種類と、各原子の位置が必要になる。 "
 "ここでは、単位胞内の位置を格子ベクトルの係数で表す「分率座標」を導入し、結晶構造を格子と原子の座標の組として書く。 "
-"続いて、分率変位と計量行列から原子間の距離と結合角を求め、最後に、ある並進が中心並進になるかを原子の種類まで含めて判定する。"
+"分率変位と計量行列から原子間の距離と結合角を求め、ある並進が中心並進になるかを原子の種類まで含めて判定する。 "
+"最後に、この二つの方法をペロブスカイト型構造に適用する。"
 msgstr ""
-"A :ref:`lattice <lattice-points>`\\  gives only the rule of repetition, and its "
-"lattice points are reference points of the repetition that need not coincide with "
-"atomic positions. To specify a crystal structure completely, we need, in addition to "
-"the lattice, the species of the atoms that form the motif and the position of each "
-"atom. Here, we introduce “fractional coordinates,” which express a position within "
-"the unit cell by coefficients of the lattice vectors, and write a crystal structure "
-"as a lattice together with the coordinates of its atoms. We then obtain interatomic "
-"distances and bond angles from the fractional displacements and the metric tensor, "
-"and finally decide whether a translation is a centering translation, taking the "
-"atomic species into account."
+"A :ref:`lattice <lattice-points>`\\  specifies only how a structure "
+"repeats. Its lattice points serve as reference positions for that "
+"repetition and need not coincide with atoms. To specify a crystal "
+"structure, we also need the species and position of each atom in the "
+"motif. To describe a position in the unit cell, we express its position "
+"vector as a linear combination of the lattice vectors. The coefficients "
+"are its fractional coordinates. Together, the lattice and the atomic "
+"coordinates describe the crystal structure. We use fractional "
+"displacements and the metric tensor to find interatomic distances and "
+"bond angles. We then use the atomic species to test whether a translation"
+" is a centering translation. Finally, we apply both methods to the "
+"perovskite structure."
 
-#: ../../solid/coordinates.rst:12
+#: ../../solid/coordinates.rst:13
 msgid ""
 "**前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`基本単位胞と慣用単位胞"
 "<lattice-unit-cells>`、 :ref:`中心並進<centring-translation>`、:ref:`計量行列"
@@ -54,45 +58,45 @@ msgstr ""
 ":ref:`metric tensor <lattice-metric>` :math:`g`, and the :ref:`reciprocal"
 " lattice <reciprocal-lattice>` matrix :math:`B`."
 
-#: ../../solid/coordinates.rst:15
+#: ../../solid/coordinates.rst:16
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../solid/coordinates.rst:17
+#: ../../solid/coordinates.rst:18
 msgid "分率座標とCartesian座標を、格子行列を使って相互に変換できる。"
 msgstr ""
 "Be able to convert between fractional coordinates and Cartesian "
 "coordinates using the lattice matrix."
 
-#: ../../solid/coordinates.rst:18
+#: ../../solid/coordinates.rst:19
 msgid "結晶構造を、格子と各原子の種類・分率座標の組として書き表せる。"
 msgstr ""
 "Write a crystal structure as a lattice together with the species and "
 "fractional coordinates of each atom."
 
-#: ../../solid/coordinates.rst:19
+#: ../../solid/coordinates.rst:20
 msgid "計量行列を使い、周期像まで含めて原子間の距離と結合角を求められる。"
 msgstr ""
 "Use the metric tensor to determine interatomic distances and bond angles,"
 " including periodic images."
 
-#: ../../solid/coordinates.rst:20
+#: ../../solid/coordinates.rst:21
 msgid "原子の種類まで含めて、ある並進が中心並進になるかを判定できる。"
 msgstr ""
 "Decide whether a translation is a centering translation, taking the "
 "atomic species into account."
 
-#: ../../solid/coordinates.rst:25
+#: ../../solid/coordinates.rst:26
 msgid "格子座標（分率座標）"
 msgstr "Lattice Coordinates (Fractional Coordinates)"
 
-#: ../../solid/coordinates.rst:27
+#: ../../solid/coordinates.rst:28
 msgid "結晶中の任意の位置は、直交座標（Cartesian座標、XYZ座標）の成分"
 msgstr ""
 "Any position in a crystal can be represented by its components in "
 "Cartesian coordinates (XYZ)"
 
-#: ../../solid/coordinates.rst:29
+#: ../../solid/coordinates.rst:30
 #, python-brace-format
 msgid ""
 "\\boldsymbol{r}\n"
@@ -113,11 +117,11 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../solid/coordinates.rst:39
+#: ../../solid/coordinates.rst:40
 msgid "で表すほかに、格子ベクトルを基底にとって"
 msgstr "or, taking the lattice vectors as a basis, as"
 
-#: ../../solid/coordinates.rst:41
+#: ../../solid/coordinates.rst:42
 #, python-brace-format
 msgid ""
 "\\boldsymbol{r}\n"
@@ -134,7 +138,7 @@ msgstr ""
 "s_3 \\boldsymbol{a}_3\n"
 "\n"
 
-#: ../../solid/coordinates.rst:49
+#: ../../solid/coordinates.rst:50
 #, python-brace-format
 msgid ""
 "と表すこともできる。このときの係数 :math:`s_i` を格子座標、または分率座標（fractional coordinates）と呼ぶ。 "
@@ -147,7 +151,7 @@ msgstr ""
 "Equation :eq:`amat` converts between Cartesian and fractional coordinates"
 " as follows."
 
-#: ../../solid/coordinates.rst:53
+#: ../../solid/coordinates.rst:54
 #, python-brace-format
 msgid ""
 "\\boldsymbol r=A\\boldsymbol s,\\qquad\n"
@@ -158,7 +162,7 @@ msgstr ""
 "\\boldsymbol s=A^{-1}\\boldsymbol r\n"
 "\n"
 
-#: ../../solid/coordinates.rst:58
+#: ../../solid/coordinates.rst:59
 msgid ""
 "本ノートでは格子ベクトルを格子行列の列に並べ、分率座標も列ベクトルで表す。そのため、\\ :ref:`格子ベクトルを行に格納するAPI<lt-"
 "array-conventions>`\\ へ渡す際は、 格子行列を転置して扱う必要がある。"
@@ -168,7 +172,7 @@ msgstr ""
 "passing the lattice matrix to an \\ :ref:`API that stores lattice vectors"
 " in rows <lt-array-conventions>`\\ , it must therefore be transposed."
 
-#: ../../solid/coordinates.rst:61
+#: ../../solid/coordinates.rst:62
 msgid ""
 ":numref:`fig-lattice-fractional-coordinates`\\ "
 "は二次元での具体例であり、斜めの基底に沿った二つの成分を 足し合わせて位置を決めている（点線はそれぞれの基底ベクトルに平行である）。"
@@ -178,20 +182,20 @@ msgstr ""
 "along an oblique basis (each dotted line is parallel to one of the basis "
 "vectors)."
 
-#: ../../solid/coordinates.rst:64
+#: ../../solid/coordinates.rst:65
 msgid "斜めに交わる格子ベクトルa1、a2を辺とする平行四辺形。a1の半分とa2の4分の3を足した位置を点で示す。"
 msgstr ""
 "The oblique lattice vectors a1 and a2 form the sides of a parallelogram. "
 "A point marks the position obtained by adding half of a1 to three-"
 "quarters of a2."
 
-#: ../../solid/coordinates.rst:70
+#: ../../solid/coordinates.rst:71
 msgid "二次元の例。矢印 :math:`\\boldsymbol r` の終点は、分率座標 :math:`(1/2,3/4)` にある。"
 msgstr ""
 "A two-dimensional example. The tip of the arrow :math:`\\boldsymbol r` is"
 " at fractional coordinates :math:`(1/2,3/4)`."
 
-#: ../../solid/coordinates.rst:72
+#: ../../solid/coordinates.rst:73
 #, python-brace-format
 msgid ""
 "逆格子の関係 :math:`A^{-1}=B^\\top/2\\pi`\\ （式\\ :eq:`inverse`）を使うと、分率座標は "
@@ -206,7 +210,7 @@ msgstr ""
 "r/2\\pi`, is extracted as the dot product of the position with a "
 "reciprocal lattice vector."
 
-#: ../../solid/coordinates.rst:75
+#: ../../solid/coordinates.rst:76
 msgid ""
 "結晶の周期性により、格子ベクトルだけ離れた点どうしは物理的に同等である。そのため、同等な点の中から 単位胞内の代表点を1つだけ選ぶときは、\\ "
 ":math:`s_i` の範囲を"
@@ -216,7 +220,7 @@ msgstr ""
 " within the unit cell from each set of equivalent points, restrict \\ "
 ":math:`s_i` to the half-open interval"
 
-#: ../../solid/coordinates.rst:78
+#: ../../solid/coordinates.rst:79
 msgid ""
 "0 \\leq s_i < 1\n"
 "\n"
@@ -224,7 +228,7 @@ msgstr ""
 "0 \\leq s_i < 1\n"
 "\n"
 
-#: ../../solid/coordinates.rst:82
+#: ../../solid/coordinates.rst:83
 msgid ""
 "という半開区間にとる。\\ :math:`s_i = 1` の点は :math:`s_i = 0` の点から "
 ":math:`\\boldsymbol a_i` だけずれた同等な点にあたるため、 重複を避ける目的で範囲から除いている。"
@@ -233,7 +237,7 @@ msgstr ""
 "because it is equivalent to the point with :math:`s_i = 0`, displaced "
 "from it by :math:`\\boldsymbol a_i`."
 
-#: ../../solid/coordinates.rst:85
+#: ../../solid/coordinates.rst:86
 msgid ""
 "なお、分率座標の数値は「どの単位胞の辺を基準にするか」によって変わる。:math:`A` の代わりに慣用単位胞の辺を並べた行列を使えば、 "
 "慣用単位胞を基準とした分率座標が得られる。"
@@ -243,24 +247,25 @@ msgstr ""
 "the matrix whose columns are the edges of the conventional cell gives "
 "fractional coordinates relative to the conventional cell."
 
-#: ../../solid/coordinates.rst:91
+#: ../../solid/coordinates.rst:92
 msgid "格子と原子の座標で結晶構造を書く"
 msgstr "Writing a Crystal Structure with a Lattice and Atomic Coordinates"
 
-#: ../../solid/coordinates.rst:93
+#: ../../solid/coordinates.rst:94
 #, python-brace-format
 msgid ""
-"選んだ単位胞の格子行列を :math:`A` とし、胞内の原子 :math:`j` の元素を :math:`X_j`、分率座標を :math:`\\boldsymbol "
-"s_j` とする。 結晶構造は組 :math:`\\{A;\\ (X_j,\\boldsymbol s_j)\\}` "
-"で指定でき、結晶中のすべての原子は、各原子を胞の辺の整数結合だけ平行移動した"
+"選んだ単位胞の格子行列を :math:`A` とし、胞内の原子 :math:`j` の元素を :math:`X_j`、分率座標を "
+":math:`\\boldsymbol s_j` とする。 結晶構造は組 :math:`\\{A;\\ (X_j,\\boldsymbol "
+"s_j)\\}` で指定でき、結晶中のすべての原子は、各原子を胞の辺の整数結合だけ平行移動した"
 msgstr ""
-"Let :math:`A` be the lattice matrix of the chosen unit cell, and let :math:`X_j` and "
-":math:`\\boldsymbol s_j` be the element and fractional coordinates of atom :math:`j` "
-"in the cell. The crystal structure can be specified by the data :math:`\\{A;\\ "
-"(X_j,\\boldsymbol s_j)\\}`, and every atom in the crystal is obtained by translating "
-"each atom by an integer combination of the cell edges:"
+"Let :math:`A` be the lattice matrix of the chosen unit cell, and let "
+":math:`X_j` and :math:`\\boldsymbol s_j` be the element and fractional "
+"coordinates of atom :math:`j` in the cell. The crystal structure can be "
+"specified by the data :math:`\\{A;\\ (X_j,\\boldsymbol s_j)\\}`, and "
+"every atom in the crystal is obtained by translating each atom by an "
+"integer combination of the cell edges:"
 
-#: ../../solid/coordinates.rst:96
+#: ../../solid/coordinates.rst:97
 #, python-brace-format
 msgid ""
 "\\boldsymbol r_{j,\\boldsymbol n}=A(\\boldsymbol s_j+\\boldsymbol "
@@ -269,7 +274,7 @@ msgstr ""
 "\\boldsymbol r_{j,\\boldsymbol n}=A(\\boldsymbol s_j+\\boldsymbol "
 "n),\\qquad \\boldsymbol n\\in\\mathbb Z^3"
 
-#: ../../solid/coordinates.rst:101
+#: ../../solid/coordinates.rst:102
 msgid ""
 "の位置にある。各 :math:`\\boldsymbol s_j` は式\\ :eq:`alpha`\\ "
 "の範囲にとり、同じ原子を二度数えないようにする。"
@@ -277,7 +282,7 @@ msgstr ""
 "Each :math:`\\boldsymbol s_j` is taken within the range of Equation \\ "
 ":eq:`alpha`\\  so that no atom is counted twice."
 
-#: ../../solid/coordinates.rst:103
+#: ../../solid/coordinates.rst:104
 msgid ""
 "基本単位胞を選べば、胞内の原子の組がそのまま1つの格子点に付随する単位構造になる。 "
 "慣用単位胞を選んだ場合、胞内の原子は、単位構造を胞内の各格子点に置いた複製の集まりになる。 例えばNaCl型構造の立方慣用単位胞（一辺 "
@@ -300,11 +305,11 @@ msgstr ""
 "primitive cell is treated in \\ :ref:`Atomic Coordinates in Transformed "
 "Cells and Supercells <act-cell-reduction>`\\ ."
 
-#: ../../solid/coordinates.rst:113
+#: ../../solid/coordinates.rst:114
 msgid "原子間距離と結合角"
 msgstr "Interatomic Distances and Bond Angles"
 
-#: ../../solid/coordinates.rst:115
+#: ../../solid/coordinates.rst:116
 msgid ""
 "2つの原子の分率座標の差 :math:`\\Delta\\boldsymbol s` は、直交座標では変位ベクトル "
 ":math:`A\\Delta\\boldsymbol s` に当たる。 \\ :ref:`計量行列<lattice-metric>`\\ "
@@ -315,7 +320,7 @@ msgstr ""
 " :math:`A\\Delta\\boldsymbol s`. Using the \\ :ref:`metric tensor "
 "<lattice-metric>`\\ , its length (the interatomic distance) is"
 
-#: ../../solid/coordinates.rst:118
+#: ../../solid/coordinates.rst:119
 msgid ""
 "d^2=|A\\Delta\\boldsymbol s|^2=\\Delta\\boldsymbol s^\\top "
 "g\\,\\Delta\\boldsymbol s"
@@ -323,7 +328,7 @@ msgstr ""
 "d^2=|A\\Delta\\boldsymbol s|^2=\\Delta\\boldsymbol s^\\top "
 "g\\,\\Delta\\boldsymbol s"
 
-#: ../../solid/coordinates.rst:123
+#: ../../solid/coordinates.rst:124
 msgid ""
 "で求まる。原子 :math:`j` から見た2つの原子への変位を :math:`\\Delta\\boldsymbol "
 "s_1`、:math:`\\Delta\\boldsymbol s_2` とすれば、結合角 :math:`\\phi` は"
@@ -332,7 +337,7 @@ msgstr ""
 ":math:`\\Delta\\boldsymbol s_1` and :math:`\\Delta\\boldsymbol s_2`, the "
 "bond angle :math:`\\phi` is given by"
 
-#: ../../solid/coordinates.rst:125
+#: ../../solid/coordinates.rst:126
 msgid ""
 "\\cos\\phi=\\frac{\\Delta\\boldsymbol s_1^\\top g\\,\\Delta\\boldsymbol "
 "s_2}\n"
@@ -344,13 +349,14 @@ msgstr ""
 "{\\sqrt{\\Delta\\boldsymbol s_1^\\top g\\,\\Delta\\boldsymbol "
 "s_1}\\sqrt{\\Delta\\boldsymbol s_2^\\top g\\,\\Delta\\boldsymbol s_2}}"
 
-#: ../../solid/coordinates.rst:131
+#: ../../solid/coordinates.rst:132
 msgid "である。どちらも分率変位と計量行列（格子定数）から決まり、結晶が空間でどちらを向いているかによらない。"
 msgstr ""
-"Both are determined by the fractional displacements and the metric tensor (lattice "
-"constants), and do not depend on how the crystal is oriented in space."
+"Both are determined by the fractional displacements and the metric tensor"
+" (lattice constants), and do not depend on how the crystal is oriented in"
+" space."
 
-#: ../../solid/coordinates.rst:133
+#: ../../solid/coordinates.rst:134
 msgid ""
 "ここで注意したいのは、単位胞内の代表点どうしの差が最も近い組を与えるとは限らないことである。 周期像も含めると、同じ2つの原子の間の変位は "
 ":math:`\\Delta\\boldsymbol s+\\boldsymbol n`\\ （:math:`\\boldsymbol "
@@ -363,7 +369,7 @@ msgstr ""
 "n\\in\\mathbb Z^3`), and the nearest-neighbor distance is the minimum "
 "among them."
 
-#: ../../solid/coordinates.rst:137
+#: ../../solid/coordinates.rst:138
 msgid ""
 "NaCl型構造の基本単位胞（\\ :ref:`FCCの基本並進ベクトル<lt-fcc-cell>`\\ "
 "を辺とする、辺どうしが60°の胞）で確かめる。 計量行列は"
@@ -372,7 +378,7 @@ msgstr ""
 "cell whose edges are the \\ :ref:`FCC primitive translation vectors <lt-"
 "fcc-cell>`\\ , with 60° between the edges). The metric tensor is"
 
-#: ../../solid/coordinates.rst:140
+#: ../../solid/coordinates.rst:141
 #, python-brace-format
 msgid ""
 "g=\\frac{a^2}{4}\n"
@@ -389,36 +395,38 @@ msgstr ""
 "1&1&2\n"
 "\\end{pmatrix}"
 
-#: ../../solid/coordinates.rst:149
+#: ../../solid/coordinates.rst:150
 #, python-brace-format
 msgid ""
-"である。Naを原点に、Clを代表点 :math:`(1/2,1/2,1/2)` に置く（この座標は\\ :ref:`胞の縮小と重なる原子<act-cell-"
-"reduction>`\\ で慣用単位胞の座標から導く）と、式\\ :eq:`interatomic-distance`\\ から "
-":math:`d^2=\\tfrac{a^2}{16}(2\\cdot3+1\\cdot6)=3a^2/4`、 すなわち :math:`d=\\sqrt3\\,a/2` "
-"になる。 しかし、この代表点から :math:`(0,0,1)` を引いた周期像 :math:`(1/2,1/2,-1/2)` では "
-":math:`d^2=a^2/4`、つまり :math:`d=a/2` となり、こちらが最近接のNa–Cl距離である。 同じClの別の周期像 "
-":math:`(1/2,-1/2,1/2)` も距離 :math:`a/2` にあり、二つの変位から式\\ :eq:`bond-angle`\\ で求めた余弦は0になる。"
-" Naを囲む六つの最近接Clは八面体の頂点をなす。Cl–Na–Clの角度は、隣り合うClの組では90°、Naを挟んで向かい合う組では180°である。"
+"である。Naを原点に、Clを代表点 :math:`(1/2,1/2,1/2)` に置く（この座標は\\ :ref:`胞の縮小と重なる原子<act-"
+"cell-reduction>`\\ で慣用単位胞の座標から導く）と、式\\ :eq:`interatomic-distance`\\ から "
+":math:`d^2=\\tfrac{a^2}{16}(2\\cdot3+1\\cdot6)=3a^2/4`、 すなわち "
+":math:`d=\\sqrt3\\,a/2` になる。 しかし、この代表点から :math:`(0,0,1)` を引いた周期像 "
+":math:`(1/2,1/2,-1/2)` では :math:`d^2=a^2/4`、つまり :math:`d=a/2` "
+"となり、こちらが最近接のNa–Cl距離である。 同じClの別の周期像 :math:`(1/2,-1/2,1/2)` も距離 :math:`a/2`"
+" にあり、二つの変位から式\\ :eq:`bond-angle`\\ で求めた余弦は0になる。 "
+"Naを囲む六つの最近接Clは八面体の頂点をなす。Cl–Na–Clの角度は、隣り合うClの組では90°、Naを挟んで向かい合う組では180°である。"
 msgstr ""
-"With Na at the origin and Cl at the representative point :math:`(1/2,1/2,1/2)` (these"
-" coordinates are derived from those of the conventional cell in \\ :ref:`Cell "
-"Reduction and Overlapping Atoms <act-cell-reduction>`\\ ), Equation \\ :eq"
-":`interatomic-distance`\\  gives "
+"With Na at the origin and Cl at the representative point "
+":math:`(1/2,1/2,1/2)` (these coordinates are derived from those of the "
+"conventional cell in \\ :ref:`Cell Reduction and Overlapping Atoms <act-"
+"cell-reduction>`\\ ), Equation \\ :eq:`interatomic-distance`\\  gives "
 ":math:`d^2=\\tfrac{a^2}{16}(2\\cdot3+1\\cdot6)=3a^2/4`, that is, "
-":math:`d=\\sqrt3\\,a/2`. However, for the periodic image :math:`(1/2,1/2,-1/2)` "
-"obtained by subtracting :math:`(0,0,1)` from this representative point, "
-":math:`d^2=a^2/4`, that is, :math:`d=a/2`, and this is the nearest Na–Cl distance. "
-"Another periodic image of the same Cl, :math:`(1/2,-1/2,1/2)`, also lies at distance "
-":math:`a/2`, and the cosine obtained from the two displacements with Equation \\ :eq"
-":`bond-angle`\\  is 0. The six nearest Cl atoms surrounding Na form the vertices of "
-"an octahedron. The Cl–Na–Cl angle is 90° for adjacent pairs of Cl atoms and 180° for "
-"pairs opposite each other across Na."
+":math:`d=\\sqrt3\\,a/2`. However, for the periodic image "
+":math:`(1/2,1/2,-1/2)` obtained by subtracting :math:`(0,0,1)` from this "
+"representative point, :math:`d^2=a^2/4`, that is, :math:`d=a/2`, and this"
+" is the nearest Na–Cl distance. Another periodic image of the same Cl, "
+":math:`(1/2,-1/2,1/2)`, also lies at distance :math:`a/2`, and the cosine"
+" obtained from the two displacements with Equation \\ :eq:`bond-angle`\\"
+"  is 0. The six nearest Cl atoms surrounding Na form the vertices of an "
+"octahedron. The Cl–Na–Cl angle is 90° for adjacent pairs of Cl atoms and "
+"180° for pairs opposite each other across Na."
 
-#: ../../solid/coordinates.rst:158
+#: ../../solid/coordinates.rst:159
 msgid "中心並進と原子の種類"
 msgstr "Centering Translations and Atomic Species"
 
-#: ../../solid/coordinates.rst:160
+#: ../../solid/coordinates.rst:161
 msgid ""
 "\\ :ref:`中心並進<centring-translation>`\\ は格子点についての性質である。 "
 "単位胞の中心に原子があるだけでは中心並進とはいえず、その並進によって結晶構造全体（原子の種類も含めて）が 自分自身に重ならなければならない。式\\"
@@ -437,7 +445,7 @@ msgstr ""
 ":math:`\\boldsymbol s_j+\\boldsymbol\\tau`\\  (the position brought back "
 "into the cell by subtracting integers from its components)."
 
-#: ../../solid/coordinates.rst:165
+#: ../../solid/coordinates.rst:166
 msgid ""
 "例えばCsCl型構造では、立方体の頂点 :math:`(0,0,0)` にCs、体心 :math:`(1/2,1/2,1/2)` "
 "にClが配置されている。 頂点から体心へ並進するとCsの位置にClが移ってしまい結晶構造が保たれないため、この構造はBCCではなく\\ "
@@ -451,7 +459,7 @@ msgstr ""
 "lattice**\\ . The motif consists of two atoms, Cs and Cl, and the lattice"
 " points lie only at the vertices of the cube."
 
-#: ../../solid/coordinates.rst:169
+#: ../../solid/coordinates.rst:170
 msgid ""
 "これに対し、NaCl型構造で面心への並進 :math:`(0,1/2,1/2)` を施すと、Naは別のNaの位置へ、Clは別のClの位置へ移る。 "
 "3つの面心並進のどれでも元素が保たれるので、NaCl型構造の格子はFCCであり、慣用単位胞の8原子は格子点4個分の単位構造（各2原子）からなる。"
@@ -463,30 +471,323 @@ msgstr ""
 "NaCl-type structure is FCC, and the eight atoms of the conventional cell "
 "consist of the motifs (two atoms each) of four lattice points."
 
-#: ../../solid/coordinates.rst:173
+#: ../../solid/coordinates.rst:178
+msgid "|cubic-perovskite|"
+msgstr "Perovskite Structure"
+
+#: ../../solid/coordinates.rst:180
+#, python-brace-format
+msgid ""
+"理想的なペロブスカイト型酸化物 ABO\\ :sub:`3`\\ は立方晶で、空間群は :math:`Pm\\bar{3}m` である。 "
+"6個の酸素（O）がつくる正八面体の中心が\\ **Bサイト**、八面体の網目の隙間でAが占める位置が\\ **Aサイト**\\ である。 例えば "
+"BaTiO\\ :sub:`3`\\ では、BサイトにTi、AサイトにBaが入る。"
+msgstr ""
+"The ideal perovskite oxide ABO\\ :sub:`3`\\  is cubic, with space group "
+":math:`Pm\\bar{3}m`. Six oxygen atoms (O) form a regular octahedron with "
+"the \\ **B site** at its center. The \\ **A site**\\  is the position "
+"that A occupies in a cavity in the network of octahedra. In BaTiO\\ "
+":sub:`3`\\ , for example, Ti occupies the B site and Ba the A site."
+
+#: ../../solid/coordinates.rst:184
+msgid ""
+"一辺 :math:`a` の立方体の頂点にAを置くと、Bは体心に、Oは各面の中心に来る（\\ :numref:`fig-perovskite-"
+"octahedra`\\ 左）。 各頂点のAは8つの胞に、各面の中心にあるOは2つの胞にまたがる。したがって1胞にはAが "
+":math:`8/8=1` 個、Bが1個、Oが :math:`6/2=3` 個入る。計5原子で1化学式単位である。"
+msgstr ""
+"With A at the corners of a cube of edge length :math:`a`, B lies at the "
+"body center and O at each face center (\\ :numref:`fig-perovskite-"
+"octahedra`\\ , left). Each corner A atom is shared by eight cells and "
+"each face-center O atom by two. Each cell therefore contains "
+":math:`8/8=1` A atom, one B atom, and :math:`6/2=3` O atoms. These five "
+"atoms make up one formula unit."
+
+#: ../../solid/coordinates.rst:187
+msgid "左の立方胞では頂点にA、体心にB、各面の中心にOがある。右では隣り合う二つの八面体の中心Bを結ぶ線の中央に、両方の頂点を兼ねるOがある。"
+msgstr ""
+"The cubic unit cell on the left has A at its corners, B at its body "
+"center, and O at its face centers. On the right, two neighboring "
+"octahedra each have B at the center. The O atom halfway between the two B"
+" atoms forms a corner of both octahedra."
+
+#: ../../solid/coordinates.rst:193
+msgid ""
+"左はAを原点に取った立方胞、右は隣り合う二つのBO\\ :sub:`6`\\ 八面体である。緑の四角はA、青のひし形はB、橙の丸はOを表す。 "
+"右の輪で囲んだOは両方の八面体に属する。"
+msgstr ""
+"The left panel shows the cubic unit cell with A at the origin. The right "
+"panel shows two adjacent BO\\ :sub:`6`\\  octahedra. Green squares "
+"represent A, blue diamonds represent B, and orange circles represent O. "
+"The ring on the right marks the O atom shared by both octahedra."
+
+#: ../../solid/coordinates.rst:196
+msgid ""
+"Bを原点に取ると、Bを囲むOの位置が読みやすい。胞の辺はそのままで、すべての分率座標から 新しい原点の位置 :math:`\\boldsymbol"
+" t=(1/2,1/2,1/2)^\\top` を引き、各成分を :math:`[0,1)` に戻す（\\ :ref:`原点移動と原子座標<lt-"
+"origin-shift>`）。 例えば :math:`(1/2,1/2,0)` にあったOの座標は :math:`(0,0,-1/2)` "
+"になり、胞内では :math:`(0,0,1/2)` に当たる。"
+msgstr ""
+"With B at the origin, the positions of its oxygen neighbors are easier to"
+" read. Keep the cell edges fixed, subtract the position of the new origin"
+" :math:`\\boldsymbol t=(1/2,1/2,1/2)^\\top` from every set of fractional "
+"coordinates, and bring each component back into :math:`[0,1)` (see \\ "
+":ref:`origin shifts and atomic coordinates <lt-origin-shift>`). For "
+"example, the O atom originally at :math:`(1/2,1/2,0)` has coordinates "
+":math:`(0,0,-1/2)` relative to the new origin, equivalent to "
+":math:`(0,0,1/2)` within the cell."
+
+#: ../../solid/coordinates.rst:200
+msgid "同じ立方晶構造を二つの原点で表した分率座標"
+msgstr ""
+"The table gives fractional coordinates for the same cubic structure with "
+"either A or B at the origin."
+
+#: ../../solid/coordinates.rst:204
+msgid "原子"
+msgstr "Atom"
+
+#: ../../solid/coordinates.rst:205
+msgid "Aを原点に取る"
+msgstr "Origin at A"
+
+#: ../../solid/coordinates.rst:206
+msgid "Bを原点に取る"
+msgstr "Origin at B"
+
+#: ../../solid/coordinates.rst:207
+msgid "A"
+msgstr "A"
+
+#: ../../solid/coordinates.rst:208 ../../solid/coordinates.rst:212
+msgid ":math:`(0,0,0)`"
+msgstr ":math:`(0,0,0)`"
+
+#: ../../solid/coordinates.rst:209 ../../solid/coordinates.rst:211
+msgid ":math:`(1/2,1/2,1/2)`"
+msgstr ":math:`(1/2,1/2,1/2)`"
+
+#: ../../solid/coordinates.rst:210
+msgid "B"
+msgstr "B"
+
+#: ../../solid/coordinates.rst:213 ../../solid/coordinates.rst:216
+#: ../../solid/coordinates.rst:219
+msgid "O"
+msgstr "O"
+
+#: ../../solid/coordinates.rst:214
+msgid ":math:`(1/2,1/2,0)`"
+msgstr ":math:`(1/2,1/2,0)`"
+
+#: ../../solid/coordinates.rst:215
+msgid ":math:`(0,0,1/2)`"
+msgstr ":math:`(0,0,1/2)`"
+
+#: ../../solid/coordinates.rst:217
+msgid ":math:`(1/2,0,1/2)`"
+msgstr ":math:`(1/2,0,1/2)`"
+
+#: ../../solid/coordinates.rst:218
+msgid ":math:`(0,1/2,0)`"
+msgstr ":math:`(0,1/2,0)`"
+
+#: ../../solid/coordinates.rst:220
+msgid ":math:`(0,1/2,1/2)`"
+msgstr ":math:`(0,1/2,1/2)`"
+
+#: ../../solid/coordinates.rst:221
+msgid ":math:`(1/2,0,0)`"
+msgstr ":math:`(1/2,0,0)`"
+
+#: ../../solid/coordinates.rst:223
+msgid ""
+"Bの最近接には、3本の軸の正負に1個ずつ、計6個のOがある。例えばBを原点に取った表の :math:`(1/2,0,0)` のOと、 式\\ "
+":eq:`crystal-structure-positions`\\ で隣の胞に移した :math:`(-1/2,0,0)` "
+"のOが一対になる。Bはこの3対の中心にあり、理想構造の反転中心である。"
+msgstr ""
+"B has six nearest oxygen neighbors, one in each of the two directions "
+"along each of the three axes. For example, the table lists an O atom at "
+":math:`(1/2,0,0)` in the column with B at the origin. Equation \\ :eq"
+":`crystal-structure-positions`\\  gives its image at :math:`(-1/2,0,0)` "
+"in the neighboring cell. The two O atoms form a pair. B lies at the "
+"midpoint of each of the three pairs and is an inversion center of the "
+"ideal structure."
+
+#: ../../solid/coordinates.rst:226
+msgid ""
+"Aを囲む最近接のOは12個である。Aを原点に取ると、Oへの最近接変位は :math:`(\\pm1/2,\\pm1/2,0)` "
+"とその成分を入れ替えたものである。 0となる成分には3通りの選び方があり、そのそれぞれに残る2成分の符号の組が4通りある。"
+msgstr ""
+"A has 12 nearest oxygen neighbors. With A at the origin, the "
+"displacements to these O atoms have the form :math:`(\\pm1/2,\\pm1/2,0)` "
+"or a permutation of these components. There are three choices for the "
+"zero component and four combinations of signs for the other two "
+"components in each case."
+
+#: ../../solid/coordinates.rst:229
+msgid ""
+"最近接距離は、立方胞の計量行列 :math:`g=a^2 I` （:math:`I` は単位行列）と式\\ :eq:`interatomic-"
+"distance`\\ から求まる。 B–Oでは分率変位の1成分、A–Oでは2成分が絶対値 :math:`1/2` なので、"
+msgstr ""
+"The nearest-neighbor distances follow from the metric tensor of the cubic"
+" cell, :math:`g=a^2 I` (where :math:`I` is the identity matrix), and "
+"Equation \\ :eq:`interatomic-distance`\\ . One component of the B–O "
+"fractional displacement and two components of the A–O fractional "
+"displacement have magnitude :math:`1/2`, giving"
+
+#: ../../solid/coordinates.rst:232
+msgid ""
+"d_{\\mathrm{B-O}}^2=a^2(1/2)^2=a^2/4,\\qquad\n"
+"d_{\\mathrm{A-O}}^2=a^2[(1/2)^2+(1/2)^2]=a^2/2."
+msgstr ""
+"d_{\\mathrm{B-O}}^2=a^2(1/2)^2=a^2/4,\\qquad\n"
+"d_{\\mathrm{A-O}}^2=a^2[(1/2)^2+(1/2)^2]=a^2/2."
+
+#: ../../solid/coordinates.rst:237
+#, python-brace-format
+msgid "したがってB–O距離は :math:`a/2`、A–O距離は :math:`a/\\sqrt{2}` である。"
+msgstr ""
+"The B–O distance is therefore :math:`a/2`, and the A–O distance is "
+":math:`a/\\sqrt{2}`."
+
+#: ../../solid/coordinates.rst:239
+#, python-brace-format
+msgid ""
+"413 Kの立方晶 BaTiO\\ :sub:`3`\\ について、Nakataniらは単結晶X線回折で格子定数 :math:`a=4.0097`"
+" Å（約4.0 Å）を得た。 この平均構造の最近接距離はTi–Oが :math:`4.0097/2\\simeq 2.005` Å、Ba–Oが "
+":math:`4.0097/\\sqrt{2}\\simeq 2.835` Åとなる（\\ `Nakataniらの413 Kの構造データ "
+"<https://doi.org/10.1107/S2052520615022544/bp5079sup1.cif>`__）。"
+msgstr ""
+"For cubic BaTiO\\ :sub:`3`\\  at 413 K, Nakatani and colleagues measured "
+"a lattice constant of :math:`a=4.0097` Å (about 4.0 Å) by single-crystal "
+"X-ray diffraction. In this average structure, the nearest-neighbor "
+"distances are :math:`4.0097/2\\simeq 2.005` Å for Ti–O and "
+":math:`4.0097/\\sqrt{2}\\simeq 2.835` Å for Ba–O (\\ `413 K structure "
+"data from Nakatani et al. "
+"<https://doi.org/10.1107/S2052520615022544/bp5079sup1.cif>`__)."
+
+#: ../../solid/coordinates.rst:242
+msgid ""
+"八面体の中心で測るO–B–O角は、Oが別の軸上にあれば90°、同じ軸の反対側にあれば180°である。 式\\ :eq:`bond-angle`\\"
+" の分母はどちらの組でも :math:`(a/2)^2` "
+"である。BからOへ向かう2本の変位は、別の軸上では直交して内積は0、同じ軸上では逆向きで内積は :math:`-a^2/4` "
+"となり、余弦はそれぞれ0と :math:`-1` になる。"
+msgstr ""
+"The O–B–O angle at the center of the octahedron is 90° for O atoms on "
+"different axes and 180° for O atoms on opposite sides of B along the same"
+" axis. The denominator in Equation \\ :eq:`bond-angle`\\  is "
+":math:`(a/2)^2` in both cases. The two displacements from B to O are "
+"perpendicular on different axes, giving a dot product of zero. On the "
+"same axis they point in opposite directions, giving a dot product of "
+":math:`-a^2/4`. The corresponding cosines are zero and :math:`-1`."
+
+#: ../../solid/coordinates.rst:245
+msgid ""
+"隣り合う二つの八面体は、中間にあるOを一つの頂点として共有する（\\ :numref:`fig-perovskite-octahedra`\\ "
+"右）。 このOから両側のBに向かう変位は、同じ軸に沿う長さ :math:`a/2` の逆向きの2本なので、B–O–B角は180°である。 この\\"
+" **頂点共有**\\ が3本の軸のどの方向にも続くため、BO\\ :sub:`6`\\ 八面体は三次元の網目をつくる（\\ "
+"`HowardとStokes（1998） <https://doi.org/10.1107/S0108768198004200>`__）。"
+msgstr ""
+"Two adjacent octahedra share the O atom between them as a common corner "
+"(\\ :numref:`fig-perovskite-octahedra`\\ , right). From this shared O, "
+"the displacements to the two B atoms point in opposite directions along "
+"the same axis and both have length :math:`a/2`, so the B–O–B angle is "
+"180°. This \\ **corner-sharing**\\  extends along all three axes, so the "
+"BO\\ :sub:`6`\\  octahedra form a three-dimensional network (\\ `Howard "
+"and Stokes, 1998 <https://doi.org/10.1107/S0108768198004200>`__)."
+
+#: ../../solid/coordinates.rst:249
+msgid ""
+"この構造の格子は単純立方（P）である。Aを原点に取ると、体心への並進 "
+":math:`\\boldsymbol\\tau=(1/2,1/2,1/2)` はAをBの位置へ移す。 面心への並進 "
+":math:`(1/2,1/2,0)` では、胞内に戻すと :math:`(1/2,0,1/2)` と :math:`(0,1/2,1/2)` "
+"のOが入れ替わる。 しかし、同じ並進でAはOの位置へ、Bは :math:`(0,0,1/2)` の空いた位置へ移る。 "
+"Aは立方体の頂点だけにあるため、Aを同種の原子に重ねる並進は胞の辺の整数結合に限られる。 したがって、\\ :ref:`CsCl型と同じ判定"
+"<atomic-motif>`\\ を使うと中心並進はなく、5原子が格子点1個に付随する。"
+msgstr ""
+"This structure has a simple cubic (P) lattice. With A at the origin, the "
+"translation :math:`\\boldsymbol\\tau=(1/2,1/2,1/2)` to the body center "
+"takes A to the B site. The face-center translation :math:`(1/2,1/2,0)` "
+"interchanges the O atoms at :math:`(1/2,0,1/2)` and :math:`(0,1/2,1/2)` "
+"when their coordinates are brought back into the cell. But the same "
+"translation takes A to an O site and B to the vacant site at "
+":math:`(0,0,1/2)`. Because A occurs only at the corners of the cube, only"
+" integer combinations of the cell edge vectors map A onto an atom of the "
+"same species. By the \\ :ref:`same test used for the CsCl structure "
+"<atomic-motif>`\\ , the lattice therefore has no centering translation. "
+"The five atoms form the motif associated with one lattice point."
+
+#: ../../solid/coordinates.rst:255
+msgid ""
+"BaTiO\\ :sub:`3`\\ の\\ :ref:`強誘電相<ferroelectricity>`\\ "
+"では、Tiが八面体の中心から変位する。 SrTiO\\ :sub:`3`\\ では、約105 K以下で、理想構造からの別のずれとして、隣り合う\\"
+" :ref:`八面体の回転<sm-octahedral-rotation>`\\ が見られる。"
+msgstr ""
+"In BaTiO\\ :sub:`3`\\ , Ti is displaced from the center of its octahedron"
+" in the \\ :ref:`ferroelectric phase <ferroelectricity>`\\ . SrTiO\\ "
+":sub:`3`\\  shows a different departure from the ideal structure at and "
+"below about 105 K, when neighboring octahedra undergo \\ :ref:`octahedral"
+" rotations <sm-octahedral-rotation>`\\ ."
+
+#: ../../solid/coordinates.rst:259
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../solid/coordinates.rst:175
+#: ../../solid/coordinates.rst:261
 msgid ":ref:`lattice` — 格子と格子点、基本単位胞と慣用単位胞、中心並進。"
 msgstr ""
 ":ref:`lattice` — Lattices and lattice points, primitive cells and "
 "conventional cells, and centering translations."
 
-#: ../../solid/coordinates.rst:176
+#: ../../solid/coordinates.rst:262
 msgid ":ref:`periodic` — 格子と同じ周期をもつ関数とフーリエ級数。"
 msgstr ""
 ":ref:`periodic` — Functions with the same periodicity as the lattice and "
 "their Fourier series."
 
-#: ../../solid/coordinates.rst:177
+#: ../../solid/coordinates.rst:263
 msgid ":ref:`crystal-symmetry-operations` — 分率座標で対称操作を表す。"
 msgstr ""
 ":ref:`crystal-symmetry-operations` — Representing symmetry operations in "
 "fractional coordinates."
 
-#: ../../solid/coordinates.rst:178
+#: ../../solid/coordinates.rst:264
 msgid ":ref:`atomic-coordinate-transform` — 原点や胞を取り替えたときの原子座標。"
 msgstr ""
 ":ref:`atomic-coordinate-transform` — Atomic coordinates when the origin "
 "or the cell is changed."
+
+#: ../../solid/coordinates.rst:267
+msgid "参考文献"
+msgstr "References"
+
+#: ../../solid/coordinates.rst:269
+msgid ""
+"C\\. J. Howard and H. T. Stokes, “Group-theoretical analysis of "
+"octahedral tilting in perovskites,” *Acta Crystallographica B* **54**, "
+"782–789 (1998), `doi:10.1107/S0108768198004200 "
+"<https://doi.org/10.1107/S0108768198004200>`__."
+msgstr ""
+"C\\. J. Howard and H. T. Stokes, “Group-theoretical analysis of "
+"octahedral tilting in perovskites,” *Acta Crystallographica B* **54**, "
+"782–789 (1998), `doi:10.1107/S0108768198004200 "
+"<https://doi.org/10.1107/S0108768198004200>`__."
+
+#: ../../solid/coordinates.rst:270
+msgid ""
+"T\\. Nakatani, A. Yoshiasa, A. Nakatsuka, T. Hiratoko, T. Mashimo, M. "
+"Okube, and S. Sasaki, “Variable-temperature single-crystal X-ray "
+"diffraction study of tetragonal and cubic perovskite-type barium titanate"
+" phases,” *Acta Crystallographica B* **72**, 151–159 (2016), "
+"`doi:10.1107/S2052520615022544 "
+"<https://doi.org/10.1107/S2052520615022544>`__. 413 "
+"Kの格子定数・原子位置・結合長は付属の結晶構造データによる."
+msgstr ""
+"T\\. Nakatani, A. Yoshiasa, A. Nakatsuka, T. Hiratoko, T. Mashimo, M. "
+"Okube, and S. Sasaki, “Variable-temperature single-crystal X-ray "
+"diffraction study of tetragonal and cubic perovskite-type barium titanate"
+" phases,” *Acta Crystallographica B* **72**, 151–159 (2016), "
+"`doi:10.1107/S2052520615022544 "
+"<https://doi.org/10.1107/S2052520615022544>`__. The lattice constant, "
+"atomic positions, and bond lengths at 413 K come from the supplementary "
+"crystal structure data."
+

@@ -7,7 +7,8 @@
 :ref:`格子<lattice-points>`\ は繰り返しの規則だけを与え、格子点は繰り返しの基準点であって原子の位置と一致するとは限らない。
 結晶構造を完全に指定するには、格子に加えて、単位構造をつくる原子の種類と、各原子の位置が必要になる。
 ここでは、単位胞内の位置を格子ベクトルの係数で表す「分率座標」を導入し、結晶構造を格子と原子の座標の組として書く。
-続いて、分率変位と計量行列から原子間の距離と結合角を求め、最後に、ある並進が中心並進になるかを原子の種類まで含めて判定する。
+分率変位と計量行列から原子間の距離と結合角を求め、ある並進が中心並進になるかを原子の種類まで含めて判定する。
+最後に、この二つの方法をペロブスカイト型構造に適用する。
 
 **前提知識**: :ref:`格子行列<lattice-translations>` :math:`A`、:ref:`基本単位胞と慣用単位胞<lattice-unit-cells>`、
 :ref:`中心並進<centring-translation>`、:ref:`計量行列<lattice-metric>` :math:`g`、:ref:`逆格子<reciprocal-lattice>` :math:`B`。
@@ -169,6 +170,91 @@ Naを囲む六つの最近接Clは八面体の頂点をなす。Cl–Na–Clの�
 これに対し、NaCl型構造で面心への並進 :math:`(0,1/2,1/2)` を施すと、Naは別のNaの位置へ、Clは別のClの位置へ移る。
 3つの面心並進のどれでも元素が保たれるので、NaCl型構造の格子はFCCであり、慣用単位胞の8原子は格子点4個分の単位構造（各2原子）からなる。
 
+.. |cubic-perovskite| replace:: ペロブスカイト型構造
+
+.. _perovskite-structure:
+
+|cubic-perovskite|
+----------------------
+
+理想的なペロブスカイト型酸化物 ABO\ :sub:`3`\ は立方晶で、空間群は :math:`Pm\bar{3}m` である。
+6個の酸素（O）がつくる正八面体の中心が\ **Bサイト**、八面体の網目の隙間でAが占める位置が\ **Aサイト**\ である。
+例えば BaTiO\ :sub:`3`\ では、BサイトにTi、AサイトにBaが入る。
+
+一辺 :math:`a` の立方体の頂点にAを置くと、Bは体心に、Oは各面の中心に来る（\ :numref:`fig-perovskite-octahedra`\ 左）。
+各頂点のAは8つの胞に、各面の中心にあるOは2つの胞にまたがる。したがって1胞にはAが :math:`8/8=1` 個、Bが1個、Oが :math:`6/2=3` 個入る。計5原子で1化学式単位である。
+
+.. figure:: images/perovskite_octahedra.svg
+   :name: fig-perovskite-octahedra
+   :alt: 左の立方胞では頂点にA、体心にB、各面の中心にOがある。右では隣り合う二つの八面体の中心Bを結ぶ線の中央に、両方の頂点を兼ねるOがある。
+   :width: 95%
+   :align: center
+
+   左はAを原点に取った立方胞、右は隣り合う二つのBO\ :sub:`6`\ 八面体である。緑の四角はA、青のひし形はB、橙の丸はOを表す。
+   右の輪で囲んだOは両方の八面体に属する。
+
+Bを原点に取ると、Bを囲むOの位置が読みやすい。胞の辺はそのままで、すべての分率座標から
+新しい原点の位置 :math:`\boldsymbol t=(1/2,1/2,1/2)^\top` を引き、各成分を :math:`[0,1)` に戻す（\ :ref:`原点移動と原子座標<lt-origin-shift>`）。
+例えば :math:`(1/2,1/2,0)` にあったOの座標は :math:`(0,0,-1/2)` になり、胞内では :math:`(0,0,1/2)` に当たる。
+
+.. list-table:: 同じ立方晶構造を二つの原点で表した分率座標
+   :name: tbl-perovskite-origins
+   :header-rows: 1
+
+   * - 原子
+     - Aを原点に取る
+     - Bを原点に取る
+   * - A
+     - :math:`(0,0,0)`
+     - :math:`(1/2,1/2,1/2)`
+   * - B
+     - :math:`(1/2,1/2,1/2)`
+     - :math:`(0,0,0)`
+   * - O
+     - :math:`(1/2,1/2,0)`
+     - :math:`(0,0,1/2)`
+   * - O
+     - :math:`(1/2,0,1/2)`
+     - :math:`(0,1/2,0)`
+   * - O
+     - :math:`(0,1/2,1/2)`
+     - :math:`(1/2,0,0)`
+
+Bの最近接には、3本の軸の正負に1個ずつ、計6個のOがある。例えばBを原点に取った表の :math:`(1/2,0,0)` のOと、
+式\ :eq:`crystal-structure-positions`\ で隣の胞に移した :math:`(-1/2,0,0)` のOが一対になる。Bはこの3対の中心にあり、理想構造の反転中心である。
+
+Aを囲む最近接のOは12個である。Aを原点に取ると、Oへの最近接変位は :math:`(\pm1/2,\pm1/2,0)` とその成分を入れ替えたものである。
+0となる成分には3通りの選び方があり、そのそれぞれに残る2成分の符号の組が4通りある。
+
+最近接距離は、立方胞の計量行列 :math:`g=a^2 I` （:math:`I` は単位行列）と式\ :eq:`interatomic-distance`\ から求まる。
+B–Oでは分率変位の1成分、A–Oでは2成分が絶対値 :math:`1/2` なので、
+
+.. math::
+
+   d_{\mathrm{B-O}}^2=a^2(1/2)^2=a^2/4,\qquad
+   d_{\mathrm{A-O}}^2=a^2[(1/2)^2+(1/2)^2]=a^2/2.
+
+したがってB–O距離は :math:`a/2`、A–O距離は :math:`a/\sqrt{2}` である。
+
+413 Kの立方晶 BaTiO\ :sub:`3`\ について、Nakataniらは単結晶X線回折で格子定数 :math:`a=4.0097` Å（約4.0 Å）を得た。
+この平均構造の最近接距離はTi–Oが :math:`4.0097/2\simeq 2.005` Å、Ba–Oが :math:`4.0097/\sqrt{2}\simeq 2.835` Åとなる（\ `Nakataniらの413 Kの構造データ <https://doi.org/10.1107/S2052520615022544/bp5079sup1.cif>`__）。
+
+八面体の中心で測るO–B–O角は、Oが別の軸上にあれば90°、同じ軸の反対側にあれば180°である。
+式\ :eq:`bond-angle`\ の分母はどちらの組でも :math:`(a/2)^2` である。BからOへ向かう2本の変位は、別の軸上では直交して内積は0、同じ軸上では逆向きで内積は :math:`-a^2/4` となり、余弦はそれぞれ0と :math:`-1` になる。
+
+隣り合う二つの八面体は、中間にあるOを一つの頂点として共有する（\ :numref:`fig-perovskite-octahedra`\ 右）。
+このOから両側のBに向かう変位は、同じ軸に沿う長さ :math:`a/2` の逆向きの2本なので、B–O–B角は180°である。
+この\ **頂点共有**\ が3本の軸のどの方向にも続くため、BO\ :sub:`6`\ 八面体は三次元の網目をつくる（\ `HowardとStokes（1998） <https://doi.org/10.1107/S0108768198004200>`__）。
+
+この構造の格子は単純立方（P）である。Aを原点に取ると、体心への並進 :math:`\boldsymbol\tau=(1/2,1/2,1/2)` はAをBの位置へ移す。
+面心への並進 :math:`(1/2,1/2,0)` では、胞内に戻すと :math:`(1/2,0,1/2)` と :math:`(0,1/2,1/2)` のOが入れ替わる。
+しかし、同じ並進でAはOの位置へ、Bは :math:`(0,0,1/2)` の空いた位置へ移る。
+Aは立方体の頂点だけにあるため、Aを同種の原子に重ねる並進は胞の辺の整数結合に限られる。
+したがって、\ :ref:`CsCl型と同じ判定<atomic-motif>`\ を使うと中心並進はなく、5原子が格子点1個に付随する。
+
+BaTiO\ :sub:`3`\ の\ :ref:`強誘電相<ferroelectricity>`\ では、Tiが八面体の中心から変位する。
+SrTiO\ :sub:`3`\ では、約105 K以下で、理想構造からの別のずれとして、隣り合う\ :ref:`八面体の回転<sm-octahedral-rotation>`\ が見られる。
+
 関連資料
 --------
 
@@ -176,3 +262,9 @@ Naを囲む六つの最近接Clは八面体の頂点をなす。Cl–Na–Clの�
 * :ref:`periodic` — 格子と同じ周期をもつ関数とフーリエ級数。
 * :ref:`crystal-symmetry-operations` — 分率座標で対称操作を表す。
 * :ref:`atomic-coordinate-transform` — 原点や胞を取り替えたときの原子座標。
+
+参考文献
+--------
+
+* C\. J. Howard and H. T. Stokes, “Group-theoretical analysis of octahedral tilting in perovskites,” *Acta Crystallographica B* **54**, 782–789 (1998), `doi:10.1107/S0108768198004200 <https://doi.org/10.1107/S0108768198004200>`__.
+* T\. Nakatani, A. Yoshiasa, A. Nakatsuka, T. Hiratoko, T. Mashimo, M. Okube, and S. Sasaki, “Variable-temperature single-crystal X-ray diffraction study of tetragonal and cubic perovskite-type barium titanate phases,” *Acta Crystallographica B* **72**, 151–159 (2016), `doi:10.1107/S2052520615022544 <https://doi.org/10.1107/S2052520615022544>`__. 413 Kの格子定数・原子位置・結合長は付属の結晶構造データによる.
