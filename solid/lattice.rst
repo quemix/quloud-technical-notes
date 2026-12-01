@@ -9,7 +9,7 @@
 選び方を学ぶ。最後に、対称性を見やすくするために用いる慣用単位胞と、それに付随する「中心並進」を扱う。
 単位胞内の原子の位置を表す分率座標は、\ :ref:`分率座標と結晶構造<coordinates-and-structure>`\ で導入する。
 
-`動画で見る：格子と単位胞（1分16秒） <https://d2u101a0l0818t.cloudfront.net/Quloud_%E6%A0%BC%E5%AD%90%E3%81%A8%E5%8D%98%E4%BD%8D%E8%83%9E_%E5%9B%B3%E8%A7%A3%E6%94%B9%E8%A8%82%E7%89%88.mp4>`_
+`動画で見る：格子と単位胞（1分16秒） <https://d2u101a0l0818t.cloudfront.net/Quloud_TN_LatticesAndCells_JP.mp4>`_
 
 **前提知識**: 3次元のベクトルと行列の演算。
 
