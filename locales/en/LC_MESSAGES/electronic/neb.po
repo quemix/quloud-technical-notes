@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 01:16+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,21 +25,22 @@ msgstr "Minimum Energy Path and the Nudged Elastic Band Method"
 
 #: ../../electronic/neb.rst:6
 msgid ""
-"固体の中の原子は、安定な位置のまわりで振動しながら、まれに隣の安定な位置へ移る。 "
-"移る途中の原子配置はエネルギーが高く、途中で最もエネルギーが高い配置と出発点とのエネルギー差が移動の障壁になる。 "
-"この記事では、2つの安定構造を結ぶ経路をイメージ（途中の原子配置）の列で表し、 各イメージに働く力を組み替えて経路を求めるNEB（nudged "
-"elastic band）法を導く。 経路の最高点を鞍点へ押し上げるclimbing imageと、得られた点が本当に鞍点かを確かめる方法も扱う。"
+"固体中の原子は安定な位置のまわりで振動しながら、まれに隣の安定な位置へ移る。 "
+"ある移動経路の障壁は、その経路上で最もエネルギーの高い配置と、出発点とのエネルギー差である。 "
+"この記事では、2つの安定構造を結ぶ経路をイメージ（途中の原子配置）の列で表す。 "
+"各イメージに働く力を組み替え、最小エネルギー経路を求めるのがNEB（nudged elastic band）法である。 "
+"経路上でエネルギーの最も高いイメージを鞍点に近づけるclimbing imageと、得られた点が1次の鞍点かを検証する方法も扱う。"
 msgstr ""
 "Atoms in a solid vibrate around stable positions and occasionally move to"
-" a neighboring stable position. The atomic configurations along the way "
-"have higher energies. The difference between the highest energy along the"
-" path and the energy at the starting point is the migration barrier. This"
-" article represents a path between two stable structures as a sequence of"
-" images (intermediate atomic configurations) and derives the nudged "
-"elastic band (NEB) method, which finds the path by recombining the forces"
-" on each image. It also explains how a climbing image drives the highest-"
-"energy image to the saddle point and how to check whether the resulting "
-"point is a saddle point."
+" a neighboring stable position. The migration barrier for a given path is"
+" the difference between the highest energy along that path and the energy"
+" at the starting point. This article represents a path between two stable"
+" structures as a sequence of images (intermediate atomic configurations)."
+" The nudged elastic band (NEB) method finds a minimum energy path by "
+"recombining the forces on each image. The article also explains how a "
+"climbing image calculation moves the highest-energy image toward a saddle"
+" point and how to check whether the resulting point is a first-order "
+"saddle point."
 
 #: ../../electronic/neb.rst:12
 msgid ""
@@ -272,23 +273,23 @@ msgstr ""
 
 #: ../../electronic/neb.rst:105
 msgid ""
-"MEPの途中にエネルギーの極小がある場合は、その極小を中間の安定構造とみなし、 A から中間の極小へ、中間の極小から B "
-"へ、という2回の素過程に分ける。 それぞれの素過程に\\ :eq:`neb-barriers`\\ を使う。経路全体の最高点と A "
-"のエネルギー差を、 A から B への1回の移動の障壁として扱うことはできない。"
+"MEPの途中にエネルギーの極小がある場合は、そこを中間の安定構造とみなす。 移動を A から中間の極小までと、中間の極小から B "
+"までの2つの素過程に分け、それぞれに\\ :eq:`neb-barriers`\\ を適用する。 経路全体の最高点と A のエネルギー差を、A "
+"から B への単一の素過程の障壁として扱うことはできない。"
 msgstr ""
 "If the MEP contains an energy minimum between its endpoints, treat that "
 "minimum as a stable intermediate structure and divide the path into two "
 "elementary steps, one from A to the intermediate minimum and one from "
 "that minimum to B. Use Equation \\ :eq:`neb-barriers`\\  for each "
 "elementary step. The energy difference between A and the highest point on"
-" the whole path cannot be treated as the barrier for a single hop from A "
-"to B."
+" the whole path cannot be treated as the barrier for a single elementary "
+"step from A to B."
 
-#: ../../electronic/neb.rst:113
+#: ../../electronic/neb.rst:112
 msgid "弾性バンドとNEBの力"
 msgstr "Elastic Band and NEB Forces"
 
-#: ../../electronic/neb.rst:115
+#: ../../electronic/neb.rst:114
 #, python-brace-format
 msgid ""
 "連続な経路をそのまま扱う代わりに、経路を :math:`P+2` 個の原子配置 :math:`\\boldsymbol "
@@ -305,13 +306,13 @@ msgstr ""
 ":math:`P` intermediate images toward a sequence of points satisfying "
 "Equation :eq:`neb-mep-condition`\\ ."
 
-#: ../../electronic/neb.rst:121
+#: ../../electronic/neb.rst:120
 msgid "素朴な方法は、隣り合うイメージをばね定数 :math:`k` のばねでつなぎ、"
 msgstr ""
 "A simple approach connects neighboring images with springs of spring "
 "constant :math:`k` and minimizes the objective function"
 
-#: ../../electronic/neb.rst:123
+#: ../../electronic/neb.rst:122
 #, python-brace-format
 msgid ""
 "S(\\boldsymbol R_1,\\ldots,\\boldsymbol R_P)\n"
@@ -322,7 +323,7 @@ msgstr ""
 "=\\sum_{i=1}^{P}E(\\boldsymbol R_i)\n"
 "+\\sum_{i=0}^{P}\\frac{k}{2}\\,|\\boldsymbol R_{i+1}-\\boldsymbol R_i|^2"
 
-#: ../../electronic/neb.rst:130
+#: ../../electronic/neb.rst:129
 msgid ""
 "を最小化することである。これを射影なしの弾性バンドと呼ぶことにする。イメージ :math:`i` に働く力は :math:`-\\partial "
 "S/\\partial\\boldsymbol R_i` で、"
@@ -331,7 +332,7 @@ msgstr ""
 "image :math:`i` is :math:`-\\partial S/\\partial\\boldsymbol R_i`, given "
 "by"
 
-#: ../../electronic/neb.rst:133
+#: ../../electronic/neb.rst:132
 #, python-brace-format
 msgid ""
 "-\\frac{\\partial S}{\\partial\\boldsymbol R_i}\n"
@@ -346,7 +347,7 @@ msgstr ""
 "\\boldsymbol F^{\\rm s}_i=k(\\boldsymbol R_{i+1}-\\boldsymbol "
 "R_i)-k(\\boldsymbol R_i-\\boldsymbol R_{i-1})"
 
-#: ../../electronic/neb.rst:141
+#: ../../electronic/neb.rst:140
 #, python-brace-format
 msgid ""
 "となる。:math:`\\boldsymbol F_i=\\boldsymbol F(\\boldsymbol R_i)` "
@@ -361,7 +362,7 @@ msgstr ""
 "Resolving both forces into tangential and perpendicular components "
 "reveals two problems with this minimization [NebJonsson1998]_."
 
-#: ../../electronic/neb.rst:146
+#: ../../electronic/neb.rst:145
 #, python-brace-format
 msgid ""
 "**滑り落ち。** ポテンシャルの力の接線成分 :math:`(\\boldsymbol "
@@ -377,7 +378,7 @@ msgstr ""
 "spring force opposes it, so if :math:`k` is small, the images slide "
 "toward the endpoint minima and leave none near the barrier."
 
-#: ../../electronic/neb.rst:151
+#: ../../electronic/neb.rst:150
 #, python-brace-format
 msgid ""
 "**角を切る。** 経路が曲がっていると、ばねの力に垂直成分が生じる。経路が滑らかで イメージがほぼ等間隔 :math:`\\Delta s` "
@@ -391,7 +392,7 @@ msgstr ""
 "unit normal toward the center of curvature. Expanding :math:`\\boldsymbol"
 " R_{i\\pm1}` about :math:`\\boldsymbol R_i` gives"
 
-#: ../../electronic/neb.rst:155
+#: ../../electronic/neb.rst:154
 #, python-brace-format
 msgid ""
 "\\boldsymbol R_{i\\pm1}\\simeq\\boldsymbol R_i\\pm\\Delta "
@@ -408,7 +409,7 @@ msgstr ""
 "\\boldsymbol F^{\\rm s}_i\\simeq k(\\Delta "
 "s)^2\\kappa\\,\\hat{\\boldsymbol n}_i"
 
-#: ../../electronic/neb.rst:163
+#: ../../electronic/neb.rst:162
 #, python-brace-format
 msgid ""
 "となる。ばねは経路を曲率中心の側へ引き、弦を張るように経路をまっすぐにする。 収束した点では :math:`\\boldsymbol "
@@ -429,7 +430,7 @@ msgstr ""
 "down, the worse the corner cutting becomes. No choice of :math:`k` can "
 "eliminate both problems at once."
 
-#: ../../electronic/neb.rst:169
+#: ../../electronic/neb.rst:168
 msgid ""
 "NEB法は、:eq:`neb-plain-band-force`\\ の2つの力から、それぞれ必要な成分だけを残す "
 "[NebJonsson1998]_ [NebHenkelmanJonsson2000]_。"
@@ -438,7 +439,7 @@ msgstr ""
 "method keeps only the required component of each force [NebJonsson1998]_ "
 "[NebHenkelmanJonsson2000]_."
 
-#: ../../electronic/neb.rst:172
+#: ../../electronic/neb.rst:171
 msgid ""
 "\\boldsymbol F^{\\rm NEB}_i\n"
 "=\\underbrace{\\boldsymbol F_i-(\\boldsymbol "
@@ -458,7 +459,7 @@ msgstr ""
 "R_{i-1}|\\right)\\hat{\\boldsymbol\\tau}_i}_{\\boldsymbol F_i^{{\\rm "
 "s}\\parallel}} ."
 
-#: ../../electronic/neb.rst:179
+#: ../../electronic/neb.rst:178
 #, python-brace-format
 msgid ""
 "ポテンシャルの力からは垂直成分だけを、ばねの力からは接線成分だけを取る。 "
@@ -471,7 +472,7 @@ msgstr ""
 "two terms are orthogonal, so :math:`\\boldsymbol F^{\\rm "
 "NEB}_i=\\boldsymbol 0` means that each is separately zero."
 
-#: ../../electronic/neb.rst:183
+#: ../../electronic/neb.rst:182
 #, python-brace-format
 msgid ""
 ":math:`\\boldsymbol F_i^{\\perp}=\\boldsymbol 0` は\\ :eq:`neb-mep-"
@@ -487,7 +488,7 @@ msgstr ""
 "sequence approximates the continuous MEP at the image positions. Closer "
 "spacing improves the approximation."
 
-#: ../../electronic/neb.rst:187
+#: ../../electronic/neb.rst:186
 msgid ""
 ":math:`\\boldsymbol F_i^{{\\rm s}\\parallel}=\\boldsymbol 0` は "
 ":math:`|\\boldsymbol R_{i+1}-\\boldsymbol R_i|=|\\boldsymbol "
@@ -500,7 +501,7 @@ msgstr ""
 "path. Discarding the tangential force from the potential also eliminates "
 "sliding down."
 
-#: ../../electronic/neb.rst:190
+#: ../../electronic/neb.rst:189
 #, python-brace-format
 msgid ""
 "収束した経路と間隔は :math:`k` に依存しない。:math:`k` が変えるのは、そこへ近づく速さだけである。 NEBの力は\\ :eq"
@@ -518,11 +519,11 @@ msgstr ""
 "NEB, to move the images until :math:`\\boldsymbol F^{\\rm NEB}_i` falls "
 "below the tolerance [NebSheppard2008]_."
 
-#: ../../electronic/neb.rst:199
+#: ../../electronic/neb.rst:198
 msgid "接線の取り方"
 msgstr "Selecting the Tangent"
 
-#: ../../electronic/neb.rst:201
+#: ../../electronic/neb.rst:200
 #, python-brace-format
 msgid ""
 ":eq:`neb-force`\\ の射影は接線 :math:`\\hat{\\boldsymbol\\tau}_i` に依存する。両隣を結ぶ "
@@ -545,7 +546,7 @@ msgstr ""
 "R_{i+1}-\\boldsymbol R_i`, :math:`\\boldsymbol\\tau_i^-=\\boldsymbol "
 "R_i-\\boldsymbol R_{i-1}`, and :math:`E_i=E(\\boldsymbol R_i)`, and set"
 
-#: ../../electronic/neb.rst:208
+#: ../../electronic/neb.rst:207
 #, python-brace-format
 msgid ""
 "\\boldsymbol\\tau_i=\n"
@@ -570,7 +571,7 @@ msgstr ""
 "E_i^{\\max} & (\\text{otherwise, }E_{i+1}<E_{i-1})\n"
 "\\end{cases}"
 
-#: ../../electronic/neb.rst:220
+#: ../../electronic/neb.rst:219
 #, python-brace-format
 msgid ""
 "とし、:math:`\\hat{\\boldsymbol\\tau}_i=\\boldsymbol\\tau_i/|\\boldsymbol\\tau_i|`"
@@ -592,11 +593,11 @@ msgstr ""
 "zero and the vector would vanish. The third case therefore uses the "
 "tangent connecting the two neighbors."
 
-#: ../../electronic/neb.rst:231
+#: ../../electronic/neb.rst:230
 msgid "climbing image"
 msgstr "Climbing Image"
 
-#: ../../electronic/neb.rst:233
+#: ../../electronic/neb.rst:232
 #, python-brace-format
 msgid ""
 "NEBの収束後、イメージはMEPの上に等間隔で並ぶが、鞍点に置かれるとは限らない。 "
@@ -618,7 +619,7 @@ msgstr ""
 "highest-energy image :math:`i_{\\max}` alone "
 "[NebHenkelmanUberuagaJonsson2000]_."
 
-#: ../../electronic/neb.rst:240
+#: ../../electronic/neb.rst:239
 msgid ""
 "\\boldsymbol F^{\\rm CI}_{i_{\\max}}\n"
 "=\\boldsymbol F_{i_{\\max}}-2\\,(\\boldsymbol "
@@ -636,7 +637,7 @@ msgstr ""
 "F_{i_{\\max}}\\cdot\\hat{\\boldsymbol\\tau}_{i_{\\max}})\\,\\hat{\\boldsymbol\\tau}_{i_{\\max}}"
 " ."
 
-#: ../../electronic/neb.rst:247
+#: ../../electronic/neb.rst:246
 #, python-brace-format
 msgid ""
 "正の微小な係数 :math:`\\eta` を使ってこの力の向きに :math:`\\delta\\boldsymbol "
@@ -648,7 +649,7 @@ msgstr ""
 " force. The energy change follows from :math:`\\delta E=-\\boldsymbol "
 "F\\cdot\\delta\\boldsymbol R` as"
 
-#: ../../electronic/neb.rst:250
+#: ../../electronic/neb.rst:249
 #, python-brace-format
 msgid ""
 "\\delta E=-\\eta\\left[\\,|\\boldsymbol F^{\\perp}|^2-(\\boldsymbol "
@@ -657,7 +658,7 @@ msgstr ""
 "\\delta E=-\\eta\\left[\\,|\\boldsymbol F^{\\perp}|^2-(\\boldsymbol "
 "F\\cdot\\hat{\\boldsymbol\\tau})^2\\,\\right]"
 
-#: ../../electronic/neb.rst:255
+#: ../../electronic/neb.rst:254
 #, python-brace-format
 msgid ""
 "となる。垂直方向にはエネルギーを下げ、接線方向には上げる。そのため、climbing imageは経路に沿って "
@@ -683,7 +684,7 @@ msgstr ""
 "images are equally spaced on each side of the climbing image, but the "
 "spacing generally differs between the two sides."
 
-#: ../../electronic/neb.rst:263
+#: ../../electronic/neb.rst:262
 msgid ""
 "最初からclimbing imageを使うと、経路の形が定まる前に、まだ低い位置にある最高イメージを "
 "誤った極大へ押し上げることがある。そのため、通常のNEBである程度収束させてから切り替える。 MEPに極大が複数ある場合、climbing "
@@ -696,11 +697,11 @@ msgstr ""
 "several maxima, only the current highest image is driven uphill by the "
 "climbing-image force."
 
-#: ../../electronic/neb.rst:270
+#: ../../electronic/neb.rst:269
 msgid "端点・経路の候補・イメージの数"
 msgstr "Endpoints, Candidate Paths, and Number of Images"
 
-#: ../../electronic/neb.rst:272
+#: ../../electronic/neb.rst:271
 msgid ""
 "**端点の緩和。** :eq:`neb-barriers`\\ の基準は両端の極小のエネルギーなので、両端は同じセル・同じ計算条件で "
 ":ref:`固定セル緩和<structure-optimization>`\\ しておく。端点に力が残っていると、 "
@@ -718,7 +719,7 @@ msgstr ""
 " for the same atom at both endpoints. If linear interpolation brings "
 "atoms too close together, the forces are large in the first few steps."
 
-#: ../../electronic/neb.rst:278
+#: ../../electronic/neb.rst:277
 msgid ""
 "**空孔を介した移動。** 原子が抜けた位置（空孔）の隣の原子がその空孔へ移ると、 その原子がもといた位置が空く。原子がサイト :math:`j`"
 " からサイト :math:`i` へ移るとき、 空孔は :math:`i` から :math:`j` "
@@ -743,7 +744,7 @@ msgstr ""
 "amorphous materials, the formation energy differs between sites, so the "
 "forward and reverse barriers also differ."
 
-#: ../../electronic/neb.rst:287
+#: ../../electronic/neb.rst:286
 msgid ""
 "**経路の候補。** 空孔の隣のどの原子が移りうるかは、事前には分からない。よく使われる方法は、 "
 "距離が閾値より短いサイトの組を候補に選び、それぞれでNEBを解くことである。 `Li₃PO₄のLi空孔の拡散経路 <https://example"
@@ -768,7 +769,7 @@ msgstr ""
 "machine learning potential, changes the energy surface and thus the "
 "number and connectivity of the accepted paths."
 
-#: ../../electronic/neb.rst:296
+#: ../../electronic/neb.rst:295
 msgid ""
 "**イメージの数。** NEBのイメージの数は、経路の形をどれだけ細かく表すかを決める。 climbing "
 "imageが同じ鞍点に十分収束すれば、そのエネルギーはイメージの数によらないので、障壁だけが目的なら "
@@ -784,11 +785,11 @@ msgstr ""
 "absence of intermediate minima to establish whether the path can be "
 "treated as one elementary step."
 
-#: ../../electronic/neb.rst:305
+#: ../../electronic/neb.rst:304
 msgid "鞍点の確認"
 msgstr "Verifying the Saddle Point"
 
-#: ../../electronic/neb.rst:307
+#: ../../electronic/neb.rst:306
 msgid ""
 "climbing imageの力が許容値まで小さくなっても、その点が1次の鞍点とは限らない。 "
 "経路が尾根の上を通っていれば2次以上の鞍点に収束しうるし、途中の肩のような平坦な部分で 止まっていることもある。そこで、climbing "
@@ -806,7 +807,7 @@ msgstr ""
 "force-constant-calculation>`\\ , which measures the force changes after "
 "displacing atoms slightly, one at a time."
 
-#: ../../electronic/neb.rst:313
+#: ../../electronic/neb.rst:312
 #, python-brace-format
 msgid ""
 "原子の質量を対角に並べた行列を :math:`M` とすると、振動数を与えるのは質量で重み付けした "
@@ -822,7 +823,7 @@ msgstr ""
 "inertia, the numbers of negative, zero, and positive eigenvalues are the "
 "same as for :math:`H`. Therefore, the following cases apply."
 
-#: ../../electronic/neb.rst:318
+#: ../../electronic/neb.rst:317
 msgid ""
 "一様な並進による0（周期セルでは3つ）を除き、負の固有値がちょうど1つ （\\ :ref:`虚数振動数<imaginary-"
 "frequency>`\\ が1つ）なら1次の鞍点である。"
@@ -832,7 +833,7 @@ msgstr ""
 "frequency <imaginary-frequency>`\\ ) indicates a first-order saddle "
 "point."
 
-#: ../../electronic/neb.rst:320
+#: ../../electronic/neb.rst:319
 msgid ""
 "負の固有値が2つ以上なら、2次以上の鞍点である。2つ目の負の固有値の固有ベクトルの向きに "
 "経路をずらしてNEBをやり直すと、エネルギーの低い経路へ移る。"
@@ -842,13 +843,13 @@ msgstr ""
 "the second negative eigenvalue and rerunning NEB moves the path to one "
 "with lower energy."
 
-#: ../../electronic/neb.rst:322
+#: ../../electronic/neb.rst:321
 msgid "負の固有値が無ければ、その点は極小か、まだ鞍点に達していない。"
 msgstr ""
 "If there are no negative eigenvalues, the point is a minimum or the "
 "calculation has yet to reach the saddle point."
 
-#: ../../electronic/neb.rst:324
+#: ../../electronic/neb.rst:323
 #, python-brace-format
 msgid ""
 "負の固有値の数は :math:`H` と :math:`D` で同じだが、固有ベクトルの向きは一般に異なる。 :math:`D` の固有ベクトルに"
@@ -868,11 +869,11 @@ msgstr ""
 "the tangent at the climbing image. To compare with an eigenvector of "
 ":math:`D`, define the path in mass-weighted coordinates as well."
 
-#: ../../electronic/neb.rst:330
+#: ../../electronic/neb.rst:329
 msgid ""
-"1次の鞍点であっても、それが目的の2つの極小を結ぶとは限らない。負の固有値の固有ベクトルの向きに "
-"鞍点から両側へ少しずらし、構造最適化（最急降下）で下った先が、それぞれ目的の始点と終点の極小に "
-"着くことを確かめる。別の極小に着けば、その鞍点は別の素過程のものである。"
+"1次の鞍点であっても、それが目的の2つの極小を結ぶとは限らない。 負の固有値に対応する固有ベクトルに沿って、鞍点から両側へ少しずつ変位させる。 "
+"それぞれの位置から最急降下で構造最適化し、目的の始点と終点の極小に着くことを確かめる。 "
+"どちらかが別の極小に着くなら、その鞍点は別の素過程に属する。"
 msgstr ""
 "Even a first-order saddle point need not connect the two minima of "
 "interest. Displace slightly to either side of the saddle point along the "

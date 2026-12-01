@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,50 +24,53 @@ msgid "線形回帰の問題設定"
 msgstr "Problem Setup for Linear Regression"
 
 #: ../../ml/problem.rst:7
-msgid "観測した入出力から回帰関数の重みを決めたい。関数の値と観測値のずれをノイズとして表すと、同じデータがどの重みのもとで得られやすいかを尤度で比較できる。"
+msgid ""
+"観測した入出力から、回帰モデルの重みを決めたい。 "
+"モデル出力と観測値のずれをノイズとして表すと、重みの候補ごとに、同じ観測データがどの程度得られやすいかを尤度で比較できる。"
 msgstr ""
-"We want to determine the weights of a regression function from observed "
-"input–output pairs. Modeling the differences between the function values "
+"We want to determine the weights of a regression model from observed "
+"input–output pairs. Modeling the differences between the model outputs "
 "and the observations as noise lets us use the likelihood to compare how "
-"well different weights account for the same data."
+"well different candidate weights account for the same observed data."
 
-#: ../../ml/problem.rst:9
+#: ../../ml/problem.rst:10
 msgid "**前提知識**: ベクトルの内積、行列とベクトルの積、確率密度。"
 msgstr ""
 "**Prerequisites**: Vector inner products, matrix-vector multiplication, "
 "and probability density."
 
-#: ../../ml/problem.rst:11
+#: ../../ml/problem.rst:12
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../ml/problem.rst:13
+#: ../../ml/problem.rst:14
 msgid "線形回帰を行列で表し、独立なガウスノイズの仮定から観測データの尤度を組み立てる。"
 msgstr ""
 "Write a linear regression model in matrix form and construct the "
 "likelihood of the observed data under the assumption of independent "
 "Gaussian noise."
 
-#: ../../ml/problem.rst:17
+#: ../../ml/problem.rst:18
 msgid "線形回帰"
 msgstr "Linear Regression"
 
-#: ../../ml/problem.rst:19
+#: ../../ml/problem.rst:20
 #, python-brace-format
 msgid ""
-"入力\\ :math:`\\boldsymbol{x}`\\ に対して、あらかじめ選んだ\\ :math:`M`\\ "
+"入力\\ :math:`\\boldsymbol{x}`\\ に対し、あらかじめ選んだ\\ :math:`M`\\ "
 "個の基底関数の値を列ベクトル\\ :math:`\\boldsymbol{\\phi}(\\boldsymbol{x})`\\ に並べる。 "
-"線形回帰では、それぞれの値に重み\\ :math:`w_i`\\ を掛け、その和で出力を表す。 線形なのは重み\\ "
-":math:`\\boldsymbol{w}`\\ に対してである。"
+"線形回帰では、それぞれの値に重み\\ :math:`w_i`\\ を掛けて足し合わせ、モデルの出力とする。 「線形」とは、重み\\ "
+":math:`\\boldsymbol{w}`\\ に対して線形という意味で、基底関数自体が入力に対して線形である必要はない。"
 msgstr ""
 "For an input \\ :math:`\\boldsymbol{x}`\\ , collect the values of the \\ "
 ":math:`M`\\  preselected basis functions in a column vector \\ "
 ":math:`\\boldsymbol{\\phi}(\\boldsymbol{x})`\\ . In linear regression, "
-"the output is the sum of these values, each multiplied by its weight \\ "
-":math:`w_i`\\ . The model is linear in the weights \\ "
-":math:`\\boldsymbol{w}`\\ ."
+"the model output is the sum of these values, each multiplied by its "
+"weight \\ :math:`w_i`\\ . Here “linear” means linear in the weights "
+"\\ :math:`\\boldsymbol{w}`\\ ; the basis functions themselves need not be"
+" linear in the input."
 
-#: ../../ml/problem.rst:23
+#: ../../ml/problem.rst:24
 #, python-brace-format
 msgid ""
 "y(\\boldsymbol{x},\\boldsymbol{w})\n"
@@ -84,7 +87,7 @@ msgstr ""
 "\\boldsymbol{w}^\\top \\boldsymbol{\\phi}(\\boldsymbol{x}) .\n"
 "\n"
 
-#: ../../ml/problem.rst:31
+#: ../../ml/problem.rst:32
 #, python-brace-format
 msgid ""
 "入力\\ :math:`\\boldsymbol{x}`\\ での実測値\\ :math:`t=y_{\\rm "
@@ -99,7 +102,7 @@ msgstr ""
 ":math:`\\varepsilon`\\ , which gives the following expression for the "
 "observation."
 
-#: ../../ml/problem.rst:34
+#: ../../ml/problem.rst:35
 #, python-brace-format
 msgid ""
 "t\n"
@@ -112,14 +115,14 @@ msgstr ""
 "y(\\boldsymbol{x},\\boldsymbol{w}) + \\varepsilon .\n"
 "\n"
 
-#: ../../ml/problem.rst:40
+#: ../../ml/problem.rst:41
 #, python-brace-format
 msgid "観測した\\ :math:`N`\\ 組の入力と出力をデータ集合\\ :math:`\\boldsymbol{D}`\\ とする。"
 msgstr ""
 "The \\ :math:`N`\\  observed input–output pairs form the dataset \\ "
 ":math:`\\boldsymbol{D}`\\ ."
 
-#: ../../ml/problem.rst:42
+#: ../../ml/problem.rst:43
 msgid ""
 "\\boldsymbol{D}\n"
 "\\equiv\n"
@@ -133,7 +136,7 @@ msgstr ""
 "\\; \\dots \\; (\\boldsymbol{x}_N, t_N) \\} .\n"
 "\n"
 
-#: ../../ml/problem.rst:49
+#: ../../ml/problem.rst:50
 #, python-brace-format
 msgid ""
 "同じ観測順に入力をまとめたものを\\ :math:`\\boldsymbol{X}`、対応する観測値を並べた列ベクトルを\\ "
@@ -143,7 +146,7 @@ msgstr ""
 " \\ :math:`\\boldsymbol{t}`\\  the column vector of corresponding "
 "observations in the same order."
 
-#: ../../ml/problem.rst:51
+#: ../../ml/problem.rst:52
 msgid ""
 "\\boldsymbol{X} \\equiv \\{\\boldsymbol{x}_1, \\boldsymbol{x}_2, \\dots, "
 "\\boldsymbol{x}_N\\} ,\n"
@@ -153,7 +156,7 @@ msgstr ""
 "\\boldsymbol{x}_N\\} ,\n"
 "\n"
 
-#: ../../ml/problem.rst:55
+#: ../../ml/problem.rst:56
 #, python-brace-format
 msgid ""
 "\\boldsymbol{t} \\equiv (t_1, t_2, \\dots, t_N)^\\top .\n"
@@ -162,7 +165,7 @@ msgstr ""
 "\\boldsymbol{t} \\equiv (t_1, t_2, \\dots, t_N)^\\top .\n"
 "\n"
 
-#: ../../ml/problem.rst:59
+#: ../../ml/problem.rst:60
 #, python-brace-format
 msgid ""
 "各入力でのモデルの値\\ :math:`y_n=y(\\boldsymbol{x}_n,\\boldsymbol{w})`\\ "
@@ -175,7 +178,7 @@ msgstr ""
 "Each row of the design matrix \\ :math:`\\boldsymbol{\\Phi}`\\  "
 "corresponds to one input and each column to one basis function."
 
-#: ../../ml/problem.rst:62
+#: ../../ml/problem.rst:63
 #, python-brace-format
 msgid ""
 "\\boldsymbol{y}\n"
@@ -234,11 +237,11 @@ msgstr ""
 "\\boldsymbol{\\Phi}\\boldsymbol{w} .\n"
 "\n"
 
-#: ../../ml/problem.rst:93
+#: ../../ml/problem.rst:94
 msgid "データ分布のモデル：尤度関数"
 msgstr "Modeling the Data Distribution: The Likelihood Function"
 
-#: ../../ml/problem.rst:95
+#: ../../ml/problem.rst:96
 msgid ""
 "式\\ :eq:`pgp2`\\ のノイズ\\ :math:`\\varepsilon`\\ に、平均ゼロ、分散\\ "
 ":math:`\\sigma_\\varepsilon^2`\\ の\\ :ref:`ガウス分布<gaussian_dist>`\\ を仮定する。"
@@ -248,7 +251,7 @@ msgstr ""
 ":math:`\\sigma_\\varepsilon^2`\\  and follows a \\ :ref:`Gaussian "
 "distribution <gaussian_dist>`\\ ."
 
-#: ../../ml/problem.rst:97
+#: ../../ml/problem.rst:98
 msgid ""
 "p(\\varepsilon)\n"
 "=\n"
@@ -270,7 +273,7 @@ msgstr ""
 "\\right)}\n"
 "\n"
 
-#: ../../ml/problem.rst:108
+#: ../../ml/problem.rst:109
 #, python-brace-format
 msgid ""
 "観測値\\ :math:`t`\\ はこのノイズにモデルの値を足したものなので、入力と重みを固定すると、平均だけが\\ "
@@ -280,7 +283,7 @@ msgstr ""
 "value. For fixed input and weights, adding the model value shifts only "
 "the mean, which becomes \\ :math:`y(\\boldsymbol{x},\\boldsymbol{w})`\\ ."
 
-#: ../../ml/problem.rst:110
+#: ../../ml/problem.rst:111
 msgid ""
 "p(t | \\boldsymbol{x}, \\boldsymbol{w})\n"
 "=\n"
@@ -308,7 +311,7 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/problem.rst:123
+#: ../../ml/problem.rst:124
 #, python-brace-format
 msgid ""
 "式\\ :eq:`ml2`\\ は、一つの入力に対してどのような観測値が得られるかを表す確率密度である。 同じ式で観測値を固定し、重み\\ "
@@ -319,17 +322,18 @@ msgstr ""
 " the weights \\ :math:`\\boldsymbol{w}`\\ , the same expression is called"
 " the likelihood function. It tells us how well the weights fit the data."
 
-#: ../../ml/problem.rst:127
+#: ../../ml/problem.rst:128
 msgid ""
-"どの観測でもノイズ分散が等しく、入力と重みを与えたもとで各観測が独立なら、全観測の同時密度は個々の密度の積になる。 式\\ "
-":eq:`pgp6`\\ を用いると、この積は次の多変量ガウス分布となる。"
+"すべての観測でノイズ分散が等しく、入力と重みを固定したときに各観測が互いに独立なら、全観測値の同時確率密度は個々の確率密度の積になる。 式\\ "
+":eq:`pgp6`\\ のベクトル表記を使うと、この積は次の多変量ガウス分布となる。"
 msgstr ""
 "If all observations have the same noise variance and are independent "
-"given the inputs and weights, their joint density is the product of their"
-" individual densities. Using Equation \\ :eq:`pgp6`\\ , we can write this"
-" product as the following multivariate Gaussian distribution."
+"given the inputs and weights, their joint probability density is the "
+"product of their individual densities. Using the vector notation of "
+"Equation \\ :eq:`pgp6`\\ , we can write this product as the following "
+"multivariate Gaussian distribution."
 
-#: ../../ml/problem.rst:130
+#: ../../ml/problem.rst:131
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
 "=\n"
@@ -371,7 +375,7 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/problem.rst:148
+#: ../../ml/problem.rst:149
 msgid "式\\ :eq:`ml3`\\ の指数に現れる内積は、観測値とモデルの値の残差二乗和である。以降はこの式を重みの尤度関数として用いる。"
 msgstr ""
 "The inner product in the exponent of Equation \\ :eq:`ml3`\\  is the sum "

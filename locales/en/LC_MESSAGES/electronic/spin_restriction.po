@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -27,18 +27,18 @@ msgstr "Spin-Restricted and Spin-Unrestricted Calculations"
 msgid ""
 "Hartree–Fock（HF）法やKohn–Sham密度汎関数理論（KS-"
 "DFT）では、スピンの扱いによって同じ分子でも異なる解が得られることがある。 "
-"上向きスピン（α）と下向きスピン（β）の電子に共通の空間軌道を使うのが\\ **スピン制限計算**、スピンごとに軌道を最適化するのが\\ "
+"上向きスピン（α）と下向きスピン（β）の電子に共通の空間軌道を使うのが\\ **スピン制限計算**、αとβで空間軌道を別々に最適化するのが\\ "
 "**スピン非制限計算**\\ である。 水素分子を引き離す例では、α電子とβ電子が別々の原子に偏ることでエネルギーが下がる。 "
-"そのとき全スピンには何が起きるのかを、軌道の重なりから読み解く。"
+"そのとき全スピンに何が起きるのかを、軌道の重なりから読み解く。"
 msgstr ""
 "In the Hartree–Fock (HF) method and Kohn–Sham density functional theory "
 "(KS-DFT), the treatment of spin can lead to different solutions for the "
 "same molecule. A \\ **spin-restricted calculation** uses the same spatial"
 " orbitals for spin-up (α) and spin-down (β) electrons. A \\ **spin-"
-"unrestricted calculation**\\  optimizes the orbitals separately for each "
-"spin. As a hydrogen molecule is pulled apart, the energy decreases when "
-"the α and β electrons concentrate on different atoms. The overlap between"
-" their orbitals reveals what happens to the total spin."
+"unrestricted calculation**\\  optimizes the spatial orbitals separately "
+"for α and β electrons. As a hydrogen molecule is pulled apart, the energy"
+" decreases when the α and β electrons concentrate on different atoms. The"
+" overlap between their orbitals reveals what happens to the total spin."
 
 #: ../../electronic/spin_restriction.rst:11
 msgid "**前提知識**: Slater行列式、基底関数による軌道の展開、HF法またはKS-DFTの概要。"
@@ -289,15 +289,15 @@ msgstr "E_{\\mathrm{UHF}}\\le E_{\\mathrm{RHF}}"
 
 #: ../../electronic/spin_restriction.rst:117
 msgid ""
-"が成り立つ。最低エネルギーのUHF解がRHF解に一致し、等号が成り立つ系も多い。 "
-"一方、RHF解からαとβの軌道を別々に変えてエネルギーを下げられれば、スピン密度をもつ、より低いエネルギーの解がある。"
+"が成り立つ。 最低エネルギーのUHF解がRHF解と一致し、等号が成り立つ系も多い。 "
+"一方、RHF解からαとβの軌道を別々に変えてエネルギーを下げられる場合は、スピン密度をもつより低エネルギーの解が存在する。"
 msgstr ""
 "In many systems the lowest-energy UHF solution coincides with the RHF "
 "solution, so equality holds. If, however, varying the α and β orbitals "
 "independently from the RHF solution lowers the energy, a lower-energy "
 "solution with spin density exists."
 
-#: ../../electronic/spin_restriction.rst:120
+#: ../../electronic/spin_restriction.rst:121
 msgid ""
 "ある自己無撞着場（SCF）解が局所的な最小かどうかを調べるのが\\ **安定性解析**\\ である。SCF解の周りで占有軌道と空軌道を "
 "わずかに混ぜる回転を考え、エネルギーを回転のパラメータの2次まで展開する。 "
@@ -314,7 +314,7 @@ msgstr ""
 "negative, a small orbital rotation in the direction of the corresponding "
 "eigenvector lowers the energy [SP1977]_."
 
-#: ../../electronic/spin_restriction.rst:125
+#: ../../electronic/spin_restriction.rst:126
 msgid ""
 "RHF解の安定性は、許す軌道回転によって分けられる。αとβの軌道を同じように回転させると、RHFの制約を保つ "
 "（RHF→RHF、一重項の変動）。逆向きに回転させるとスピン密度が生じる（RHF→UHF、三重項の変動）。 "
@@ -327,11 +327,11 @@ msgstr ""
 "the orbital Hessian for the latter rotations has a negative eigenvalue, a"
 " UHF solution exists with lower energy than the RHF solution."
 
-#: ../../electronic/spin_restriction.rst:130
+#: ../../electronic/spin_restriction.rst:131
 msgid "簡単な例：水素分子の解離"
 msgstr "Simple Example: Dissociation of the Hydrogen Molecule"
 
-#: ../../electronic/spin_restriction.rst:132
+#: ../../electronic/spin_restriction.rst:133
 #, python-brace-format
 msgid ""
 "最小基底の水素分子で、2つの原子の1s関数を :math:`\\chi_A`、:math:`\\chi_B`、 重なりを :math:`s` "
@@ -344,7 +344,7 @@ msgstr ""
 ":math:`\\sigma_g=(\\chi_A+\\chi_B)/\\sqrt{2(1+s)}`, so the spatial part "
 "of the wave function is"
 
-#: ../../electronic/spin_restriction.rst:136
+#: ../../electronic/spin_restriction.rst:137
 msgid ""
 "\\begin{aligned}\n"
 "\\sigma_g(1)\\sigma_g(2)=\\frac{1}{2(1+s)}\\Bigl[&\n"
@@ -362,11 +362,11 @@ msgstr ""
 "terms}}\\Bigr]\n"
 "\\end{aligned}"
 
-#: ../../electronic/spin_restriction.rst:145
+#: ../../electronic/spin_restriction.rst:146
 msgid ""
-"となる。共有結合項は2つの電子が別々の原子にいる配置（H–H）、イオン項は 両方が同じ原子にいる配置（H\\ :sup:`+`\\ H\\ "
-":sup:`−`）を表す。RHFでは原子間距離を変えても、展開式の共有結合項とイオン項に同じ係数が掛かる。 "
-"原子を引き離した極限でもイオン対の寄与が残るので、RHFのエネルギーは中性の水素原子2個のエネルギーの和より高くなる。"
+"となる。 共有結合項は2つの電子が別々の原子に1個ずつ分かれる配置（H–H）、イオン項は2つの電子が同じ原子に集まる配置（H\\ "
+":sup:`+`\\ H\\ :sup:`−`）を表す。 RHFでは、原子間距離を変えても展開式の共有結合項とイオン項には同じ係数が掛かる。 "
+"解離極限でもイオン対の寄与が残るため、RHFのエネルギーは中性の水素原子2個のエネルギーの和より高くなる。"
 msgstr ""
 "The covalent terms describe configurations with the two electrons on "
 "different atoms (H–H). The ionic terms describe configurations with both "
@@ -376,13 +376,13 @@ msgstr ""
 "contribution persists, so the RHF energy exceeds the sum of the energies "
 "of two neutral hydrogen atoms."
 
-#: ../../electronic/spin_restriction.rst:149
+#: ../../electronic/spin_restriction.rst:151
 msgid "UHFでは、α電子とβ電子の軌道を"
 msgstr ""
 "In UHF, the orbitals of the α and β electrons can be chosen independently"
 " as"
 
-#: ../../electronic/spin_restriction.rst:151
+#: ../../electronic/spin_restriction.rst:153
 msgid ""
 "\\phi^\\alpha\\propto\\cos\\theta\\,\\chi_A+\\sin\\theta\\,\\chi_B,\\qquad"
 "\n"
@@ -392,7 +392,7 @@ msgstr ""
 "\n"
 "\\phi^\\beta\\propto\\sin\\theta\\,\\chi_A+\\cos\\theta\\,\\chi_B"
 
-#: ../../electronic/spin_restriction.rst:156
+#: ../../electronic/spin_restriction.rst:158
 msgid ""
 "のように別々に選べる。:math:`\\theta=\\pi/4` がRHFの解である。原子間距離が "
 "Coulson–Fischer点と呼ばれる距離を超えると、:math:`\\theta\\ne\\pi/4` の解の方が "
@@ -406,7 +406,7 @@ msgstr ""
 "(:math:`s\\to0` and :math:`\\theta\\to0`), the α electron is on atom A "
 "and the β electron on atom B, giving the determinant"
 
-#: ../../electronic/spin_restriction.rst:162
+#: ../../electronic/spin_restriction.rst:164
 msgid ""
 "\\Phi_{\\mathrm{UHF}}=|\\chi_A\\alpha\\,\\chi_B\\beta|\n"
 "=\\frac{1}{\\sqrt2}\\left({}^1\\Psi+{}^3\\Psi_0\\right)"
@@ -414,7 +414,7 @@ msgstr ""
 "\\Phi_{\\mathrm{UHF}}=|\\chi_A\\alpha\\,\\chi_B\\beta|\n"
 "=\\frac{1}{\\sqrt2}\\left({}^1\\Psi+{}^3\\Psi_0\\right)"
 
-#: ../../electronic/spin_restriction.rst:168
+#: ../../electronic/spin_restriction.rst:170
 #, python-brace-format
 msgid ""
 "となり、エネルギーは中性の水素原子2個の和に一致する。ここで :math:`{}^1\\Psi` は "
@@ -430,11 +430,11 @@ msgstr ""
 "contains equal singlet and triplet contributions. It therefore has no "
 "definite total spin."
 
-#: ../../electronic/spin_restriction.rst:174
+#: ../../electronic/spin_restriction.rst:176
 msgid "スピン混入と :math:`\\langle\\hat S^2\\rangle`"
 msgstr "Spin Contamination and :math:`\\langle\\hat S^2\\rangle`"
 
-#: ../../electronic/spin_restriction.rst:176
+#: ../../electronic/spin_restriction.rst:178
 msgid ""
 "非相対論的なハミルトニアンはスピンに依存しないので、厳密な固有状態は全スピン 演算子 :math:`\\hat S^2` "
 "の固有状態である。全スピン量子数を :math:`S` とすると、その状態では :math:`\\langle\\hat "
@@ -448,7 +448,7 @@ msgstr ""
 "For a single Slater determinant, writing "
 ":math:`M_S=(N_\\alpha-N_\\beta)/2` gives"
 
-#: ../../electronic/spin_restriction.rst:181
+#: ../../electronic/spin_restriction.rst:183
 #, python-brace-format
 msgid ""
 "\\langle\\hat S^2\\rangle\n"
@@ -461,7 +461,7 @@ msgstr ""
 "-\\sum_{i=1}^{N_\\alpha}\\sum_{j=1}^{N_\\beta}\n"
 "\\bigl|\\langle\\phi_i^\\alpha|\\phi_j^\\beta\\rangle\\bigr|^2"
 
-#: ../../electronic/spin_restriction.rst:189
+#: ../../electronic/spin_restriction.rst:191
 msgid ""
 "が成り立つ [Szabo1996]_。閉殻RHFでは占有軌道どうしの重なりが単位行列になり、 最後の和が :math:`N_\\beta` "
 "に等しいので :math:`\\langle\\hat S^2\\rangle=0` である。 "
@@ -484,7 +484,7 @@ msgstr ""
 "bound is reached when the occupied α orbitals are orthogonal to the "
 "occupied β orbitals."
 
-#: ../../electronic/spin_restriction.rst:197
+#: ../../electronic/spin_restriction.rst:199
 msgid ""
 "解離した水素分子 :eq:`sr-h2-uhf` では :math:`N_\\alpha=N_\\beta=1`、 "
 ":math:`\\langle\\chi_A|\\chi_B\\rangle=0` なので :math:`\\langle\\hat "
@@ -496,11 +496,11 @@ msgstr ""
 "S^2\\rangle=1`, as expected for an equal mixture of the singlet (0) and "
 "triplet (2)."
 
-#: ../../electronic/spin_restriction.rst:202
+#: ../../electronic/spin_restriction.rst:204
 msgid "αとβの軌道エネルギーが一致する場合"
 msgstr "When the α and β Orbital Energies Coincide"
 
-#: ../../electronic/spin_restriction.rst:204
+#: ../../electronic/spin_restriction.rst:206
 msgid ""
 "スピン非制限解ではαとβのFock行列が異なるので、軌道エネルギーも一般には異なる。 "
 "ただし、空間対称操作でαとβの分布が入れ替わる場合は一致する。原子の並べ替えを 表す直交行列を :math:`R`\\ "
@@ -514,12 +514,12 @@ msgstr ""
 "two-electron integrals are invariant under :math:`R`. If the solution "
 "satisfies"
 
-#: ../../electronic/spin_restriction.rst:209
+#: ../../electronic/spin_restriction.rst:211
 #, python-brace-format
 msgid "D^\\beta=RD^\\alpha R^{\\mathsf T}"
 msgstr "D^\\beta=RD^\\alpha R^{\\mathsf T}"
 
-#: ../../electronic/spin_restriction.rst:213
+#: ../../electronic/spin_restriction.rst:215
 #, python-brace-format
 msgid ""
 "を満たすと、全密度 :math:`D=D^\\alpha+D^\\beta` は :math:`R` で不変になる。 :eq:`sr-fock-"
@@ -541,11 +541,11 @@ msgstr ""
 "interchanges odd- and even-numbered atoms. A solution with alternating "
 "spins can therefore satisfy this condition."
 
-#: ../../electronic/spin_restriction.rst:222
+#: ../../electronic/spin_restriction.rst:224
 msgid "説明用の事例：水素原子鎖"
 msgstr "Worked Example: Hydrogen Atom Chain"
 
-#: ../../electronic/spin_restriction.rst:224
+#: ../../electronic/spin_restriction.rst:226
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_ では、STO-"
@@ -566,79 +566,78 @@ msgstr ""
 "The atomic spin density is the α electron population assigned to an atom "
 "minus its β electron population."
 
-#: ../../electronic/spin_restriction.rst:230
+#: ../../electronic/spin_restriction.rst:232
 msgid ":math:`N=32` の水素原子鎖でのスピン制限解と非制限解"
 msgstr ""
 "Spin-restricted and spin-unrestricted solutions for a hydrogen atom chain"
 " with :math:`N=32`"
 
-#: ../../electronic/spin_restriction.rst:234
+#: ../../electronic/spin_restriction.rst:236
 msgid "手法"
 msgstr "Method"
 
-#: ../../electronic/spin_restriction.rst:235
+#: ../../electronic/spin_restriction.rst:237
 msgid "制限解とのエネルギー差（eV/原子）"
 msgstr "Energy difference from the restricted solution (eV/atom)"
 
-#: ../../electronic/spin_restriction.rst:236
+#: ../../electronic/spin_restriction.rst:238
 msgid "Löwdin原子スピン密度（中央の2原子）"
 msgstr "Löwdin atomic spin density (two central atoms)"
 
-#: ../../electronic/spin_restriction.rst:237
+#: ../../electronic/spin_restriction.rst:239
 msgid ":math:`\\langle\\hat S^2\\rangle`"
 msgstr ":math:`\\langle\\hat S^2\\rangle`"
 
-#: ../../electronic/spin_restriction.rst:238
+#: ../../electronic/spin_restriction.rst:240
 msgid "RHF"
 msgstr "RHF"
 
-#: ../../electronic/spin_restriction.rst:239
-#: ../../electronic/spin_restriction.rst:240
 #: ../../electronic/spin_restriction.rst:241
-#: ../../electronic/spin_restriction.rst:247
-#: ../../electronic/spin_restriction.rst:248
+#: ../../electronic/spin_restriction.rst:242
+#: ../../electronic/spin_restriction.rst:243
 #: ../../electronic/spin_restriction.rst:249
+#: ../../electronic/spin_restriction.rst:250
+#: ../../electronic/spin_restriction.rst:251
 msgid "0"
 msgstr "0"
 
-#: ../../electronic/spin_restriction.rst:242
+#: ../../electronic/spin_restriction.rst:244
 msgid "UHF"
 msgstr "UHF"
 
-#: ../../electronic/spin_restriction.rst:243
+#: ../../electronic/spin_restriction.rst:245
 msgid "−1.49"
 msgstr "−1.49"
 
-#: ../../electronic/spin_restriction.rst:244
+#: ../../electronic/spin_restriction.rst:246
 msgid ":math:`\\pm0.895`"
 msgstr ":math:`\\pm0.895`"
 
-#: ../../electronic/spin_restriction.rst:245
+#: ../../electronic/spin_restriction.rst:247
 msgid "12.97"
 msgstr "12.97"
 
-#: ../../electronic/spin_restriction.rst:246
+#: ../../electronic/spin_restriction.rst:248
 msgid "RKS-PBE"
 msgstr "RKS-PBE"
 
-#: ../../electronic/spin_restriction.rst:250
+#: ../../electronic/spin_restriction.rst:252
 msgid "UKS-PBE"
 msgstr "UKS-PBE"
 
-#: ../../electronic/spin_restriction.rst:251
+#: ../../electronic/spin_restriction.rst:253
 msgid "−0.125"
 msgstr "−0.125"
 
-#: ../../electronic/spin_restriction.rst:252
+#: ../../electronic/spin_restriction.rst:254
 msgid ":math:`\\pm0.614`"
 msgstr ":math:`\\pm0.614`"
 
-#: ../../electronic/spin_restriction.rst:253
+#: ../../electronic/spin_restriction.rst:255
 msgid "6.89"
 msgstr "6.89"
 
-#: ../../electronic/spin_restriction.rst:255
-#, python-brace-format
+#: ../../electronic/spin_restriction.rst:257
 msgid ""
 "非制限計算では、\\ :ref:`Löwdin解析<lowdin>`\\ による原子スピン密度の符号が1原子ごとに反転する。 "
 "この反強磁性的な解のエネルギーは、HFでもPBEでも、それぞれに対応する制限解より低い。 UHFの :math:`\\langle\\hat "
@@ -655,7 +654,7 @@ msgstr ""
 "seen in the dissociated hydrogen molecule (Equation :eq:`sr-h2-uhf`) "
 "occurs throughout the chain."
 
-#: ../../electronic/spin_restriction.rst:260
+#: ../../electronic/spin_restriction.rst:262
 #, python-brace-format
 msgid ""
 "鎖の反転で対応する原子を組にすると、原子 :math:`i` のスピン密度 :math:`m_i` は "
@@ -668,7 +667,7 @@ msgstr ""
 "example, consistent with the result for spin distributions that "
 "interchange under inversion."
 
-#: ../../electronic/spin_restriction.rst:263
+#: ../../electronic/spin_restriction.rst:265
 msgid ""
 "UKSの :math:`\\langle\\hat S^2\\rangle` は、Kohn–Sham軌道の行列式に :eq:`sr-s2` を "
 "適用した値である。Kohn–Sham行列式は実際の多電子波動関数ではないので、この値は スピン対称性の破れの程度を示す目安として扱う "
@@ -680,24 +679,23 @@ msgstr ""
 " wave function, treat this value only as a rough indicator of the degree "
 "of spin symmetry breaking [Theophilou2007]_."
 
-#: ../../electronic/spin_restriction.rst:268
+#: ../../electronic/spin_restriction.rst:270
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../electronic/spin_restriction.rst:270
+#: ../../electronic/spin_restriction.rst:272
 msgid ""
-"非制限計算で得たエネルギーの低い解は、スピン対称性を破った平均場解であり、 "
-"全スピンの定まった厳密な固有状態をそのまま表すものではない。エネルギーが下がる "
-"ことは、制限計算では表せなかった電子相関の一部を、スピン密度の空間的な秩序という 形で取り込んだ結果と見ることができる。一方で、スピン密度や "
-":math:`\\langle\\hat S^2\\rangle` など、対称性に関わる量は大きく歪むことがある。"
+"非制限計算で得られるこの低エネルギー解は、スピン対称性を破った平均場解であり、全スピンが定まった厳密な固有状態をそのまま表すものではない。 "
+"エネルギーが下がるのは、制限計算では表現できない相関の効果の一部を、スピン密度の空間的な偏り（秩序）という形で取り込んだためとみなせる。 "
+"一方、スピン密度や :math:`\\langle\\hat S^2\\rangle` などは、対称性の破れによって大きく歪むことがある。"
 msgstr ""
-"The lower-energy solution from an unrestricted calculation is a mean-"
+"This lower-energy solution from an unrestricted calculation is a mean-"
 "field solution with broken spin symmetry. It does not directly represent "
 "an exact eigenstate with definite total spin. The energy reduction can be"
 " interpreted as capturing some of the electron correlation missing from "
-"the restricted calculation through spatial ordering of the spin density. "
-"However, quantities related to symmetry, such as the spin density and "
-":math:`\\langle\\hat S^2\\rangle`, can be substantially distorted."
+"the restricted calculation through a spatially uneven, ordered spin "
+"density. However, symmetry breaking can substantially distort quantities "
+"such as the spin density and :math:`\\langle\\hat S^2\\rangle`."
 
 #: ../../electronic/spin_restriction.rst:276
 msgid ""

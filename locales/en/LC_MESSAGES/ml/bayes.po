@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -24,35 +24,38 @@ msgid "ベイズ推定"
 msgstr "Bayesian Inference"
 
 #: ../../ml/bayes.rst:7
-msgid "線形回帰の重みには、観測後にも不確かさが残る。重みの事後分布を保持しておくと、追加のデータで推定を更新でき、新しい入力での観測値も分布として予測できる。"
+msgid ""
+"線形回帰の重みには、データを観測した後も不確かさが残る。 重みを一つの推定値に絞らず、事後分布として持っておくと、追加のデータで推定を更新できる。"
+" また、新しい入力に対する観測値を、単一の値ではなく確率分布として予測できる。"
 msgstr ""
 "The weights in linear regression remain uncertain even after we observe "
-"the data. Keeping the posterior distribution of the weights lets us "
-"update our estimates as new data arrive and predict a distribution of "
-"observations at new inputs."
+"the data. Keeping the posterior distribution of the weights instead of a "
+"single estimate lets us update our estimates as new data arrive. At a new"
+" input, we can also predict a probability distribution for the "
+"observation rather than a single value."
 
-#: ../../ml/bayes.rst:9
+#: ../../ml/bayes.rst:11
 msgid "**前提知識**: :ref:`map`、多変量ガウス分布、平方完成と行列の積。"
 msgstr ""
 "**Prerequisites**: :ref:`map`, the multivariate Gaussian distribution, "
 "completing the square, and matrix multiplication."
 
-#: ../../ml/bayes.rst:11
+#: ../../ml/bayes.rst:13
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../ml/bayes.rst:13
+#: ../../ml/bayes.rst:15
 msgid "重みの事後分布を求め、逐次学習とバッチ学習の等価性を示し、新しい出力の予測平均と共分散を読み取る。"
 msgstr ""
 "Derive the posterior distribution of the weights, show the equivalence of"
 " sequential learning and batch learning, and identify the predictive mean"
 " and covariance of new outputs."
 
-#: ../../ml/bayes.rst:17
+#: ../../ml/bayes.rst:19
 msgid "パラメータの事後分布"
 msgstr "Posterior Distribution of the Parameters"
 
-#: ../../ml/bayes.rst:19
+#: ../../ml/bayes.rst:21
 #, python-brace-format
 msgid ""
 "線形回帰の\\ :math:`M`\\ 個の重み\\ :math:`\\boldsymbol{w}`\\ に、平均\\ "
@@ -64,7 +67,7 @@ msgstr ""
 ":math:`\\boldsymbol{S}_0`\\  as the covariance matrix of a \\ "
 ":ref:`Gaussian prior distribution <gaussian_dist>`\\ ."
 
-#: ../../ml/bayes.rst:21
+#: ../../ml/bayes.rst:23
 msgid ""
 "p(\\boldsymbol{w})\n"
 "=\n"
@@ -92,7 +95,7 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:35
+#: ../../ml/bayes.rst:37
 #, python-brace-format
 msgid ""
 "入力\\ :math:`\\boldsymbol{X}`\\ と重みを固定すると、各観測値の平均を並べたベクトルは計画行列\\ "
@@ -107,7 +110,7 @@ msgstr ""
 ":math:`\\sigma_\\varepsilon^2`\\ . The corresponding \\ :ref:`likelihood "
 "function <likelihood_function>`\\  is given by Equation \\ :eq:`ml3`\\ ."
 
-#: ../../ml/bayes.rst:39
+#: ../../ml/bayes.rst:41
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
 "=\n"
@@ -128,17 +131,19 @@ msgstr ""
 "(\\boldsymbol{t}-\\boldsymbol{\\Phi}\\boldsymbol{w})\n"
 "\\right)}\n"
 "\n"
-
-#: ../../ml/bayes.rst:49
-msgid "ベイズの定理によれば、重みの事後密度は尤度と事前密度の積に比例する。分母はその積をすべての重みについて積分した規格化定数である。"
-msgstr ""
-"By Bayes' theorem, the posterior density of the weights is proportional "
-"to the product of the likelihood and the prior density. The denominator "
-"is the normalization constant obtained by integrating this product over "
-"all weights."
 
 #: ../../ml/bayes.rst:51
 msgid ""
+"ベイズの定理によれば、観測後の重みの事後密度は、尤度と事前密度の積に比例する。 "
+"分母はその積を重みの全範囲で積分した値であり、事後密度を積分すると1になるように規格化する。"
+msgstr ""
+"By Bayes' theorem, the posterior density of the weights is proportional "
+"to the product of the likelihood and the prior density. The denominator "
+"is the integral of this product over all weights. It normalizes the "
+"posterior density so that its integral is 1."
+
+#: ../../ml/bayes.rst:54
+msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}, \\boldsymbol{t})\n"
 "= \\frac{\n"
 "p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
@@ -153,7 +158,7 @@ msgstr ""
 "}{p(\\boldsymbol{t} | \\boldsymbol{X})} ,\n"
 "\n"
 
-#: ../../ml/bayes.rst:59
+#: ../../ml/bayes.rst:62
 #, python-brace-format
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{X})\n"
@@ -168,7 +173,7 @@ msgstr ""
 "p(\\boldsymbol{w})d\\boldsymbol{w} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:66
+#: ../../ml/bayes.rst:69
 #, python-brace-format
 msgid ""
 "ノイズ分散の逆数（精度）を\\ :math:`\\beta=\\sigma_\\varepsilon^{-2}`\\ と書く。 式\\ "
@@ -179,7 +184,7 @@ msgstr ""
 "and prior density into the numerator of Equation \\ :eq:`bayes2`\\  gives"
 " two contributions to the exponent, each quadratic in the weights."
 
-#: ../../ml/bayes.rst:70
+#: ../../ml/bayes.rst:73
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
 "p(\\boldsymbol{w})\n"
@@ -217,7 +222,7 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:88
+#: ../../ml/bayes.rst:91
 #, python-brace-format
 msgid ""
 "二つの二次式を展開すると、重みの二次項には\\ "
@@ -233,7 +238,7 @@ msgstr ""
 "  in the linear term. Completing the square in the weights gives the "
 "following expression."
 
-#: ../../ml/bayes.rst:91
+#: ../../ml/bayes.rst:94
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{X}, \\boldsymbol{w})\n"
 "p(\\boldsymbol{w})\n"
@@ -257,7 +262,7 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:103
+#: ../../ml/bayes.rst:106
 #, python-brace-format
 msgid ""
 "平方完成後の二次項の行列を\\ :math:`\\boldsymbol{S}_1^{-1}`、二次式の中心を\\ "
@@ -268,7 +273,7 @@ msgstr ""
 ":math:`\\boldsymbol{m}_1`\\ . Matching coefficients gives the following "
 "two equations."
 
-#: ../../ml/bayes.rst:105
+#: ../../ml/bayes.rst:108
 #, python-brace-format
 msgid ""
 "\\boldsymbol{S}_1^{-1}\n"
@@ -285,7 +290,7 @@ msgstr ""
 "\\beta \\boldsymbol{\\Phi}^\\top \\boldsymbol{\\Phi} ,\n"
 "\n"
 
-#: ../../ml/bayes.rst:113
+#: ../../ml/bayes.rst:116
 #, python-brace-format
 msgid ""
 "\\boldsymbol{m}_1\n"
@@ -306,7 +311,7 @@ msgstr ""
 "\\right)\n"
 "\n"
 
-#: ../../ml/bayes.rst:123
+#: ../../ml/bayes.rst:126
 #, python-brace-format
 msgid ""
 "重みに依存しない因子は、分子とその積分である分母に共通なので打ち消し合う。 したがって、式\\ :eq:`bayes2`\\ は平均\\ "
@@ -317,7 +322,7 @@ msgstr ""
 ":eq:`bayes2`\\  therefore gives a Gaussian distribution with mean \\ "
 ":math:`\\boldsymbol{m}_1` and covariance \\ :math:`\\boldsymbol{S}_1`\\ ."
 
-#: ../../ml/bayes.rst:126
+#: ../../ml/bayes.rst:129
 msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}, \\boldsymbol{t})\n"
 "=\n"
@@ -345,11 +350,11 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:142
+#: ../../ml/bayes.rst:145
 msgid "逐次学習"
 msgstr "Sequential Learning"
 
-#: ../../ml/bayes.rst:144
+#: ../../ml/bayes.rst:147
 msgid ""
 "追加の観測を得たときには、それまでの重みの事後分布を事前分布として更新できる。 式\\ :eq:`pgp3`\\ の\\ :math:`N`\\ "
 "組に続いて、新たに\\ :math:`N_2`\\ 組のデータを観測したとする。"
@@ -359,7 +364,7 @@ msgstr ""
 "update. Suppose the dataset in Equation \\ :eq:`pgp3`\\ , with \\ "
 ":math:`N`\\  observed pairs, is followed by \\ :math:`N_2`\\  new pairs."
 
-#: ../../ml/bayes.rst:147
+#: ../../ml/bayes.rst:150
 msgid ""
 "\\boldsymbol{D}_2\n"
 "\\equiv\n"
@@ -375,7 +380,7 @@ msgstr ""
 "\\; \\dots \\; (\\boldsymbol{x}_{N+N_2}, t_{N+N_2}) \\} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:154
+#: ../../ml/bayes.rst:157
 #, python-brace-format
 msgid ""
 "追加分の入力を\\ :math:`\\boldsymbol{X}_2`、観測値を\\ :math:`\\boldsymbol{t}_2`\\ "
@@ -388,7 +393,7 @@ msgstr ""
 "functions as in Equation \\ :eq:`pgp6`\\ , evaluated at the additional "
 "inputs."
 
-#: ../../ml/bayes.rst:157
+#: ../../ml/bayes.rst:160
 #, python-brace-format
 msgid ""
 "\\boldsymbol{\\Phi}_2\n"
@@ -417,13 +422,13 @@ msgstr ""
 "\\end{pmatrix} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:167
+#: ../../ml/bayes.rst:170
 msgid "追加分の尤度に、それまでの事後密度（式\\ :eq:`bayes8`）を掛けて規格化する。"
 msgstr ""
 "Multiply the likelihood of the additional data by the previous posterior "
 "density (Equation \\ :eq:`bayes8`) and normalize the product."
 
-#: ../../ml/bayes.rst:169
+#: ../../ml/bayes.rst:172
 msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}_2, \\boldsymbol{t}_2, "
 "\\boldsymbol{X}, \\boldsymbol{t})\n"
@@ -443,7 +448,7 @@ msgstr ""
 "\\boldsymbol{t})} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:177
+#: ../../ml/bayes.rst:180
 msgid ""
 "追加分も同じノイズモデルに従うので、平方完成の計算は最初の更新と同じである。 式\\ :eq:`bayes6`、\\ :eq:`bayes7`\\"
 " の事前平均と共分散を更新済みの値に置き換え、追加分のデータを入れる。"
@@ -453,7 +458,7 @@ msgstr ""
 ":eq:`bayes7`\\ , replace the prior mean and covariance with their updated"
 " values and use the new data."
 
-#: ../../ml/bayes.rst:180
+#: ../../ml/bayes.rst:183
 #, python-brace-format
 msgid ""
 "\\boldsymbol{S}_2^{-1}\n"
@@ -470,7 +475,7 @@ msgstr ""
 "\\beta \\boldsymbol{\\Phi}_2^\\top \\boldsymbol{\\Phi}_2 ,\n"
 "\n"
 
-#: ../../ml/bayes.rst:188
+#: ../../ml/bayes.rst:191
 #, python-brace-format
 msgid ""
 "\\boldsymbol{m}_2\n"
@@ -491,13 +496,13 @@ msgstr ""
 "\\right) .\n"
 "\n"
 
-#: ../../ml/bayes.rst:198
+#: ../../ml/bayes.rst:201
 msgid "式\\ :eq:`bayes10`\\ の事後分布は、この平均と共分散で次のように書ける。"
 msgstr ""
 "With this mean and covariance, the posterior distribution in Equation \\ "
 ":eq:`bayes10`\\  takes the following form."
 
-#: ../../ml/bayes.rst:200
+#: ../../ml/bayes.rst:203
 msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}_2, \\boldsymbol{t}_2, "
 "\\boldsymbol{X}, \\boldsymbol{t})\n"
@@ -527,25 +532,28 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:214
-msgid "更新後も事後分布はガウス分布なので、その平均と共分散を次の更新に引き継げる。追加の観測があるたびに同じ計算を繰り返せる。"
+#: ../../ml/bayes.rst:217
+msgid ""
+"更新後の事後分布もガウス分布なので、得られた平均と共分散を次の更新で事前分布の平均と共分散として使える。 "
+"新しい観測が加わるたびに、同じ計算を繰り返せる。"
 msgstr ""
 "The posterior distribution is still a Gaussian distribution after the "
-"update, so its mean and covariance carry over to the next update. We can "
-"repeat the same calculation whenever new observations arrive."
+"update, so its mean and covariance serve as the mean and covariance of "
+"the prior distribution for the next update. We can repeat the same "
+"calculation whenever new observations arrive."
 
-#: ../../ml/bayes.rst:218
+#: ../../ml/bayes.rst:222
 msgid "逐次学習とバッチ学習の等価性"
 msgstr "Equivalence of Sequential Learning and Batch Learning"
 
-#: ../../ml/bayes.rst:220
+#: ../../ml/bayes.rst:224
 msgid "同じ\\ :math:`N+N_2`\\ 組を一度に使うバッチ学習では、最初の事前分布（式\\ :eq:`bayes1`）に全データの尤度を掛ける。"
 msgstr ""
 "Batch learning uses the same \\ :math:`N+N_2`\\  pairs all at once, "
 "multiplying the original prior distribution (Equation \\ :eq:`bayes1`) by"
 " the likelihood of all the data."
 
-#: ../../ml/bayes.rst:222
+#: ../../ml/bayes.rst:226
 msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}, \\boldsymbol{X}_2, \\boldsymbol{t}, "
 "\\boldsymbol{t}_2)\n"
@@ -567,7 +575,7 @@ msgstr ""
 "\\boldsymbol{X}_2)}\n"
 "\n"
 
-#: ../../ml/bayes.rst:230
+#: ../../ml/bayes.rst:234
 msgid ""
 "二組のデータの寄与を足すと、バッチ学習で得た精度行列\\ :math:`\\tilde{\\boldsymbol{S}}_1^{-1}`\\ "
 "と平均\\ :math:`\\tilde{\\boldsymbol{m}}_1`\\ を逐次学習の値で表せる。"
@@ -577,7 +585,7 @@ msgstr ""
 "\\ :math:`\\tilde{\\boldsymbol{m}}_1`\\  from batch learning in terms of "
 "their counterparts from sequential learning."
 
-#: ../../ml/bayes.rst:232
+#: ../../ml/bayes.rst:236
 msgid ""
 "\\tilde{\\boldsymbol{S}}_1^{-1}\n"
 "\\equiv\n"
@@ -609,7 +617,7 @@ msgstr ""
 "\\boldsymbol{S}_2^{-1}\n"
 "\n"
 
-#: ../../ml/bayes.rst:248
+#: ../../ml/bayes.rst:252
 msgid ""
 "\\tilde{\\boldsymbol{m}}_1\n"
 "\\equiv\n"
@@ -647,7 +655,7 @@ msgstr ""
 "\\boldsymbol{m}_2\n"
 "\n"
 
-#: ../../ml/bayes.rst:267
+#: ../../ml/bayes.rst:271
 #, python-brace-format
 msgid ""
 "精度行列と平均がともに一致するので、同じモデルとデータなら、逐次学習でもバッチ学習でも同じ事後分布（式\\ "
@@ -662,7 +670,7 @@ msgstr ""
 ":math:`\\boldsymbol{X}_N,\\boldsymbol{t}_N`, and the posterior mean and "
 "covariance by \\ :math:`\\boldsymbol{m}_N,\\boldsymbol{S}_N`\\ ."
 
-#: ../../ml/bayes.rst:270
+#: ../../ml/bayes.rst:274
 msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}_N, \\boldsymbol{t}_N)\n"
 "=\n"
@@ -690,25 +698,28 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:286
+#: ../../ml/bayes.rst:290
 msgid "出力データの予測分布"
 msgstr "Predictive Distribution of the Outputs"
 
-#: ../../ml/bayes.rst:288
+#: ../../ml/bayes.rst:292
 #, python-brace-format
 msgid ""
-"学習済みの事後分布を使って、新しい\\ :math:`N_{\\rm new}`\\ 個の入力\\ "
-":math:`\\boldsymbol{X}_{\\rm new}`\\ での観測値\\ :math:`\\boldsymbol{t}_{\\rm"
-" new}`\\ を予測する。 重みごとの出力の条件付き密度を、その重みの事後密度で重み付けして積分したものが予測密度である。"
+"学習後の重みの事後分布を使って、新しい\\ :math:`N_{\\rm new}`\\ 個の入力\\ "
+":math:`\\boldsymbol{X}_{\\rm new}`\\ に対する観測値\\ "
+":math:`\\boldsymbol{t}_{\\rm new}`\\ を予測する。 "
+"重みを一つに固定すれば、その重みに対する出力の条件付き密度が得られる。 "
+"予測密度は、各重みでの条件付き密度を、その重みの事後密度で重み付けし、重みについて積分したものである。"
 msgstr ""
-"We use the posterior distribution from training to predict observations "
-"at the \\ :math:`N_{\\rm new}`\\  new inputs \\ "
-":math:`\\boldsymbol{X}_{\\rm new}`\\ . To obtain the predictive density "
-"of these observations \\ :math:`\\boldsymbol{t}_{\\rm new}`\\ , we "
-"integrate the conditional output density over the weights, weighting it "
-"by their posterior density."
+"At the \\ :math:`N_{\\rm new}`\\  new inputs \\ "
+":math:`\\boldsymbol{X}_{\\rm new}`\\ , we use the posterior distribution "
+"of the weights after training to predict the observations \\ "
+":math:`\\boldsymbol{t}_{\\rm new}`\\ . For fixed weights, the model gives"
+" the conditional density of the output. To obtain the predictive density,"
+" we multiply this conditional density by the posterior density of the "
+"weights and integrate over all weights."
 
-#: ../../ml/bayes.rst:291
+#: ../../ml/bayes.rst:296
 #, python-brace-format
 msgid ""
 "p(\\boldsymbol{t}_{\\rm new} | \\boldsymbol{X}_{\\rm new}, "
@@ -729,7 +740,7 @@ msgstr ""
 "d\\boldsymbol{w} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:298
+#: ../../ml/bayes.rst:303
 #, python-brace-format
 msgid ""
 "新しい入力での計画行列を\\ :math:`\\boldsymbol{\\Phi}_{\\rm new}`\\ とする。 式\\ "
@@ -739,7 +750,7 @@ msgstr ""
 "the new inputs. The exponential factor of the integrand in Equation \\ "
 ":eq:`bayes16`\\  has the following form."
 
-#: ../../ml/bayes.rst:301
+#: ../../ml/bayes.rst:306
 msgid ""
 "\\exp{\\left(\n"
 "-\\frac{\\beta}{2}\n"
@@ -767,7 +778,7 @@ msgstr ""
 "\\right)}\n"
 "\n"
 
-#: ../../ml/bayes.rst:312
+#: ../../ml/bayes.rst:317
 msgid "今回は積分後に予測密度そのものが必要なので、規格化係数も求める。まず重みと新しい出力の同時分布を考え、この二つを縦に並べたベクトルについて指数を平方完成する。"
 msgstr ""
 "Here we need the predictive density itself after integration, so we also "
@@ -775,7 +786,7 @@ msgstr ""
 "the weights and the new outputs. Stack the two vectors and complete the "
 "square in the exponent with respect to the stacked vector."
 
-#: ../../ml/bayes.rst:314
+#: ../../ml/bayes.rst:319
 #, python-brace-format
 msgid ""
 "-\\frac{1}{2}\n"
@@ -826,7 +837,7 @@ msgstr ""
 "\\boldsymbol{m}_N^\\top\\boldsymbol{S}_N^{-1}\\boldsymbol{m}_N\n"
 "\n"
 
-#: ../../ml/bayes.rst:335
+#: ../../ml/bayes.rst:340
 #, python-brace-format
 msgid ""
 "= -\\frac{1}{2}\n"
@@ -893,7 +904,7 @@ msgstr ""
 "\\boldsymbol{m}_N^\\top\\boldsymbol{S}_N^{-1}\\boldsymbol{m}_N .\n"
 "\n"
 
-#: ../../ml/bayes.rst:365
+#: ../../ml/bayes.rst:370
 #, python-brace-format
 msgid "この平方完成で使った精度行列\\ :math:`\\boldsymbol{R}^{-1}`\\ は、同時分布の二次項の係数である。"
 msgstr ""
@@ -901,7 +912,7 @@ msgstr ""
 "the square is the coefficient matrix of the quadratic term in the "
 "exponent of the joint distribution."
 
-#: ../../ml/bayes.rst:367
+#: ../../ml/bayes.rst:372
 #, python-brace-format
 msgid ""
 "\\boldsymbol{R}^{-1}\n"
@@ -926,7 +937,7 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../ml/bayes.rst:378
+#: ../../ml/bayes.rst:383
 #, python-brace-format
 msgid ""
 "同時分布の共分散行列\\ :math:`\\boldsymbol{R}`\\ は、\\ "
@@ -936,7 +947,7 @@ msgstr ""
 "distribution follows from the \\ :ref:`formula for the inverse of a block"
 " matrix <matform_block>`\\ ."
 
-#: ../../ml/bayes.rst:380
+#: ../../ml/bayes.rst:385
 #, python-brace-format
 msgid ""
 "\\boldsymbol{R}\n"
@@ -961,14 +972,14 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../ml/bayes.rst:391
+#: ../../ml/bayes.rst:396
 msgid "一次項の係数にこの共分散行列を掛けると、重みと出力の平均が順に現れる。"
 msgstr ""
 "Multiplying this covariance matrix by the coefficient vector of the "
 "linear term gives a vector containing the weight means first and the "
 "output means second."
 
-#: ../../ml/bayes.rst:393
+#: ../../ml/bayes.rst:398
 #, python-brace-format
 msgid ""
 "\\boldsymbol{R}\n"
@@ -995,7 +1006,7 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../ml/bayes.rst:406
+#: ../../ml/bayes.rst:411
 msgid ""
 "式\\ :eq:`bayes21`\\ を代入すると、式\\ :eq:`bayes18`\\ の右辺第2項と第3項は打ち消し合う。 "
 "残った二次式を重みについてもう一度平方完成し、重みを含む項と出力だけの項に分ける。"
@@ -1006,7 +1017,7 @@ msgstr ""
 "quadratic into a term that contains the weights and a term that depends "
 "only on the outputs."
 
-#: ../../ml/bayes.rst:409
+#: ../../ml/bayes.rst:414
 #, python-brace-format
 msgid ""
 "-\\frac{1}{2}\n"
@@ -1037,7 +1048,7 @@ msgstr ""
 "\\end{pmatrix} \\\\\n"
 "\n"
 
-#: ../../ml/bayes.rst:421
+#: ../../ml/bayes.rst:426
 #, python-brace-format
 msgid ""
 "=\n"
@@ -1070,7 +1081,7 @@ msgstr ""
 "new}\\boldsymbol{m}_N \\right)\n"
 "\n"
 
-#: ../../ml/bayes.rst:433
+#: ../../ml/bayes.rst:438
 #, python-brace-format
 msgid ""
 "=\n"
@@ -1099,7 +1110,7 @@ msgstr ""
 "new}\\boldsymbol{m}_N \\right)\n"
 "\n"
 
-#: ../../ml/bayes.rst:444
+#: ../../ml/bayes.rst:449
 #, python-brace-format
 msgid ""
 "ここで使う\\ :math:`\\boldsymbol{S}_{N+1}^{-1}`\\ は重みの二次項の係数、\\ "
@@ -1115,7 +1126,7 @@ msgstr ""
 "new inputs together. This group contains \\ :math:`N_{\\rm new}`\\  "
 "prediction points."
 
-#: ../../ml/bayes.rst:447
+#: ../../ml/bayes.rst:452
 #, python-brace-format
 msgid ""
 "\\boldsymbol{S}_{N+1}^{-1}\n"
@@ -1130,7 +1141,7 @@ msgstr ""
 "new}^\\top\\boldsymbol{\\Phi}_{\\rm new} ,\n"
 "\n"
 
-#: ../../ml/bayes.rst:453
+#: ../../ml/bayes.rst:458
 #, python-brace-format
 msgid ""
 "\\boldsymbol{A}_{N+1}^{-1}\n"
@@ -1145,7 +1156,7 @@ msgstr ""
 "\\boldsymbol{S}_{N+1} \\boldsymbol{\\Phi}^\\top_{\\rm new} ,\n"
 "\n"
 
-#: ../../ml/bayes.rst:459
+#: ../../ml/bayes.rst:464
 #, python-brace-format
 msgid ""
 "\\boldsymbol{m}^{\\prime}_{N+1}\n"
@@ -1166,7 +1177,7 @@ msgstr ""
 "\\right) ,\n"
 "\n"
 
-#: ../../ml/bayes.rst:468
+#: ../../ml/bayes.rst:473
 #, python-brace-format
 msgid ""
 "\\boldsymbol{m}_{N+1}\n"
@@ -1187,7 +1198,7 @@ msgstr ""
 "\\right) ,\n"
 "\n"
 
-#: ../../ml/bayes.rst:478
+#: ../../ml/bayes.rst:483
 #, python-brace-format
 msgid ""
 "式\\ :eq:`bayes22`\\ で重みの中心を\\ :math:`\\boldsymbol{m}_{N+1}`\\ とまとめるには、\\ "
@@ -1200,7 +1211,7 @@ msgstr ""
 " , only the factor containing the weights requires a \\ :ref:`Gaussian "
 "integral <gaussian_intg>`\\ ."
 
-#: ../../ml/bayes.rst:481
+#: ../../ml/bayes.rst:486
 msgid ""
 "\\int d\\boldsymbol{w}\n"
 "\\exp{\\left(\n"
@@ -1226,14 +1237,14 @@ msgstr ""
 "\n"
 "\n"
 
-#: ../../ml/bayes.rst:492
+#: ../../ml/bayes.rst:497
 msgid "この積分値に、もとの尤度と事後分布の規格化係数および出力だけの指数関数を掛けると、予測密度が得られる。"
 msgstr ""
 "The predictive density is the product of this integral, the normalization"
 " factors of the original likelihood and posterior distribution, and the "
 "exponential factor that depends only on the outputs."
 
-#: ../../ml/bayes.rst:494
+#: ../../ml/bayes.rst:499
 msgid ""
 "p(\\boldsymbol{t}_{\\rm new} | \\boldsymbol{X}_{\\rm new}, "
 "\\boldsymbol{X}_N, \\boldsymbol{t}_N)\n"
@@ -1267,14 +1278,14 @@ msgstr ""
 "\\right)}\n"
 "\n"
 
-#: ../../ml/bayes.rst:506
+#: ../../ml/bayes.rst:511
 msgid "最後に\\ :ref:`ブロック行列の行列式の公式<matform_blockdet>`\\ で係数を整理すると、予測密度は次のガウス分布となる。"
 msgstr ""
 "Finally, simplifying the normalization factor with the \\ :ref:`formula "
 "for the determinant of a block matrix <matform_blockdet>`\\  gives the "
 "following Gaussian distribution for the predictive density."
 
-#: ../../ml/bayes.rst:508
+#: ../../ml/bayes.rst:513
 msgid ""
 "p(\\boldsymbol{t}_{\\rm new} | \\boldsymbol{X}_{\\rm new}, "
 "\\boldsymbol{X}_N, \\boldsymbol{t}_N)\n"
@@ -1306,7 +1317,7 @@ msgstr ""
 "\\right)} .\n"
 "\n"
 
-#: ../../ml/bayes.rst:520
+#: ../../ml/bayes.rst:525
 #, python-brace-format
 msgid ""
 "予測平均\\ :math:`\\boldsymbol{\\Phi}_{\\rm new}\\boldsymbol{m}_N`\\ "

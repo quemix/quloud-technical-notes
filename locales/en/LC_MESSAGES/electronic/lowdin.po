@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:21+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -157,16 +157,17 @@ msgstr ""
 #: ../../electronic/lowdin.rst:54
 #, python-brace-format
 msgid ""
-"となる。正規直交基底では :math:`S=I` なので、:math:`D` の対角成分を足せば全電子数になる。 "
-"非直交基底では、異なる基底関数からの項 :math:`D_{\\mu\\nu}S_{\\nu\\mu}` も和に入る。 "
-"この2つの関数が別々の原子に属するとき、どちらの原子にどれだけ割り当てればよいかは、全電子数の式だけでは決まらない。"
+"正規直交基底では :math:`S=I` なので :math:`D` の対角成分の和がそのまま全電子数になる。 "
+"一方、非直交基底では、異なる基底関数どうしの重なりから生じる項 :math:`D_{\\mu\\nu}S_{\\nu\\mu}` も和に加わる。 "
+"この2つの基底関数が別々の原子に属する場合、その寄与をどちらの原子にどれだけ割り振るかは、全電子数の式だけでは決まらない。"
 msgstr ""
 "In an orthonormal basis, :math:`S=I`, so summing the diagonal elements of"
 " :math:`D` gives the total number of electrons. In a nonorthogonal basis,"
-" the sum also includes terms :math:`D_{\\mu\\nu}S_{\\nu\\mu}` from "
-"different basis functions. When the two functions belong to different "
-"atoms, the expression for the total electron count alone does not "
-"determine how much to assign to each atom."
+" the sum also includes terms :math:`D_{\\mu\\nu}S_{\\nu\\mu}` arising "
+"from overlap between different basis functions. When the two functions "
+"belong to different atoms, the expression for the total electron count "
+"alone does not determine how much of that contribution to assign to each "
+"atom."
 
 #: ../../electronic/lowdin.rst:58
 msgid ""
@@ -253,21 +254,13 @@ msgstr ""
 
 #: ../../electronic/lowdin.rst:98
 msgid ""
-"対称直交化を選ぶ理由は、元の基底関数との対応にある。Gram–Schmidt法の結果は基底関数を "
-"並べる順序に依存するが、対称直交化はすべての基底関数を対等に扱う。さらに、すべての正規直交系の中で "
-":math:`\\sum_\\mu\\|\\lambda_\\mu-\\chi_\\mu\\|^2` を最小にする "
-"[CK1957]_。基底全体で見て元の関数からのずれが最も小さいので、 元の :math:`\\chi_\\mu` を置いた原子に、同じ添字の "
+"対称直交化では、元の基底関数との対応を保ちやすい。 "
+"Gram–Schmidt法の結果は基底関数の並べ順に依存するが、対称直交化はすべての基底関数を対等に扱う。 さらに、すべての正規直交系の中で "
+":math:`\\sum_\\mu\\|\\lambda_\\mu-\\chi_\\mu\\|^2` を最小にする [CK1957]_。 "
+"基底全体で元の関数からのずれが最も小さいため、元の :math:`\\chi_\\mu` を置いた原子に同じ添字の "
 ":math:`\\lambda_\\mu` を対応させる。"
 msgstr ""
-"Symmetric orthogonalization preserves the correspondence with the "
-"original basis functions. The results of the Gram–Schmidt method depend "
-"on the order of the basis functions, but symmetric orthogonalization "
-"treats all of them equally. It also minimizes "
-":math:`\\sum_\\mu\\|\\lambda_\\mu-\\chi_\\mu\\|^2` over all orthonormal "
-"sets [CK1957]_. Because the deviation from the original functions is "
-"smallest for the basis as a whole, each atom that carried an original "
-"function :math:`\\chi_\\mu` is associated with the function "
-":math:`\\lambda_\\mu` of the same index."
+"Symmetric orthogonalization makes it easier to maintain the correspondence with the original basis functions. The results of the Gram–Schmidt method depend on the order of the basis functions, but symmetric orthogonalization treats all of them equally. It also minimizes :math:`\\sum_\\mu\\|\\lambda_\\mu-\\chi_\\mu\\|^2` over all orthonormal sets [CK1957]_. Because the deviation from the original functions is smallest for the basis as a whole, the function :math:`\\lambda_\\mu` of the same index is assigned to the atom that carried the original function :math:`\\chi_\\mu`."
 
 #: ../../electronic/lowdin.rst:104
 msgid "Löwdin密度行列と原子の電子数"
@@ -537,45 +530,43 @@ msgstr "Interpretation and Limitations"
 
 #: ../../electronic/lowdin.rst:218
 msgid ""
-"電子を原子に分配する方法は一意ではなく、Löwdin電子数は観測量ではない。値は基底関数の "
-"選び方に依存し、特に広がった基底関数を含む基底では、ある原子の基底関数が別の原子の "
-"周りの電子を表すようになるため、原子への割り当ての意味が薄れる。Mulliken解析、 "
-"Löwdin解析のほかに、電子密度の空間分割に基づくBader解析やHirshfeld解析、 "
-"自然軌道に基づく自然ポピュレーション解析（NPA）なども用いられる。"
+"電子を各原子へ分配する方法は一意ではなく、Löwdin電子数は物理的な観測量ではない。 その値は基底関数の選び方に依存する。 "
+"特に空間的に広がった基底関数を使うと、ある原子に置いた関数が別の原子の周辺の電子を表すこともあり、原子への割り当てが解釈しにくくなる。 "
+"Mulliken解析やLöwdin解析のほか、電子密度の空間分割に基づくBader解析やHirshfeld解析、自然軌道に基づく自然ポピュレーション解析（NPA）なども用いられる。"
 msgstr ""
 "There is no unique way to assign electrons to atoms, and Löwdin "
-"populations are not observables. The values depend on the choice of basis"
-" functions. In particular, with diffuse basis functions, a function "
-"centered on one atom can represent electrons around another, making the "
-"assignment to atoms less meaningful. Besides Mulliken analysis and Löwdin"
-" analysis, other methods include Bader and Hirshfeld analyses, which "
-"partition the electron density in space, and natural population analysis "
-"(NPA), which is based on natural orbitals."
+"populations are not physical observables. The values depend on the choice"
+" of basis functions. In particular, with diffuse basis functions, a "
+"function centered on one atom can represent electrons around another, "
+"making the assignment to atoms harder to interpret. Besides Mulliken "
+"analysis and Löwdin analysis, other methods include Bader and Hirshfeld "
+"analyses, which partition the electron density in space, and natural "
+"population analysis (NPA), which is based on natural orbitals."
 
-#: ../../electronic/lowdin.rst:224
+#: ../../electronic/lowdin.rst:223
 msgid "したがって、Löwdin電子数や原子スピン密度は、同じ手法・同じ基底で得た結果を比較し、 電子状態の傾向を読み取るための指標として扱う。"
 msgstr ""
 "Thus, compare the Löwdin population and atomic spin density obtained with"
 " the same method and basis, and treat them as indicators of trends in "
 "electronic structure."
 
-#: ../../electronic/lowdin.rst:228
+#: ../../electronic/lowdin.rst:227
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/lowdin.rst:230
+#: ../../electronic/lowdin.rst:229
 msgid ":ref:`spin_restriction`"
 msgstr ":ref:`spin_restriction`"
 
-#: ../../electronic/lowdin.rst:231
+#: ../../electronic/lowdin.rst:230
 msgid ":ref:`bond_order`"
 msgstr ":ref:`bond_order`"
 
-#: ../../electronic/lowdin.rst:232
+#: ../../electronic/lowdin.rst:231
 msgid ":ref:`projected-dos`"
 msgstr ":ref:`projected-dos`"
 
-#: ../../electronic/lowdin.rst:233
+#: ../../electronic/lowdin.rst:232
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_"
@@ -583,11 +574,11 @@ msgstr ""
 "`Do Electronic Bands Form in a Hydrogen Atom Chain? <https://example"
 ".quloud-platform.quemix.com/hydrogen_chain/band_formation.html>`_"
 
-#: ../../electronic/lowdin.rst:236
+#: ../../electronic/lowdin.rst:235
 msgid "参考文献"
 msgstr "References"
 
-#: ../../electronic/lowdin.rst:238
+#: ../../electronic/lowdin.rst:237
 msgid ""
 "`ORCA Manual: Population Analysis <https://orca-manual.mpi-"
 "muelheim.mpg.de/contents/spectroscopyproperties/population.html>`_"
@@ -595,13 +586,13 @@ msgstr ""
 "`ORCA Manual: Population Analysis <https://orca-manual.mpi-"
 "muelheim.mpg.de/contents/spectroscopyproperties/population.html>`_"
 
-#: ../../electronic/lowdin.rst:239
+#: ../../electronic/lowdin.rst:238
 msgid "密度行列とポピュレーション解析の教科書的な説明は [Szabo1996]_ の3章にある。"
 msgstr ""
 "Chapter 3 of [Szabo1996]_ gives a textbook treatment of the density "
 "matrix and population analysis."
 
-#: ../../electronic/lowdin.rst:241
+#: ../../electronic/lowdin.rst:240
 msgid ""
 "P.-O. Löwdin, “On the Non-Orthogonality Problem Connected with the Use of"
 " Atomic Wave Functions in the Theory of Molecules and Crystals,” *Journal"
@@ -613,7 +604,7 @@ msgstr ""
 " of Chemical Physics* **18**, 365–375 (1950), `doi:10.1063/1.1747632 "
 "<https://doi.org/10.1063/1.1747632>`_."
 
-#: ../../electronic/lowdin.rst:245
+#: ../../electronic/lowdin.rst:244
 msgid ""
 "R. S. Mulliken, “Electronic Population Analysis on LCAO–MO Molecular Wave"
 " Functions. I,” *Journal of Chemical Physics* **23**, 1833–1840 (1955), "
@@ -623,7 +614,7 @@ msgstr ""
 " Functions. I,” *Journal of Chemical Physics* **23**, 1833–1840 (1955), "
 "`doi:10.1063/1.1740588 <https://doi.org/10.1063/1.1740588>`_."
 
-#: ../../electronic/lowdin.rst:248
+#: ../../electronic/lowdin.rst:247
 msgid ""
 "B. C. Carlson and J. M. Keller, “Orthogonalization Procedures and the "
 "Localization of Wannier Functions,” *Physical Review* **105**, 102–103 "

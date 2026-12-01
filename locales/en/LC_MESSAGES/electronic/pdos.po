@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 00:26+0900\n"
+"POT-Creation-Date: 2026-12-01 19:21+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,29 +25,16 @@ msgstr "Projected Density of States"
 
 #: ../../electronic/pdos.rst:6
 msgid ""
-"**射影状態密度** （projected density of states, PDOS）は、状態密度を原子や軌道ごとの "
-"寄与に分けた量である。部分状態密度（partial DOS）とも呼ばれる。状態密度はどのエネルギーに "
-"どれだけ状態があるかを示すが、その状態がどの原子のどの軌道からできているかは示さない。PDOSは、各状態を局在した軌道へ射影した重みでこれを分け、例えば酸化物の価電子帯が"
-" 主に酸素の2p軌道からなり、そこに金属の軌道がどれだけ混じっているかを読めるようにする "
-"[PdosHoffmann1987]_。本稿では、PDOSの定義と和則を導き、2準位模型でPDOSと軌道の混成やイオン性との関係を式で追う。 "
-"続いて、実際の計算でPDOSを作るときに結果を左右する、非直交基底での射影、ガウス関数によるぼかし、 "
-"エネルギーの基準の揃え方を説明する。最後に2つのタイト・バインディング模型でPDOSを計算し、PDOSから読めることと読めないことを整理する。"
+"**射影状態密度** （projected density of states, "
+"PDOS）は、状態密度を原子や軌道ごとの寄与に分けた量であり、部分状態密度（partial DOS）とも呼ばれる。 "
+"全状態密度は各エネルギーにどれだけの状態があるかを示すが、どの原子のどの軌道がそれらの状態をつくっているかは分からない。 "
+"PDOSでは各状態を局在軌道へ射影し、その重みから寄与を読み取る。 "
+"例えば、酸化物の価電子帯が主に酸素の2p軌道からなり、そこに金属の軌道がどれだけ混じっているかを調べられる "
+"[PdosHoffmann1987]_。 本稿ではPDOSの定義と和則を導き、2準位模型を使って軌道の混成やイオン性との関係を式で追う。 "
+"続いて、実際の計算結果に影響する非直交基底での射影、ガウス関数によるぼかし、エネルギー基準の揃え方を説明する。 "
+"最後に2つのタイト・バインディング模型を使い、PDOSから何が分かり、何が分からないかを整理する。"
 msgstr ""
-"The **projected density of states** (PDOS), also called the partial DOS, "
-"resolves the density of states into contributions from individual atoms "
-"or orbitals. The density of states shows how many states there are at "
-"each energy, but it does not identify the atoms and orbitals that make up"
-" those states. The PDOS resolves these contributions using the weights of"
-" each state projected onto localized orbitals. For example, it can show "
-"whether the valence band of an oxide consists predominantly of oxygen 2p "
-"orbitals and how much metal orbital character is mixed in "
-"[PdosHoffmann1987]_. This article derives the PDOS and its sum rules, "
-"then uses a two-level model to show how the PDOS relates to orbital "
-"hybridization and ionicity. It explains three choices that affect the "
-"PDOS in practice: projection in a nonorthogonal basis, Gaussian "
-"broadening, and alignment of energy references. Finally, it calculates "
-"the PDOS for two tight-binding models to show what can and cannot be "
-"inferred from it."
+"The **projected density of states** (PDOS), also called the partial DOS, resolves the density of states into contributions from individual atoms or orbitals. The total density of states shows how many states there are at each energy, but it does not identify the atoms and orbitals that make up those states. The PDOS resolves these contributions using the weights of each state projected onto localized orbitals. For example, it can show whether the valence band of an oxide consists predominantly of oxygen 2p orbitals and how much metal orbital character is mixed in [PdosHoffmann1987]_. This article derives the PDOS and its sum rules, then uses a two-level model to show how the PDOS relates to orbital hybridization and ionicity. It explains three choices that affect the PDOS in practice: projection in a nonorthogonal basis, Gaussian broadening, and alignment of energy references. Finally, it uses two tight-binding models to show what can and cannot be inferred from the PDOS."
 
 #: ../../electronic/pdos.rst:14
 msgid ""
@@ -624,17 +611,16 @@ msgstr ""
 
 #: ../../electronic/pdos.rst:254
 msgid ""
-"となる。ぼかしは重みの合計と重心を変えず、広がりを :math:`\\sigma^2` だけ増やす。 "
-"ただし、これは全範囲で積分した場合に限る。エネルギーの窓を切って積分すると、窓の端から ガウス関数の裾が出入りするので、窓の中の重みや重心は "
-":math:`\\sigma` に依存する。"
+"全エネルギー範囲で積分すると、ぼかしは重みの合計と重心を保存し、分散（広がり）を :math:`\\sigma^2` だけ増やす。 "
+"一方、有限のエネルギー窓で積分すると、窓の境界を越えてガウス関数の裾が出入りするため、窓内の重みや重心は :math:`\\sigma` "
+"に依存する。"
 msgstr ""
-"Broadening preserves the total weight and centroid but increases the "
-"spread by :math:`\\sigma^2`. This holds only for integration over the "
-"full energy range. When integrating over an energy window, the Gaussian "
-"tails cross the window edges, so the weight and centroid within the "
-"window depend on :math:`\\sigma`."
+"For integrals over the full energy range, broadening preserves the total "
+"weight and centroid and increases the variance by :math:`\\sigma^2`. For "
+"a finite energy window, the Gaussian tails cross the window edges, so the"
+" weight and centroid within the window depend on :math:`\\sigma`."
 
-#: ../../electronic/pdos.rst:258
+#: ../../electronic/pdos.rst:257
 #, python-brace-format
 msgid ""
 ":math:`\\sigma` の下限は準位の間隔で決まる。有限の分子や鎖では準位そのものの間隔、周期系ではk点の間隔にバンドの傾き "
@@ -654,7 +640,7 @@ msgstr ""
 "Determine the valence band maximum and the gap from the eigenvalues "
 "instead of reading them off the broadened curve."
 
-#: ../../electronic/pdos.rst:263
+#: ../../electronic/pdos.rst:262
 #, python-brace-format
 msgid ""
 "ぼかしの幅の定義は文献やプログラムによって異なる。 :ref:`金属のk点積分<smearing>`\\ で使うガウシアンスメアリング "
@@ -680,11 +666,11 @@ msgstr ""
 " produce a plot and affects neither the occupation numbers nor the total "
 "energy."
 
-#: ../../electronic/pdos.rst:275
+#: ../../electronic/pdos.rst:274
 msgid "エネルギーの基準と価電子帯上端"
 msgstr "Energy Reference and the Valence Band Maximum"
 
-#: ../../electronic/pdos.rst:277
+#: ../../electronic/pdos.rst:276
 #, python-brace-format
 msgid ""
 "周期系の計算では、固有値の原点に絶対的な意味がない。無限に続く結晶では平均の静電 "
@@ -702,23 +688,25 @@ msgstr ""
 ":math:`E_{\\mathrm v}` in an insulator or its \\ :ref:`Fermi level "
 "<fermi-level-and-occupation>` \\ in a metal."
 
-#: ../../electronic/pdos.rst:282
+#: ../../electronic/pdos.rst:281
 #, python-brace-format
 msgid ""
-"揃えた図で読めるのは、同じ構造の中での相対的な位置である。例えば、ある軌道の重みが "
-"価電子帯の上端付近と下端付近のどちらに多いかは、基準の取り方によらない。一方、2つの構造の "
-"間で特徴の位置が動いたとき、その移動は特徴そのものの移動から :math:`E_{\\mathrm v}` の移動を "
-"差し引いたものである。:math:`E_{\\mathrm v}` も構造とともに動くので、揃えた図だけでは どちらが動いたかを区別できない。"
+"エネルギーの基準を揃えた図では、同じ構造内の準位やピークの相対位置を比較できる。 "
+"例えば、ある軌道の重みが価電子帯の上端付近と下端付近のどちらに多いかは、基準の取り方によらない。 "
+"一方、2つの構造の図でピークなどの位置がずれて見える場合、その移動量は、ピークなど自体の変化から :math:`E_{\\mathrm v}` "
+"の変化を差し引いたものである。 :math:`E_{\\mathrm v}` "
+"も構造とともに変わるため、基準を揃えた図だけではこの2つの変化を切り分けられない。"
 msgstr ""
-"An aligned plot shows relative positions within the same structure. For "
-"example, whether an orbital carries more weight near the top or bottom of"
-" the valence band is independent of the energy reference. But when a "
-"feature shifts between two structures, the shift in the plot is the shift"
-" of the feature itself minus that of :math:`E_{\\mathrm v}`. Because "
-":math:`E_{\\mathrm v}` also moves with the structure, the aligned plots "
-"alone cannot tell which one moved."
+"An energy-aligned plot shows the relative positions of levels and peaks "
+"within the same structure. For example, whether an orbital carries more "
+"weight near the top or bottom of the valence band is independent of the "
+"energy reference. But when a peak or other feature shifts between the "
+"plots for two structures, the apparent shift is the shift of the feature "
+"itself minus that of :math:`E_{\\mathrm v}`. Because :math:`E_{\\mathrm "
+"v}` also changes with the structure, the aligned plots alone cannot "
+"separate the two shifts."
 
-#: ../../electronic/pdos.rst:288
+#: ../../electronic/pdos.rst:286
 #, python-brace-format
 msgid ""
 "揃えた図の重心の移動は、全エネルギーの分解としても読めない。理由は2つある。 第1に、占有された固有値の和 "
@@ -742,11 +730,11 @@ msgstr ""
 "references). A lower centroid in an aligned plot therefore does not "
 "establish that the total energy has decreased."
 
-#: ../../electronic/pdos.rst:297
+#: ../../electronic/pdos.rst:295
 msgid "説明用の事例：水素原子鎖の端と中央"
 msgstr "Worked Example: Ends and Center of a Hydrogen Atom Chain"
 
-#: ../../electronic/pdos.rst:299
+#: ../../electronic/pdos.rst:297
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_ の有限水素原子鎖（STO-"
@@ -765,7 +753,7 @@ msgstr ""
 "calculate the PDOS for individual atoms. The values below come from the "
 "model, not from the Psi4 calculation."
 
-#: ../../electronic/pdos.rst:305
+#: ../../electronic/pdos.rst:303
 #, python-brace-format
 msgid ""
 ":math:`N` 原子の開放端の鎖の固有状態は、:ref:`開放端の鎖の定在波<fc-standing-waves>` で 求めたとおり "
@@ -781,12 +769,12 @@ msgstr ""
 "(:math:`\\theta_j=j\\pi/(N+1)`). The weight on atom :math:`i` is "
 ":math:`w_{ij}=\\phi_j(i)^2`, so the PDOS of the end atom (:math:`i=1`) is"
 
-#: ../../electronic/pdos.rst:310
+#: ../../electronic/pdos.rst:308
 #, python-brace-format
 msgid "\\rho_1(E)=\\sum_{j=1}^{N}\\frac{2}{N+1}\\sin^2\\theta_j\\,\\delta(E-E_j)"
 msgstr "\\rho_1(E)=\\sum_{j=1}^{N}\\frac{2}{N+1}\\sin^2\\theta_j\\,\\delta(E-E_j)"
 
-#: ../../electronic/pdos.rst:314
+#: ../../electronic/pdos.rst:312
 #, python-brace-format
 msgid ""
 "となる。:math:`N\\to\\infty` では :math:`\\theta_j` が密に並び、和を "
@@ -797,7 +785,7 @@ msgstr ""
 " the sum can be replaced by :math:`\\frac{N+1}{\\pi}\\int_0^\\pi "
 "d\\theta`. Using :math:`dE/d\\theta=2t\\sin\\theta` gives"
 
-#: ../../electronic/pdos.rst:317
+#: ../../electronic/pdos.rst:315
 msgid ""
 "\\rho_1(E)=\\frac{2}{\\pi}\\frac{\\sin^2\\theta}{2t\\sin\\theta}\n"
 "=\\frac{\\sqrt{4t^2-(E-\\varepsilon_0)^2}}{2\\pi t^2}"
@@ -805,7 +793,7 @@ msgstr ""
 "\\rho_1(E)=\\frac{2}{\\pi}\\frac{\\sin^2\\theta}{2t\\sin\\theta}\n"
 "=\\frac{\\sqrt{4t^2-(E-\\varepsilon_0)^2}}{2\\pi t^2}"
 
-#: ../../electronic/pdos.rst:323
+#: ../../electronic/pdos.rst:321
 msgid ""
 "を得る。鎖の中央の原子では :math:`\\sin^2(i\\theta)` が :math:`\\theta` について速く振動するので、 "
 "平均の1/2に置き換えてよい。すると"
@@ -814,17 +802,17 @@ msgstr ""
 "oscillates rapidly with :math:`\\theta` and can be replaced by its "
 "average of 1/2. This gives the PDOS of the central atom,"
 
-#: ../../electronic/pdos.rst:326
+#: ../../electronic/pdos.rst:324
 msgid "\\rho_{\\mathrm c}(E)=\\frac{1}{\\pi\\sqrt{4t^2-(E-\\varepsilon_0)^2}}"
 msgstr "\\rho_{\\mathrm c}(E)=\\frac{1}{\\pi\\sqrt{4t^2-(E-\\varepsilon_0)^2}}"
 
-#: ../../electronic/pdos.rst:331
+#: ../../electronic/pdos.rst:329
 msgid "となり、無限鎖の1原子あたりの\\ :ref:`状態密度<density-of-states>`\\ に一致する。"
 msgstr ""
 "which agrees with the \\ :ref:`density of states <density-of-states>` \\ "
 "per atom in an infinite chain."
 
-#: ../../electronic/pdos.rst:333
+#: ../../electronic/pdos.rst:331
 msgid "端の原子のPDOSはバンドの中央で最大の半円形で、中央の原子のPDOSはバンド端に向かって大きくなる。幅0.1tの曲線には準位ごとの小さな山が残り、幅0.4tの曲線はなめらかだが、バンド端の外に裾が出る。"
 msgstr ""
 "The PDOS of the end atom has a semicircular shape and peaks at the middle"
@@ -833,7 +821,7 @@ msgstr ""
 "individual levels. The curve with broadening width 0.4t is smooth, but "
 "its tails extend beyond the band edges."
 
-#: ../../electronic/pdos.rst:339
+#: ../../electronic/pdos.rst:337
 #, python-brace-format
 msgid ""
 "原子数 :math:`N=32` の開放端の一様な鎖について、端の原子（左）と中央の原子（右）への 射影状態密度 :eq:`pd-"
@@ -852,7 +840,7 @@ msgstr ""
 "dotted line marks the Fermi level at half filling, :math:`E_{\\mathrm "
 "F}=\\varepsilon_0`."
 
-#: ../../electronic/pdos.rst:345
+#: ../../electronic/pdos.rst:343
 msgid ""
 ":numref:`fig-pdos-chain-sites`\\ では、同じ元素の同じ軌道でも、鎖のどこにあるかでPDOSの形が "
 "大きく違う。端の原子の重みはバンドの中央に集まり、:math:`|E-\\varepsilon_0|<t` にある割合は 極限で "
@@ -871,7 +859,7 @@ msgstr ""
 "There is one neighbor at the end and there are two at the center, so the "
 "spreads are :math:`t^2` and :math:`2t^2`, respectively."
 
-#: ../../electronic/pdos.rst:351
+#: ../../electronic/pdos.rst:349
 msgid ""
 "一方、占有状態で積分した電子数 :eq:`pd-population` "
 "は、どちらの原子も1である。鎖は1つおきの2組の原子に分けられ、ホッピングは組の間にしかない。このため固有状態は "
@@ -894,7 +882,7 @@ msgstr ""
 "population show that the PDOS contains information about the local atomic"
 " environment that the population alone does not capture."
 
-#: ../../electronic/pdos.rst:357
+#: ../../electronic/pdos.rst:355
 msgid ""
 "この図は、ぼかしの幅を選ぶときの目安も示す。:math:`N=32` の鎖の準位の間隔は、バンドの中央付近で :math:`0.190t` "
 "である。:math:`\\sigma=0.1t` の曲線には、この間隔で並ぶ準位ごとの小さな山が残る。 :math:`\\sigma=0.4t` "
@@ -911,11 +899,11 @@ msgstr ""
 "weight lies outside the band (:math:`|E-\\varepsilon_0|>2t`). For "
 ":math:`\\sigma=0.1t`, this fraction is 0.083."
 
-#: ../../electronic/pdos.rst:364
+#: ../../electronic/pdos.rst:362
 msgid "説明用の事例：AB交替鎖とイオン性"
 msgstr "Worked Example: An Alternating AB Chain and Ionicity"
 
-#: ../../electronic/pdos.rst:366
+#: ../../electronic/pdos.rst:364
 msgid ""
 "2準位模型の議論を周期系に広げるため、単位胞（格子定数 :math:`a`）にAとBの軌道を1つずつ "
 "交互に並べ、隣り合うAとBの間にだけホッピング :math:`-t` がある鎖を考える。 :ref:`ブロッホ和<bloch-sum>` "
@@ -927,7 +915,7 @@ msgstr ""
 "and B orbitals. Writing the Hamiltonian at each wave vector using "
 ":ref:`Bloch sums <bloch-sum>` gives"
 
-#: ../../electronic/pdos.rst:370
+#: ../../electronic/pdos.rst:368
 #, python-brace-format
 msgid ""
 "H(k)&=\\begin{pmatrix}\\varepsilon_A&h(k)\\\\h(k)^*&\\varepsilon_B\\end{pmatrix}\\\\"
@@ -940,7 +928,7 @@ msgstr ""
 "h(k)&=-t\\bigl(1+e^{-ika}\\bigr),\\qquad "
 "|h(k)|=2t\\left|\\cos\\frac{ka}{2}\\right|"
 
-#: ../../electronic/pdos.rst:376
+#: ../../electronic/pdos.rst:374
 msgid ""
 "となる。各波数で :eq:`pd-dimer-h` の :math:`t` を :math:`|h(k)|` に置き換えた2準位模型なので、 "
 "バンドは"
@@ -948,11 +936,11 @@ msgstr ""
 "At each wave vector, this is the two-level model of Equation :eq:`pd-"
 "dimer-h` with :math:`t` replaced by :math:`|h(k)|`, so the bands are"
 
-#: ../../electronic/pdos.rst:379
+#: ../../electronic/pdos.rst:377
 msgid "E_\\pm(k)=\\bar\\varepsilon\\pm\\sqrt{\\frac{\\Delta^2}{4}+4t^2\\cos^2\\frac{ka}{2}}"
 msgstr "E_\\pm(k)=\\bar\\varepsilon\\pm\\sqrt{\\frac{\\Delta^2}{4}+4t^2\\cos^2\\frac{ka}{2}}"
 
-#: ../../electronic/pdos.rst:384
+#: ../../electronic/pdos.rst:382
 msgid ""
 "であり、:eq:`pd-weight-e` の導出は :math:`t^2` を :math:`|h(k)|^2` に置き換えても "
 "そのまま成り立つ。重みはエネルギーだけの関数なので、PDOSは状態密度に重みを掛けた "
@@ -963,7 +951,7 @@ msgstr ""
 "the PDOS is the density of states multiplied by the weights: "
 ":math:`\\rho_A(E)=w_A(E)\\rho(E)` and :math:`\\rho_B(E)=w_B(E)\\rho(E)`."
 
-#: ../../electronic/pdos.rst:388
+#: ../../electronic/pdos.rst:386
 #, python-brace-format
 msgid ""
 "下のバンドの上端は :math:`ka=\\pi` で、:math:`h=0` だから :math:`E_{\\mathrm "
@@ -977,14 +965,14 @@ msgstr ""
 "For :math:`\\Delta/t=4`, using Equation :eq:`pd-dimer-w` with :math:`t` "
 "replaced by :math:`|h(0)|=2t` gives :math:`w_B=0.146`."
 
-#: ../../electronic/pdos.rst:392
+#: ../../electronic/pdos.rst:390
 msgid "価電子帯ではAの射影が大きく、Bの射影は価電子帯の下端で大きく上端で0になる。Δ/t=4ではΔ/t=1よりBの射影が小さい。"
 msgstr ""
 "The projection onto A dominates the valence band. The projection onto B "
 "is largest at the bottom of the valence band and is zero at the top. The "
 "projection onto B is smaller for Δ/t=4 than for Δ/t=1."
 
-#: ../../electronic/pdos.rst:398
+#: ../../electronic/pdos.rst:396
 #, python-brace-format
 msgid ""
 "AB交替鎖の射影状態密度（1スピン・単位胞あたり、4000点のk点メッシュ、 幅 :math:`\\sigma=0.05t`\\ ）。左は "
@@ -1003,7 +991,7 @@ msgstr ""
 "dotted line at zero. The vertical axis clips the divergences at the band "
 "edges."
 
-#: ../../electronic/pdos.rst:404
+#: ../../electronic/pdos.rst:402
 msgid ""
 ":numref:`fig-pdos-ab-chain`\\ では、どちらの :math:`\\Delta` でも価電子帯（下のバンド）は "
 "主にAからなり、Bの重みは価電子帯の下端で大きく、上端で0になる。2準位模型でいえば、 "
@@ -1018,7 +1006,7 @@ msgstr ""
 " no admixture from B. Increasing :math:`\\Delta/t` reduces the weight of "
 "B in the valence band."
 
-#: ../../electronic/pdos.rst:409
+#: ../../electronic/pdos.rst:407
 msgid ""
 "下のバンドを単位胞あたり2電子で満たしたときの、Bに割り当てられる電子数 :math:`N_B` を :eq:`pd-population` "
 "から求めると、次の表のようになる。比較のため、同じ :math:`t` と :math:`\\Delta` の2準位模型の値 "
@@ -1030,116 +1018,116 @@ msgstr ""
 "same :math:`t` and :math:`\\Delta`, namely :math:`2w_B^-`, and the "
 "approximation for :math:`\\Delta\\gg t`."
 
-#: ../../electronic/pdos.rst:413
+#: ../../electronic/pdos.rst:411
 msgid "Bに割り当てられる電子数 :math:`N_B`\\ （スピン和、単位胞あたり）"
 msgstr "Electron population on B, :math:`N_B` \\ (summed over spin, per unit cell)"
 
-#: ../../electronic/pdos.rst:417
+#: ../../electronic/pdos.rst:415
 msgid ":math:`\\Delta/t`"
 msgstr ":math:`\\Delta/t`"
 
-#: ../../electronic/pdos.rst:418
+#: ../../electronic/pdos.rst:416
 msgid "AB交替鎖"
 msgstr "Alternating AB chain"
 
-#: ../../electronic/pdos.rst:419
+#: ../../electronic/pdos.rst:417
 msgid "2準位模型 :math:`2w_B^-`"
 msgstr "Two-level model :math:`2w_B^-`"
 
-#: ../../electronic/pdos.rst:420
+#: ../../electronic/pdos.rst:418
 msgid "近似 :math:`4t^2/\\Delta^2`"
 msgstr "Approximation :math:`4t^2/\\Delta^2`"
 
-#: ../../electronic/pdos.rst:421
+#: ../../electronic/pdos.rst:419
 msgid "0"
 msgstr "0"
 
-#: ../../electronic/pdos.rst:422 ../../electronic/pdos.rst:423
-#: ../../electronic/pdos.rst:436
+#: ../../electronic/pdos.rst:420 ../../electronic/pdos.rst:421
+#: ../../electronic/pdos.rst:434
 msgid "1.000"
 msgstr "1.000"
 
-#: ../../electronic/pdos.rst:424
+#: ../../electronic/pdos.rst:422
 msgid "—"
 msgstr "—"
 
-#: ../../electronic/pdos.rst:425
+#: ../../electronic/pdos.rst:423
 msgid "0.1"
 msgstr "0.1"
 
-#: ../../electronic/pdos.rst:426
+#: ../../electronic/pdos.rst:424
 msgid "0.919"
 msgstr "0.919"
 
-#: ../../electronic/pdos.rst:427
+#: ../../electronic/pdos.rst:425
 msgid "0.950"
 msgstr "0.950"
 
-#: ../../electronic/pdos.rst:428
+#: ../../electronic/pdos.rst:426
 msgid "400"
 msgstr "400"
 
-#: ../../electronic/pdos.rst:429
+#: ../../electronic/pdos.rst:427
 msgid "1"
 msgstr "1"
 
-#: ../../electronic/pdos.rst:430
+#: ../../electronic/pdos.rst:428
 msgid "0.563"
 msgstr "0.563"
 
-#: ../../electronic/pdos.rst:431
+#: ../../electronic/pdos.rst:429
 msgid "0.553"
 msgstr "0.553"
 
-#: ../../electronic/pdos.rst:432
+#: ../../electronic/pdos.rst:430
 msgid "4.000"
 msgstr "4.000"
 
-#: ../../electronic/pdos.rst:433
+#: ../../electronic/pdos.rst:431
 msgid "2"
 msgstr "2"
 
-#: ../../electronic/pdos.rst:434
+#: ../../electronic/pdos.rst:432
 msgid "0.357"
 msgstr "0.357"
 
-#: ../../electronic/pdos.rst:435
+#: ../../electronic/pdos.rst:433
 msgid "0.293"
 msgstr "0.293"
 
-#: ../../electronic/pdos.rst:437
+#: ../../electronic/pdos.rst:435
 msgid "4"
 msgstr "4"
 
-#: ../../electronic/pdos.rst:438
+#: ../../electronic/pdos.rst:436
 msgid "0.165"
 msgstr "0.165"
 
-#: ../../electronic/pdos.rst:439
+#: ../../electronic/pdos.rst:437
 msgid "0.106"
 msgstr "0.106"
 
-#: ../../electronic/pdos.rst:440
+#: ../../electronic/pdos.rst:438
 msgid "0.250"
 msgstr "0.250"
 
-#: ../../electronic/pdos.rst:441
+#: ../../electronic/pdos.rst:439
 msgid "8"
 msgstr "8"
 
-#: ../../electronic/pdos.rst:442
+#: ../../electronic/pdos.rst:440
 msgid "0.055"
 msgstr "0.055"
 
-#: ../../electronic/pdos.rst:443
+#: ../../electronic/pdos.rst:441
 msgid "0.030"
 msgstr "0.030"
 
-#: ../../electronic/pdos.rst:444
+#: ../../electronic/pdos.rst:442
 msgid "0.0625"
 msgstr "0.0625"
 
-#: ../../electronic/pdos.rst:446
+#: ../../electronic/pdos.rst:444
 msgid ""
 ":math:`\\Delta=0` では電子がAとBに1個ずつ分かれ、:math:`\\Delta` が大きいほど電子はAに移る。 "
 ":math:`\\Delta/t\\ge1` の範囲で同じ :math:`\\Delta` で比べると、交替鎖の :math:`N_B` "
@@ -1161,7 +1149,7 @@ msgstr ""
 "approximation :math:`N_B\\simeq4t^2/\\Delta^2`, and at "
 ":math:`\\Delta/t=8` it is close to the value for the alternating chain."
 
-#: ../../electronic/pdos.rst:453
+#: ../../electronic/pdos.rst:451
 msgid ""
 ":math:`\\Delta` が小さいと、大小は逆になる。:math:`\\Delta/t=0.1` では交替鎖の :math:`N_B` "
 "が0.919、2準位模型が0.950で、 両者は :math:`\\Delta/t\\approx0.88` "
@@ -1178,7 +1166,7 @@ msgstr ""
 "entirely A. For small :math:`\\Delta`, the contribution from near the "
 "band maximum outweighs the effect of the larger average spread."
 
-#: ../../electronic/pdos.rst:458
+#: ../../electronic/pdos.rst:456
 #, python-brace-format
 msgid ""
 "ぼかした曲線を積分して :math:`N_A` や :math:`N_B` を求めると、積分の上限によって値が変わる。 "
@@ -1206,7 +1194,7 @@ msgstr ""
 "electron population, sum the unbroadened weights of the occupied "
 "eigenstates directly, as in Equation :eq:`pd-population`."
 
-#: ../../electronic/pdos.rst:467
+#: ../../electronic/pdos.rst:465
 msgid ""
 "同じ読み方は、実際の酸化物の計算にも使える。 `BaTiO₃の二重井戸ポテンシャル Part 2 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy.html#batio3-mode-dos>`__ "
@@ -1238,11 +1226,11 @@ msgstr ""
 "differs from the projection used in the model, so values from the model "
 "and the calculation example cannot be compared directly."
 
-#: ../../electronic/pdos.rst:478
+#: ../../electronic/pdos.rst:476
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../electronic/pdos.rst:480
+#: ../../electronic/pdos.rst:478
 msgid ""
 "PDOSは観測量ではなく、基底の取り方に依存する。:ref:`Löwdin電子数<lowdin>` と同じく、 "
 "状態の重みをどの原子に割り当てるかは、原子軌道の広がり、直交化の方法（Mulliken型かLöwdin型か）、射影の完全さ（spilling "
@@ -1255,7 +1243,7 @@ msgstr ""
 "completeness of the projection, indicated by the spilling parameter. "
 "Compare PDOS results obtained with the same method and basis."
 
-#: ../../electronic/pdos.rst:484
+#: ../../electronic/pdos.rst:482
 msgid ""
 "PDOSを占有状態で積分して得られるのは、:eq:`pd-population` のとおりLöwdin電子数やMulliken電子数であり、 "
 "形式的な酸化数から数えた電子数ではない。遷移金属イオンの形式的な酸化数を "
@@ -1274,7 +1262,7 @@ msgstr ""
 ":math:`t/\\Delta` and on the number of coupling partners. Peak overlap "
 "alone cannot establish whether hybridization occurs."
 
-#: ../../electronic/pdos.rst:490
+#: ../../electronic/pdos.rst:488
 #, python-brace-format
 msgid ""
 "構造ごとに価電子帯上端で揃えた図では、基準そのものが構造とともに動く。揃えた図での 重心の移動は :math:`E_{\\mathrm v}` "
@@ -1285,7 +1273,7 @@ msgstr ""
 "includes the shift of :math:`E_{\\mathrm v}` and cannot be interpreted as"
 " a contribution to the total energy (see :ref:`pdos-energy-alignment`)."
 
-#: ../../electronic/pdos.rst:494
+#: ../../electronic/pdos.rst:492
 msgid ""
 "ぼかした曲線から窓を切って求めた量は、:math:`\\sigma` と窓の取り方に依存する。裾の出入りは "
 "重みの集まるバンド端やピークで大きいので、窓の端がそこにかかると値が大きく変わる。 "
@@ -1299,35 +1287,35 @@ msgstr ""
 "the broadening function, how its width is defined, and the bounds of the "
 "window."
 
-#: ../../electronic/pdos.rst:499
+#: ../../electronic/pdos.rst:497
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/pdos.rst:501
+#: ../../electronic/pdos.rst:499
 msgid ":ref:`lowdin`"
 msgstr ":ref:`lowdin`"
 
-#: ../../electronic/pdos.rst:502
+#: ../../electronic/pdos.rst:500
 msgid ":ref:`bond_order`"
 msgstr ":ref:`bond_order`"
 
-#: ../../electronic/pdos.rst:503
+#: ../../electronic/pdos.rst:501
 msgid ":ref:`brillouinzone`"
 msgstr ":ref:`Brillouin Zone <brillouinzone>`"
 
-#: ../../electronic/pdos.rst:504
+#: ../../electronic/pdos.rst:502
 msgid ":ref:`bandstructure`"
 msgstr ":ref:`Band Structure and Density of States <bandstructure>`"
 
-#: ../../electronic/pdos.rst:505
+#: ../../electronic/pdos.rst:503
 msgid ":ref:`kpoint_sampling`"
 msgstr ":ref:`k-Point Meshes and Integration Error <kpoint_sampling>`"
 
-#: ../../electronic/pdos.rst:506
+#: ../../electronic/pdos.rst:504
 msgid ":ref:`tightbinding`"
 msgstr ":ref:`Tight-Binding Approximation <tightbinding>`"
 
-#: ../../electronic/pdos.rst:507
+#: ../../electronic/pdos.rst:505
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_"
@@ -1335,7 +1323,7 @@ msgstr ""
 "`Do Electronic Bands Form in a Hydrogen Atom Chain? <https://example"
 ".quloud-platform.quemix.com/hydrogen_chain/band_formation.html>`_"
 
-#: ../../electronic/pdos.rst:508
+#: ../../electronic/pdos.rst:506
 msgid ""
 "`BaTiO₃の二重井戸ポテンシャル Part 2 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy.html>`_"
@@ -1343,11 +1331,11 @@ msgstr ""
 "`Double-Well Potential of BaTiO₃, Part 2 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy.html>`_"
 
-#: ../../electronic/pdos.rst:511
+#: ../../electronic/pdos.rst:509
 msgid "参考文献"
 msgstr "References"
 
-#: ../../electronic/pdos.rst:513
+#: ../../electronic/pdos.rst:511
 msgid ""
 "R. M. Martin, *Electronic Structure: Basic Theory and Practical Methods*,"
 " 2nd ed. (Cambridge University Press, 2020), `doi:10.1017/9781108555586 "
@@ -1357,7 +1345,7 @@ msgstr ""
 " 2nd ed. (Cambridge University Press, 2020), `doi:10.1017/9781108555586 "
 "<https://doi.org/10.1017/9781108555586>`_."
 
-#: ../../electronic/pdos.rst:517
+#: ../../electronic/pdos.rst:515
 msgid ""
 "R. Hoffmann, “How Chemistry and Physics Meet in the Solid State,” "
 "*Angewandte Chemie International Edition in English* **26**, 846–878 "
@@ -1369,7 +1357,7 @@ msgstr ""
 "(1987), `doi:10.1002/anie.198708461 "
 "<https://doi.org/10.1002/anie.198708461>`_."
 
-#: ../../electronic/pdos.rst:520
+#: ../../electronic/pdos.rst:518
 msgid ""
 "D. Sánchez-Portal, E. Artacho, and J. M. Soler, “Projection of plane-wave"
 " calculations into atomic orbitals,” *Solid State Communications* **95**,"
@@ -1381,7 +1369,7 @@ msgstr ""
 " 685–690 (1995), `doi:10.1016/0038-1098(95)00341-X "
 "<https://doi.org/10.1016/0038-1098(95)00341-X>`_."
 
-#: ../../electronic/pdos.rst:524
+#: ../../electronic/pdos.rst:522
 msgid ""
 "C. G. Van de Walle and R. M. Martin, “Theoretical study of band offsets "
 "at semiconductor interfaces,” *Physical Review B* **35**, 8154–8165 "
@@ -1393,7 +1381,7 @@ msgstr ""
 "(1987), `doi:10.1103/PhysRevB.35.8154 "
 "<https://doi.org/10.1103/PhysRevB.35.8154>`_."
 
-#: ../../electronic/pdos.rst:527
+#: ../../electronic/pdos.rst:525
 msgid ""
 "W. A. Harrison, “Bond-Orbital Model and the Properties of Tetrahedrally "
 "Coordinated Solids,” *Physical Review B* **8**, 4487–4498 (1973), "
@@ -1403,7 +1391,7 @@ msgstr ""
 "Coordinated Solids,” *Physical Review B* **8**, 4487–4498 (1973), "
 "`doi:10.1103/PhysRevB.8.4487 <https://doi.org/10.1103/PhysRevB.8.4487>`_."
 
-#: ../../electronic/pdos.rst:530
+#: ../../electronic/pdos.rst:528
 msgid ""
 "R. Dronskowski and P. E. Blöchl, “Crystal orbital Hamilton populations "
 "(COHP): energy-resolved visualization of chemical bonding in solids based"
@@ -1417,7 +1405,7 @@ msgstr ""
 "**97**, 8617–8624 (1993), `doi:10.1021/j100135a014 "
 "<https://doi.org/10.1021/j100135a014>`_."
 
-#: ../../electronic/pdos.rst:534
+#: ../../electronic/pdos.rst:532
 msgid ""
 "R. E. Cohen, “Origin of ferroelectricity in perovskite oxides,” *Nature* "
 "**358**, 136–138 (1992), `doi:10.1038/358136a0 "
@@ -1427,7 +1415,7 @@ msgstr ""
 "**358**, 136–138 (1992), `doi:10.1038/358136a0 "
 "<https://doi.org/10.1038/358136a0>`_."
 
-#: ../../electronic/pdos.rst:537
+#: ../../electronic/pdos.rst:535
 msgid ""
 "H. Raebiger, S. Lany, and A. Zunger, “Charge self-regulation upon "
 "changing the oxidation state of transition metals in insulators,” "

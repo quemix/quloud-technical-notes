@@ -35,8 +35,8 @@
 ブロック行列の逆行列
 ==============================
 
-右下の正方ブロック\ :math:`\boldsymbol{D}`\ を使って消去すると、左上に\ :math:`\boldsymbol{D}`\ に関するシューア補行列\ :math:`\boldsymbol{A}-\boldsymbol{B}\boldsymbol{D}^{-1}\boldsymbol{C}`\ が残る。
-右下のブロックとこの補行列がともに正則なら、ブロック行列全体の逆行列が求まる。
+右下の正方ブロック\ :math:`\boldsymbol{D}`\ が正則なら、\ :math:`\boldsymbol{D}`\ を使って消去でき、左上に\ :math:`\boldsymbol{D}`\ に関するシューア補行列\ :math:`\boldsymbol{A}-\boldsymbol{B}\boldsymbol{D}^{-1}\boldsymbol{C}`\ が残る。
+この補行列も正則なら、ブロック行列全体の逆行列が求まる。
 シューア補行列の逆行列を\ :math:`\boldsymbol{M}`\ と書く [#mf1]_\ 。
 
 .. math::

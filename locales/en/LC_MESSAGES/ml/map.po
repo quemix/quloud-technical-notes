@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -85,15 +85,15 @@ msgstr ""
 #: ../../ml/map.rst:26
 #, python-brace-format
 msgid ""
-"ここでは、重みベクトルの長さが大きいほど事前の確率密度が低いと仮定する。 この仮定を、平均ゼロ、各成分の分散が\\ "
-":math:`\\sigma_\\boldsymbol{w}^2`\\ の等方的な\\ :ref:`ガウス分布<gaussian_dist>`\\"
-" で表す [#map1]_\\ 。"
+"ここでは、重みベクトルの長さが大きいほど、事前の確率密度が低いと仮定する。 この仮定を、平均がゼロで、各成分の分散が\\ "
+":math:`\\sigma_\\boldsymbol{w}^2`\\ と等しく、成分間の相関がない等方的な\\ "
+":ref:`ガウス分布<gaussian_dist>`\\ で表す [#map1]_\\ 。"
 msgstr ""
-"We assume that longer weight vectors have lower prior density. To "
-"represent this assumption, we use mean zero and variance \\ "
-":math:`\\sigma_\\boldsymbol{w}^2`\\  for each component of an isotropic "
-"\\ :ref:`Gaussian distribution <gaussian_dist>`\\  over the weights "
-"[#map1]_\\ ."
+"We assume that longer weight vectors have lower prior density. In the "
+"prior used here, all components have mean zero and variance \\ "
+":math:`\\sigma_\\boldsymbol{w}^2`\\ , and different components are "
+"uncorrelated. We use an isotropic \\ :ref:`Gaussian distribution "
+"<gaussian_dist>`\\  with these properties for the weights [#map1]_\\ ."
 
 #: ../../ml/map.rst:29
 msgid ""
@@ -153,13 +153,16 @@ msgstr ""
 "\n"
 
 #: ../../ml/map.rst:50
-msgid "尤度と事前密度を掛け、重みに関する積分が1になるように定数\\ :math:`C`\\ で割ると、重みの事後密度が得られる。"
+msgid ""
+"尤度と事前密度の積を重みについて積分し、その値を規格化定数\\ :math:`C`\\ とする。 "
+"積をこの定数で割ると、全体で積分した値が1になり、観測後の重みの事後密度が得られる。"
 msgstr ""
-"The posterior density of the weights is proportional to the likelihood "
-"times the prior density. Dividing this product by a constant \\ "
-":math:`C`\\  makes its integral over the weights equal to 1."
+"Integrating the product of the likelihood and the prior density over all "
+"weights gives the normalization constant \\ :math:`C`\\ . Dividing the "
+"product by this constant gives the posterior density of the weights, "
+"which integrates to 1."
 
-#: ../../ml/map.rst:52
+#: ../../ml/map.rst:53
 msgid ""
 "p(\\boldsymbol{w} | \\boldsymbol{X}, \\boldsymbol{t})\n"
 "= \\frac{\n"
@@ -175,7 +178,7 @@ msgstr ""
 "}{C} ,\n"
 "\n"
 
-#: ../../ml/map.rst:60
+#: ../../ml/map.rst:61
 #, python-brace-format
 msgid ""
 "C\n"
@@ -194,14 +197,14 @@ msgstr ""
 "p(\\boldsymbol{w})d\\boldsymbol{w} .\n"
 "\n"
 
-#: ../../ml/map.rst:69
+#: ../../ml/map.rst:70
 msgid "式\\ :eq:`map2`\\ の対数をとると、尤度に由来する残差二乗和と、事前分布に由来する重みの二乗和が別々の項に現れる。"
 msgstr ""
 "In the logarithm of Equation \\ :eq:`map2`\\ , the sum of squared "
 "residuals from the likelihood and the sum of squared weights from the "
 "prior distribution appear in separate terms."
 
-#: ../../ml/map.rst:71
+#: ../../ml/map.rst:72
 msgid ""
 "\\ln{p(\\boldsymbol{w} | \\boldsymbol{X}, \\boldsymbol{t})}\n"
 "=\n"
@@ -227,7 +230,7 @@ msgstr ""
 "- \\ln{C} .\n"
 "\n"
 
-#: ../../ml/map.rst:82
+#: ../../ml/map.rst:83
 msgid ""
 "二つの分散を固定すれば、規格化定数\\ :math:`C`\\ も重みに依存しない。式\\ :eq:`map4`\\ "
 "を最大にする重みは、重みを含む二項の符号を反転した次の関数を最小にする。"
@@ -237,7 +240,7 @@ msgstr ""
 ":eq:`map4`\\  minimize the following function, obtained by reversing the "
 "signs of the two terms that contain the weights."
 
-#: ../../ml/map.rst:84
+#: ../../ml/map.rst:85
 msgid ""
 "L(\\boldsymbol{w})\n"
 "=\n"
@@ -267,17 +270,17 @@ msgstr ""
 "\\frac{\\sigma_\\varepsilon^2}{\\sigma_\\boldsymbol{w}^2} .\n"
 "\n"
 
-#: ../../ml/map.rst:98
+#: ../../ml/map.rst:99
 msgid ""
-"これは二次正則化項付きの最小二乗法（リッジ回帰）である。 ノイズ分散が同じなら、事前分布の分散が小さいほど\\ "
-":math:`\\lambda`\\ が大きくなり、重みの二乗和に課す罰則が強くなる。"
+"これは、重みの二乗和を罰則とする二次正則化を最小二乗法に加えたもので、リッジ回帰と呼ばれる。 ノイズ分散が同じなら、事前分布の分散が小さいほど\\"
+" :math:`\\lambda`\\ が大きくなり、大きな重みに対する罰則が強くなる。"
 msgstr ""
-"This is least squares with a quadratic regularization term (ridge "
-"regression). At fixed noise variance, a smaller variance for the prior "
-"distribution gives a larger \\ :math:`\\lambda`\\  and a stronger penalty"
-" on the sum of squared weights."
+"This is ridge regression. It adds a quadratic regularization term to the "
+"least-squares objective, penalizing the sum of squared weights. At fixed "
+"noise variance, a smaller variance for the prior distribution gives a "
+"larger \\ :math:`\\lambda`\\  and a stronger penalty on large weights."
 
-#: ../../ml/map.rst:101
+#: ../../ml/map.rst:102
 msgid ""
 "分散もデータから推定する場合には、\\ :ref:`hyp_opt`\\ のように分散を変数として扱う。式\\ :eq:`map4`\\ "
 "で重みについては定数だった項も、分散には依存する。"
@@ -287,7 +290,7 @@ msgstr ""
 ":eq:`map4`\\  that are constant with respect to the weights depend on the"
 " variances."
 
-#: ../../ml/map.rst:103
+#: ../../ml/map.rst:104
 msgid "事前分布の規格化係数に現れる\\ :math:`M`\\ は重みの個数、尤度に現れる\\ :math:`N`\\ は観測データの個数である。"
 msgstr ""
 "In the normalization factor of the prior distribution, \\ :math:`M`\\  is"

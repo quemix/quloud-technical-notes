@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,8 +25,8 @@ msgstr "Calculating Temperature"
 
 #: ../../thermo/temperature.rst:7
 msgid ""
-"分子動力学（MD）では、各時刻の粒子の運動エネルギーから瞬間の温度を求める。 "
-"温度を一定に設定した計算でもこの値は揺らぐ。揺らぎの大きさは、運動エネルギーを何個の粒子について足し合わせるかで変わる。"
+"分子動力学（MD）では、粒子の運動エネルギーから各時刻の瞬間温度を求める。 温度の設定値が一定でも、瞬間温度は時間とともに揺らぐ。 "
+"その揺らぎの大きさは、運動エネルギーを足し合わせる粒子の数によって変わる。"
 msgstr ""
 "In molecular dynamics (MD), the instantaneous temperature is calculated "
 "from the kinetic energy of the particles at each time step. It fluctuates"
@@ -34,34 +34,34 @@ msgstr ""
 "fluctuations depends on how many particles contribute to the sum of "
 "kinetic energies."
 
-#: ../../thermo/temperature.rst:10
+#: ../../thermo/temperature.rst:11
 msgid "**前提知識**: 古典力学の運動量と運動エネルギー、平均値と分散、ガウス積分。"
 msgstr ""
 "**Prerequisites**: momentum and kinetic energy in classical mechanics, "
 "means and variances, and Gaussian integrals."
 
-#: ../../thermo/temperature.rst:12
+#: ../../thermo/temperature.rst:13
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../../thermo/temperature.rst:14
+#: ../../thermo/temperature.rst:15
 msgid "平均運動エネルギーと温度の関係を導き、瞬間の温度の相対的な揺らぎを粒子数で表す。"
 msgstr ""
 "Derive the relation between mean kinetic energy and temperature, and "
 "express the relative fluctuations in instantaneous temperature in terms "
 "of the number of particles."
 
-#: ../../thermo/temperature.rst:15
+#: ../../thermo/temperature.rst:16
 msgid "同じ導出を調和振動子に適用し、等分配の法則から古典論の比熱を説明する。"
 msgstr ""
 "Apply the same derivation to a harmonic oscillator and use the "
 "equipartition theorem to explain the classical result for specific heat."
 
-#: ../../thermo/temperature.rst:19
+#: ../../thermo/temperature.rst:20
 msgid "平均運動エネルギーと温度"
 msgstr "Mean Kinetic Energy and Temperature"
 
-#: ../../thermo/temperature.rst:21
+#: ../../thermo/temperature.rst:22
 msgid ""
 "3次元空間を運動する\\ :math:`N`\\ 個の古典粒子を考える。粒子\\ :math:`i`\\ の質量を\\ :math:`m_i`、 "
 "運動量を\\ :math:`\\boldsymbol p_i`\\ とすると、系の運動エネルギーは"
@@ -70,7 +70,7 @@ msgstr ""
 "If particle \\ :math:`i`\\  has mass \\ :math:`m_i` and momentum \\ "
 ":math:`\\boldsymbol p_i`\\ , the kinetic energy of the system is"
 
-#: ../../thermo/temperature.rst:24
+#: ../../thermo/temperature.rst:25
 msgid ""
 "T_{\\rm kin} \\equiv \\sum_{i=1}^{N} \\frac{\\boldsymbol{p}^2_i}{2m_i}\n"
 "\n"
@@ -78,7 +78,7 @@ msgstr ""
 "T_{\\rm kin} \\equiv \\sum_{i=1}^{N} \\frac{\\boldsymbol{p}^2_i}{2m_i}\n"
 "\n"
 
-#: ../../thermo/temperature.rst:28
+#: ../../thermo/temperature.rst:29
 #, python-brace-format
 msgid ""
 "である。ポテンシャルエネルギー\\ :math:`V_{\\rm pot}`\\ は各粒子の座標\\ :math:`\\boldsymbol "
@@ -88,7 +88,7 @@ msgstr ""
 "the particle coordinates \\ :math:`\\boldsymbol r_i`\\ . The Hamiltonian "
 "(total energy) is then"
 
-#: ../../thermo/temperature.rst:31
+#: ../../thermo/temperature.rst:32
 #, python-brace-format
 msgid ""
 "H = T_{\\rm kin}\n"
@@ -103,7 +103,7 @@ msgstr ""
 "\\right)\n"
 "\n"
 
-#: ../../thermo/temperature.rst:38
+#: ../../thermo/temperature.rst:39
 msgid ""
 "となる。温度\\ :math:`T`\\ での熱平衡では、各状態の重みは\\ :math:`\\exp(-\\beta H)`\\ に比例する。 "
 "ここで\\ :math:`\\beta\\equiv1/(kT)`\\ であり、\\ :math:`k`\\ はボルツマン定数である。 "
@@ -116,7 +116,7 @@ msgstr ""
 "gives the following integral for the classical partition function \\ "
 ":math:`Z`\\ ."
 
-#: ../../thermo/temperature.rst:42
+#: ../../thermo/temperature.rst:43
 #, python-brace-format
 msgid ""
 "Z\n"
@@ -133,20 +133,23 @@ msgstr ""
 "\\exp{\\left(-\\beta H\\right)} .\n"
 "\n"
 
-#: ../../thermo/temperature.rst:50
+#: ../../thermo/temperature.rst:51
 msgid ""
-"運動エネルギーの熱平均は、重み\\ :math:`\\exp(-\\beta H)`\\ を掛けて積分し、\\ :math:`Z`\\ "
-"で割ると求まる。 粒子\\ :math:`j`\\ の項では、座標に関する積分とほかの粒子の運動量に関する積分が分母と分子で打ち消し合う。 "
-"したがって、各粒子の運動量について独立に平均をとってから足し合わせればよい。"
+"運動エネルギーの熱平均は、重み\\ :math:`\\exp(-\\beta H)`\\ を掛けて粒子の座標と運動量について積分し、分配関数\\ "
+":math:`Z`\\ で割ると求まる。 ポテンシャルエネルギーは座標だけに依存するので、粒子\\ :math:`j`\\ "
+"の項では、座標の積分とほかの粒子の運動量の積分が分母と分子で打ち消し合う。 "
+"したがって、各粒子の運動エネルギーをその粒子の運動量について別々に平均し、結果を足し合わせればよい。"
 msgstr ""
-"Integrating the kinetic energy with weight \\ :math:`\\exp(-\\beta H)`\\"
-"  and dividing by \\ :math:`Z`\\  gives its thermal average. In the term "
-"for particle \\ :math:`j`\\ , the integrals over all coordinates and over"
-" the other particles' momenta cancel between numerator and denominator. "
-"One can therefore average over each particle's momentum separately and "
-"add the results."
+"The thermal average of the kinetic energy is its integral with weight \\ "
+":math:`\\exp(-\\beta H)`\\  over the particle coordinates and momenta, "
+"divided by the partition function \\ :math:`Z`\\ . The potential energy "
+"depends only on the coordinates. In the term for particle \\ :math:`j`\\ "
+", the coordinate integrals and the integrals over the other particles' "
+"momenta therefore cancel between numerator and denominator. One can then "
+"average each particle's kinetic energy over its own momentum and add the "
+"results."
 
-#: ../../thermo/temperature.rst:54
+#: ../../thermo/temperature.rst:55
 msgid ""
 "\\left< T_{\\rm kin} \\right>\n"
 "=\n"
@@ -190,11 +193,11 @@ msgstr ""
 "\\left< t_{j} \\right> .\n"
 "\n"
 
-#: ../../thermo/temperature.rst:75
+#: ../../thermo/temperature.rst:76
 msgid "ここで、粒子\\ :math:`j`\\ の運動エネルギーの平均値を"
 msgstr "Here the mean kinetic energy of particle \\ :math:`j`\\  is denoted by"
 
-#: ../../thermo/temperature.rst:77
+#: ../../thermo/temperature.rst:78
 msgid ""
 "\\left< t_{j} \\right>\n"
 "=\n"
@@ -206,7 +209,7 @@ msgstr ""
 "\\left< \\frac{\\boldsymbol{p}^2_j}{2m_j} \\right>\n"
 "\n"
 
-#: ../../thermo/temperature.rst:82
+#: ../../thermo/temperature.rst:83
 msgid ""
 "と書いた。式\\ :eq:`temp5`\\ の各項の分母は、運動量の3成分についての\\ "
 ":ref:`ガウス積分<gaussian_intg>`\\ である。 質量を\\ :math:`m`\\ と書くと、"
@@ -215,7 +218,7 @@ msgstr ""
 ":ref:`Gaussian integral <gaussian_intg>`\\  over the three momentum "
 "components. Writing the mass as \\ :math:`m`\\  gives"
 
-#: ../../thermo/temperature.rst:85
+#: ../../thermo/temperature.rst:86
 msgid ""
 "\\int d\\boldsymbol{p} \\exp{\\left(-\\beta \\frac{\\boldsymbol{p}^2}{2m}"
 " \\right)}\n"
@@ -229,14 +232,14 @@ msgstr ""
 "\\left( \\frac{2m\\pi}{\\beta} \\right)^{3/2}\n"
 "\n"
 
-#: ../../thermo/temperature.rst:90
+#: ../../thermo/temperature.rst:91
 msgid "となる。分母の積分を\\ :math:`\\beta`\\ で微分して符号を反転させると、運動エネルギーが指数関数の前に現れ、分子の積分が得られる。"
 msgstr ""
 "Differentiating the denominator with respect to \\ :math:`\\beta`\\  and "
 "reversing the sign brings the kinetic energy in front of the exponential,"
 " yielding the integral in the numerator."
 
-#: ../../thermo/temperature.rst:92
+#: ../../thermo/temperature.rst:93
 msgid ""
 "\\int d\\boldsymbol{p} \\frac{\\boldsymbol{p}^2}{2m} \\exp{\\left(-\\beta"
 " \\frac{\\boldsymbol{p}^2}{2m} \\right)}\n"
@@ -260,13 +263,13 @@ msgstr ""
 "\\frac{1}{\\beta}\n"
 "\n"
 
-#: ../../thermo/temperature.rst:100
+#: ../../thermo/temperature.rst:101
 msgid "分子を分母で割ると質量に依存する因子が消える。どの粒子についても運動エネルギーの平均値は"
 msgstr ""
 "Dividing the numerator by the denominator cancels the mass-dependent "
 "factor. For every particle the mean kinetic energy is"
 
-#: ../../thermo/temperature.rst:102
+#: ../../thermo/temperature.rst:103
 #, python-brace-format
 msgid ""
 "\\left< t_{j} \\right>\n"
@@ -279,13 +282,13 @@ msgstr ""
 "\\frac{3}{2} kT\n"
 "\n"
 
-#: ../../thermo/temperature.rst:107
+#: ../../thermo/temperature.rst:108
 msgid "となる。これを\\ :math:`N`\\ 個の粒子について足すと、系の平均運動エネルギーは"
 msgstr ""
 "Summing over the \\ :math:`N`\\  particles gives the mean kinetic energy "
 "of the system,"
 
-#: ../../thermo/temperature.rst:109
+#: ../../thermo/temperature.rst:110
 #, python-brace-format
 msgid ""
 "\\left< T_{\\rm kin} \\right> = \\frac{3N}{2} \\frac{1}{\\beta} = "
@@ -296,11 +299,11 @@ msgstr ""
 "\\frac{3N}{2} kT .\n"
 "\n"
 
-#: ../../thermo/temperature.rst:113
+#: ../../thermo/temperature.rst:114
 msgid "となる。式\\ :eq:`temp6`\\ を温度について解くと、"
 msgstr "Solving Equation \\ :eq:`temp6`\\  for the temperature gives"
 
-#: ../../thermo/temperature.rst:115
+#: ../../thermo/temperature.rst:116
 msgid ""
 "T = \\frac{2}{3k} \\frac{\\left< T_{\\rm kin} \\right>}{N}\n"
 "\n"
@@ -308,14 +311,14 @@ msgstr ""
 "T = \\frac{2}{3k} \\frac{\\left< T_{\\rm kin} \\right>}{N}\n"
 "\n"
 
-#: ../../thermo/temperature.rst:119
+#: ../../thermo/temperature.rst:120
 msgid "となり、粒子1個あたりの平均運動エネルギーから系の温度が求まる。 一方、時刻\\ :math:`t`\\ の運動エネルギーから、瞬間の温度を"
 msgstr ""
 "so the mean kinetic energy per particle determines the temperature of the"
 " system. By contrast, the kinetic energy at a particular time \\ "
 ":math:`t`\\  defines the instantaneous temperature,"
 
-#: ../../thermo/temperature.rst:122
+#: ../../thermo/temperature.rst:123
 msgid ""
 "T(t) \\equiv \\frac{2}{3k} \\frac{T_{\\rm kin}(t)}{N}\n"
 "\n"
@@ -323,7 +326,7 @@ msgstr ""
 "T(t) \\equiv \\frac{2}{3k} \\frac{T_{\\rm kin}(t)}{N}\n"
 "\n"
 
-#: ../../thermo/temperature.rst:126
+#: ../../thermo/temperature.rst:127
 msgid ""
 "と定義する。MDの温度制御にはこの値が使われる。\\ :numref:`tempfig1`\\ では、瞬間の温度は "
 "計算開始直後に大きく変化し、その後も設定温度のまわりで揺らいでいる。"
@@ -333,24 +336,24 @@ msgstr ""
 "starts and continues to fluctuate around the target temperature "
 "afterward."
 
-#: ../../thermo/temperature.rst:129
+#: ../../thermo/temperature.rst:130
 msgid "Fe原子432個の瞬間温度の時系列。初期の変動の後は300 K付近を推移する。"
 msgstr ""
 "Instantaneous temperature over time for 432 Fe atoms. After the initial "
 "fluctuations, the temperature stays near 300 K."
 
-#: ../../thermo/temperature.rst:135
+#: ../../thermo/temperature.rst:136
 msgid "Fe原子432個、設定温度300 KのMD。横軸は時間（ps）、縦軸は瞬間の温度（K）である。"
 msgstr ""
 "MD simulation of 432 Fe atoms with a target temperature of 300 K. The "
 "horizontal axis shows time (ps) and the vertical axis shows instantaneous"
 " temperature (K)."
 
-#: ../../thermo/temperature.rst:139
+#: ../../thermo/temperature.rst:140
 msgid "温度の揺らぎ"
 msgstr "Temperature Fluctuations"
 
-#: ../../thermo/temperature.rst:141
+#: ../../thermo/temperature.rst:142
 msgid ""
 "粒子1個でも、運動エネルギーの熱平均からは温度が求まる。しかし、少数の粒子の運動エネルギーから求めた "
 "瞬間の温度は大きく揺らぐので、1時刻の値から系の温度を読み取るのは難しい。 Fe原子16個の\\ :numref:`tempfig2`\\ "
@@ -363,36 +366,38 @@ msgstr ""
 "\\ :numref:`tempfig2`\\  are larger than those for 432 Fe atoms in \\ "
 ":numref:`tempfig1`\\  at the same target temperature of 300 K."
 
-#: ../../thermo/temperature.rst:145
+#: ../../thermo/temperature.rst:146
 msgid "Fe原子16個の瞬間温度の時系列。300 Kの上下に大きく振れる。"
 msgstr ""
 "Instantaneous temperature over time for 16 Fe atoms. The temperature "
 "swings well above and below 300 K."
 
-#: ../../thermo/temperature.rst:151
+#: ../../thermo/temperature.rst:152
 msgid "Fe原子16個、設定温度300 KのMD。時間（ps）と瞬間の温度（K）の軸は432個の場合と同じ尺度である。"
 msgstr ""
 "MD simulation of 16 Fe atoms with a target temperature of 300 K. The axes"
 " for time (ps) and instantaneous temperature (K) use the same scales as "
 "in the simulation with 432 atoms."
 
-#: ../../thermo/temperature.rst:153
+#: ../../thermo/temperature.rst:154
 msgid ""
-"粒子数と揺らぎの関係は、独立な運動量成分の数から求まる。式\\ :eq:`temp5`\\ では運動エネルギーは :math:`3N`\\ "
-"個の独立な2乗の項の和である。1項あたりの分散は\\ :math:`(kT)^2/2`\\ なので、 和の分散は\\ "
-":math:`3N(kT)^2/2`\\ になる。瞬間の温度は運動エネルギーに比例するため、 "
-"相対的な揺らぎ（標準偏差を平均値で割った量）は両者で等しい。式\\ :eq:`temp6`\\ の平均値を使うと"
+"粒子数と揺らぎの関係は、独立な運動量成分の数から求まる。 式\\ :eq:`temp5`\\ "
+"では、運動エネルギーは、運動量の各成分の2乗に比例する :math:`3N`\\ 個の独立な項の和である。 1成分の運動エネルギーの分散は\\ "
+":math:`(kT)^2/2`\\ である。 各成分が独立なので分散も足し合わせられ、和の分散は\\ :math:`3N(kT)^2/2`\\ "
+"になる。 瞬間温度は運動エネルギーに比例するため、相対的な揺らぎ（標準偏差を平均値で割った量）は両者で等しい。 式\\ :eq:`temp6`\\"
+" の平均値を使うと"
 msgstr ""
 "The dependence of the fluctuations on particle number follows from the "
 "number of independent momentum components. In Equation \\ :eq:`temp5`\\  "
-"the kinetic energy is the sum of :math:`3N`\\  independent quadratic "
-"terms. Each term has variance \\ :math:`(kT)^2/2`\\ , so the variance of "
-"the sum is \\ :math:`3N(kT)^2/2`\\ . The instantaneous temperature is "
-"proportional to the kinetic energy, so both have the same relative "
-"fluctuation (standard deviation divided by the mean). Using the mean in "
-"Equation \\ :eq:`temp6`\\  gives"
+"the kinetic energy is the sum of :math:`3N`\\  independent terms, each "
+"proportional to the square of one momentum component. Each term has "
+"variance \\ :math:`(kT)^2/2`\\ . Because the terms are independent, their"
+" variances add, giving a variance of \\ :math:`3N(kT)^2/2`\\  for the "
+"sum. The instantaneous temperature is proportional to the kinetic energy,"
+" so both have the same relative fluctuation (standard deviation divided "
+"by the mean). Using the mean in Equation \\ :eq:`temp6`\\  gives"
 
-#: ../../thermo/temperature.rst:158
+#: ../../thermo/temperature.rst:161
 msgid ""
 "\\frac{\\sqrt{\\left< T_{\\rm kin}^2 \\right> - \\left< T_{\\rm kin} "
 "\\right>^2}}{\\left< T_{\\rm kin} \\right>}\n"
@@ -406,7 +411,7 @@ msgstr ""
 "\\sqrt{\\frac{2}{3N}}\n"
 "\n"
 
-#: ../../thermo/temperature.rst:164
+#: ../../thermo/temperature.rst:167
 msgid ""
 "となる。相対的な揺らぎは粒子数の平方根に反比例するので、多数の粒子から求めた瞬間の温度は平均値の近くに集中する。 "
 "重心運動の自由度を除いた場合の粒子数ごとの値は、\\ :ref:`分子動力学法の事例<md-temperature-example>`\\ "
@@ -418,11 +423,11 @@ msgstr ""
 "example <md-temperature-example>`\\  gives values for different particle "
 "numbers with the degrees of freedom for center-of-mass motion removed."
 
-#: ../../thermo/temperature.rst:170
+#: ../../thermo/temperature.rst:173
 msgid "エネルギー等分配の法則"
 msgstr "Equipartition Theorem"
 
-#: ../../thermo/temperature.rst:172
+#: ../../thermo/temperature.rst:175
 msgid ""
 "運動量の各成分と同じ計算は、座標にも使える。ハミルトニアンに、ある成分\\ :math:`x`\\ の2乗に比例する項 "
 ":math:`ax^2`\\ があり、\\ :math:`x`\\ がほかの項に現れなければ、式\\ :eq:`temp6`\\ "
@@ -435,7 +440,7 @@ msgstr ""
 " gives a mean of \\ :math:`kT/2`\\  for this term. This is the "
 "equipartition theorem."
 
-#: ../../thermo/temperature.rst:176
+#: ../../thermo/temperature.rst:179
 #, python-brace-format
 msgid ""
 "各粒子が平衡位置のまわりで調和振動する系では、ポテンシャルエネルギー\\ :math:`V_{\\rm Harm}`\\ "
@@ -449,7 +454,7 @@ msgstr ""
 "quadratic terms. When the kinetic energy and the potential energy each "
 "contain \\ :math:`3N`\\  terms, the mean total energy is"
 
-#: ../../thermo/temperature.rst:180
+#: ../../thermo/temperature.rst:183
 #, python-brace-format
 msgid ""
 "\\left< T_{\\rm kin} + V_{\\rm Harm}\\right> = \\left< H \\right> = 3NkT\n"
@@ -458,7 +463,7 @@ msgstr ""
 "\\left< T_{\\rm kin} + V_{\\rm Harm}\\right> = \\left< H \\right> = 3NkT\n"
 "\n"
 
-#: ../../thermo/temperature.rst:184
+#: ../../thermo/temperature.rst:187
 msgid ""
 "となる。振動子1個については、運動エネルギーとポテンシャルエネルギーが平均で\\ :math:`kT/2`\\ ずつ、 合わせて\\ "
 ":math:`kT`\\ である。格子振動をこのような古典的な調和振動子の集まりとして扱うと、 式\\ :eq:`temp8`\\ "
@@ -474,11 +479,11 @@ msgstr ""
 "classical theory cannot explain the specific heat of crystals at low "
 "temperatures."
 
-#: ../../thermo/temperature.rst:191
+#: ../../thermo/temperature.rst:194
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../thermo/temperature.rst:193
+#: ../../thermo/temperature.rst:196
 msgid ":ref:`分子動力学法の温度制御<thermostat-barostat>`"
 msgstr ":ref:`Temperature Control in Molecular Dynamics <thermostat-barostat>`"
 

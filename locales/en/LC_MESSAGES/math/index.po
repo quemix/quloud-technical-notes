@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 11:38+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,6 +25,12 @@ msgid "数学"
 msgstr "Mathematics"
 
 #: ../../math/index.rst:4
-msgid "計算手法の背景にある数学を扱います。"
-msgstr "This volume covers the mathematics behind computational methods."
+msgid "材料計算を支える数学を扱います。 ここでは、カーネルを使う手法の背景にある再生核ヒルベルト空間を取り上げます。"
+msgstr ""
+"This volume covers the mathematics underlying materials calculations. "
+"Here we introduce reproducing kernel Hilbert spaces as the foundation for"
+" kernel methods."
+
+#~ msgid "計算手法の背景にある数学を扱います。"
+#~ msgstr "This volume covers the mathematics behind computational methods."
 

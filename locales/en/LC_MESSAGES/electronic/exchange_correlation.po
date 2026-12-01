@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 12:55+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -37,14 +37,14 @@ msgstr ""
 
 #: ../../electronic/exchange_correlation.rst:11
 msgid ""
-"前提は一電子のSchrödinger方程式である。電子密度を決める仕組みと、 交換相関汎関数の選択が格子定数や相の安定性にどう影響するかを学ぶ。 "
-"以下では原子核を固定し、磁性を扱わない場合を考える。"
+"一電子のSchrödinger方程式を前提知識とし、電子密度がどう決まるかを学ぶ。 "
+"そのうえで、交換相関汎関数の選択が格子定数や相の安定性にどう影響するかを見る。 以下では原子核の位置を固定し、磁性を扱わない場合を考える。"
 msgstr ""
 "This article assumes familiarity with the one-electron Schrödinger "
-"equation. It explains how the electron density is determined and how the "
-"choice of exchange-correlation functional affects lattice constants and "
-"phase stability. We consider fixed nuclei and leave magnetism out of the "
-"treatment."
+"equation. It first explains how the electron density is determined, then "
+"examines how the choice of exchange-correlation functional affects "
+"lattice constants and phase stability. We hold the nuclear positions "
+"fixed and leave magnetism out of the treatment."
 
 #: ../../electronic/exchange_correlation.rst:16
 msgid "電子密度を変数にした基底状態の計算"
@@ -90,20 +90,22 @@ msgstr ""
 #: ../../electronic/exchange_correlation.rst:35
 #, python-brace-format
 msgid ""
-"局所的な外部ポテンシャル :math:`v_{\\rm ext}(\\boldsymbol r)` をもつ "
-"全電子系を、以下では原子単位で表す。電子系のエネルギーは、補助系の 運動エネルギー :math:`T_{\\rm "
-"s}[n]`、外部ポテンシャルの寄与、 電子密度どうしの静電反発 :math:`E_{\\rm H}[n]`、残りをまとめた 交換相関エネルギー "
-":math:`E_{\\rm xc}[n]` に分けられる [DftKohnSham1965]_。"
+"以下では、局所的な外部ポテンシャル :math:`v_{\\rm ext}(\\boldsymbol r)` をもつ全電子系を原子単位で扱う。 "
+"電子系のエネルギーは、補助系の運動エネルギー :math:`T_{\\rm "
+"s}[n]`、外部ポテンシャルの寄与、電子密度どうしの古典的な静電反発（Hartree項） :math:`E_{\\rm "
+"H}[n]`、残りをまとめた交換相関エネルギー :math:`E_{\\rm xc}[n]` の和で表される "
+"[DftKohnSham1965]_。"
 msgstr ""
 "We use atomic units below for an all-electron system with a local "
 "external potential :math:`v_{\\rm ext}(\\boldsymbol r)`. The energy of "
 "the electronic system consists of the kinetic energy of the auxiliary "
 "system :math:`T_{\\rm s}[n]`, the contribution of the external potential,"
-" the electrostatic repulsion of the electron density with itself "
-":math:`E_{\\rm H}[n]`, and the exchange-correlation energy :math:`E_{\\rm"
-" xc}[n]`, which collects the remaining contributions [DftKohnSham1965]_."
+" the classical electrostatic repulsion of the electron density with "
+"itself (the Hartree term) :math:`E_{\\rm H}[n]`, and the exchange-"
+"correlation energy :math:`E_{\\rm xc}[n]`, which collects the remaining "
+"contributions [DftKohnSham1965]_."
 
-#: ../../electronic/exchange_correlation.rst:41
+#: ../../electronic/exchange_correlation.rst:38
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -126,7 +128,7 @@ msgstr ""
 "      \\,d\\boldsymbol r\\,d\\boldsymbol r'.\n"
 "\\end{aligned}"
 
-#: ../../electronic/exchange_correlation.rst:52
+#: ../../electronic/exchange_correlation.rst:49
 #, python-brace-format
 msgid ""
 ":math:`T_{\\rm s}` は各軌道の運動エネルギーを占有数で重み付けした和である。 :math:`E_{\\rm xc}` "
@@ -141,11 +143,11 @@ msgstr ""
 "auxiliary and real systems. To compare total energies across structures, "
 "add the internuclear repulsion to the energy of the electronic system."
 
-#: ../../electronic/exchange_correlation.rst:59
+#: ../../electronic/exchange_correlation.rst:56
 msgid "Kohn–Sham方程式と自己無撞着計算"
 msgstr "Kohn–Sham Equations and Self-Consistent Calculations"
 
-#: ../../electronic/exchange_correlation.rst:61
+#: ../../electronic/exchange_correlation.rst:58
 #, python-brace-format
 msgid ""
 "軌道の直交規格化を保って\\ :eq:`dft-ks-energy`\\ を変分する。 :eq:`dft-ks-density`\\ "
@@ -160,7 +162,7 @@ msgstr ""
 " turn gives two symmetric terms, canceling the factor of :math:`1/2`. The"
 " resulting equations are"
 
-#: ../../electronic/exchange_correlation.rst:67
+#: ../../electronic/exchange_correlation.rst:64
 msgid ""
 "\\begin{gathered}\n"
 "\\left[-\\frac12\\nabla^2+v_{\\rm ext}+v_{\\rm H}+v_{\\rm xc}\\right]\n"
@@ -184,7 +186,7 @@ msgstr ""
 "n(\\boldsymbol r)}.\n"
 "\\end{gathered}"
 
-#: ../../electronic/exchange_correlation.rst:79
+#: ../../electronic/exchange_correlation.rst:76
 msgid ""
 ":math:`\\epsilon_i` は補助系の一電子固有値である。右辺の軌道から密度が "
 "決まり、その密度が左辺のポテンシャルを決める。そのため、仮の密度で 方程式を解き、得られた密度でポテンシャルを更新する。入力と出力の密度が "
@@ -201,11 +203,11 @@ msgstr ""
 "from the potentials produced by the density, evaluate the individual "
 "terms in Equation \\ :eq:`dft-ks-energy`\\  to obtain the total energy."
 
-#: ../../electronic/exchange_correlation.rst:89
+#: ../../electronic/exchange_correlation.rst:86
 msgid "LDAとGGA（PBE）"
 msgstr "LDA and GGA (PBE)"
 
-#: ../../electronic/exchange_correlation.rst:91
+#: ../../electronic/exchange_correlation.rst:88
 #, python-brace-format
 msgid ""
 "交換相関汎関数は、位置ごとの電子密度を入力とし、交換相関エネルギーを返す。 局所密度近似（local-density approximation,"
@@ -220,7 +222,7 @@ msgstr ""
 "electron gas and :math:`\\epsilon_{\\rm xc}^{\\rm unif}(n)` is its "
 "exchange-correlation energy per electron, the LDA energy is"
 
-#: ../../electronic/exchange_correlation.rst:97
+#: ../../electronic/exchange_correlation.rst:94
 #, python-brace-format
 msgid ""
 "E_{\\rm xc}^{\\rm LDA}[n]=\\int\n"
@@ -231,7 +233,7 @@ msgstr ""
 "n(\\boldsymbol r)\\,\\epsilon_{\\rm xc}^{\\rm unif}(n(\\boldsymbol "
 "r))\\,d\\boldsymbol r."
 
-#: ../../electronic/exchange_correlation.rst:103
+#: ../../electronic/exchange_correlation.rst:100
 msgid ""
 "となる。局所性の目安は、密度が変化する距離 :math:`n/|\\nabla n|` と、 "
 "その点の密度で決まるFermi波長を比べることである。密度の変化する距離が "
@@ -245,7 +247,7 @@ msgstr ""
 "electron wavelength. In this limit of slowly varying density, LDA uses "
 "the uniform-system value locally [DftKohnSham1965]_."
 
-#: ../../electronic/exchange_correlation.rst:109
+#: ../../electronic/exchange_correlation.rst:106
 msgid ""
 "一般化勾配近似（generalized gradient approximation, GGA）は密度に "
 "加えてその勾配を用いる。PBEはPerdew、Burke、Ernzerhofが提案した GGAの一つである "
@@ -258,11 +260,11 @@ msgstr ""
 "density limit. Where the density varies, such as between atoms or at a "
 "surface, its gradient affects the energy."
 
-#: ../../electronic/exchange_correlation.rst:116
+#: ../../electronic/exchange_correlation.rst:113
 msgid "格子定数・相対エネルギーの汎関数依存"
 msgstr "Dependence of Lattice Constants and Relative Energies on the Functional"
 
-#: ../../electronic/exchange_correlation.rst:118
+#: ../../electronic/exchange_correlation.rst:115
 msgid ""
 "同じ結晶でも、汎関数を変えると圧縮や膨張に伴うエネルギーの変化が変わり、 平衡体積も動く。多くの固体では、LDAは格子定数を短めに、PBEは長めに"
 " 与える傾向がある。ずれの向きや大きさは材質や結合の性質に依存する [DftPbesol2008]_ [DftNishimatsu2010]_。"
@@ -274,7 +276,7 @@ msgstr ""
 "material and the nature of its bonding [DftPbesol2008]_ "
 "[DftNishimatsu2010]_."
 
-#: ../../electronic/exchange_correlation.rst:123
+#: ../../electronic/exchange_correlation.rst:120
 msgid ""
 "内側の原子をわずかに動かすとエネルギーが下がる材料では、その低下量が "
 "体積やひずみに敏感なことがある。BaTiO₃についてNishimatsuらは、 交換相関汎関数の違いが格子定数や極性変位のエネルギー面に現れ、 "
@@ -298,24 +300,25 @@ msgstr ""
 "effects of the changes in the lattice and atomic configuration during "
 "relaxation."
 
-#: ../../electronic/exchange_correlation.rst:134
+#: ../../electronic/exchange_correlation.rst:131
 msgid ""
-"有限温度の実験格子定数と比較すると、差には交換相関汎関数の近似に加えて :ref:`熱膨張<thermal-expansion>`\\ "
-"など温度の効果も含まれる。汎関数の違いに着目するなら、 電子状態計算の数値条件を収束させ、比較する温度・圧力・構造を明示する。"
+"有限温度で測った格子定数と比較すると、計算値との差には交換相関汎関数の近似誤差だけでなく、:ref:`熱膨張<thermal-"
+"expansion>`\\ などの温度効果も含まれる。 "
+"汎関数の違いに着目するなら、電子状態計算の数値条件を収束させ、比較する温度・圧力・構造を明示する。"
 msgstr ""
-"When comparing with experimental lattice constants at finite temperature,"
-" the difference reflects the approximation made by the exchange-"
-"correlation functional as well as temperature effects such as "
-":ref:`thermal expansion <thermal-expansion>`\\ . To focus on differences "
-"between functionals, converge the numerical settings of the electronic "
-"structure calculations and state the temperature, pressure, and "
-"structures used in the comparison."
+"The difference between calculated lattice constants and those measured at"
+" finite temperature reflects both the error in the approximate exchange-"
+"correlation functional and temperature effects such as :ref:`thermal "
+"expansion <thermal-expansion>`\\ . To focus on differences between "
+"functionals, converge the numerical settings of the electronic structure "
+"calculations and state the temperature, pressure, and structures used in "
+"the comparison."
 
-#: ../../electronic/exchange_correlation.rst:141
+#: ../../electronic/exchange_correlation.rst:137
 msgid "説明用の事例：電子密度を倍にしたときのLDA交換"
 msgstr "Worked Example: LDA Exchange When the Electron Density Doubles"
 
-#: ../../electronic/exchange_correlation.rst:143
+#: ../../electronic/exchange_correlation.rst:139
 #, python-brace-format
 msgid ""
 "交換だけを取り出すと、一様電子ガスの式からLDAでの密度依存を追える。 スピン分極のない3次元電子ガスを絶対零度で考える。電子は波数空間の 半径 "
@@ -330,7 +333,7 @@ msgstr ""
 "unit volume and per spin, :math:`1/(2\\pi)^3`, by the volume of the "
 "sphere and counting both spin states gives"
 
-#: ../../electronic/exchange_correlation.rst:148
+#: ../../electronic/exchange_correlation.rst:144
 msgid ""
 "n=\\frac{2}{(2\\pi)^3}\\frac{4\\pi k_{\\rm F}^3}{3}\n"
 "  =\\frac{k_{\\rm F}^3}{3\\pi^2},\\qquad\n"
@@ -340,7 +343,7 @@ msgstr ""
 "  =\\frac{k_{\\rm F}^3}{3\\pi^2},\\qquad\n"
 "k_{\\rm F}=(3\\pi^2 n)^{1/3}."
 
-#: ../../electronic/exchange_correlation.rst:155
+#: ../../electronic/exchange_correlation.rst:151
 #, python-brace-format
 msgid ""
 "この波数から、LDAの節で使った局所的なFermi波長 :math:`2\\pi/k_{\\rm F}` が "
@@ -356,7 +359,7 @@ msgstr ""
 " of Equation :eq:`dft-lda-energy`\\  that comes from exchange "
 "[DftDirac1930]_."
 
-#: ../../electronic/exchange_correlation.rst:161
+#: ../../electronic/exchange_correlation.rst:157
 #, python-brace-format
 msgid ""
 "\\begin{gathered}\n"
@@ -377,7 +380,7 @@ msgstr ""
 "     \\int n(\\boldsymbol r)^{4/3}\\,d\\boldsymbol r.\n"
 "\\end{gathered}"
 
-#: ../../electronic/exchange_correlation.rst:173
+#: ../../electronic/exchange_correlation.rst:169
 #, python-brace-format
 msgid ""
 "密度を0.01から0.02 bohr⁻³に倍増すると、交換エネルギーの絶対値は 電子1個あたりで :math:`2^{1/3}\\simeq "
@@ -389,59 +392,59 @@ msgstr ""
 "electron and by a factor of :math:`2^{4/3}\\simeq 2.520` per unit volume."
 " The number of electrons in a unit volume also doubles."
 
-#: ../../electronic/exchange_correlation.rst:178
+#: ../../electronic/exchange_correlation.rst:174
 msgid "一様電子ガスの交換エネルギー"
 msgstr "Exchange energy of a uniform electron gas"
 
-#: ../../electronic/exchange_correlation.rst:182
+#: ../../electronic/exchange_correlation.rst:178
 msgid "密度 (bohr⁻³)"
 msgstr "Density (bohr⁻³)"
 
-#: ../../electronic/exchange_correlation.rst:183
+#: ../../electronic/exchange_correlation.rst:179
 msgid "Fermi波数 (bohr⁻¹)"
 msgstr "Fermi wave number (bohr⁻¹)"
 
-#: ../../electronic/exchange_correlation.rst:184
+#: ../../electronic/exchange_correlation.rst:180
 msgid "電子1個あたり (Ha)"
 msgstr "Per electron (Ha)"
 
-#: ../../electronic/exchange_correlation.rst:185
+#: ../../electronic/exchange_correlation.rst:181
 msgid "単位体積あたり (Ha/bohr³)"
 msgstr "Per unit volume (Ha/bohr³)"
 
-#: ../../electronic/exchange_correlation.rst:186
+#: ../../electronic/exchange_correlation.rst:182
 msgid "0.01"
 msgstr "0.01"
 
-#: ../../electronic/exchange_correlation.rst:187
+#: ../../electronic/exchange_correlation.rst:183
 msgid "0.66651"
 msgstr "0.66651"
 
-#: ../../electronic/exchange_correlation.rst:188
+#: ../../electronic/exchange_correlation.rst:184
 msgid "−0.15912"
 msgstr "−0.15912"
 
-#: ../../electronic/exchange_correlation.rst:189
+#: ../../electronic/exchange_correlation.rst:185
 msgid "−0.0015912"
 msgstr "−0.0015912"
 
-#: ../../electronic/exchange_correlation.rst:190
+#: ../../electronic/exchange_correlation.rst:186
 msgid "0.02"
 msgstr "0.02"
 
-#: ../../electronic/exchange_correlation.rst:191
+#: ../../electronic/exchange_correlation.rst:187
 msgid "0.83975"
 msgstr "0.83975"
 
-#: ../../electronic/exchange_correlation.rst:192
+#: ../../electronic/exchange_correlation.rst:188
 msgid "−0.20048"
 msgstr "−0.20048"
 
-#: ../../electronic/exchange_correlation.rst:193
+#: ../../electronic/exchange_correlation.rst:189
 msgid "−0.0040095"
 msgstr "−0.0040095"
 
-#: ../../electronic/exchange_correlation.rst:195
+#: ../../electronic/exchange_correlation.rst:191
 msgid ""
 "この表では密度が高いほど交換によるエネルギー低下が大きい。結晶の平衡体積は、 "
 "核間反発、電子の運動エネルギー、相関などを含めた全エネルギーの極小で決まる。 交換部分の密度依存は圧縮で動く項の一つである。"
@@ -452,11 +455,11 @@ msgstr ""
 "energy, and correlation, among other terms. Exchange is one contribution "
 "that changes with density under compression."
 
-#: ../../electronic/exchange_correlation.rst:202
+#: ../../electronic/exchange_correlation.rst:198
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../electronic/exchange_correlation.rst:204
+#: ../../electronic/exchange_correlation.rst:200
 msgid ""
 "**近似の種類。** 一様電子ガスの表ではスピンの占有が等しく、交換だけを計算した。 "
 "磁性がある系ではスピンごとの密度が交換に効く。実用のLDAやGGAでは相関も加え、 その近似を通じて計算結果が変わる。"
@@ -467,7 +470,7 @@ msgstr ""
 "GGA functionals also include correlation, and the approximation used for "
 "it affects the results."
 
-#: ../../electronic/exchange_correlation.rst:207
+#: ../../electronic/exchange_correlation.rst:203
 msgid ""
 "**汎関数の差と数値誤差。** 汎関数を比べる計算では、同じ格子と原子位置で 相対エネルギーを求めると、緩和で生じる差を切り分けられる。基底や\\"
 " :ref:`k点<kpoint_sampling>` の誤差がその相対エネルギー差に近い場合は、汎関数を変えた効果を見分けにくい。"
@@ -479,7 +482,7 @@ msgstr ""
 "<kpoint_sampling>` are comparable to the relative energy differences, the"
 " effect of changing the functional is hard to distinguish."
 
-#: ../../electronic/exchange_correlation.rst:210
+#: ../../electronic/exchange_correlation.rst:206
 msgid ""
 "**構造と有限温度。** 小さな格子定数のずれでも、ひずみと結びついた相の エネルギー差には大きく効く場合がある。0 "
 "Kの計算で近い格子定数を与えた 汎関数でも、有限温度の相境界を比べるには振動や熱膨張の寄与を考える。"
@@ -491,7 +494,7 @@ msgstr ""
 "thermal-expansion contributions when comparing phase boundaries at finite"
 " temperature."
 
-#: ../../electronic/exchange_correlation.rst:213
+#: ../../electronic/exchange_correlation.rst:209
 msgid ""
 "**軌道エネルギー。** Kohn–Sham方程式の固有値の差は、電子を取り去る・加えるエネルギーの差（基本ギャップ）とは "
 "一般に一致せず、LDAやGGAではバンドギャップが小さく出る（\\ :ref:`軌道エネルギーとエネルギーギャップ<orbital-energy-"
@@ -503,44 +506,44 @@ msgstr ""
 "LDA and GGA give band gaps that are too small (\\ :ref:`Orbital Energies "
 "and Energy Gaps <orbital-energy-gap>`)."
 
-#: ../../electronic/exchange_correlation.rst:217
+#: ../../electronic/exchange_correlation.rst:213
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/exchange_correlation.rst:219
+#: ../../electronic/exchange_correlation.rst:215
 msgid ":ref:`電子の占有数<fermi-level-and-occupation>`"
 msgstr ":ref:`Electron Occupation Numbers <fermi-level-and-occupation>`"
 
-#: ../../electronic/exchange_correlation.rst:220
+#: ../../electronic/exchange_correlation.rst:216
 msgid ":doc:`spin_restriction`"
 msgstr ":doc:`spin_restriction`"
 
-#: ../../electronic/exchange_correlation.rst:223
+#: ../../electronic/exchange_correlation.rst:219
 msgid "参考文献"
 msgstr "References"
 
+#: ../../electronic/exchange_correlation.rst:221
+msgid ""
+"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
+"`doi:10.1103/PhysRev.136.B864 "
+"<https://doi.org/10.1103/PhysRev.136.B864>`_."
+msgstr ""
+"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
+"`doi:10.1103/PhysRev.136.B864 "
+"<https://doi.org/10.1103/PhysRev.136.B864>`_."
+
+#: ../../electronic/exchange_correlation.rst:223
+msgid ""
+"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
+"`doi:10.1103/PhysRev.140.A1133 "
+"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
+msgstr ""
+"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
+"`doi:10.1103/PhysRev.140.A1133 "
+"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
+
 #: ../../electronic/exchange_correlation.rst:225
 msgid ""
-"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
-"`doi:10.1103/PhysRev.136.B864 "
-"<https://doi.org/10.1103/PhysRev.136.B864>`_."
-msgstr ""
-"P. Hohenberg and W. Kohn, *Phys. Rev.* **136**, B864–B871 (1964). "
-"`doi:10.1103/PhysRev.136.B864 "
-"<https://doi.org/10.1103/PhysRev.136.B864>`_."
-
-#: ../../electronic/exchange_correlation.rst:227
-msgid ""
-"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
-"`doi:10.1103/PhysRev.140.A1133 "
-"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
-msgstr ""
-"W. Kohn and L. J. Sham, *Phys. Rev.* **140**, A1133–A1138 (1965). "
-"`doi:10.1103/PhysRev.140.A1133 "
-"<https://doi.org/10.1103/PhysRev.140.A1133>`_."
-
-#: ../../electronic/exchange_correlation.rst:229
-msgid ""
 "J. P. Perdew, K. Burke, and M. Ernzerhof, *Phys. Rev. Lett.* **77**, "
 "3865–3868 (1996). `doi:10.1103/PhysRevLett.77.3865 "
 "<https://doi.org/10.1103/PhysRevLett.77.3865>`_."
@@ -549,7 +552,7 @@ msgstr ""
 "3865–3868 (1996). `doi:10.1103/PhysRevLett.77.3865 "
 "<https://doi.org/10.1103/PhysRevLett.77.3865>`_."
 
-#: ../../electronic/exchange_correlation.rst:232
+#: ../../electronic/exchange_correlation.rst:228
 msgid ""
 "P. A. M. Dirac, *Proc. Cambridge Philos. Soc.* **26**, 376–385 (1930). "
 "`doi:10.1017/S0305004100016108 "
@@ -559,7 +562,7 @@ msgstr ""
 "`doi:10.1017/S0305004100016108 "
 "<https://doi.org/10.1017/S0305004100016108>`_."
 
-#: ../../electronic/exchange_correlation.rst:235
+#: ../../electronic/exchange_correlation.rst:231
 msgid ""
 "J. P. Perdew et al., *Phys. Rev. Lett.* **100**, 136406 (2008). "
 "`doi:10.1103/PhysRevLett.100.136406 "
@@ -569,7 +572,7 @@ msgstr ""
 "`doi:10.1103/PhysRevLett.100.136406 "
 "<https://doi.org/10.1103/PhysRevLett.100.136406>`_."
 
-#: ../../electronic/exchange_correlation.rst:237
+#: ../../electronic/exchange_correlation.rst:233
 msgid ""
 "T. Nishimatsu, M. Iwamoto, Y. Kawazoe, and U. V. Waghmare, *Phys. Rev. B*"
 " **82**, 134106 (2010). `doi:10.1103/PhysRevB.82.134106 "

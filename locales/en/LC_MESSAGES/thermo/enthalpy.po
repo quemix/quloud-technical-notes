@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -115,20 +115,22 @@ msgstr "\\Delta_r H^o=\\sum_i\\nu_i H_{{\\rm m},i}^o"
 
 #: ../../thermo/enthalpy.rst:48
 msgid ""
-"となる。単位はkJ/molである。この「mol」は反応式に対する単位であり、各物質が何mol増減するかは係数で決まる。 "
-"エンタルピーの絶対値は決まらないため、実際の計算には共通の基準からの差である標準生成エンタルピーを使う。"
+"となる。 単位はkJ/molである。 ここでの1 molは、特定の物質1 molではなく、書いた反応式に対して反応が1 mol進むことを指す。 "
+"各物質が何mol増減するかは反応式の係数で決まる。 "
+"エンタルピーの絶対値は決まらないため、実際の熱化学計算では、共通の基準からの差である標準生成エンタルピーを使う。"
 msgstr ""
-"The unit is kJ/mol. Here “mol” refers to the reaction as written. Its "
-"coefficients specify how many moles of each substance form or are "
-"consumed. Since the absolute enthalpy is undetermined, practical "
-"calculations use the standard enthalpy of formation, which measures a "
-"difference from a common reference."
+"The unit is kJ/mol. Here 1 mol refers to the increase in the extent of "
+"the reaction as written. The amount of a particular substance need not "
+"change by 1 mol. The coefficients specify how many moles of each "
+"substance form or are consumed. Since the absolute enthalpy is "
+"undetermined, calculations in thermochemistry use the standard enthalpy "
+"of formation, which measures a difference from a common reference."
 
-#: ../../thermo/enthalpy.rst:56
+#: ../../thermo/enthalpy.rst:59
 msgid "標準生成エンタルピー"
 msgstr "Standard Enthalpy of Formation"
 
-#: ../../thermo/enthalpy.rst:58
+#: ../../thermo/enthalpy.rst:61
 msgid ""
 "標準生成エンタルピー\\ :math:`\\Delta_f H^o`\\ は、\\ :ref:`基準状態<reference_state>`\\ "
 "にある構成元素から、 標準状態の化合物1 molをつくる反応の標準反応エンタルピーである。生成する化合物の化学量論係数は1とする。 "
@@ -142,7 +144,7 @@ msgstr ""
 "starting point for formation, so its \\ :math:`\\Delta_f H^o`\\  is zero "
 "by definition."
 
-#: ../../thermo/enthalpy.rst:62
+#: ../../thermo/enthalpy.rst:65
 msgid ""
 "例えば、液体の水の生成反応は\\ :math:`\\mathrm H_2(\\mathrm g)+\\tfrac12\\mathrm "
 "O_2(\\mathrm g)\\to\\mathrm H_2\\mathrm O(\\mathrm l)`\\ である。 水素1 "
@@ -155,27 +157,27 @@ msgstr ""
 "hydrogen and \\ :math:`1/2`\\  mol of oxygen form 1 mol of water. At "
 "298.15 K, \\ :math:`\\Delta_f H^o=-285.83`\\  kJ/mol."
 
-#: ../../thermo/enthalpy.rst:65
+#: ../../thermo/enthalpy.rst:68
 msgid ""
-"エンタルピーは状態量なので、始状態と終状態が同じなら経路によらず変化量は等しい（Hessの法則）。 "
-"反応物をいったん基準状態の元素に戻し、その元素から生成物をつくる経路を考える。 "
-"反応物については生成反応を逆にたどるため、その標準生成エンタルピーを負の係数で和に入れる。 "
+"エンタルピーは状態量なので、始状態と終状態が同じなら、どの経路でも変化量は同じになる（Hessの法則）。 "
+"そこで、反応物をいったん基準状態の元素に戻し、その元素から生成物をつくる仮想的な経路を考える。 "
+"反応物については生成反応を逆にたどるため、その標準生成エンタルピーは負の係数で和に入る。 "
 "こうして、各成分の標準生成エンタルピーから、任意の反応の標準反応エンタルピーが"
 msgstr ""
 "Because enthalpy is a state function, its change is the same for all "
-"paths with the same initial and final states (Hess's law). Consider a "
-"path that first returns the reactants to their elements in their "
-"reference states and then forms the products from those elements. The "
-"path follows the formation reactions of the reactants in reverse, so the "
-"standard enthalpy of formation of each reactant enters the sum with a "
-"negative coefficient. The standard reaction enthalpy of any reaction is "
-"therefore given by the sum"
+"paths with the same initial and final states (Hess's law). We can "
+"therefore consider a hypothetical path that first returns the reactants "
+"to their elements in their reference states and then forms the products "
+"from those elements. The path follows the formation reactions of the "
+"reactants in reverse, so the standard enthalpy of formation of each "
+"reactant enters the sum with a negative coefficient. The standard "
+"reaction enthalpy of any reaction is therefore given by the sum"
 
-#: ../../thermo/enthalpy.rst:70
+#: ../../thermo/enthalpy.rst:73
 msgid "\\Delta_r H^o=\\sum_i\\nu_i\\Delta_f H_i^o"
 msgstr "\\Delta_r H^o=\\sum_i\\nu_i\\Delta_f H_i^o"
 
-#: ../../thermo/enthalpy.rst:75
+#: ../../thermo/enthalpy.rst:78
 msgid "と求まる。"
 msgstr ""
 "where each component contributes its standard enthalpy of formation "

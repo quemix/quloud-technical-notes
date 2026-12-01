@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -117,12 +117,15 @@ msgstr ""
 "absence of a stable bond."
 
 #: ../../electronic/bond_order.rst:40
-msgid "この定義は、軌道を結合性・反結合性に分類できる簡単な分子でしか使えない。 多原子系に一般化するには、軌道の分類ではなく、原子間の密度行列要素を使う。"
+msgid ""
+"この定義を使えるのは、分子軌道を結合性軌道と反結合性軌道に明確に分けられる、簡単な二原子分子などである。 "
+"多原子系や周期系へ一般化するには、軌道の分類ではなく原子間の密度行列要素を用いる。"
 msgstr ""
-"This definition applies only to simple molecules whose orbitals can be "
-"classified as bonding or antibonding. To generalize it to polyatomic "
-"systems, use density matrix elements between atoms instead of classifying"
-" orbitals."
+"This definition applies only when the molecular orbitals can be clearly "
+"classified as bonding orbitals or antibonding orbitals, as in simple "
+"diatomic molecules. To generalize it to polyatomic or periodic systems, "
+"use density matrix elements between atoms instead of classifying "
+"orbitals."
 
 #: ../../electronic/bond_order.rst:44
 msgid "密度行列による定義（Coulson結合次数）"
@@ -667,22 +670,23 @@ msgstr ""
 
 #: ../../electronic/bond_order.rst:252
 msgid ""
-"スピン非制限計算（:math:`N=32`）では、スピン和の密度行列から求めた :math:`B_i` は ほぼ一様になり、UHFで0.312"
-"、UKS-PBEで0.531と、スピン制限計算の平均値より小さい。 α電子とβ電子が1つおきの原子に分かれて局在すると、隣接原子間で同じスピンの "
-"電子を共有する程度が下がり、スピン和の密度行列の非対角要素も小さくなる。"
+"スピン非制限計算（:math:`N=32`）では、スピン和の密度行列から求めた :math:`B_i` はほぼ一様になる。 値はUHFで0.312"
+"、UKS-PBEで0.531で、どちらもスピン制限計算の平均値より小さい。 "
+"α電子とβ電子が1つおきの原子に分かれて局在すると、隣接原子間で同じスピンの電子を共有する度合いが下がり、スピン和の密度行列の非対角要素も小さくなるためである。"
 msgstr ""
 "In spin-unrestricted calculations (:math:`N=32`), :math:`B_i` from the "
-"spin-summed density matrix becomes nearly uniform, at 0.312 for UHF and "
-"0.531 for UKS-PBE, both below the mean values from spin-restricted "
-"calculations. When α and β electrons localize on alternating atoms, "
-"neighboring atoms share fewer electrons of the same spin, and the off-"
-"diagonal elements of the spin-summed density matrix decrease."
+"spin-summed density matrix becomes nearly uniform. The values are 0.312 "
+"for UHF and 0.531 for UKS-PBE, both below the corresponding means from "
+"spin-restricted calculations. These values are lower because α and β "
+"electrons localize on alternating atoms. Neighboring atoms then share "
+"less electron density of the same spin, and the off-diagonal elements of "
+"the spin-summed density matrix decrease."
 
-#: ../../electronic/bond_order.rst:258
+#: ../../electronic/bond_order.rst:257
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../electronic/bond_order.rst:260
+#: ../../electronic/bond_order.rst:259
 msgid ""
 "結合次数は観測量ではなく、定義と基底関数に依存する指標である。結合エネルギーや 結合の長さとは異なる量であり、相関はあっても一対一には対応しない。"
 " :eq:`bo-energy` のようなエネルギーとの関係は、電子間相互作用のない模型で成り立つ "
@@ -696,7 +700,7 @@ msgstr ""
 "does not apply in the same form to self-consistent mean-field or "
 "correlated calculations."
 
-#: ../../electronic/bond_order.rst:265
+#: ../../electronic/bond_order.rst:264
 msgid "非直交基底での結合次数は、直交化や分割の方法によって値が変わる。1原子に多くの 基底関数がある場合や、広がった基底関数を使う場合は特に注意する。"
 msgstr ""
 "In a nonorthogonal basis, bond orders depend on the method of "
@@ -704,27 +708,27 @@ msgstr ""
 "many basis functions per atom or when the basis includes diffuse "
 "functions."
 
-#: ../../electronic/bond_order.rst:269
+#: ../../electronic/bond_order.rst:268
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/bond_order.rst:271
+#: ../../electronic/bond_order.rst:270
 msgid ":ref:`lowdin`"
 msgstr ":ref:`lowdin`"
 
-#: ../../electronic/bond_order.rst:272
+#: ../../electronic/bond_order.rst:271
 msgid ":ref:`projected-dos`"
 msgstr ":ref:`projected-dos`"
 
-#: ../../electronic/bond_order.rst:273
+#: ../../electronic/bond_order.rst:272
 msgid ":ref:`tightbinding`"
 msgstr ":ref:`Tight-Binding Approximation <tightbinding>`"
 
-#: ../../electronic/bond_order.rst:274
+#: ../../electronic/bond_order.rst:273
 msgid ":ref:`spin_restriction`"
 msgstr ":ref:`spin_restriction`"
 
-#: ../../electronic/bond_order.rst:275
+#: ../../electronic/bond_order.rst:274
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_"
@@ -732,11 +736,11 @@ msgstr ""
 "`Do Electronic Bands Form in a Hydrogen Atom Chain? <https://example"
 ".quloud-platform.quemix.com/hydrogen_chain/band_formation.html>`_"
 
-#: ../../electronic/bond_order.rst:278
+#: ../../electronic/bond_order.rst:277
 msgid "参考文献"
 msgstr "References"
 
-#: ../../electronic/bond_order.rst:280
+#: ../../electronic/bond_order.rst:279
 msgid ""
 "`ORCA Manual: Population Analysis <https://orca-manual.mpi-"
 "muelheim.mpg.de/contents/spectroscopyproperties/population.html>`_"
@@ -744,7 +748,7 @@ msgstr ""
 "`ORCA Manual: Population Analysis <https://orca-manual.mpi-"
 "muelheim.mpg.de/contents/spectroscopyproperties/population.html>`_"
 
-#: ../../electronic/bond_order.rst:282
+#: ../../electronic/bond_order.rst:281
 msgid ""
 "C. A. Coulson, “The electronic structure of some polyenes and aromatic "
 "molecules. VII. Bonds of fractional order by the molecular orbital "
@@ -758,7 +762,7 @@ msgstr ""
 "(1939), `doi:10.1098/rspa.1939.0006 "
 "<https://doi.org/10.1098/rspa.1939.0006>`_."
 
-#: ../../electronic/bond_order.rst:286
+#: ../../electronic/bond_order.rst:285
 msgid ""
 "K. B. Wiberg, “Application of the Pople-Santry-Segal CNDO method to the "
 "cyclopropylcarbinyl and cyclobutyl cation and to bicyclobutane,” "
@@ -770,7 +774,7 @@ msgstr ""
 "*Tetrahedron* **24**, 1083–1096 (1968), `doi:10.1016/0040-4020(68)88057-3"
 " <https://doi.org/10.1016/0040-4020(68)88057-3>`_."
 
-#: ../../electronic/bond_order.rst:290
+#: ../../electronic/bond_order.rst:289
 msgid ""
 "I. Mayer, “Charge, bond order and valence in the ab initio SCF theory,” "
 "*Chemical Physics Letters* **97**, 270–274 (1983), "

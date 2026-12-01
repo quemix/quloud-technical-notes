@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:09+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -134,20 +134,20 @@ msgstr ""
 
 #: ../../electronic/pseudopotential_basis.rst:48
 msgid ""
-"ウルトラソフト型やPAWでは、補助波動関数と補正を含む電子密度とで 必要な細かさが違う場合がある。波動関数の基底を減らせる場合でも、 "
-"密度やポテンシャルを表す数値格子については別に収束を確かめる。"
+"ウルトラソフト擬ポテンシャルやPAWでは、滑らかな補助波動関数と、補正を含む電子密度とで、必要な空間分解能が異なる場合がある。 "
+"波動関数を少ない基底関数で表せる場合でも、電子密度やポテンシャルを表す数値格子の収束は別に確かめる。"
 msgstr ""
-"With ultrasoft pseudopotentials or PAW, the auxiliary wave functions and "
-"the electron density including corrections can require different "
-"resolutions. Even if a smaller basis suffices for the wave functions, "
-"check convergence separately with respect to the numerical grid that "
-"represents the density and potential."
+"With ultrasoft pseudopotentials or PAW, the smooth auxiliary wave "
+"functions and the electron density including corrections can require "
+"different spatial resolutions. Even if fewer basis functions suffice for "
+"the wave functions, check convergence separately with respect to the "
+"numerical grid that represents the density and potential."
 
-#: ../../electronic/pseudopotential_basis.rst:55
+#: ../../electronic/pseudopotential_basis.rst:54
 msgid "平面波基底と運動エネルギーカットオフ"
 msgstr "Plane-Wave Basis and Kinetic Energy Cutoff"
 
-#: ../../electronic/pseudopotential_basis.rst:57
+#: ../../electronic/pseudopotential_basis.rst:56
 #, python-brace-format
 msgid ""
 "周期結晶の一電子軌道を :math:`\\psi_{n\\boldsymbol k}` と書く。 :math:`n` "
@@ -162,7 +162,7 @@ msgstr ""
 ":math:`\\boldsymbol G` is a reciprocal lattice vector, so the "
 "superposition obeys :ref:`Bloch’s theorem <blochstheorem>`\\ ."
 
-#: ../../electronic/pseudopotential_basis.rst:63
+#: ../../electronic/pseudopotential_basis.rst:62
 msgid ""
 "セル体積を :math:`\\Omega`、平面波の係数を :math:`c_{n\\boldsymbol k}(\\boldsymbol G)`"
 " とする。各平面波の運動 エネルギーは、運動エネルギー演算子を指数関数に作用させると得られる。 この値が "
@@ -174,7 +174,7 @@ msgstr ""
 "wave. Include only plane waves with kinetic energies at or below "
 ":math:`E_{\\mathrm{cut}}`."
 
-#: ../../electronic/pseudopotential_basis.rst:68
+#: ../../electronic/pseudopotential_basis.rst:67
 msgid ""
 "\\begin{gathered}\n"
 "\\psi_{n\\boldsymbol k}(\\boldsymbol r)=\\frac{1}{\\sqrt{\\Omega}}\n"
@@ -192,7 +192,7 @@ msgstr ""
 "  \\le E_{\\rm cut}.\n"
 "\\end{gathered}"
 
-#: ../../electronic/pseudopotential_basis.rst:79
+#: ../../electronic/pseudopotential_basis.rst:78
 #, python-brace-format
 msgid ""
 ":math:`m_{\\rm e}` は電子質量、:math:`\\hbar` は換算Planck定数である。 "
@@ -207,7 +207,7 @@ msgstr ""
 "with basis size for cell stress and equilibrium volume as well as for "
 "energy differences."
 
-#: ../../electronic/pseudopotential_basis.rst:85
+#: ../../electronic/pseudopotential_basis.rst:84
 msgid ""
 "Quantum ESPRESSOの平面波計算では、波動関数と、電子密度・ポテンシャルに 別々のカットオフがある "
 "[BasisQeInput]_。その一例が `銅の格子定数 <https://example.quloud-"
@@ -220,11 +220,11 @@ msgstr ""
 "platform.quemix.com/cu_lattice/lattice_constant.html>`__ illustrates this"
 " use of separate cutoffs."
 
-#: ../../electronic/pseudopotential_basis.rst:91
+#: ../../electronic/pseudopotential_basis.rst:90
 msgid "原子を中心とする局在基底"
 msgstr "Atom-Centered Localized Basis"
 
-#: ../../electronic/pseudopotential_basis.rst:93
+#: ../../electronic/pseudopotential_basis.rst:92
 msgid ""
 "擬原子軌道（pseudo-atomic orbital, PAO）は、原子を中心に置く局在基底の "
 "一例である。電子状態を表す軌道は、それぞれの原子の近くに置いた基底関数の 線形結合で表す "
@@ -238,37 +238,42 @@ msgstr ""
 "polarization functions with higher angular momenta, and the radial extent"
 " of the functions."
 
-#: ../../electronic/pseudopotential_basis.rst:98
+#: ../../electronic/pseudopotential_basis.rst:97
 msgid ""
-"原子が動くと局在基底も動く。力には、エネルギーの微分の際に基底の 位置依存性から生じる項も入る。このため、力や小さな相対エネルギー差を "
-"比べるときは、基底を増やして目的の量の変化を見る。 OpenMXのPAO計算で「カットオフ」と呼ぶ値の一つは、実空間積分格子の "
-"細かさを決める。平面波基底の波動関数カットオフと同じ単位で表されても、 制御している対象が異なる [BasisOpenmxGrid]_。"
+"原子が動くと、原子を中心とする局在基底も一緒に動く。 "
+"そのため、全エネルギーを原子位置で微分して力を求めると、基底関数の位置依存性から生じる項も現れる。 "
+"力や小さな相対エネルギー差を比較する場合は、基底を増やして目的の量が収束するか確かめる。 "
+"OpenMXのPAO計算で「カットオフ」と呼ばれるパラメータの一つは、実空間積分格子の細かさを決める。 "
+"平面波基底の波動関数カットオフと同じ単位で表されていても、制御する対象は異なる [BasisOpenmxGrid]_。"
 msgstr ""
-"A localized basis moves with the atoms. The forces therefore include "
-"terms from differentiating the energy through the position dependence of "
-"the basis. When comparing forces or small relative energy differences, "
-"enlarge the basis and see how the quantity of interest changes. One of "
-"the settings OpenMX calls a cutoff in PAO calculations sets the "
-"resolution of the real-space integration grid. It has the same units as "
-"the wave-function cutoff for a plane-wave basis but controls a different "
-"quantity [BasisOpenmxGrid]_."
+"An atom-centered localized basis moves with the atoms. Differentiating "
+"the total energy with respect to atomic positions therefore gives force "
+"terms that arise from the position dependence of the basis functions. "
+"When comparing forces or small relative energy differences, enlarge the "
+"basis and check whether the quantity of interest converges. One of the "
+"settings OpenMX calls a cutoff in PAO calculations sets the resolution of"
+" the real-space integration grid. Even when expressed in the same units "
+"as the wave-function cutoff for a plane-wave basis, it controls a "
+"different quantity [BasisOpenmxGrid]_."
 
-#: ../../electronic/pseudopotential_basis.rst:108
+#: ../../electronic/pseudopotential_basis.rst:106
 msgid "化学式単位あたりの相対エネルギー"
 msgstr "Relative Energy per Formula Unit"
 
-#: ../../electronic/pseudopotential_basis.rst:110
+#: ../../electronic/pseudopotential_basis.rst:108
 msgid ""
-"コードが出力する全エネルギーは、その計算の内殻の扱いやエネルギー基準に 従う。擬ポテンシャルや学習済みポテンシャルをまたいで表示値を引くと、 "
-"構造による違いに基準の違いが混ざる。さらに、汎関数や基底が異なると、 構造に依存して変わるエネルギー成分にも違いが生じる。"
+"計算コードが出力する全エネルギーの値は、内殻電子の扱いやエネルギーの基準に依存する。 "
+"異なる擬ポテンシャルや学習済みポテンシャルで得た全エネルギーをそのまま差し引くと、構造による違いとエネルギーの基準の違いが混ざる。 "
+"また、汎関数や基底が異なると、構造の変化に対するエネルギーの変わり方そのものも異なりうる。"
 msgstr ""
-"The total energy reported by a code follows the core treatment and energy"
-" reference used in that calculation. Subtracting reported values across "
-"pseudopotentials or trained potentials mixes differences due to the "
-"structures with differences due to the reference. Different functionals "
-"or bases also affect energy contributions that vary with structure."
+"The total energy reported by a code depends on the treatment of core "
+"electrons and the energy reference used in that calculation. Subtracting "
+"reported values across pseudopotentials or trained potentials mixes "
+"differences due to the structures with differences due to the reference. "
+"Different functionals or bases can also change how the energy varies with"
+" structure."
 
-#: ../../electronic/pseudopotential_basis.rst:115
+#: ../../electronic/pseudopotential_basis.rst:112
 msgid ""
 "同じ組成の二つの相を比べる場合、まず同じ手法と条件で各相を計算する。 セルの全エネルギー :math:`E_A,E_B` "
 "を、各セルに含まれる化学式単位数 :math:`Z_A,Z_B` でそれぞれ割り、同じ量の物質に換算して差を取る。"
@@ -279,12 +284,12 @@ msgstr ""
 ":math:`Z_A,Z_B` to put them on the same material basis before taking the "
 "difference."
 
-#: ../../electronic/pseudopotential_basis.rst:119
+#: ../../electronic/pseudopotential_basis.rst:116
 #, python-brace-format
 msgid "\\Delta e_{B-A}=\\frac{E_B}{Z_B}-\\frac{E_A}{Z_A}."
 msgstr "\\Delta e_{B-A}=\\frac{E_B}{Z_B}-\\frac{E_A}{Z_A}."
 
-#: ../../electronic/pseudopotential_basis.rst:124
+#: ../../electronic/pseudopotential_basis.rst:121
 msgid ""
 "たとえばBaTiO₃なら、Ba・Ti・Oが1:1:3の組1つを1化学式単位と数える。 `BaTiO₃の安定基底状態 "
 "<https://example.quloud-platform.quemix.com/BaTiO3/stability.html>`__ "
@@ -301,11 +306,11 @@ msgstr ""
 "overall reaction and the reference states so that the reference "
 "contributions of each element cancel."
 
-#: ../../electronic/pseudopotential_basis.rst:134
+#: ../../electronic/pseudopotential_basis.rst:131
 msgid "説明用の事例：平面波で表す幅の異なるピーク"
 msgstr "Worked Example: Representing Peaks of Different Widths with Plane Waves"
 
-#: ../../electronic/pseudopotential_basis.rst:136
+#: ../../electronic/pseudopotential_basis.rst:133
 msgid ""
 "狭いピークを表すには、同じ精度でも広いピークより多くの平面波が要る。 1次元の周期座標 :math:`x` を :math:`2\\pi` "
 "周期の無次元量とし、 標準偏差 :math:`s` のガウス関数を周期的に並べた関数 :math:`f_s(x)` を例にする。展開係数 "
@@ -322,7 +327,7 @@ msgstr ""
 "the whole real line reduces the calculation to an ordinary Gaussian "
 "integral."
 
-#: ../../electronic/pseudopotential_basis.rst:143
+#: ../../electronic/pseudopotential_basis.rst:140
 msgid ""
 "\\begin{gathered}\n"
 "f_s(x)=\\sum_{p\\in\\mathbb Z}\\exp\\!\\left[-\\frac{(x-2\\pi "
@@ -338,7 +343,7 @@ msgstr ""
 "    =\\frac{s}{\\sqrt{2\\pi}}\\exp[-s^2 j^2/2].\n"
 "\\end{gathered}"
 
-#: ../../electronic/pseudopotential_basis.rst:152
+#: ../../electronic/pseudopotential_basis.rst:149
 msgid ""
 "狭いピークほど :math:`s` が小さく、係数の大きさが :math:`|j|` とともに 減る速度が遅い。模型で残す最大の波数を "
 ":math:`M` とする。 :eq:`basis-plane-wave-cutoff`\\ と同様に運動エネルギーは波数の二乗に比例する。 "
@@ -351,7 +356,7 @@ msgstr ""
 "square of the wave number. Taking the proportionality coefficient as the "
 "energy unit, the cutoff is :math:`M^2`."
 
-#: ../../electronic/pseudopotential_basis.rst:157
+#: ../../electronic/pseudopotential_basis.rst:154
 msgid ""
 "平面波は直交するので、省いた波の二乗ノルムは、対応する係数の絶対値の 二乗を足したものに比例する。全ノルムで割った打ち切り誤差 "
 ":math:`e_M` は"
@@ -361,7 +366,7 @@ msgstr ""
 "coefficients. Dividing the norm of the omitted waves by the total norm "
 "gives the truncation error :math:`e_M`,"
 
-#: ../../electronic/pseudopotential_basis.rst:161
+#: ../../electronic/pseudopotential_basis.rst:158
 msgid ""
 "e_M =\n"
 " \\left(\\frac{\\sum_{|j|>M}|c_j|^2}\n"
@@ -371,7 +376,7 @@ msgstr ""
 " \\left(\\frac{\\sum_{|j|>M}|c_j|^2}\n"
 "            {\\sum_{j\\in\\mathbb Z}|c_j|^2}\\right)^{1/2}."
 
-#: ../../electronic/pseudopotential_basis.rst:168
+#: ../../electronic/pseudopotential_basis.rst:165
 msgid ""
 "分子と分母で係数の共通因子は相殺される。以下では :math:`|c_j|^2` に比例する :math:`\\exp(-s^2j^2)` "
 "を足し、 分子には打ち切った波の分だけを入れた。"
@@ -381,72 +386,72 @@ msgstr ""
 ":math:`|c_j|^2`, which are proportional to :math:`\\exp(-s^2j^2)`, "
 "including only the omitted waves in the numerator."
 
-#: ../../electronic/pseudopotential_basis.rst:172
+#: ../../electronic/pseudopotential_basis.rst:169
 msgid "周期ガウス関数の相対ノルム誤差"
 msgstr "Relative norm error for a periodic Gaussian"
 
-#: ../../electronic/pseudopotential_basis.rst:176
+#: ../../electronic/pseudopotential_basis.rst:173
 msgid "最大波数"
 msgstr "Maximum wave number"
 
-#: ../../electronic/pseudopotential_basis.rst:177
+#: ../../electronic/pseudopotential_basis.rst:174
 msgid "カットオフ（模型の単位）"
 msgstr "Cutoff (model units)"
 
-#: ../../electronic/pseudopotential_basis.rst:178
+#: ../../electronic/pseudopotential_basis.rst:175
 msgid "広いピーク（幅0.40）"
 msgstr "Broad peak (width 0.40)"
 
-#: ../../electronic/pseudopotential_basis.rst:179
+#: ../../electronic/pseudopotential_basis.rst:176
 msgid "狭いピーク（幅0.15）"
 msgstr "Narrow peak (width 0.15)"
 
-#: ../../electronic/pseudopotential_basis.rst:180
+#: ../../electronic/pseudopotential_basis.rst:177
 msgid "4"
 msgstr "4"
 
-#: ../../electronic/pseudopotential_basis.rst:181
-#: ../../electronic/pseudopotential_basis.rst:188
+#: ../../electronic/pseudopotential_basis.rst:178
+#: ../../electronic/pseudopotential_basis.rst:185
 msgid "16"
 msgstr "16"
 
-#: ../../electronic/pseudopotential_basis.rst:182
+#: ../../electronic/pseudopotential_basis.rst:179
 msgid "9.94%"
 msgstr "9.94%"
 
-#: ../../electronic/pseudopotential_basis.rst:183
+#: ../../electronic/pseudopotential_basis.rst:180
 msgid "58.2%"
 msgstr "58.2%"
 
-#: ../../electronic/pseudopotential_basis.rst:184
+#: ../../electronic/pseudopotential_basis.rst:181
 msgid "8"
 msgstr "8"
 
-#: ../../electronic/pseudopotential_basis.rst:185
+#: ../../electronic/pseudopotential_basis.rst:182
 msgid "64"
 msgstr "64"
 
-#: ../../electronic/pseudopotential_basis.rst:186
+#: ../../electronic/pseudopotential_basis.rst:183
 msgid "0.106%"
 msgstr "0.106%"
 
-#: ../../electronic/pseudopotential_basis.rst:187
+#: ../../electronic/pseudopotential_basis.rst:184
 msgid "26.6%"
 msgstr "26.6%"
 
-#: ../../electronic/pseudopotential_basis.rst:189
+#: ../../electronic/pseudopotential_basis.rst:186
 msgid "256"
 msgstr "256"
 
-#: ../../electronic/pseudopotential_basis.rst:190
+#: ../../electronic/pseudopotential_basis.rst:187
 msgid "約6.13 × 10⁻⁹%"
 msgstr "About 6.13 × 10⁻⁹%"
 
-#: ../../electronic/pseudopotential_basis.rst:191
+#: ../../electronic/pseudopotential_basis.rst:188
 msgid "2.13%"
 msgstr "2.13%"
 
-#: ../../electronic/pseudopotential_basis.rst:193
+#: ../../electronic/pseudopotential_basis.rst:190
 msgid ""
 "カットオフ64では、広いピークの誤差は約0.1%まで下がる。 同じ設定では狭いピークの誤差が26.6%残る。波動関数を滑らかにした "
 "擬ポテンシャルが計算量を抑えられる理由は、この模型と同じく、 短い波長をもつ成分を少なくできることにある。"
@@ -457,11 +462,11 @@ msgstr ""
 "for the same reason illustrated by this model: they need fewer short-"
 "wavelength components."
 
-#: ../../electronic/pseudopotential_basis.rst:201
+#: ../../electronic/pseudopotential_basis.rst:198
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../electronic/pseudopotential_basis.rst:203
+#: ../../electronic/pseudopotential_basis.rst:200
 msgid ""
 "**模型の誤差と計算結果の誤差。** 表の割合は、与えた関数のうち基底で 表せなかった成分の大きさである。自己無撞着に求める全エネルギー、 "
 "力、応力、格子定数について、同じ割合の誤差を保証する指標にはならない。"
@@ -472,7 +477,7 @@ msgstr ""
 "percentage error in self-consistently calculated total energies, forces, "
 "stresses, or lattice constants."
 
-#: ../../electronic/pseudopotential_basis.rst:206
+#: ../../electronic/pseudopotential_basis.rst:203
 msgid ""
 "**基底を増やすときの比較。** 同じ構造・擬ポテンシャル・k点で波動関数と 電子密度のカットオフを変えると、基底や積分格子の影響を取り出せる。 "
 "相の順位が目的なら全エネルギー差を、セルの緩和が目的なら応力や最適化後の 格子を比較する。セルを変えるとカットオフ内の平面波が入れ替わり、 "
@@ -487,7 +492,7 @@ msgstr ""
 "basis effects can remain in the stress even when energy differences are "
 "small."
 
-#: ../../electronic/pseudopotential_basis.rst:211
+#: ../../electronic/pseudopotential_basis.rst:208
 msgid ""
 "**擬ポテンシャルの選択。** カットオフに対して収束しても、その 擬ポテンシャルで内殻を固定してよかったかは別に評価する。圧縮や異なる "
 "酸化状態まで調べるなら、浅い内殻を価電子に含むデータと比べることで、 基底の誤差と内殻近似の影響を区別できる。"
@@ -499,34 +504,34 @@ msgstr ""
 " electrons to distinguish the effects of basis error from those of the "
 "core approximation."
 
-#: ../../electronic/pseudopotential_basis.rst:217
+#: ../../electronic/pseudopotential_basis.rst:214
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/pseudopotential_basis.rst:219
+#: ../../electronic/pseudopotential_basis.rst:216
 msgid ":ref:`kpoint_sampling`"
 msgstr ":ref:`k-Point Meshes and Integration Error <kpoint_sampling>`"
 
-#: ../../electronic/pseudopotential_basis.rst:220
+#: ../../electronic/pseudopotential_basis.rst:217
 msgid ":ref:`mlip`"
 msgstr ":ref:`Machine-Learning Interatomic Potentials <mlip>`"
 
-#: ../../electronic/pseudopotential_basis.rst:223
+#: ../../electronic/pseudopotential_basis.rst:220
 msgid "参考文献"
 msgstr "References"
 
+#: ../../electronic/pseudopotential_basis.rst:222
+msgid ""
+"D. R. Hamann, M. Schlüter, and C. Chiang, *Phys. Rev. Lett.* **43**, "
+"1494–1497 (1979). `doi:10.1103/PhysRevLett.43.1494 "
+"<https://doi.org/10.1103/PhysRevLett.43.1494>`_."
+msgstr ""
+"D. R. Hamann, M. Schlüter, and C. Chiang, *Phys. Rev. Lett.* **43**, "
+"1494–1497 (1979). `doi:10.1103/PhysRevLett.43.1494 "
+"<https://doi.org/10.1103/PhysRevLett.43.1494>`_."
+
 #: ../../electronic/pseudopotential_basis.rst:225
 msgid ""
-"D. R. Hamann, M. Schlüter, and C. Chiang, *Phys. Rev. Lett.* **43**, "
-"1494–1497 (1979). `doi:10.1103/PhysRevLett.43.1494 "
-"<https://doi.org/10.1103/PhysRevLett.43.1494>`_."
-msgstr ""
-"D. R. Hamann, M. Schlüter, and C. Chiang, *Phys. Rev. Lett.* **43**, "
-"1494–1497 (1979). `doi:10.1103/PhysRevLett.43.1494 "
-"<https://doi.org/10.1103/PhysRevLett.43.1494>`_."
-
-#: ../../electronic/pseudopotential_basis.rst:228
-msgid ""
 "D. Vanderbilt, *Phys. Rev. B* **41**, 7892–7895 (1990). "
 "`doi:10.1103/PhysRevB.41.7892 "
 "<https://doi.org/10.1103/PhysRevB.41.7892>`_."
@@ -535,7 +540,7 @@ msgstr ""
 "`doi:10.1103/PhysRevB.41.7892 "
 "<https://doi.org/10.1103/PhysRevB.41.7892>`_."
 
-#: ../../electronic/pseudopotential_basis.rst:230
+#: ../../electronic/pseudopotential_basis.rst:227
 msgid ""
 "P. E. Blöchl, *Phys. Rev. B* **50**, 17953–17979 (1994). "
 "`doi:10.1103/PhysRevB.50.17953 "
@@ -544,26 +549,26 @@ msgstr ""
 "P. E. Blöchl, *Phys. Rev. B* **50**, 17953–17979 (1994). "
 "`doi:10.1103/PhysRevB.50.17953 "
 "<https://doi.org/10.1103/PhysRevB.50.17953>`_."
+
+#: ../../electronic/pseudopotential_basis.rst:229
+msgid ""
+"T. Ozaki, *Phys. Rev. B* **67**, 155108 (2003). "
+"`doi:10.1103/PhysRevB.67.155108 "
+"<https://doi.org/10.1103/PhysRevB.67.155108>`_."
+msgstr ""
+"T. Ozaki, *Phys. Rev. B* **67**, 155108 (2003). "
+"`doi:10.1103/PhysRevB.67.155108 "
+"<https://doi.org/10.1103/PhysRevB.67.155108>`_."
+
+#: ../../electronic/pseudopotential_basis.rst:231
+msgid ""
+"Quantum ESPRESSO, `pw.x input description <https://www.quantum-"
+"espresso.org/Doc/INPUT_PW.html>`_."
+msgstr ""
+"Quantum ESPRESSO, `pw.x input description <https://www.quantum-"
+"espresso.org/Doc/INPUT_PW.html>`_."
 
 #: ../../electronic/pseudopotential_basis.rst:232
-msgid ""
-"T. Ozaki, *Phys. Rev. B* **67**, 155108 (2003). "
-"`doi:10.1103/PhysRevB.67.155108 "
-"<https://doi.org/10.1103/PhysRevB.67.155108>`_."
-msgstr ""
-"T. Ozaki, *Phys. Rev. B* **67**, 155108 (2003). "
-"`doi:10.1103/PhysRevB.67.155108 "
-"<https://doi.org/10.1103/PhysRevB.67.155108>`_."
-
-#: ../../electronic/pseudopotential_basis.rst:234
-msgid ""
-"Quantum ESPRESSO, `pw.x input description <https://www.quantum-"
-"espresso.org/Doc/INPUT_PW.html>`_."
-msgstr ""
-"Quantum ESPRESSO, `pw.x input description <https://www.quantum-"
-"espresso.org/Doc/INPUT_PW.html>`_."
-
-#: ../../electronic/pseudopotential_basis.rst:235
 msgid ""
 "OpenMX 4.0 manual, `Fixing the Relative Position of the Structural "
 "Lattice <https://openmx-square.org/openmx_man4.0/s14_3_fix-lattice-"

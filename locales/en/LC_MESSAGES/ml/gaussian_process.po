@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 01:56+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -387,14 +387,15 @@ msgstr ""
 
 #: ../../ml/gaussian_process.rst:143
 msgid ""
-"どのように有限個の入力を選んでも、対応する関数値の同時分布が多変量ガウス分布になる確率過程をガウス過程という。 入力は時間に限らない。 "
-"ガウス過程回帰では、この同時分布を観測値で条件付けて、新しい入力での出力を予測する。"
+"どのように有限個の入力を選んでも、対応する関数値の同時分布が多変量ガウス分布になる確率過程をガウス過程という。 "
+"入力は時間に限らず、例えば空間座標でもよい。 ガウス過程回帰では、この関数値の同時分布を観測値で条件付け、新しい入力での出力を予測する。"
 msgstr ""
 "A Gaussian process is a stochastic process for which the joint "
 "distribution of the function values is a multivariate Gaussian "
 "distribution for every finite choice of inputs. The inputs need not "
-"represent time. In Gaussian process regression, conditioning this joint "
-"distribution on the observations gives predictions for outputs at new "
+"represent time. They can, for example, be spatial coordinates. In "
+"Gaussian process regression, conditioning this joint distribution of "
+"function values on the observations gives predictions for outputs at new "
 "inputs."
 
 #: ../../ml/gaussian_process.rst:150
@@ -454,13 +455,17 @@ msgstr ""
 "\n"
 
 #: ../../ml/gaussian_process.rst:171
-msgid "関数値は直接観測されないので、その事前密度で条件付き密度を重み付けして積分する。これが観測値の周辺密度である。"
+msgid ""
+"関数値そのものは直接観測されない。 そこで、関数値を固定したときの観測値の条件付き密度を、関数値の事前密度で重み付けし、関数値について積分する。 "
+"こうして観測値の周辺密度が得られる。"
 msgstr ""
-"Because the function values are not observed directly, we weight the "
-"conditional density by their prior density and integrate over them. This "
-"gives the marginal density of the observations."
+"Because the function values are not observed directly, we start with the "
+"conditional density of the observations for fixed function values. We "
+"weight that density by the prior density of the function values and "
+"integrate over the function values. This gives the marginal density of "
+"the observations."
 
-#: ../../ml/gaussian_process.rst:173
+#: ../../ml/gaussian_process.rst:175
 #, python-brace-format
 msgid ""
 "p(\\boldsymbol{t})\n"
@@ -479,7 +484,7 @@ msgstr ""
 "d\\boldsymbol{y}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:182
+#: ../../ml/gaussian_process.rst:184
 #, python-brace-format
 msgid ""
 "式\\ :eq:`gp5`\\ と式\\ :eq:`gp6`\\ を代入し、ノイズ分散の逆数を\\ "
@@ -490,7 +495,7 @@ msgstr ""
 ":math:`\\beta=\\sigma_\\varepsilon^{-2}`\\  gives the following "
 "expression."
 
-#: ../../ml/gaussian_process.rst:184
+#: ../../ml/gaussian_process.rst:186
 msgid ""
 "p(\\boldsymbol{t})\n"
 "=\n"
@@ -516,14 +521,14 @@ msgstr ""
 "\\right)}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:196
+#: ../../ml/gaussian_process.rst:198
 msgid "観測値の周辺分布も平均ゼロのガウス分布であり、関数値の分布から変わるのは共分散である。"
 msgstr ""
 "The marginal distribution of the observations is again a Gaussian "
 "distribution with mean zero. It differs from the distribution of the "
 "function values in its covariance."
 
-#: ../../ml/gaussian_process.rst:198
+#: ../../ml/gaussian_process.rst:200
 #, python-brace-format
 msgid ""
 "\\boldsymbol{K} \\longrightarrow \\boldsymbol{K} + "
@@ -534,7 +539,7 @@ msgstr ""
 "\\beta^{-1}\\boldsymbol{I}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:202
+#: ../../ml/gaussian_process.rst:204
 #, python-brace-format
 msgid "独立なノイズは各観測点の分散に\\ :math:`\\beta^{-1}`\\ を加える。異なる点の間の共分散はもとのカーネルの値である。"
 msgstr ""
@@ -542,11 +547,11 @@ msgstr ""
 "observation point. The covariance between different points retains the "
 "original kernel value."
 
-#: ../../ml/gaussian_process.rst:206
+#: ../../ml/gaussian_process.rst:208
 msgid "既知の出力を条件とする予測分布"
 msgstr "Predictive Distribution Given Known Outputs"
 
-#: ../../ml/gaussian_process.rst:208
+#: ../../ml/gaussian_process.rst:210
 msgid ""
 "予測したい\\ :math:`N`\\ 点を先に、すでに出力を知っている\\ :math:`N_1`\\ 点を後に並べる。先頭の\\ "
 ":math:`N`\\ 点の入力と未知の出力を次のように書く。"
@@ -555,7 +560,7 @@ msgstr ""
 " by the \\ :math:`N_1`\\  points with known outputs. Write the inputs and"
 " unknown outputs at the first \\ :math:`N`\\  points as follows."
 
-#: ../../ml/gaussian_process.rst:210
+#: ../../ml/gaussian_process.rst:212
 msgid ""
 "\\boldsymbol{X}\n"
 "&\\equiv\n"
@@ -575,11 +580,11 @@ msgstr ""
 "(t_{1}, t_{2}, \\dots, t_{N})^\\top\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:219
+#: ../../ml/gaussian_process.rst:221
 msgid "続く観測済みの入力と出力を次のように書く。"
 msgstr "The remaining inputs and their observed outputs are written as follows."
 
-#: ../../ml/gaussian_process.rst:221
+#: ../../ml/gaussian_process.rst:223
 msgid ""
 "\\boldsymbol{X}_{N_1}\n"
 "&\\equiv\n"
@@ -599,20 +604,21 @@ msgstr ""
 "(t_{N+1}, t_{N+2}, \\dots, t_{N+N_1})^\\top \\\\\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:230
+#: ../../ml/gaussian_process.rst:232
 msgid ""
-"この順序でカーネルを並べると、予測点どうし、予測点と既知点、既知点どうしの共分散が四つのブロックに分かれる。 次式は関数値の共分散である。 "
-"ノイズを含む観測値の同時分布には、式\\ :eq:`gp_kmat2`\\ に従って対角ブロックにノイズ分散を加えた共分散を用いる。"
+"この順序でカーネルを並べると、予測点どうし、予測点と既知点、既知点どうしの共分散が四つのブロックに分かれる。 "
+"次式は、観測ノイズを含まない関数値の共分散を表す。 ノイズを含む観測値の同時分布を求めるときは、式\\ :eq:`gp_kmat2`\\ "
+"に従い、該当する対角ブロックにノイズ分散を加えた共分散を使う。"
 msgstr ""
 "In this order, the kernel values fall into four covariance blocks. One "
 "pairs prediction points with each other, two pair prediction points with "
 "known points, and one pairs known points with each other. The matrix "
-"below gives the covariance of the function values. For the joint "
-"distribution of the noisy observations, the covariance includes the noise"
-" variance on the diagonal of each diagonal block, as in Equation \\ "
-":eq:`gp_kmat2`\\ ."
+"below gives the covariance of the function values without observation "
+"noise. For the joint distribution of noisy observations, the covariance "
+"includes the noise variance on the diagonal entries of the relevant "
+"diagonal blocks, as in Equation \\ :eq:`gp_kmat2`\\ ."
 
-#: ../../ml/gaussian_process.rst:234
+#: ../../ml/gaussian_process.rst:236
 #, python-brace-format
 msgid ""
 "\\begin{pmatrix}\n"
@@ -655,19 +661,24 @@ msgstr ""
 "\\end{pmatrix} .\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:249
+#: ../../ml/gaussian_process.rst:251
 #, python-brace-format
 msgid ""
-"以下では、対象とする出力の共分散の各ブロックを\\ :math:`\\boldsymbol{K}_{NN}`\\ などと書く。 "
-"未知と既知の出力の同時密度について、その指数に現れる共分散の逆行列（精度行列）を\\ :math:`\\boldsymbol{L}`\\ と置く。"
+"以下の導出では、予測や条件付けの対象に合わせた共分散の各ブロックを\\ :math:`\\boldsymbol{K}_{NN}`\\ などと書く。"
+" 観測値を表す対角ブロックにはノイズ分散を含め、ノイズを含まない関数値のブロックには加えない。 "
+"未知と既知の出力の同時密度の指数には、この共分散の逆行列が現れる。 この逆行列（精度行列）を\\ "
+":math:`\\boldsymbol{L}`\\ と置く。"
 msgstr ""
-"From here on, we write \\ :math:`\\boldsymbol{K}_{NN}`\\  and similar "
-"symbols for the covariance blocks of the outputs under consideration. In "
-"the exponent of the joint density of the unknown and known outputs, "
-"denote the inverse of the covariance (the precision matrix) by \\ "
-":math:`\\boldsymbol{L}`\\ ."
+"In the following derivation, we write \\ :math:`\\boldsymbol{K}_{NN}`\\  "
+"and similar symbols for covariance blocks chosen according to which "
+"outputs we predict or condition on. A diagonal block for observations "
+"includes the noise variance on its diagonal. A block for noise-free "
+"function values uses the kernel covariance alone. The exponent of the "
+"joint density of the unknown and known outputs contains the inverse of "
+"this covariance matrix. We denote this inverse (the precision matrix) by "
+"\\ :math:`\\boldsymbol{L}`\\ ."
 
-#: ../../ml/gaussian_process.rst:252
+#: ../../ml/gaussian_process.rst:256
 #, python-brace-format
 msgid ""
 "-\\frac{1}{2}\n"
@@ -728,7 +739,7 @@ msgstr ""
 "\\end{pmatrix} .\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:282
+#: ../../ml/gaussian_process.rst:286
 #, python-brace-format
 msgid ""
 "既知点の共分散\\ :math:`\\boldsymbol{K}_{N_1N_1}`\\ を使って\\ "
@@ -738,7 +749,7 @@ msgstr ""
 "points in the \\ :ref:`formula for the inverse of a block matrix "
 "<matform_block>`\\  gives the following blocks of the precision matrix."
 
-#: ../../ml/gaussian_process.rst:284
+#: ../../ml/gaussian_process.rst:288
 #, python-brace-format
 msgid ""
 "\\boldsymbol{L}_{NN}\n"
@@ -817,7 +828,7 @@ msgstr ""
 "\\boldsymbol{K}^{-1}_{N_1N_1}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:318
+#: ../../ml/gaussian_process.rst:322
 #, python-brace-format
 msgid ""
 "式\\ :eq:`gp_exp1`\\ を未知の出力\\ :math:`\\boldsymbol{t}`\\ について平方完成する。 "
@@ -828,7 +839,7 @@ msgstr ""
 "all dependence on the unknown outputs, leaving only the known outputs in "
 "the second."
 
-#: ../../ml/gaussian_process.rst:321
+#: ../../ml/gaussian_process.rst:325
 #, python-brace-format
 msgid ""
 "-\\frac{1}{2}\n"
@@ -915,14 +926,14 @@ msgstr ""
 "\\boldsymbol{t}_{N_1} .\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:359
+#: ../../ml/gaussian_process.rst:363
 msgid "平方完成で現れた行列積は、対称性とブロック逆行列の式を用いて共分散のブロックに戻せる。"
 msgstr ""
 "Symmetry and the formula for the inverse of a block matrix let us rewrite"
 " the matrix products from completing the square in terms of the "
 "covariance blocks."
 
-#: ../../ml/gaussian_process.rst:361
+#: ../../ml/gaussian_process.rst:365
 #, python-brace-format
 msgid ""
 "\\boldsymbol{L}_{N_1N} \\boldsymbol{L}^{-1}_{NN}\n"
@@ -957,13 +968,13 @@ msgstr ""
 "\\boldsymbol{K}^{-1}_{N_1N_1} .\\\\\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:376
+#: ../../ml/gaussian_process.rst:380
 msgid "これらを代入すると、第1項の二次式の中心を既知点の出力と共分散のブロックで表せる。"
 msgstr ""
 "With these substitutions, the center of the quadratic in the first term "
 "can be expressed in terms of the known outputs and the covariance blocks."
 
-#: ../../ml/gaussian_process.rst:378
+#: ../../ml/gaussian_process.rst:382
 #, python-brace-format
 msgid ""
 "-\\frac{1}{2}\n"
@@ -1026,13 +1037,13 @@ msgstr ""
 "\\boldsymbol{t}_{N_1}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:407
+#: ../../ml/gaussian_process.rst:411
 msgid "同時密度は、予測点での条件付き密度と既知点での周辺密度との積に分解できる。"
 msgstr ""
 "The joint density factors into the conditional density at the prediction "
 "points and the marginal density at the known points."
 
-#: ../../ml/gaussian_process.rst:409
+#: ../../ml/gaussian_process.rst:413
 #, python-brace-format
 msgid ""
 "p(\\boldsymbol{t}, \\boldsymbol{t}_{N_1})\n"
@@ -1045,7 +1056,7 @@ msgstr ""
 "p(\\boldsymbol{t} | \\boldsymbol{t}_{N_1}) p(\\boldsymbol{t}_{N_1})\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:415
+#: ../../ml/gaussian_process.rst:419
 msgid ""
 "式\\ :eq:`gp_merge2`\\ "
 "の第2項は既知の出力だけで決まるので、条件付き密度では規格化定数に含まれる。未知の出力への依存性は第1項に残る。"
@@ -1055,7 +1066,7 @@ msgstr ""
 "conditional density. The dependence on the unknown outputs remains in the"
 " first term."
 
-#: ../../ml/gaussian_process.rst:417
+#: ../../ml/gaussian_process.rst:421
 msgid ""
 "p(\\boldsymbol{t} | \\boldsymbol{t}_{N_1})\n"
 "\\propto\n"
@@ -1093,7 +1104,7 @@ msgstr ""
 "}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:434
+#: ../../ml/gaussian_process.rst:438
 #, python-brace-format
 msgid ""
 "この条件付き分布の共分散は、二次項の係数の逆行列\\ "
@@ -1106,17 +1117,17 @@ msgstr ""
 " . The second term on the right gives the reduction in predictive "
 "covariance due to the observations at the known points."
 
-#: ../../ml/gaussian_process.rst:439
+#: ../../ml/gaussian_process.rst:443
 msgid "カーネルの和で表す予測平均"
 msgstr "Predictive Mean as a Sum of Kernels"
 
-#: ../../ml/gaussian_process.rst:441
+#: ../../ml/gaussian_process.rst:445
 msgid "式\\ :eq:`gp_t_t1`\\ のガウス分布の中心が、未知の出力に対する予測平均である。"
 msgstr ""
 "The center of the Gaussian distribution in Equation \\ :eq:`gp_t_t1`\\  "
 "is the predictive mean for the unknown outputs."
 
-#: ../../ml/gaussian_process.rst:443
+#: ../../ml/gaussian_process.rst:447
 #, python-brace-format
 msgid ""
 "\\boldsymbol{m}\n"
@@ -1131,13 +1142,13 @@ msgstr ""
 "\\boldsymbol{t}_{N_1}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:449
+#: ../../ml/gaussian_process.rst:453
 #, python-brace-format
 msgid ""
 "式\\ :eq:`gp_ave`\\ の平均は出力の点予測を与え、式\\ :eq:`gp_t_t1`\\ の分布は予測の不確かさも表す。 "
-"平均を入力点ごとに書き下した次式で、\\ "
+"次式は、平均を入力点ごとに書き下したものである。 ここでの\\ "
 ":math:`k^{-1}(\\boldsymbol{x}_i,\\boldsymbol{x}_j)`\\ "
-"は既知点の共分散行列を逆行列にしたときの対応する要素である。"
+"は、既知点の共分散行列を逆行列にしたときの対応する要素であり、カーネルの値を個別に逆数にしたものではない。"
 msgstr ""
 "The mean in Equation \\ :eq:`gp_ave`\\  gives a point prediction for the "
 "output, and the distribution in Equation \\ :eq:`gp_t_t1`\\  also "
@@ -1145,9 +1156,9 @@ msgstr ""
 " mean at each input point. Here \\ "
 ":math:`k^{-1}(\\boldsymbol{x}_i,\\boldsymbol{x}_j)`\\  is the "
 "corresponding entry of the inverse of the covariance matrix at the known "
-"points."
+"points, not the reciprocal of an individual kernel value."
 
-#: ../../ml/gaussian_process.rst:452
+#: ../../ml/gaussian_process.rst:457
 #, python-brace-format
 msgid ""
 "\\begin{pmatrix}\n"
@@ -1192,7 +1203,7 @@ msgstr ""
 "\\end{pmatrix}\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:471
+#: ../../ml/gaussian_process.rst:476
 #, python-brace-format
 msgid ""
 "既知点の添字をここから\\ :math:`1,\\ldots,N_1`\\ に振り直すと、任意の予測点\\ "
@@ -1202,7 +1213,7 @@ msgstr ""
 "the mean at any prediction point \\ :math:`\\boldsymbol{x}`\\  in the "
 "following form."
 
-#: ../../ml/gaussian_process.rst:473
+#: ../../ml/gaussian_process.rst:478
 #, python-brace-format
 msgid ""
 "m(\\boldsymbol{x}) = \\sum_{i=1}^{N_1} c_i k(\\boldsymbol{x}, "
@@ -1213,13 +1224,13 @@ msgstr ""
 "\\boldsymbol{x}_i)\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:477
+#: ../../ml/gaussian_process.rst:482
 msgid "各カーネルに掛かる係数は、既知の出力とその共分散だけで決まる。"
 msgstr ""
 "The coefficient multiplying each kernel depends only on the known outputs"
 " and their covariance."
 
-#: ../../ml/gaussian_process.rst:479
+#: ../../ml/gaussian_process.rst:484
 #, python-brace-format
 msgid ""
 "c_i\n"
@@ -1234,7 +1245,7 @@ msgstr ""
 "t(\\boldsymbol{x}_j)\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:485
+#: ../../ml/gaussian_process.rst:490
 msgid ""
 "式\\ :eq:`gp_m`\\ と同じカーネルの線形結合は、\\ :ref:`再生核ヒルベルト空間<rkhs>`\\ での正則化にも現れる。 "
 "以下に、\\ :ref:`ヒルベルト空間<hilbert>`\\ における再生核と、この形を与える定理を挙げる。"
@@ -1244,18 +1255,18 @@ msgstr ""
 "<rkhs>`\\ . Below we present the reproducing kernel in a \\ :ref:`Hilbert"
 " space <hilbert>`\\  and the theorem that gives this form."
 
-#: ../../ml/gaussian_process.rst:489
+#: ../../ml/gaussian_process.rst:494
 msgid "再生核（定義）"
 msgstr "Reproducing Kernel (Definition)"
 
-#: ../../ml/gaussian_process.rst:491
+#: ../../ml/gaussian_process.rst:496
 msgid "関数 :math:`f(x)` と、ヒルベルト空間の要素としての :math:`f` をあまり区別せず、おおらかに定義を述べると、"
 msgstr ""
 "Stated loosely, without drawing a sharp distinction between the function "
 ":math:`f(x)` and the Hilbert space element :math:`f`, the defining "
 "property is"
 
-#: ../../ml/gaussian_process.rst:494
+#: ../../ml/gaussian_process.rst:499
 msgid ""
 "\\int k(x,x') f(x') dx' = f(x)\n"
 "\n"
@@ -1263,32 +1274,32 @@ msgstr ""
 "\\int k(x,x') f(x') dx' = f(x)\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:497
+#: ../../ml/gaussian_process.rst:502
 msgid "となるような関数 :math:`k(x,x')` を「再生核」と呼ぶ。"
 msgstr ""
 "A function :math:`k(x,x')` satisfying this identity is called a "
 "reproducing kernel."
 
-#: ../../ml/gaussian_process.rst:500
+#: ../../ml/gaussian_process.rst:505
 msgid "ムーア・アロンシャインの定理"
 msgstr "Moore–Aronszajn Theorem"
 
-#: ../../ml/gaussian_process.rst:502
+#: ../../ml/gaussian_process.rst:507
 msgid "正定値対称な関数 :math:`k(x,x')` があれば、これに付随するヒルベルト空間（再生核ヒルベルト空間）が一意に定まる"
 msgstr ""
 "A symmetric positive-definite function :math:`k(x,x')` uniquely "
 "determines an associated Hilbert space (the reproducing kernel Hilbert "
 "space)."
 
-#: ../../ml/gaussian_process.rst:505
+#: ../../ml/gaussian_process.rst:510
 msgid "Representer定理"
 msgstr "Representer Theorem"
 
-#: ../../ml/gaussian_process.rst:507
+#: ../../ml/gaussian_process.rst:512
 msgid "次のような正則化項付きの損失関数を考える"
 msgstr "Consider the following loss function with a regularization term."
 
-#: ../../ml/gaussian_process.rst:509
+#: ../../ml/gaussian_process.rst:514
 msgid ""
 "L\n"
 "=\n"
@@ -1306,14 +1317,14 @@ msgstr ""
 "\\Phi(\\|f\\|^2) ,\n"
 "\n"
 
-#: ../../ml/gaussian_process.rst:516
+#: ../../ml/gaussian_process.rst:521
 msgid "ここで正則化項 :math:`\\Phi` は単調増加関数であるとする。このとき、上式を最小化する :math:`f(x)` は、次の形に書ける"
 msgstr ""
 "Assume that the regularization term :math:`\\Phi` is a monotonically "
 "increasing function. Under this assumption, the function :math:`f(x)` "
 "that minimizes the expression above can be written in the following form."
 
-#: ../../ml/gaussian_process.rst:518
+#: ../../ml/gaussian_process.rst:523
 #, python-brace-format
 msgid ""
 "f(x) = \\sum_{i=1}^N c_i k(x, x_i) .\n"

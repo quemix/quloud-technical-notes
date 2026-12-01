@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:09+0900\n"
+"POT-Creation-Date: 2026-12-01 19:04+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -25,10 +25,10 @@ msgstr "Orbital Energies and Energy Gaps"
 
 #: ../../electronic/orbital_energy_gap.rst:6
 msgid ""
-"分子から電子を1個取り去るのに必要なエネルギーは、電子が去った後の状態にも依存する。 "
-"一方、中性分子の軌道エネルギーは中性分子だけを計算して得られる。 "
-"この二つを結び付ける関係は、Hartree–Fock法とKohn–Sham法で異なる。 "
-"同じ区別は、有限鎖のHOMO–LUMOギャップや結晶のバンドギャップを読むときにも現れる。"
+"分子から電子を1個取り去るのに必要なエネルギーは、電子を取り去った後の状態にも依存する。 "
+"一方、中性分子の軌道エネルギーは、中性分子だけを計算すれば得られる。 "
+"この二つの量の関係は、Hartree–Fock法とKohn–Sham法で異なる。 "
+"この区別は、有限鎖のHOMO–LUMOギャップや結晶のバンドギャップを解釈するときにも重要になる。"
 msgstr ""
 "The energy required to remove an electron from a molecule also depends on"
 " the state left behind. The orbital energies of the neutral molecule, by "
@@ -123,21 +123,22 @@ msgstr "E_{\\rm g}=I-A=E(N+1)+E(N-1)-2E(N)."
 
 #: ../../electronic/orbital_energy_gap.rst:48
 msgid ""
-"この差をHF法や密度汎関数法で見積もる **ΔSCF法** では、電荷状態ごとに軌道を自己無撞着に "
-"最適化する。こうして残りの電子が電荷の変化に応答できる。各電荷で採用する近似が同じでも、 その全エネルギーの誤差が差を取って全て消える保証はない。"
+"この差をHF法や密度汎関数法で評価する **ΔSCF法** "
+"では、電荷状態ごとに軌道を自己無撞着に最適化し、残りの電子が電子数の変化に応じて再配置できるようにする。 "
+"ただし、各電荷状態に同じ近似を使っても、全エネルギーの誤差が差を取ることで完全に打ち消されるとは限らない。"
 msgstr ""
 "The **ΔSCF method** estimates this difference with HF or density "
 "functional theory by optimizing the orbitals self-consistently for each "
-"charge state. The remaining electrons can then respond to the change in "
-"charge. Even when all charge states use the same approximation, there is "
-"no guarantee that all the total-energy errors will cancel in the "
-"difference."
+"charge state. The remaining electrons can then rearrange in response to "
+"the change in electron number. Even when all charge states use the same "
+"approximation, there is no guarantee that all the total-energy errors "
+"will cancel in the difference."
 
-#: ../../electronic/orbital_energy_gap.rst:55
+#: ../../electronic/orbital_energy_gap.rst:54
 msgid "Hartree–Fock法で軌道を凍結すると何が消えるか"
 msgstr "What Is Lost When Hartree–Fock Orbitals Are Frozen"
 
-#: ../../electronic/orbital_energy_gap.rst:57
+#: ../../electronic/orbital_energy_gap.rst:56
 #, python-brace-format
 msgid ""
 "正準Hartree–Fock（HF）軌道では、Fock演算子の固有値が軌道エネルギーである。 基底関数の表示では "
@@ -156,7 +157,7 @@ msgstr ""
 ":math:`E_{\\rm nn}` denoting the nuclear repulsion, the total energy of "
 "the determinant and the orbital eigenvalues are"
 
-#: ../../electronic/orbital_energy_gap.rst:63
+#: ../../electronic/orbital_energy_gap.rst:62
 #, python-brace-format
 msgid ""
 "E_{\\rm HF}(N)=E_{\\rm nn}+\\sum_{i\\in O} h_{ii}\n"
@@ -167,7 +168,7 @@ msgstr ""
 "+\\tfrac12\\sum_{i,j\\in O}(J_{ij}-K_{ij}),\\qquad\n"
 "\\varepsilon_k=h_{kk}+\\sum_{j\\in O}(J_{kj}-K_{kj})."
 
-#: ../../electronic/orbital_energy_gap.rst:70
+#: ../../electronic/orbital_energy_gap.rst:69
 #, python-brace-format
 msgid ""
 "ここで :math:`J_{ij}` は二つの軌道密度の静電相互作用、:math:`K_{ij}` は軌道を交換した積分で、 異なるスピン間では "
@@ -178,7 +179,7 @@ msgstr ""
 "exchanged. For opposite spins :math:`K_{ij}=0`. Since "
 ":math:`J_{kk}=K_{kk}`, no self-interaction remains."
 
-#: ../../electronic/orbital_energy_gap.rst:73
+#: ../../electronic/orbital_energy_gap.rst:72
 #, python-brace-format
 msgid ""
 "占有スピン軌道 :math:`k` から電子を1個取り去り、全ての軌道の形を凍結する。 一電子項からは :math:`h_{kk}` "
@@ -192,7 +193,7 @@ msgstr ""
 "hf`\\  the resulting factor of two cancels the prefactor :math:`1/2`, "
 "giving"
 
-#: ../../electronic/orbital_energy_gap.rst:77
+#: ../../electronic/orbital_energy_gap.rst:76
 #, python-brace-format
 msgid ""
 "E_{\\rm HF}^{\\rm frozen}(N-1;k)-E_{\\rm HF}(N)\n"
@@ -201,7 +202,7 @@ msgstr ""
 "E_{\\rm HF}^{\\rm frozen}(N-1;k)-E_{\\rm HF}(N)\n"
 "=-h_{kk}-\\sum_{j\\in O}(J_{kj}-K_{kj})=-\\varepsilon_k ."
 
-#: ../../electronic/orbital_energy_gap.rst:83
+#: ../../electronic/orbital_energy_gap.rst:82
 #, python-brace-format
 msgid ""
 "この等式が **Koopmansの定理** [Koopmans1934Gap]_ である。最高被占有軌道（HOMO）から "
@@ -221,11 +222,11 @@ msgstr ""
 "neglecting relaxation and correlation partially cancel, the frozen value "
 "can be closer to experiment."
 
-#: ../../electronic/orbital_energy_gap.rst:93
+#: ../../electronic/orbital_energy_gap.rst:92
 msgid "Kohn–Sham固有値は占有数に対するエネルギーの傾き"
 msgstr "Kohn–Sham Eigenvalues as Energy Slopes with Respect to Occupation"
 
-#: ../../electronic/orbital_energy_gap.rst:95
+#: ../../electronic/orbital_energy_gap.rst:94
 #, python-brace-format
 msgid ""
 "Kohn–Sham（KS）法では、相互作用する電子系の密度をもつ補助系を解く。 軌道 :math:`i` の占有数 :math:`n_i` "
@@ -241,7 +242,7 @@ msgstr ""
 "explicit dependence on the occupation remains. Denoting the operator on "
 "the left of the KS equation by :math:`\\hat h_{\\rm KS}` gives"
 
-#: ../../electronic/orbital_energy_gap.rst:100
+#: ../../electronic/orbital_energy_gap.rst:99
 #, python-brace-format
 msgid ""
 "\\frac{\\partial E}{\\partial n_i}\n"
@@ -250,7 +251,7 @@ msgstr ""
 "\\frac{\\partial E}{\\partial n_i}\n"
 "=\\langle\\psi_i|\\hat h_{\\rm KS}|\\psi_i\\rangle=\\varepsilon_i ."
 
-#: ../../electronic/orbital_energy_gap.rst:106
+#: ../../electronic/orbital_energy_gap.rst:105
 msgid ""
 "これが **Janakの定理** [Janak1978Gap]_ である。例えばHOMOの占有を0から1へ増やして "
 "陽イオンから中性へ連続につなぐ場合、軌道が同じ枝をたどるなら、全エネルギーの変化は 固有値の積分になる。"
@@ -260,29 +261,30 @@ msgstr ""
 "neutral system. If the orbital follows the same branch, the total-energy "
 "change is the integral of the eigenvalue."
 
-#: ../../electronic/orbital_energy_gap.rst:110
+#: ../../electronic/orbital_energy_gap.rst:109
 #, python-brace-format
 msgid "E(N)-E(N-1)=\\int_0^1 \\varepsilon_{\\rm H}(n)\\,dn ."
 msgstr "E(N)-E(N-1)=\\int_0^1 \\varepsilon_{\\rm H}(n)\\,dn ."
 
-#: ../../electronic/orbital_energy_gap.rst:115
+#: ../../electronic/orbital_energy_gap.rst:114
 #, python-brace-format
 msgid ""
-"区間内で傾きが変われば、端点での :math:`-\\varepsilon_{\\rm H}` と :math:`I` は一般には異なる。 "
-"したがって、近似汎関数でも式\\ :eq:`orbital-gap-janak`\\ を満たすことだけから、 "
-"固有値がイオン化エネルギーを与えるとはいえない。"
+"占有数を変える区間でエネルギーの傾きが変わる場合、端点での :math:`-\\varepsilon_{\\rm H}` と垂直イオン化エネルギー"
+" :math:`I` は一般には一致しない。 したがって、近似汎関数が式\\ :eq:`orbital-gap-janak`\\ "
+"を満たすという事実だけでは、Kohn–Sham固有値がイオン化エネルギーを与えるとはいえない。"
 msgstr ""
-"If the slope varies across the interval, the endpoint value "
-":math:`-\\varepsilon_{\\rm H}` generally differs from :math:`I`. Thus, "
-"the fact that an approximate functional satisfies Equation \\ :eq"
-":`orbital-gap-janak`\\  does not by itself imply that the eigenvalue "
-"gives the ionization energy."
+"If the energy slope varies over the range of occupation numbers "
+"considered, the endpoint value :math:`-\\varepsilon_{\\rm H}` generally "
+"differs from the vertical ionization energy :math:`I`. Thus, the fact "
+"that an approximate functional satisfies Equation \\ :eq:`orbital-gap-"
+"janak`\\  does not by itself imply that the Kohn–Sham eigenvalue gives "
+"the ionization energy."
 
-#: ../../electronic/orbital_energy_gap.rst:122
+#: ../../electronic/orbital_energy_gap.rst:120
 msgid "分数電子数での直線性と微分の不連続"
 msgstr "Linearity at Fractional Electron Numbers and the Derivative Discontinuity"
 
-#: ../../electronic/orbital_energy_gap.rst:124
+#: ../../electronic/orbital_energy_gap.rst:122
 msgid ""
 "厳密な基底状態理論で、平均電子数が整数の間にある孤立系を考える。 隣り合う整数の基底状態が安定なとき、平均 :math:`N+\\eta`\\ "
 "（:math:`0\\le\\eta\\le1`）は :math:`N` 電子と :math:`N+1` 電子の状態を重み "
@@ -297,7 +299,7 @@ msgstr ""
 ":math:`1-\\eta,\\eta`, respectively. The ensemble energy lies on the "
 "straight line joining the integer points [PPLB1982Gap]_."
 
-#: ../../electronic/orbital_energy_gap.rst:129
+#: ../../electronic/orbital_energy_gap.rst:127
 msgid ""
 "E(N+\\eta)=(1-\\eta)E(N)+\\eta E(N+1),\\qquad\n"
 "E(N-\\eta)=(1-\\eta)E(N)+\\eta E(N-1)."
@@ -305,7 +307,7 @@ msgstr ""
 "E(N+\\eta)=(1-\\eta)E(N)+\\eta E(N+1),\\qquad\n"
 "E(N-\\eta)=(1-\\eta)E(N)+\\eta E(N-1)."
 
-#: ../../electronic/orbital_energy_gap.rst:135
+#: ../../electronic/orbital_energy_gap.rst:133
 msgid ""
 "平均電子数を :math:`M` と書く。整数 :math:`N` の左側では電子を増やす向きが 陽イオンから中性へ向かうので傾きは "
 ":math:`-I`、右側では中性から陰イオンへ向かうので :math:`-A` である。 左右の傾きの差が式\\ :eq:`orbital-"
@@ -319,7 +321,7 @@ msgstr ""
 "equals the fundamental gap in Equation \\ :eq:`orbital-gap-fundamental`\\"
 " ."
 
-#: ../../electronic/orbital_energy_gap.rst:139
+#: ../../electronic/orbital_energy_gap.rst:137
 #, python-brace-format
 msgid ""
 "\\mu^-=\\left.\\frac{\\partial E}{\\partial M}\\right|_{N^-}=-I,\\quad\n"
@@ -330,7 +332,7 @@ msgstr ""
 "\\mu^+=\\left.\\frac{\\partial E}{\\partial M}\\right|_{N^+}=-A,\\quad\n"
 "\\mu^+-\\mu^-=I-A ."
 
-#: ../../electronic/orbital_energy_gap.rst:146
+#: ../../electronic/orbital_energy_gap.rst:144
 #, python-brace-format
 msgid ""
 "左の区間で占有数が変わるのは中性系のHOMOである。真空準位を基準にすれば、 式\\ :eq:`orbital-gap-janak`\\ と式\\"
@@ -343,7 +345,7 @@ msgstr ""
 "gap-slopes`\\  give :math:`\\varepsilon_{\\rm H}(N^-)=-I` in exact KS "
 "theory. This equality does not assume frozen orbitals."
 
-#: ../../electronic/orbital_energy_gap.rst:150
+#: ../../electronic/orbital_energy_gap.rst:148
 #, python-brace-format
 msgid ""
 "右の区間では、中性の最低空軌道（LUMO）に電子が入り始める。整数をまたぐと 局所KSポテンシャルの交換相関部分に定数のずれ "
@@ -363,7 +365,7 @@ msgstr ""
 "the potential shift [PerdewLevy1983Gap]_ [ShamSchlueter1983Gap]_. This is"
 " the **derivative discontinuity** of the exchange-correlation functional."
 
-#: ../../electronic/orbital_energy_gap.rst:157
+#: ../../electronic/orbital_energy_gap.rst:155
 msgid ""
 "-A=\\varepsilon_{\\rm L}(N^-)+\\Delta_{\\rm xc},\\qquad\n"
 "E_{\\rm g}=\n"
@@ -377,7 +379,7 @@ msgstr ""
 "H}(N^-)}_{E_{\\rm g}^{\\rm KS}}\n"
 "+\\Delta_{\\rm xc} ."
 
-#: ../../electronic/orbital_energy_gap.rst:165
+#: ../../electronic/orbital_energy_gap.rst:163
 #, python-brace-format
 msgid ""
 ":math:`E_{\\rm g}^{\\rm KS}` の二つの固有値は同じ中性KSポテンシャルのもとで求める。 "
@@ -399,11 +401,11 @@ msgstr ""
 "calculated orbital gap and the experimental gap cannot simply be "
 "identified with the exact :math:`\\Delta_{\\rm xc}`."
 
-#: ../../electronic/orbital_energy_gap.rst:172
+#: ../../electronic/orbital_energy_gap.rst:170
 msgid "説明用の事例：分子・有限鎖・結晶"
 msgstr "Worked Example: Molecules, Finite Chains, and Crystals"
 
-#: ../../electronic/orbital_energy_gap.rst:174
+#: ../../electronic/orbital_energy_gap.rst:172
 #, python-brace-format
 msgid ""
 "**気相分子の垂直イオン化**　H₂OとNH₃はいずれも中性で閉殻だが、電子を1個除くと 不対電子が一つ残る。垂直イオン化を比較するには"
@@ -419,66 +421,66 @@ msgstr ""
 "the neutral molecule and the ΔSCF value from Equation \\ :eq:`orbital-"
 "gap-ia`\\ ."
 
-#: ../../electronic/orbital_energy_gap.rst:179
+#: ../../electronic/orbital_energy_gap.rst:177
 msgid "分子の比較に用いる固定核配置と、気相光電子分光による第一垂直イオン化エネルギー"
 msgstr ""
 "Positions of the fixed nuclei used in the molecular comparison and first "
 "vertical ionization energies from gas-phase photoelectron spectroscopy"
 
-#: ../../electronic/orbital_energy_gap.rst:182
-#: ../../electronic/orbital_energy_gap.rst:205
+#: ../../electronic/orbital_energy_gap.rst:180
+#: ../../electronic/orbital_energy_gap.rst:203
 msgid "分子"
 msgstr "Molecule"
 
-#: ../../electronic/orbital_energy_gap.rst:183
+#: ../../electronic/orbital_energy_gap.rst:181
 msgid "結合長 (Å)"
 msgstr "Bond length (Å)"
 
-#: ../../electronic/orbital_energy_gap.rst:184
+#: ../../electronic/orbital_energy_gap.rst:182
 msgid "結合角"
 msgstr "Bond angle"
 
-#: ../../electronic/orbital_energy_gap.rst:185
+#: ../../electronic/orbital_energy_gap.rst:183
 msgid "実験 :math:`I` (eV)"
 msgstr "Experimental :math:`I` (eV)"
 
-#: ../../electronic/orbital_energy_gap.rst:186
-#: ../../electronic/orbital_energy_gap.rst:211
+#: ../../electronic/orbital_energy_gap.rst:184
+#: ../../electronic/orbital_energy_gap.rst:209
 msgid "H₂O"
 msgstr "H₂O"
 
-#: ../../electronic/orbital_energy_gap.rst:187
+#: ../../electronic/orbital_energy_gap.rst:185
 msgid "O–H　0.958"
 msgstr "O–H 0.958"
 
-#: ../../electronic/orbital_energy_gap.rst:188
+#: ../../electronic/orbital_energy_gap.rst:186
 msgid "H–O–H　104.5°"
 msgstr "H–O–H 104.5°"
 
-#: ../../electronic/orbital_energy_gap.rst:189
-#: ../../electronic/orbital_energy_gap.rst:216
+#: ../../electronic/orbital_energy_gap.rst:187
+#: ../../electronic/orbital_energy_gap.rst:214
 msgid "12.62"
 msgstr "12.62"
 
-#: ../../electronic/orbital_energy_gap.rst:190
-#: ../../electronic/orbital_energy_gap.rst:217
+#: ../../electronic/orbital_energy_gap.rst:188
+#: ../../electronic/orbital_energy_gap.rst:215
 msgid "NH₃"
 msgstr "NH₃"
 
-#: ../../electronic/orbital_energy_gap.rst:191
+#: ../../electronic/orbital_energy_gap.rst:189
 msgid "N–H　1.012"
 msgstr "N–H 1.012"
 
-#: ../../electronic/orbital_energy_gap.rst:192
+#: ../../electronic/orbital_energy_gap.rst:190
 msgid "H–N–H　106.7°"
 msgstr "H–N–H 106.7°"
 
-#: ../../electronic/orbital_energy_gap.rst:193
-#: ../../electronic/orbital_energy_gap.rst:222
+#: ../../electronic/orbital_energy_gap.rst:191
+#: ../../electronic/orbital_energy_gap.rst:220
 msgid "10.85"
 msgstr "10.85"
 
-#: ../../electronic/orbital_energy_gap.rst:195
+#: ../../electronic/orbital_energy_gap.rst:193
 msgid ""
 "実験値はNIST Chemistry WebBookの光電子分光のうち、どちらもKimuraらの垂直値を取った。 `水 "
 "<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=20#Ion-"
@@ -502,67 +504,67 @@ msgstr ""
 " of the orbitals. The difference in how HF and PBE treat electron "
 "correlation persists even with a larger basis."
 
-#: ../../electronic/orbital_energy_gap.rst:202
+#: ../../electronic/orbital_energy_gap.rst:200
 msgid "第一垂直イオン化エネルギーの計算値（PySCF 2.15.1、aug-cc-pVTZ、単位eV）"
 msgstr ""
 "Calculated first vertical ionization energies (PySCF 2.15.1, aug-cc-pVTZ,"
 " in eV)"
 
-#: ../../electronic/orbital_energy_gap.rst:206
+#: ../../electronic/orbital_energy_gap.rst:204
 #, python-brace-format
 msgid "HF :math:`-\\varepsilon_{\\rm H}`"
 msgstr "HF :math:`-\\varepsilon_{\\rm H}`"
 
-#: ../../electronic/orbital_energy_gap.rst:207
+#: ../../electronic/orbital_energy_gap.rst:205
 msgid "HF ΔSCF"
 msgstr "HF ΔSCF"
 
-#: ../../electronic/orbital_energy_gap.rst:208
+#: ../../electronic/orbital_energy_gap.rst:206
 #, python-brace-format
 msgid "PBE :math:`-\\varepsilon_{\\rm H}`"
 msgstr "PBE :math:`-\\varepsilon_{\\rm H}`"
 
-#: ../../electronic/orbital_energy_gap.rst:209
+#: ../../electronic/orbital_energy_gap.rst:207
 msgid "PBE ΔSCF"
 msgstr "PBE ΔSCF"
 
-#: ../../electronic/orbital_energy_gap.rst:210
+#: ../../electronic/orbital_energy_gap.rst:208
 msgid "実験"
 msgstr "Experiment"
 
-#: ../../electronic/orbital_energy_gap.rst:212
+#: ../../electronic/orbital_energy_gap.rst:210
 msgid "13.89"
 msgstr "13.89"
 
-#: ../../electronic/orbital_energy_gap.rst:213
+#: ../../electronic/orbital_energy_gap.rst:211
 msgid "10.99"
 msgstr "10.99"
 
-#: ../../electronic/orbital_energy_gap.rst:214
+#: ../../electronic/orbital_energy_gap.rst:212
 msgid "7.25"
 msgstr "7.25"
 
-#: ../../electronic/orbital_energy_gap.rst:215
+#: ../../electronic/orbital_energy_gap.rst:213
 msgid "12.80"
 msgstr "12.80"
 
-#: ../../electronic/orbital_energy_gap.rst:218
+#: ../../electronic/orbital_energy_gap.rst:216
 msgid "11.69"
 msgstr "11.69"
 
-#: ../../electronic/orbital_energy_gap.rst:219
+#: ../../electronic/orbital_energy_gap.rst:217
 msgid "9.39"
 msgstr "9.39"
 
-#: ../../electronic/orbital_energy_gap.rst:220
+#: ../../electronic/orbital_energy_gap.rst:218
 msgid "6.18"
 msgstr "6.18"
 
-#: ../../electronic/orbital_energy_gap.rst:221
+#: ../../electronic/orbital_energy_gap.rst:219
 msgid "10.96"
 msgstr "10.96"
 
-#: ../../electronic/orbital_energy_gap.rst:224
+#: ../../electronic/orbital_energy_gap.rst:222
 #, python-brace-format
 msgid ""
 "HFでは、凍結した値 :math:`-\\varepsilon_{\\rm H}` が実験より1.3 eV（H₂O）と0.8 "
@@ -584,7 +586,7 @@ msgstr ""
 " slope :math:`-I` over the interval :math:`[N-1,N]` (see the preceding "
 "section)."
 
-#: ../../electronic/orbital_energy_gap.rst:230
+#: ../../electronic/orbital_energy_gap.rst:228
 msgid ""
 "**有限水素鎖の長さ依存性**　\\ `水素原子鎖の計算事例 <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_\\ と同じく、 水素を1.8 "
@@ -600,7 +602,7 @@ msgstr ""
 "the charged states, keep the atom count at :math:`L` and change only the "
 "electron number to :math:`L-1,L+1`."
 
-#: ../../electronic/orbital_energy_gap.rst:235
+#: ../../electronic/orbital_energy_gap.rst:233
 msgid ""
 "伸びた鎖では、スピンを制限した中性解より、隣り合う原子にαとβの電子が偏った対称性の破れた解の方が 低くなりうる（\\ "
 ":ref:`スピン制限計算とスピン非制限計算<spin_restriction>`）。電荷状態ごとに制限の有無を変えると、 "
@@ -624,184 +626,184 @@ msgstr ""
 "the restricted neutral solutions (RHF and RKS-PBE) and agreed with the "
 "Psi4 values in the calculation example to within 2 meV."
 
-#: ../../electronic/orbital_energy_gap.rst:242
+#: ../../electronic/orbital_energy_gap.rst:240
 msgid "水素鎖のHFの軌道ギャップとΔSCFの基本ギャップ（PySCF 2.15.1、STO-3G、単位eV）"
 msgstr ""
 "HF orbital gaps and ΔSCF fundamental gaps for hydrogen chains (PySCF "
 "2.15.1, STO-3G, energies in eV)"
 
-#: ../../electronic/orbital_energy_gap.rst:245
-#: ../../electronic/orbital_energy_gap.rst:274
+#: ../../electronic/orbital_energy_gap.rst:243
+#: ../../electronic/orbital_energy_gap.rst:272
 msgid "原子数 :math:`L`"
 msgstr "Number of atoms :math:`L`"
 
-#: ../../electronic/orbital_energy_gap.rst:246
-#: ../../electronic/orbital_energy_gap.rst:275
+#: ../../electronic/orbital_energy_gap.rst:244
+#: ../../electronic/orbital_energy_gap.rst:273
 msgid "制限解の軌道ギャップ"
 msgstr "Orbital gap of the restricted solution"
 
-#: ../../electronic/orbital_energy_gap.rst:247
-#: ../../electronic/orbital_energy_gap.rst:276
+#: ../../electronic/orbital_energy_gap.rst:245
+#: ../../electronic/orbital_energy_gap.rst:274
 msgid "非制限の中性解の :math:`\\langle\\hat S^2\\rangle`"
 msgstr ":math:`\\langle\\hat S^2\\rangle` for the unrestricted neutral solution"
 
-#: ../../electronic/orbital_energy_gap.rst:248
-#: ../../electronic/orbital_energy_gap.rst:277
+#: ../../electronic/orbital_energy_gap.rst:246
+#: ../../electronic/orbital_energy_gap.rst:275
 msgid "非制限解の軌道ギャップ"
 msgstr "Orbital gap of the unrestricted solution"
 
-#: ../../electronic/orbital_energy_gap.rst:249
-#: ../../electronic/orbital_energy_gap.rst:278
+#: ../../electronic/orbital_energy_gap.rst:247
+#: ../../electronic/orbital_energy_gap.rst:276
 #, python-brace-format
 msgid "ΔSCFの :math:`E_{\\rm g}`"
 msgstr "ΔSCF :math:`E_{\\rm g}`"
 
-#: ../../electronic/orbital_energy_gap.rst:250
-#: ../../electronic/orbital_energy_gap.rst:279
+#: ../../electronic/orbital_energy_gap.rst:248
+#: ../../electronic/orbital_energy_gap.rst:277
 msgid "2"
 msgstr "2"
 
-#: ../../electronic/orbital_energy_gap.rst:251
+#: ../../electronic/orbital_energy_gap.rst:249
 msgid "12.12"
 msgstr "12.12"
 
-#: ../../electronic/orbital_energy_gap.rst:252
+#: ../../electronic/orbital_energy_gap.rst:250
 msgid "0.89"
 msgstr "0.89"
 
-#: ../../electronic/orbital_energy_gap.rst:253
+#: ../../electronic/orbital_energy_gap.rst:251
 msgid "21.26"
 msgstr "21.26"
 
-#: ../../electronic/orbital_energy_gap.rst:254
+#: ../../electronic/orbital_energy_gap.rst:252
 msgid "18.25"
 msgstr "18.25"
 
-#: ../../electronic/orbital_energy_gap.rst:255
-#: ../../electronic/orbital_energy_gap.rst:284
+#: ../../electronic/orbital_energy_gap.rst:253
+#: ../../electronic/orbital_energy_gap.rst:282
 msgid "4"
 msgstr "4"
 
-#: ../../electronic/orbital_energy_gap.rst:256
+#: ../../electronic/orbital_energy_gap.rst:254
 msgid "9.32"
 msgstr "9.32"
 
-#: ../../electronic/orbital_energy_gap.rst:257
+#: ../../electronic/orbital_energy_gap.rst:255
 msgid "1.70"
 msgstr "1.70"
 
-#: ../../electronic/orbital_energy_gap.rst:258
+#: ../../electronic/orbital_energy_gap.rst:256
 msgid "20.35"
 msgstr "20.35"
 
-#: ../../electronic/orbital_energy_gap.rst:259
+#: ../../electronic/orbital_energy_gap.rst:257
 msgid "16.95"
 msgstr "16.95"
 
-#: ../../electronic/orbital_energy_gap.rst:260
-#: ../../electronic/orbital_energy_gap.rst:289
+#: ../../electronic/orbital_energy_gap.rst:258
+#: ../../electronic/orbital_energy_gap.rst:287
 msgid "8"
 msgstr "8"
 
-#: ../../electronic/orbital_energy_gap.rst:261
+#: ../../electronic/orbital_energy_gap.rst:259
 msgid "7.09"
 msgstr "7.09"
 
-#: ../../electronic/orbital_energy_gap.rst:262
+#: ../../electronic/orbital_energy_gap.rst:260
 msgid "3.31"
 msgstr "3.31"
 
-#: ../../electronic/orbital_energy_gap.rst:263
+#: ../../electronic/orbital_energy_gap.rst:261
 msgid "19.81"
 msgstr "19.81"
 
-#: ../../electronic/orbital_energy_gap.rst:264
+#: ../../electronic/orbital_energy_gap.rst:262
 msgid "17.04"
 msgstr "17.04"
 
-#: ../../electronic/orbital_energy_gap.rst:265
-#: ../../electronic/orbital_energy_gap.rst:294
+#: ../../electronic/orbital_energy_gap.rst:263
+#: ../../electronic/orbital_energy_gap.rst:292
 msgid "16"
 msgstr "16"
 
-#: ../../electronic/orbital_energy_gap.rst:266
+#: ../../electronic/orbital_energy_gap.rst:264
 msgid "5.68"
 msgstr "5.68"
 
-#: ../../electronic/orbital_energy_gap.rst:267
+#: ../../electronic/orbital_energy_gap.rst:265
 msgid "6.53"
 msgstr "6.53"
 
-#: ../../electronic/orbital_energy_gap.rst:268
+#: ../../electronic/orbital_energy_gap.rst:266
 msgid "19.58"
 msgstr "19.58"
 
-#: ../../electronic/orbital_energy_gap.rst:269
+#: ../../electronic/orbital_energy_gap.rst:267
 msgid "17.12"
 msgstr "17.12"
 
-#: ../../electronic/orbital_energy_gap.rst:271
+#: ../../electronic/orbital_energy_gap.rst:269
 msgid "水素鎖のPBEの軌道ギャップとΔSCFの基本ギャップ（PySCF 2.15.1、STO-3G、単位eV）"
 msgstr ""
 "PBE orbital gaps and ΔSCF fundamental gaps for hydrogen chains (PySCF "
 "2.15.1, STO-3G, energies in eV)"
 
+#: ../../electronic/orbital_energy_gap.rst:278
 #: ../../electronic/orbital_energy_gap.rst:280
-#: ../../electronic/orbital_energy_gap.rst:282
 msgid "3.81"
 msgstr "3.81"
 
-#: ../../electronic/orbital_energy_gap.rst:281
-#: ../../electronic/orbital_energy_gap.rst:286
+#: ../../electronic/orbital_energy_gap.rst:279
+#: ../../electronic/orbital_energy_gap.rst:284
 msgid "0.00"
 msgstr "0.00"
 
-#: ../../electronic/orbital_energy_gap.rst:283
+#: ../../electronic/orbital_energy_gap.rst:281
 msgid "14.92"
 msgstr "14.92"
 
+#: ../../electronic/orbital_energy_gap.rst:283
 #: ../../electronic/orbital_energy_gap.rst:285
-#: ../../electronic/orbital_energy_gap.rst:287
 msgid "2.33"
 msgstr "2.33"
 
-#: ../../electronic/orbital_energy_gap.rst:288
+#: ../../electronic/orbital_energy_gap.rst:286
 msgid "9.57"
 msgstr "9.57"
 
-#: ../../electronic/orbital_energy_gap.rst:290
+#: ../../electronic/orbital_energy_gap.rst:288
 msgid "1.30"
 msgstr "1.30"
 
-#: ../../electronic/orbital_energy_gap.rst:291
+#: ../../electronic/orbital_energy_gap.rst:289
 msgid "1.91"
 msgstr "1.91"
 
-#: ../../electronic/orbital_energy_gap.rst:292
+#: ../../electronic/orbital_energy_gap.rst:290
 msgid "4.20"
 msgstr "4.20"
 
-#: ../../electronic/orbital_energy_gap.rst:293
+#: ../../electronic/orbital_energy_gap.rst:291
 msgid "7.88"
 msgstr "7.88"
 
-#: ../../electronic/orbital_energy_gap.rst:295
+#: ../../electronic/orbital_energy_gap.rst:293
 msgid "0.69"
 msgstr "0.69"
 
-#: ../../electronic/orbital_energy_gap.rst:296
+#: ../../electronic/orbital_energy_gap.rst:294
 msgid "3.57"
 msgstr "3.57"
 
-#: ../../electronic/orbital_energy_gap.rst:297
+#: ../../electronic/orbital_energy_gap.rst:295
 msgid "3.77"
 msgstr "3.77"
 
-#: ../../electronic/orbital_energy_gap.rst:298
+#: ../../electronic/orbital_energy_gap.rst:296
 msgid "6.63"
 msgstr "6.63"
 
-#: ../../electronic/orbital_energy_gap.rst:300
+#: ../../electronic/orbital_energy_gap.rst:298
 msgid ""
 "RKS-PBEの軌道ギャップは16原子で0.69 eVまで縮むが、同じ汎関数のΔSCFの基本ギャップは6.6 eVあり、 "
 "10倍近い開きがある。中性の固有値の差から基本ギャップを読めないのは、分子のイオン化エネルギーと同じである。 "
@@ -823,7 +825,7 @@ msgstr ""
 "ΔSCF fundamental gap is about 17 eV regardless of chain length. Neither "
 "HF orbital gap agrees with the ΔSCF fundamental gap."
 
-#: ../../electronic/orbital_energy_gap.rst:307
+#: ../../electronic/orbital_energy_gap.rst:305
 msgid ""
 "STO-3Gでは各Hに空間基底関数が1個しかなく、陰イオンの追加電子が広がる自由度が足りない。 表のすべての鎖で、STO-3Gの電子親和力 "
 ":math:`A` は負になった（追加した電子が束縛されない）。 4原子の同じ核配置で基底をaug-cc-pVTZに広げると、:math:`A` "
@@ -848,7 +850,7 @@ msgstr ""
 "different stable solutions, as for the four-atom HF anion. There is no "
 "guarantee that the chosen solution is the true ground state."
 
-#: ../../electronic/orbital_energy_gap.rst:316
+#: ../../electronic/orbital_energy_gap.rst:314
 msgid ""
 "**結晶Siのバンドギャップ**　結晶では、価電子帯の最高点と伝導帯の最低点の固有値差が軌道ギャップになる。 "
 "Siは間接ギャップをもち、二つの端の波数が異なる。TranとBlahaが報告したダイヤモンド構造のSiの値は PBEで0.57 "
@@ -870,11 +872,11 @@ msgstr ""
 "dependent exchange and the GW approximation, which gives quasiparticle "
 "energies for electron addition and removal [TranBlaha2017Gap]_."
 
-#: ../../electronic/orbital_energy_gap.rst:326
+#: ../../electronic/orbital_energy_gap.rst:324
 msgid "光学ギャップと励起子"
 msgstr "Optical Gap and Excitons"
 
-#: ../../electronic/orbital_energy_gap.rst:328
+#: ../../electronic/orbital_energy_gap.rst:326
 #, python-brace-format
 msgid ""
 "光を吸収すると、系の中で電子が励起され、元の軌道に正孔が残る。この過程で全電子数は変わらない。 基底状態のエネルギーを "
@@ -887,36 +889,37 @@ msgstr ""
 " is the energy of the lowest excited state accessible through an allowed "
 "optical transition, the corresponding **optical gap** is"
 
-#: ../../electronic/orbital_energy_gap.rst:332
+#: ../../electronic/orbital_energy_gap.rst:330
 #, python-brace-format
 msgid "E_{\\rm opt}=E_{\\rm bright}(N)-E_0(N)."
 msgstr "E_{\\rm opt}=E_{\\rm bright}(N)-E_0(N)."
 
-#: ../../electronic/orbital_energy_gap.rst:337
+#: ../../electronic/orbital_energy_gap.rst:335
 #, python-brace-format
 msgid ""
-"電子と正孔が引き合って束縛された状態を励起子と呼ぶ。直接ギャップをもつ結晶で、バンド端の電子・正孔対から "
-"できる励起子が光学的に許容される場合、離れた対を作るしきい値 :math:`E_{\\rm g}` と 光学ギャップの差 "
-":math:`E_{\\rm b}=E_{\\rm g}-E_{\\rm opt}` がその励起子の束縛エネルギーとなる。 "
-"Siのような間接ギャップでは、光子の運動量だけでは波数の差を補えず、フォノンも吸収端に効く。 "
-"遷移の選択則やフォノンを無視して吸収端を基本ギャップと同一視すると、比較する励起が変わってしまう。"
+"電子と正孔がクーロン引力で束縛された状態を励起子と呼ぶ。 "
+"直接ギャップをもつ結晶で、バンド端の電子・正孔対から生じる励起子への光学遷移が許される場合、離れた電子・正孔対を作るしきい値 "
+":math:`E_{\\rm g}` と光学ギャップとの差 :math:`E_{\\rm b}=E_{\\rm g}-E_{\\rm opt}` "
+"が、その励起子の束縛エネルギーとなる。 一方、Siのような間接ギャップ結晶では、光子の運動量だけでは波数の差を補えず、フォノンも吸収端に影響する。"
+" したがって、遷移の選択則やフォノン過程を考慮せずに光吸収端を基本ギャップと見なすと、異なる励起過程を比較することになる。"
 msgstr ""
-"A bound state formed by the attraction between an electron and a hole is "
-"called an exciton. In a direct-gap crystal, suppose the exciton formed "
-"from a band-edge electron and hole is optically allowed. The threshold "
-":math:`E_{\\rm g}` for creating a separated pair then exceeds the optical"
-" gap by :math:`E_{\\rm b}=E_{\\rm g}-E_{\\rm opt}`, the exciton binding "
-"energy. For an indirect gap such as that of Si, photon momentum alone "
-"cannot account for the difference in wave vector, and phonons also affect"
-" the absorption edge. Equating the absorption edge with the fundamental "
-"gap while ignoring transition selection rules and phonons changes which "
-"excitations are being compared."
+"A bound state formed by the Coulomb attraction between an electron and a "
+"hole is called an exciton. In a direct-gap crystal, suppose an optical "
+"transition to the exciton formed from a band-edge electron and hole is "
+"allowed. The threshold :math:`E_{\\rm g}` for creating an electron and a "
+"hole far apart then exceeds the optical gap by :math:`E_{\\rm b}=E_{\\rm "
+"g}-E_{\\rm opt}`, the exciton binding energy. In an indirect-gap crystal "
+"such as Si, however, photon momentum alone cannot account for the "
+"difference in wave vector, and phonons also affect the absorption edge. "
+"Equating the optical absorption edge with the fundamental gap while "
+"ignoring transition selection rules and phonon processes therefore "
+"amounts to comparing different excitation processes."
 
-#: ../../electronic/orbital_energy_gap.rst:346
+#: ../../electronic/orbital_energy_gap.rst:343
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../electronic/orbital_energy_gap.rst:348
+#: ../../electronic/orbital_energy_gap.rst:345
 msgid ""
 ":ref:`開放端の有限鎖の軌道ギャップ<homo-lumo-gap-open-chain>`\\ "
 "は、単純な一電子模型でも長さと境界条件に依存する。 有限鎖のΔSCFで求める基本ギャップにも、余分な電荷を有限領域に置く効果が入る。 "
@@ -932,7 +935,7 @@ msgstr ""
 "length, calculate the gap from the energies for electron addition and "
 "removal and examine how it approaches its limiting value."
 
-#: ../../electronic/orbital_energy_gap.rst:353
+#: ../../electronic/orbital_energy_gap.rst:350
 msgid ""
 "水素原子間の距離が長く、複数の電子配置が競合すると、単一行列式のHFや近似KS法の "
 "ΔSCFが多電子系の基本ギャップを再現する保証はない。スピンを制限した中性解よりも "
@@ -952,7 +955,7 @@ msgstr ""
 "platform.quemix.com/hydrogen_chain/band_formation.html#id16>`_ used an "
 "atomic spacing of 1.4 Å, different from the 1.8 Å used here."
 
-#: ../../electronic/orbital_energy_gap.rst:359
+#: ../../electronic/orbital_energy_gap.rst:356
 msgid ""
 "陰イオンの扱いにはもう一つ条件がある。有限の基底に電子を閉じ込めると、真空へ逃げる電子にも "
 "離散的な軌道が得られる。ΔSCFの電子親和力の符号、拡散関数を加えたときの安定性、電子の空間分布が、 "
@@ -965,17 +968,17 @@ msgstr ""
 "distribution help determine whether the value can be interpreted as that "
 "of a system with a bound extra electron."
 
-#: ../../electronic/orbital_energy_gap.rst:364
+#: ../../electronic/orbital_energy_gap.rst:361
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/orbital_energy_gap.rst:366
+#: ../../electronic/orbital_energy_gap.rst:363
 msgid ":ref:`スピン制限計算とスピン非制限計算<spin_restriction>`"
 msgstr ""
 ":ref:`Spin-Restricted and Spin-Unrestricted Calculations "
 "<spin_restriction>`"
 
-#: ../../electronic/orbital_energy_gap.rst:367
+#: ../../electronic/orbital_energy_gap.rst:364
 msgid ""
 "`水素原子鎖のバンド形成とDMRG研究への参照（事例の文献4） <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_"
@@ -984,7 +987,7 @@ msgstr ""
 "the Calculation Example (Reference 4) <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`_"
 
-#: ../../electronic/orbital_energy_gap.rst:368
+#: ../../electronic/orbital_energy_gap.rst:365
 msgid ""
 "`水素原子鎖の計算条件と数値データ <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/reproduction.html>`_"
@@ -993,11 +996,11 @@ msgstr ""
 "<https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/reproduction.html>`_"
 
-#: ../../electronic/orbital_energy_gap.rst:371
+#: ../../electronic/orbital_energy_gap.rst:368
 msgid "参考文献"
 msgstr "References"
 
-#: ../../electronic/orbital_energy_gap.rst:373
+#: ../../electronic/orbital_energy_gap.rst:370
 msgid ""
 "A\\. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*, Ch. "
 "3（HFの軌道エネルギーと凍結軌道近似）."
@@ -1005,7 +1008,7 @@ msgstr ""
 "A\\. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*, Ch. 3 (HF "
 "orbital energies and the frozen-orbital approximation)."
 
-#: ../../electronic/orbital_energy_gap.rst:375
+#: ../../electronic/orbital_energy_gap.rst:372
 msgid ""
 "T. Koopmans, *Physica* **1**, 104–113 (1934), "
 "`doi:10.1016/S0031-8914(34)90011-2 "
@@ -1015,7 +1018,7 @@ msgstr ""
 "`doi:10.1016/S0031-8914(34)90011-2 "
 "<https://doi.org/10.1016/S0031-8914(34)90011-2>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:377
+#: ../../electronic/orbital_energy_gap.rst:374
 msgid ""
 "J. F. Janak, *Physical Review B* **18**, 7165–7168 (1978), "
 "`doi:10.1103/PhysRevB.18.7165 "
@@ -1025,7 +1028,7 @@ msgstr ""
 "`doi:10.1103/PhysRevB.18.7165 "
 "<https://doi.org/10.1103/PhysRevB.18.7165>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:379
+#: ../../electronic/orbital_energy_gap.rst:376
 msgid ""
 "J. P. Perdew, R. G. Parr, M. Levy and J. L. Balduz, Jr., *Physical Review"
 " Letters* **49**, 1691–1694 (1982), `doi:10.1103/PhysRevLett.49.1691 "
@@ -1035,7 +1038,7 @@ msgstr ""
 " Letters* **49**, 1691–1694 (1982), `doi:10.1103/PhysRevLett.49.1691 "
 "<https://doi.org/10.1103/PhysRevLett.49.1691>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:381
+#: ../../electronic/orbital_energy_gap.rst:378
 msgid ""
 "J. P. Perdew and M. Levy, *Physical Review Letters* **51**, 1884–1887 "
 "(1983), `doi:10.1103/PhysRevLett.51.1884 "
@@ -1045,7 +1048,7 @@ msgstr ""
 "(1983), `doi:10.1103/PhysRevLett.51.1884 "
 "<https://doi.org/10.1103/PhysRevLett.51.1884>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:383
+#: ../../electronic/orbital_energy_gap.rst:380
 msgid ""
 "L. J. Sham and M. Schlüter, *Physical Review Letters* **51**, 1888–1891 "
 "(1983), `doi:10.1103/PhysRevLett.51.1888 "
@@ -1055,7 +1058,7 @@ msgstr ""
 "(1983), `doi:10.1103/PhysRevLett.51.1888 "
 "<https://doi.org/10.1103/PhysRevLett.51.1888>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:385
+#: ../../electronic/orbital_energy_gap.rst:382
 msgid ""
 "Q. Sun et al., *Journal of Chemical Physics* **153**, 024109 (2020), "
 "`doi:10.1063/5.0006074 <https://doi.org/10.1063/5.0006074>`_."
@@ -1063,7 +1066,7 @@ msgstr ""
 "Q. Sun et al., *Journal of Chemical Physics* **153**, 024109 (2020), "
 "`doi:10.1063/5.0006074 <https://doi.org/10.1063/5.0006074>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:387
+#: ../../electronic/orbital_energy_gap.rst:384
 msgid ""
 "F. Tran and P. Blaha, *Journal of Physical Chemistry A* **121**, "
 "3318–3325 (2017), `doi:10.1021/acs.jpca.7b02882 "
@@ -1073,7 +1076,7 @@ msgstr ""
 "3318–3325 (2017), `doi:10.1021/acs.jpca.7b02882 "
 "<https://doi.org/10.1021/acs.jpca.7b02882>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:389
+#: ../../electronic/orbital_energy_gap.rst:386
 msgid ""
 "P. Mori-Sánchez, A. J. Cohen and W. Yang, *Physical Review Letters* "
 "**100**, 146401 (2008), `doi:10.1103/PhysRevLett.100.146401 "
@@ -1083,7 +1086,7 @@ msgstr ""
 "**100**, 146401 (2008), `doi:10.1103/PhysRevLett.100.146401 "
 "<https://doi.org/10.1103/PhysRevLett.100.146401>`_."
 
-#: ../../electronic/orbital_energy_gap.rst:391
+#: ../../electronic/orbital_energy_gap.rst:388
 msgid ""
 "W. Bludau, A. Onton and W. Heinke, *Journal of Applied Physics* **45**, "
 "1846–1848 (1974), `doi:10.1063/1.1663501 "
