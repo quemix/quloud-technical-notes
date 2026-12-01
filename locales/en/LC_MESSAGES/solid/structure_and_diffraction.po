@@ -21,8 +21,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../solid/structure_and_diffraction.rst:2
-msgid "結晶構造と回折強度"
-msgstr "Crystal Structure and Diffraction Intensity"
+msgid "原子座標と回折強度"
+msgstr "Atomic Coordinates and Diffraction Intensity"
 
 #: ../../solid/structure_and_diffraction.rst:4
 msgid ""
