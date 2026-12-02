@@ -163,7 +163,7 @@
 となる。第2項は振動による圧力である。体積を広げると振動数が下がる（:math:`\gamma>0`）通常の固体では
 この項が正で、結晶は外へ押し広げられる。温度が上がると :math:`\langle E\rangle` が増えて体積が
 大きくなる。:math:`\langle E\rangle` には零点エネルギーも含まれるので、0 Kでも平衡体積は
-静止した原子の値より少し大きい。:math:`U(V)` を平衡体積のまわりで体積弾性率 :math:`B` を使って展開し、
+静止した原子の値より少し大きい。:math:`U(V)` を平衡体積のまわりで\ :ref:`体積弾性率<bulk-modulus>` :math:`B` を使って展開し、
 すべてのモードが同じ :math:`\gamma` をもつとすると、熱膨張係数は
 :math:`\alpha\simeq\gamma C_V/(BV)`\ （:math:`C_V` は式 :eq:`ph-heat-capacity` の定積熱容量）となる。これをGrüneisenの関係と呼ぶ。
 

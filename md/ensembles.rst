@@ -67,7 +67,7 @@
 Born–Oppenheimer MD（BOMD）では、更新した原子核の配置ごとに電子の基底状態を求め、
 そのエネルギーから原子核に働く力を計算する。電子状態を反復計算するため、1ステップの負荷が
 大きい。扱える現象と精度は、基底状態を使う近似と採用する電子状態計算の手法に依存する。
-Car–Parrinello法では、電子の波動関数を仮想質量を持つ自由度として原子核と同時に動かす。
+Car–Parrinello法では、電子の波動関数を\ :ref:`仮想質量<cp-frequency-shift>`\ を持つ自由度として原子核と同時に動かす。
 波動関数が基底状態の近くを保つように進めることで、各ステップで基底状態を解き直さずに
 力を評価する [MdCarParrinello1985]_。
 
@@ -183,7 +183,7 @@ Nosé–Hoover法は補助変数を使う決定論的な方法で、
 * `気体のモル体積 <https://example.quloud-platform.quemix.com/gas_laws/argon_molar_volume.html>`__
   では、温度と体積を指定して平均圧力を求める。熱浴を使うNVTでは、圧力が応答となる。
 * `CO₂の赤外スペクトル <https://example.quloud-platform.quemix.com/co2_ir/ir_spectrum.html>`__
-  では、熱浴を外したNVEの軌跡から分子振動を読み取る。熱浴による運動の変化を
+  では、熱浴を外したNVEの軌跡から\ :ref:`分子振動<vibrational-spectra>`\ を読み取る。熱浴による運動の変化を
   避け、初速度で与えたエネルギーが振動としてどう現れるかを調べる。
 * `BaTiO₃の構造相転移 <https://example.quloud-platform.quemix.com/BaTiO3/phase_transition.html>`__
   では、圧力を制御しながら熱浴の目標温度を上げ、セルと原子配置の変化を追う。

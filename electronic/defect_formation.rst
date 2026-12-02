@@ -174,7 +174,7 @@ Li\ :sub:`3`\ PO\ :sub:`4`\ のような3元素の化合物では、
    +\frac12k_{\rm B}T\ln\frac{p_{\rm O_2}}{p^{o}}
 
 となる。:math:`\mu^{o}_{\rm O_2}(T)` は1分子あたりの標準化学ポテンシャルで、全エネルギーを
-基準にした温度依存の部分は統計力学か熱化学の表から求める。同じ考え方で表面の安定性を気相の条件に
+基準にした\ :ref:`温度依存の部分<gas-chemical-potential>`\ は統計力学か熱化学の表から求める。同じ考え方で\ :ref:`表面の安定性<surface-energy>`\ を気相の条件に
 結びつけた例が、`GaN表面の相図 <https://example.quloud-platform.quemix.com/gan_surface/phase_diagram.html>`__\ である。
 
 .. _charged-defects:
