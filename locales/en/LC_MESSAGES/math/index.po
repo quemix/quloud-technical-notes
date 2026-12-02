@@ -27,9 +27,8 @@ msgstr "Mathematics"
 #: ../../math/index.rst:4
 msgid "材料計算を支える数学を扱います。 ここでは、カーネルを使う手法の背景にある再生核ヒルベルト空間を取り上げます。"
 msgstr ""
-"This volume covers the mathematics underlying materials calculations. "
-"Here we introduce reproducing kernel Hilbert spaces as the foundation for"
-" kernel methods."
+"This volume covers the mathematics underlying materials calculations. It introduces "
+"reproducing kernel Hilbert spaces and their role in kernel methods."
 
 #~ msgid "計算手法の背景にある数学を扱います。"
 #~ msgstr "This volume covers the mathematics behind computational methods."

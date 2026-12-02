@@ -95,7 +95,12 @@ msgid ""
 " が残る。 この補行列も正則なら、ブロック行列全体の逆行列が求まる。 シューア補行列の逆行列を\\ "
 ":math:`\\boldsymbol{M}`\\ と書く [#mf1]_\\ 。"
 msgstr ""
-"When the lower-right square block \\ :math:`\\boldsymbol{D}`\\  is invertible, elimination with \\ :math:`\\boldsymbol{D}`\\  leaves its Schur complement in the upper left. The Schur complement of \\ :math:`\\boldsymbol{D}`\\  is \\ :math:`\\boldsymbol{A}-\\boldsymbol{B}\\boldsymbol{D}^{-1}\\boldsymbol{C}`\\ . If this complement is also invertible, we can find the inverse of the entire block matrix. Let \\ :math:`\\boldsymbol{M}`\\  denote the inverse of the Schur complement [#mf1]_\\ ."
+"If the lower-right square block \\ :math:`\\boldsymbol{D}`\\  is invertible, we can "
+"eliminate using \\ :math:`\\boldsymbol{D}`\\ , leaving its Schur complement \\ "
+":math:`\\boldsymbol{A}-\\boldsymbol{B}\\boldsymbol{D}^{-1}\\boldsymbol{C}`\\  in the "
+"upper left. If the Schur complement with respect to \\ :math:`\\boldsymbol{D}`\\  is "
+"also invertible, the entire block matrix can be inverted. Let \\ "
+":math:`\\boldsymbol{M}`\\  denote the inverse of the Schur complement [#mf1]_\\ ."
 
 #: ../../ml/appendix/matrix_formula.rst:42
 #, python-brace-format
