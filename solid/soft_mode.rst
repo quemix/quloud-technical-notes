@@ -62,7 +62,7 @@ Cochranは、変位による構造相転移を格子振動の不安定性とし�
 
 Γ点のモードのうち、正負のイオンが逆向きに動いて電気双極子モーメントを生むものを
 **極性ソフトモード** と呼ぶ。これが凍結すると、結晶全体に\ :ref:`自発分極<spontaneous-polarization>`\ が生じる。
-極性モードが一つの場合、静的な誘電率 :math:`\varepsilon(0)` と高周波の誘電率 :math:`\varepsilon(\infty)` の比は、
+極性モードが一つの場合、\ :ref:`静的な誘電率<electronic-ionic-dielectric>` :math:`\varepsilon(0)` と高周波の誘電率 :math:`\varepsilon(\infty)` の比は、
 横波と縦波の光学モードの振動数 :math:`\omega_{\mathrm{TO}}`、:math:`\omega_{\mathrm{LO}}` を使って
 
 .. math::
@@ -70,7 +70,7 @@ Cochranは、変位による構造相転移を格子振動の不安定性とし�
 
    \frac{\varepsilon(0)}{\varepsilon(\infty)}=\frac{\omega_{\mathrm{LO}}^2}{\omega_{\mathrm{TO}}^2}
 
-と表される（Lyddane–Sachs–Tellerの関係） [LST1941]_。ソフトモードが横波の光学モードなら、
+と表される（\ :ref:`Lyddane–Sachs–Tellerの関係<lst-derivation>`\ ） [LST1941]_。ソフトモードが横波の光学モードなら、
 :math:`\omega_{\mathrm{TO}}\to0` で :math:`\varepsilon(0)` が発散する。:eq:`sm-cochran` を代入すると
 :math:`\varepsilon(0)\propto1/(T-T_0)` となり、強誘電体の誘電率が転移温度の上で従う\ :ref:`Curie–Weissの法則<paraelectric-phase>`\ が導かれる [Cochran1960]_。
 :math:`T_0` は、Curie–Weissの法則 :eq:`fe-curie-weiss` のCurie–Weiss温度にあたる。1次転移では、誘電率も :math:`T_{\mathrm c}` で有限のまま転移する。

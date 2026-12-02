@@ -46,7 +46,7 @@ BaTiO\ :sub:`3`\ の強誘電不安定性の起源
    \frac{\boldsymbol u_i\cdot\boldsymbol u_j-3(\hat{\boldsymbol R}_{ij}\cdot\boldsymbol u_i)(\hat{\boldsymbol R}_{ij}\cdot\boldsymbol u_j)}{R_{ij}^3}
 
 とする [Zhong1995]_。:math:`\boldsymbol R_{ij}` は胞 :math:`i` から :math:`j` へのベクトル、:math:`\varepsilon_\infty` は電子の分極による
-遮蔽を表す高周波の誘電率である。たとえば同じ向きの2つの変位 :math:`\boldsymbol u_i=\boldsymbol u_j=\boldsymbol u` について見ると、
+遮蔽を表す\ :ref:`高周波の誘電率<electronic-ionic-dielectric>`\ である。たとえば同じ向きの2つの変位 :math:`\boldsymbol u_i=\boldsymbol u_j=\boldsymbol u` について見ると、
 :eq:`fo-dipole` の和の項では、:math:`\boldsymbol R_{ij}\parallel\boldsymbol u`\ （変位方向に縦に並ぶ）なら分子が :math:`u^2-3u^2=-2u^2` となってエネルギーが下がり、
 :math:`\boldsymbol R_{ij}\perp\boldsymbol u`\ （垂直に横に並ぶ）なら分子が :math:`+u^2` となってエネルギーが上がる。このように双極子は変位方向に縦に並ぶとき
 互いを安定にするため、Tiの変位はTi–O–Tiの鎖に沿ってそろいやすい。立方晶の\ :ref:`フォノン分散<phonon-batio3-example>`\ で、
@@ -60,7 +60,7 @@ Ghosezらは、立方晶BaTiO\ :sub:`3`\ の原子間力定数をこの二つに
 :math:`-0.2231` が逆符号でほぼ打ち消し合い、その和は :math:`+0.0094\ \mathrm{Ha/Bohr^2}` にすぎない。大きな二つの寄与のわずかな差で
 符号が決まることが、:eq:`fo-kappa-split` の釣り合いの数値上の姿である。
 
-局所電場の考え方でBaTiO\ :sub:`3`\ の不安定性を説明する試みは、Slaterにさかのぼる [Slater1950]_。
+:ref:`局所電場<local-field-clausius-mossotti>`\ の考え方でBaTiO\ :sub:`3`\ の不安定性を説明する試みは、Slaterにさかのぼる [Slater1950]_。
 
 .. _fo-hybridization:
 

@@ -340,7 +340,7 @@ LO–TO分裂
 このような電場は生じない。そのため、Γ点に近づく極限でLOモードの振動数はTOモードより高くなり、
 二つが分かれる。これを **LO–TO分裂** と呼ぶ。
 
-分裂の大きさは、\ :ref:`Born有効電荷<fo-born-charge>`\ と、電子の分極による遮蔽を表す高周波の誘電率で決まる。
+分裂の大きさは、\ :ref:`Born有効電荷<fo-born-charge>`\ と、電子の分極による遮蔽を表す\ :ref:`高周波の誘電率<electronic-ionic-dielectric>`\ で決まる。
 極性モードが一つの場合は、静的な誘電率との比が\ :ref:`Lyddane–Sachs–Tellerの関係<polar-soft-mode>`\ （式 :eq:`sm-lst`）で
 :math:`\omega_{\mathrm{LO}}` と :math:`\omega_{\mathrm{TO}}` に結びつく。
 

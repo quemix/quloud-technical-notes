@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 00:45+0900\n"
+"POT-Creation-Date: 2026-12-03 02:02+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -19,25 +19,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../repo/electronic/hubbard_model.rst:4
+#: ../../electronic/hubbard_model.rst:4
 msgid "Hubbard模型と反強磁性の平均場解"
 msgstr "Hubbard Model and Antiferromagnetic Mean-Field Solutions"
 
-#: ../repo/electronic/hubbard_model.rst:6
+#: ../../electronic/hubbard_model.rst:6
 msgid ""
 "水素原子を等間隔に並べ、上向きと下向きの電子に別々の軌道を許すと、原子間隔によっては隣の原子でスピン密度の符号が反転する解が得られる。 "
 "なぜこの解はエネルギーを下げるのか。その理由を、隣のサイトへの電子の移動と、同じサイトを二つの電子が占めたときの反発だけを残した模型で調べる。 "
 "まず2サイトで平均場解を厳密解と比べ、次に長い鎖でギャップと磁気秩序を区別する。"
 msgstr ""
-"When hydrogen atoms are equally spaced and spin-up and spin-down electrons "
-"are allowed separate orbitals, some interatomic spacings yield a solution "
-"in which the spin density changes sign from one atom to the next. Why does "
-"this solution lower the energy? We investigate this with a model that "
-"retains only hopping to neighboring sites and repulsion when two electrons "
-"occupy the same site. We first compare the mean-field and exact solutions "
-"on two sites, then distinguish gaps from magnetic order in a longer chain."
+"When hydrogen atoms are equally spaced and spin-up and spin-down "
+"electrons are allowed separate orbitals, some interatomic spacings yield "
+"a solution in which the spin density changes sign from one atom to the "
+"next. Why does this solution lower the energy? We investigate this with a"
+" model that retains only hopping to neighboring sites and repulsion when "
+"two electrons occupy the same site. We first compare the mean-field and "
+"exact solutions on two sites, then distinguish gaps from magnetic order "
+"in a longer chain."
 
-#: ../repo/electronic/hubbard_model.rst:10
+#: ../../electronic/hubbard_model.rst:10
 msgid ""
 "**前提知識**: "
 ":ref:`スピン制限・非制限計算<spin_restriction>`、:ref:`タイト・バインディング近似<tightbinding>`、 "
@@ -50,36 +51,36 @@ msgstr ""
 ":`Finite-Chain Levels<finite-chain>`, :ref:`SSH Model<tb-ssh>`, "
 ":ref:`Orbital Energies and Gaps<orbital-energy-gap>`."
 
-#: ../repo/electronic/hubbard_model.rst:13
+#: ../../electronic/hubbard_model.rst:13
 msgid "**学習目標**:"
 msgstr "**Learning objectives**:"
 
-#: ../repo/electronic/hubbard_model.rst:15
+#: ../../electronic/hubbard_model.rst:15
 msgid "電子の移動と二重占有の競合をHubbard模型で表し、2サイトでスピン非制限解のエネルギーが下がる条件を導く。"
 msgstr ""
 "Represent the competition between electron hopping and double occupancy "
 "using the Hubbard model, and derive the condition under which a spin-"
 "unrestricted solution lowers the energy on two sites."
 
-#: ../repo/electronic/hubbard_model.rst:16
+#: ../../electronic/hubbard_model.rst:16
 msgid "半充填の一次元鎖で交替するスピン密度と軌道ギャップを結び、有限サイズと境界条件の効果を読み分ける。"
 msgstr ""
 "Relate alternating spin density to the orbital gap in a one-dimensional "
 "chain at half filling, and distinguish finite-size effects from those of "
 "the boundary conditions."
 
-#: ../repo/electronic/hubbard_model.rst:17
+#: ../../electronic/hubbard_model.rst:17
 msgid "電荷ギャップとスピン相関を使い、平均場が捉える反発の効果と、厳密解との違いを説明する。"
 msgstr ""
 "Use the charge gap and spin correlations to explain which effects of "
 "repulsion mean field captures, and where it differs from the exact "
 "solution."
 
-#: ../repo/electronic/hubbard_model.rst:22
+#: ../../electronic/hubbard_model.rst:22
 msgid "ホッピングと同じサイトの反発"
 msgstr "Hopping and On-Site Repulsion"
 
-#: ../repo/electronic/hubbard_model.rst:24
+#: ../../electronic/hubbard_model.rst:24
 #, python-brace-format
 msgid ""
 "各サイトに直交した局在軌道を一つずつ置く。サイト :math:`i` にスピン :math:`\\sigma` の電子を作る演算子を "
@@ -87,12 +88,12 @@ msgid ""
 "とする。占有数を使うと、 **Hubbard模型** [Hubbard1963]_ のハミルトニアンを次のように書ける。"
 msgstr ""
 "Place one localized orbital on each site, with the orbitals mutually "
-"orthogonal. Let :math:`\\hat c^\\dagger_{i\\sigma}` create an electron of "
-"spin :math:`\\sigma` on site :math:`i`, and let :math:`\\hat c_{i\\sigma}` "
-"annihilate it. Using occupation numbers, the Hamiltonian of the **Hubbard "
-"model** [Hubbard1963]_ is"
+"orthogonal. Let :math:`\\hat c^\\dagger_{i\\sigma}` create an electron of"
+" spin :math:`\\sigma` on site :math:`i`, and let :math:`\\hat "
+"c_{i\\sigma}` annihilate it. Using occupation numbers, the Hamiltonian of"
+" the **Hubbard model** [Hubbard1963]_ is"
 
-#: ../repo/electronic/hubbard_model.rst:27
+#: ../../electronic/hubbard_model.rst:27
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -111,23 +112,23 @@ msgstr ""
 "   &\\quad +U\\sum_i\\hat n_{i\\uparrow}\\hat n_{i\\downarrow}.\n"
 "\\end{aligned}"
 
-#: ../repo/electronic/hubbard_model.rst:38
+#: ../../electronic/hubbard_model.rst:38
 msgid ""
-"第1項では最近接の結合 :math:`\\langle ij\\rangle` を一度ずつ数える。隣へ電子が移る行列要素は :math:`-t`\\ "
-"（:math:`t>0`）で、\\ :ref:`ホッピング積分<hopping-integral>`\\ の規約に従った。 "
-"電子が複数サイトに広がると低い結合性の軌道を占められる。第2項は、同じ軌道を反対スピンの2電子が占めたときだけ エネルギーを :math:`U>0` "
-"だけ上げる。裸のクーロン相互作用を局在軌道 :math:`w_i` に射影した値は"
+"第1項では最近接の結合 :math:`\\langle ij\\rangle` を一度ずつ数える。隣へ電子が移る行列要素は "
+":math:`-t`\\ （:math:`t>0`）で、\\ :ref:`ホッピング積分<hopping-integral>`\\ "
+"の規約に従った。 電子が複数サイトに広がると低い結合性の軌道を占められる。第2項は、同じ軌道を反対スピンの2電子が占めたときだけ エネルギーを "
+":math:`U>0` だけ上げる。裸のクーロン相互作用を局在軌道 :math:`w_i` に射影した値は"
 msgstr ""
 "The first term counts each nearest-neighbor bond :math:`\\langle "
-"ij\\rangle` once. The matrix element for hopping to a neighboring site is "
-":math:`-t` (:math:`t>0`), following the convention for the :ref:`hopping "
-"integral<hopping-integral>`. Electrons that spread over multiple sites can "
-"occupy lower-energy bonding orbitals. The second term raises the energy by "
-":math:`U>0` only when two electrons of opposite spin occupy the same "
-"orbital. Projecting the bare Coulomb interaction onto a localized orbital "
-":math:`w_i` gives"
+"ij\\rangle` once. The matrix element for hopping to a neighboring site is"
+" :math:`-t` (:math:`t>0`), following the convention for the :ref:`hopping"
+" integral<hopping-integral>`. Electrons that spread over multiple sites "
+"can occupy lower-energy bonding orbitals. The second term raises the "
+"energy by :math:`U>0` only when two electrons of opposite spin occupy the"
+" same orbital. Projecting the bare Coulomb interaction onto a localized "
+"orbital :math:`w_i` gives"
 
-#: ../repo/electronic/hubbard_model.rst:43
+#: ../../electronic/hubbard_model.rst:43
 #, python-brace-format
 msgid ""
 "U_{\\rm bare}=\\iint |w_i(\\boldsymbol r)|^2\n"
@@ -138,35 +139,35 @@ msgstr ""
 "\\frac{e^2}{4\\pi\\epsilon_0|\\boldsymbol r-\\boldsymbol r'|}\n"
 "|w_i(\\boldsymbol r')|^2\\,\\mathrm d^3r\\,\\mathrm d^3r' ."
 
-#: ../repo/electronic/hubbard_model.rst:50
+#: ../../electronic/hubbard_model.rst:50
 msgid ""
 "実効模型の :math:`U` には、取り除いた軌道の電子による遮蔽が入りうる。以下では全サイトのエネルギーを等しくとり、 "
 "サイト間のクーロン相互作用を省く。半充填とは :math:`N` サイトに :math:`N` 電子がある場合で、二重占有と空サイトも許される。"
 msgstr ""
 "In an effective model, :math:`U` can include screening by electrons in "
-"orbitals that have been left out. Below, all sites have equal energy, and "
-"we omit intersite Coulomb interactions. At half filling, there are "
-":math:`N` electrons on :math:`N` sites, but both doubly occupied and empty "
-"sites are allowed."
+"orbitals that have been left out. Below, all sites have equal energy, and"
+" we omit intersite Coulomb interactions. At half filling, there are "
+":math:`N` electrons on :math:`N` sites, but both doubly occupied and "
+"empty sites are allowed."
 
-#: ../repo/electronic/hubbard_model.rst:56
+#: ../../electronic/hubbard_model.rst:56
 msgid "二重占有を平均場で近似する"
 msgstr "Approximating Double Occupancy in Mean Field"
 
-#: ../repo/electronic/hubbard_model.rst:58
+#: ../../electronic/hubbard_model.rst:58
 #, python-brace-format
 msgid ""
 "ある電子が感じる反発を、反対スピンの電子がそのサイトにいる平均の割合で置き換えよう。 :math:`\\bar "
 "n_{i\\sigma}=\\langle\\hat n_{i\\sigma}\\rangle` とし、占有数を平均とずれ "
 ":math:`\\delta\\hat n_{i\\sigma}` に分ける。 二つのずれの積だけを落とすと、"
 msgstr ""
-"Approximate the repulsion felt by an electron using the mean occupation of "
-"the opposite spin on that site. Setting :math:`\\bar "
-"n_{i\\sigma}=\\langle\\hat n_{i\\sigma}\\rangle`, we split the occupation "
-"operator into its mean and its fluctuation :math:`\\delta\\hat "
+"Approximate the repulsion felt by an electron using the mean occupation "
+"of the opposite spin on that site. Setting :math:`\\bar "
+"n_{i\\sigma}=\\langle\\hat n_{i\\sigma}\\rangle`, we split the occupation"
+" operator into its mean and its fluctuation :math:`\\delta\\hat "
 "n_{i\\sigma}`. Dropping only the product of the two fluctuations gives"
 
-#: ../repo/electronic/hubbard_model.rst:62
+#: ../../electronic/hubbard_model.rst:62
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -183,26 +184,26 @@ msgstr ""
 "    -\\bar n_{i\\uparrow}\\bar n_{i\\downarrow}.\n"
 "\\end{aligned}"
 
-#: ../repo/electronic/hubbard_model.rst:72
+#: ../../electronic/hubbard_model.rst:72
 #, python-brace-format
 msgid ""
-"これが共通の軸に沿ったスピンを扱うHartree–Fock（HF）平均場である。異なるスピンを混ぜない行列式では、逆スピン間の交換行列要素は消える。 "
-"上向きの電子はサイトごとに :math:`U\\bar n_{i\\downarrow}` のポテンシャルを感じ、その占有軌道から新しい "
-":math:`\\bar n_{i\\uparrow}` が決まる。 "
-"下向きの電子にも同じ計算を行い、入力と出力の占有数が一致した状態が自己無撞着解である。 "
-"軌道エネルギーの和では相互作用を両スピンに一度ずつ数える。式\\ :eq:`hub-mf`\\ の最後の定数項を加えると全エネルギーになる。"
+"これが共通の軸に沿ったスピンを扱うHartree–Fock（HF）平均場である。異なるスピンを混ぜない行列式では、逆スピン間の交換行列要素は消える。"
+" 上向きの電子はサイトごとに :math:`U\\bar n_{i\\downarrow}` のポテンシャルを感じ、その占有軌道から新しい "
+":math:`\\bar n_{i\\uparrow}` が決まる。 下向きの電子にも同じ計算を行い、入力と出力の占有数が一致した状態が\\ "
+":ref:`自己無撞着解<scf-convergence>`\\ である。 軌道エネルギーの和では相互作用を両スピンに一度ずつ数える。式\\ "
+":eq:`hub-mf`\\ の最後の定数項を加えると全エネルギーになる。"
 msgstr ""
 "This is the Hartree–Fock (HF) mean field for spins along a common axis. In "
 "a determinant that does not mix spins, exchange matrix elements between "
 "opposite spins vanish. Spin-up electrons feel a site-dependent potential "
-":math:`U\\bar n_{i\\downarrow}`, and their occupied orbitals determine a "
-"new :math:`\\bar n_{i\\uparrow}`. We perform the same calculation for spin-"
-"down electrons. The solution is self-consistent when the input and output "
-"occupations agree. The sum of orbital energies counts the interaction once "
-"for each spin; adding the final constant term in Eq. :eq:`hub-mf` gives the"
-" total energy."
+":math:`U\\bar n_{i\\downarrow}`, and their occupied orbitals determine a new "
+":math:`\\bar n_{i\\uparrow}`. We perform the same calculation for spin-down "
+"electrons. The solution is :ref:`self-consistent <scf-convergence>` when "
+"the input and output occupations agree. The sum of orbital energies counts "
+"the interaction once for each spin; adding the final constant term in Eq. "
+":eq:`hub-mf` gives the total energy."
 
-#: ../repo/electronic/hubbard_model.rst:77
+#: ../../electronic/hubbard_model.rst:77
 #, python-brace-format
 msgid ""
 "半充填でサイトが等価なスピン制限解では :math:`\\bar n_{i\\uparrow}=\\bar "
@@ -210,17 +211,17 @@ msgid ""
 "のままになる。 スピン非制限解では、上向きと下向きの電子を別々のサイトに偏らせ、二重占有の確率を下げられる。"
 msgstr ""
 "For a spin-restricted solution with equivalent sites at half filling, "
-":math:`\\bar n_{i\\uparrow}=\\bar n_{i\\downarrow}=1/2`. All one-electron "
-"levels shift by :math:`U/2`, but the dispersion and orbital shapes remain "
-"the same as at :math:`U=0`. In a spin-unrestricted solution, favoring "
-"different sites for spin-up and spin-down electrons can reduce the "
-"probability of double occupancy."
+":math:`\\bar n_{i\\uparrow}=\\bar n_{i\\downarrow}=1/2`. All one-electron"
+" levels shift by :math:`U/2`, but the dispersion and orbital shapes "
+"remain the same as at :math:`U=0`. In a spin-unrestricted solution, "
+"favoring different sites for spin-up and spin-down electrons can reduce "
+"the probability of double occupancy."
 
-#: ../repo/electronic/hubbard_model.rst:84
+#: ../../electronic/hubbard_model.rst:84
 msgid "磁気秩序と交替磁化"
 msgstr "Magnetic Order and Staggered Magnetization"
 
-#: ../repo/electronic/hubbard_model.rst:86
+#: ../../electronic/hubbard_model.rst:86
 msgid ""
 "磁気秩序を記述するには、各サイトの平均スピンがどちらを向くかを指定する。 ここでは一つの軸に沿う **共線磁性** "
 "を扱う。強磁性では平均スピンが同じ向きに並ぶ。 反強磁性の最も簡単な例では、隣り合うサイトが属する二つの\\ "
@@ -228,15 +229,15 @@ msgid ""
 ":math:`i=0,1,\\ldots,N-1` と番号を付け、スピンを :math:`\\hbar` 単位で表すと、"
 msgstr ""
 "To describe magnetic order, specify the direction of the average spin on "
-"each site. Here we consider **collinear magnetism** along a single axis. In"
-" ferromagnetism, the average spins align in the same direction. In the "
+"each site. Here we consider **collinear magnetism** along a single axis. "
+"In ferromagnetism, the average spins align in the same direction. In the "
 "simplest antiferromagnetic arrangement, neighboring sites belong to two "
 ":ref:`sublattices<sublattice>` with opposite average spin directions. "
 "Numbering the sites in a chain of lattice spacing :math:`a` by "
-":math:`i=0,1,\\ldots,N-1` and expressing spin in units of :math:`\\hbar`, "
-"we obtain"
+":math:`i=0,1,\\ldots,N-1` and expressing spin in units of :math:`\\hbar`,"
+" we obtain"
 
-#: ../repo/electronic/hubbard_model.rst:91
+#: ../../electronic/hubbard_model.rst:91
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -251,7 +252,7 @@ msgstr ""
 "m=\\frac1N\\sum_i(-1)^i\\langle\\hat S_i^z\\rangle .\n"
 "\\end{aligned}"
 
-#: ../repo/electronic/hubbard_model.rst:100
+#: ../../electronic/hubbard_model.rst:100
 #, python-brace-format
 msgid ""
 ":math:`m_i` は\\ :ref:`原子スピン密度<lowdin>`\\ と同じ電子数差、:math:`m` は1サイトあたりの "
@@ -262,28 +263,28 @@ msgstr ""
 ":math:`m_i` is an electron-number difference, as in the definition of "
 ":ref:`atomic spin density<lowdin>`, and :math:`m` is the **staggered "
 "magnetization** per site. For a state where the spin alternates with "
-"uniform magnitude and the occupation remains 1 on each site, :math:`\\bar "
-"n_{i\\sigma}=1/2+\\sigma(-1)^i m` (:math:`\\sigma=+1,-1`). Then "
+"uniform magnitude and the occupation remains 1 on each site, :math:`\\bar"
+" n_{i\\sigma}=1/2+\\sigma(-1)^i m` (:math:`\\sigma=+1,-1`). Then "
 ":math:`m_i=2(-1)^i m`, and :math:`m` need not be zero even if the sum of "
 "spin densities over the whole system is 0."
 
-#: ../repo/electronic/hubbard_model.rst:108
+#: ../../electronic/hubbard_model.rst:108
 msgid "2サイトで比較する厳密解と平均場解"
 msgstr "Comparing Exact and Mean-Field Solutions on Two Sites"
 
-#: ../repo/electronic/hubbard_model.rst:110
+#: ../../electronic/hubbard_model.rst:110
 msgid ""
 "まず一つの結合で結んだ2サイトに2電子を置く。:math:`S_z=0` の状態は、一方のサイトだけを二重占有する2通りと、 "
 "両サイトを一つずつ占める2通りの計4状態である。基底の左右の欄をサイト0、1の順に書く。一つずつ占める一重項と二重占有の対称な組合せは"
 msgstr ""
-"First place 2 electrons on 2 sites connected by a single bond. The sector "
-":math:`S_z=0` contains 4 states: 2 in which only one site is doubly "
+"First place 2 electrons on 2 sites connected by a single bond. The sector"
+" :math:`S_z=0` contains 4 states: 2 in which only one site is doubly "
 "occupied and 2 in which both sites are singly occupied. In the basis "
 "states, the left and right entries correspond to sites 0 and 1, "
-"respectively. The singlet with one electron on each site and the symmetric "
-"combination of doubly occupied states are"
+"respectively. The singlet with one electron on each site and the "
+"symmetric combination of doubly occupied states are"
 
-#: ../repo/electronic/hubbard_model.rst:113
+#: ../../electronic/hubbard_model.rst:113
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -300,19 +301,19 @@ msgstr ""
 " .\n"
 "\\end{aligned}"
 
-#: ../repo/electronic/hubbard_model.rst:121
+#: ../../electronic/hubbard_model.rst:121
 msgid ""
 "サイトごとに生成演算子を並べる規約では、ホッピングが :math:`|S\\rangle` を左または右の二重占有に変える行列要素は それぞれ "
 ":math:`-\\sqrt2\\,t` である。二つを足して :math:`\\sqrt2` で割ると :math:`\\langle "
 "D_+|\\hat H|S\\rangle=-2t` になる。 この二つの状態に対する行列と、その低い方の固有値は次のようになる。"
 msgstr ""
-"With creation operators ordered by site, the hopping matrix elements from "
-":math:`|S\\rangle` to double occupancy on the left or right are "
+"With creation operators ordered by site, the hopping matrix elements from"
+" :math:`|S\\rangle` to double occupancy on the left or right are "
 ":math:`-\\sqrt2\\,t`, respectively. Adding the two and dividing by "
 ":math:`\\sqrt2` gives :math:`\\langle D_+|\\hat H|S\\rangle=-2t`. The "
 "matrix for these two states and its lower eigenvalue are"
 
-#: ../repo/electronic/hubbard_model.rst:125
+#: ../../electronic/hubbard_model.rst:125
 msgid ""
 "H_{S,D_+}=\\begin{pmatrix}0&-2t\\\\-2t&U\\end{pmatrix},\\qquad\n"
 "E_0=\\frac{U-\\sqrt{U^2+16t^2}}{2} ."
@@ -320,36 +321,36 @@ msgstr ""
 "H_{S,D_+}=\\begin{pmatrix}0&-2t\\\\-2t&U\\end{pmatrix},\\qquad\n"
 "E_0=\\frac{U-\\sqrt{U^2+16t^2}}{2} ."
 
-#: ../repo/electronic/hubbard_model.rst:131
+#: ../../electronic/hubbard_model.rst:131
 msgid ""
 "残る二つは、左右反対称な二重占有 :math:`|D_-\\rangle`\\ （エネルギー :math:`U`）と、 "
-"両サイトを一つずつ占める三重項の :math:`S_z=0` 成分（エネルギー0）である。式\\ :eq:`hub-dimer-exact`\\ の "
-"低い方の固有値はそれらを下回る。基底状態はスピン一重項で、各サイトのスピン密度は0である。"
+"両サイトを一つずつ占める三重項の :math:`S_z=0` 成分（エネルギー0）である。式\\ :eq:`hub-dimer-exact`\\ "
+"の 低い方の固有値はそれらを下回る。基底状態はスピン一重項で、各サイトのスピン密度は0である。"
 msgstr ""
 "The remaining two states are the left–right antisymmetric combination of "
 "double occupancies :math:`|D_-\\rangle` (energy :math:`U`) and the "
 ":math:`S_z=0` component of the triplet with both sites singly occupied "
 "(energy 0). The lower eigenvalue in Eq. :eq:`hub-dimer-exact` lies below "
-"both. The ground state is a spin singlet, and the spin density on each site"
-" is zero."
+"both. The ground state is a spin singlet, and the spin density on each "
+"site is zero."
 
-#: ../repo/electronic/hubbard_model.rst:135
+#: ../../electronic/hubbard_model.rst:135
 msgid ""
 "同じ2電子を一つの行列式で表すとどうなるか。上向き軌道の左右の振幅を :math:`(\\cos\\theta,\\sin\\theta)`、 "
 "下向きは逆の :math:`(\\sin\\theta,\\cos\\theta)` とする。両サイト間の広がりを表す "
 ":math:`q=2\\sin\\theta\\cos\\theta` を使うと、ホッピングの期待値は両スピンの和で :math:`-2tq`、 "
 "二重占有の期待値は両サイトの和で :math:`q^2/2` である。従って"
 msgstr ""
-"What if we represent the same 2 electrons by a single determinant? Let the "
-"left and right amplitudes of the spin-up orbital be "
+"What if we represent the same 2 electrons by a single determinant? Let "
+"the left and right amplitudes of the spin-up orbital be "
 ":math:`(\\cos\\theta,\\sin\\theta)`, with the reverse amplitudes "
 ":math:`(\\sin\\theta,\\cos\\theta)` for spin-down. Using "
-":math:`q=2\\sin\\theta\\cos\\theta` to describe delocalization across the "
-"two sites, the hopping expectation value summed over both spins is "
-":math:`-2tq`, and the double-occupancy expectation value summed over both "
-"sites is :math:`q^2/2`. Hence"
+":math:`q=2\\sin\\theta\\cos\\theta` to describe delocalization across the"
+" two sites, the hopping expectation value summed over both spins is "
+":math:`-2tq`, and the double-occupancy expectation value summed over both"
+" sites is :math:`q^2/2`. Hence"
 
-#: ../repo/electronic/hubbard_model.rst:140
+#: ../../electronic/hubbard_model.rst:140
 #, python-brace-format
 msgid ""
 "E_{\\rm HF}(q)=-2tq+Uq^2/2,\\qquad\n"
@@ -358,7 +359,7 @@ msgstr ""
 "E_{\\rm HF}(q)=-2tq+Uq^2/2,\\qquad\n"
 "|m_0|=|m_1|=\\sqrt{1-q^2},\\qquad 0\\le q\\le1 ."
 
-#: ../repo/electronic/hubbard_model.rst:146
+#: ../../electronic/hubbard_model.rst:146
 #, python-brace-format
 msgid ""
 "制限解は :math:`q=1` で、エネルギーは :math:`-2t+U/2` となる。非制限計算では :math:`q` を変えられる。 "
@@ -370,19 +371,20 @@ msgid ""
 msgstr ""
 "For the restricted solution, :math:`q=1`, and its energy is "
 ":math:`-2t+U/2`. An unrestricted calculation can vary :math:`q`. From "
-":math:`\\mathrm dE_{\\rm HF}/\\mathrm dq=-2t+Uq`, the endpoint :math:`q=1` "
-"minimizes the energy when :math:`U\\le2t`, whereas :math:`q=2t/U` minimizes"
-" it when :math:`U>2t`. The latter has total energy :math:`-2t^2/U`. There "
-"are two equivalent solutions, depending on which spin favors the left site."
-" This corresponds to the Coulson–Fischer point where the unrestricted "
-"solution branches off from the restricted solution in :ref:`hydrogen-"
-"molecule dissociation<spin_restriction>` [CF1949]_."
+":math:`\\mathrm dE_{\\rm HF}/\\mathrm dq=-2t+Uq`, the endpoint "
+":math:`q=1` minimizes the energy when :math:`U\\le2t`, whereas "
+":math:`q=2t/U` minimizes it when :math:`U>2t`. The latter has total "
+"energy :math:`-2t^2/U`. There are two equivalent solutions, depending on "
+"which spin favors the left site. This corresponds to the Coulson–Fischer "
+"point where the unrestricted solution branches off from the restricted "
+"solution in :ref:`hydrogen-molecule dissociation<spin_restriction>` "
+"[CF1949]_."
 
-#: ../repo/electronic/hubbard_model.rst:155
+#: ../../electronic/hubbard_model.rst:155
 msgid "強い反発のもとで働く超交換"
 msgstr "Superexchange Under Strong Repulsion"
 
-#: ../repo/electronic/hubbard_model.rst:157
+#: ../../electronic/hubbard_model.rst:157
 msgid ""
 ":math:`U\\gg t` で半充填なら、どのサイトにもほぼ1電子が残る。電子が隣へ移る中間状態には、 二重占有を作るエネルギー "
 ":math:`U` が要る。一重項はその二重占有状態と混ざってエネルギーを下げる。一方、 "
@@ -395,7 +397,7 @@ msgstr ""
 "conserving hopping cannot take the triplet to a doubly occupied singlet. "
 "Expanding the exact two-site solution in :math:`t/U` gives"
 
-#: ../repo/electronic/hubbard_model.rst:162
+#: ../../electronic/hubbard_model.rst:162
 #, python-brace-format
 msgid ""
 "E_0=-\\frac{4t^2}{U}+O(t^4/U^3),\\qquad\n"
@@ -404,43 +406,43 @@ msgstr ""
 "E_0=-\\frac{4t^2}{U}+O(t^4/U^3),\\qquad\n"
 "J\\equiv E_{\\rm triplet}-E_0\\simeq\\frac{4t^2}{U}>0 ."
 
-#: ../repo/electronic/hubbard_model.rst:168
+#: ../../electronic/hubbard_model.rst:168
 #, python-brace-format
 msgid ""
-"低エネルギーでは、隣接スピンの間に :math:`J(\\hat{\\boldsymbol S}_i\\cdot\\hat{\\boldsymbol "
-"S}_j-1/4)` が働くのと同じである。 仮想的な電子の移動が生むこの反強磁性的交換を **超交換** という "
-"[HubAnderson1959]_。 電荷の移動を抑える大きな :math:`U` "
-"のもとでも、スピンの向きの組合せにはより小さなエネルギー差が残る。"
+"低エネルギーでは、隣接スピンの間に :math:`J(\\hat{\\boldsymbol "
+"S}_i\\cdot\\hat{\\boldsymbol S}_j-1/4)` が働くのと同じである。 "
+"仮想的な電子の移動が生むこの反強磁性的交換を **超交換** という [HubAnderson1959]_。 電荷の移動を抑える大きな "
+":math:`U` のもとでも、スピンの向きの組合せにはより小さなエネルギー差が残る。"
 msgstr ""
 "At low energies this is equivalent to :math:`J(\\hat{\\boldsymbol "
-"S}_i\\cdot\\hat{\\boldsymbol S}_j-1/4)` acting between neighboring spins. "
-"This antiferromagnetic exchange generated by virtual hopping is called "
-"**superexchange** [HubAnderson1959]_. Even when large :math:`U` suppresses "
-"charge transfer, a smaller energy difference remains between spin "
-"configurations."
+"S}_i\\cdot\\hat{\\boldsymbol S}_j-1/4)` acting between neighboring spins."
+" This antiferromagnetic exchange generated by virtual hopping is called "
+"**superexchange** [HubAnderson1959]_. Even when large :math:`U` "
+"suppresses charge transfer, a smaller energy difference remains between "
+"spin configurations."
 
-#: ../repo/electronic/hubbard_model.rst:175
+#: ../../electronic/hubbard_model.rst:175
 msgid "半充填の周期鎖でギャップが開く条件"
 msgstr "Conditions for Gap Opening in a Periodic Chain at Half Filling"
 
-#: ../repo/electronic/hubbard_model.rst:177
+#: ../../electronic/hubbard_model.rst:177
 #, python-brace-format
 msgid ""
-"均一な無限鎖の半充填、絶対零度を考える。反強磁性解では、上向きの電子にとって偶数サイトと奇数サイトの ポテンシャルが :math:`U/2-Um` と"
-" :math:`U/2+Um` になる。電子の感じる周期は :math:`a` から :math:`2a` に倍化する。 "
+"均一な無限鎖の半充填、絶対零度を考える。反強磁性解では、上向きの電子にとって偶数サイトと奇数サイトの ポテンシャルが :math:`U/2-Um`"
+" と :math:`U/2+Um` になる。電子の感じる周期は :math:`a` から :math:`2a` に倍化する。 "
 "二つの部分格子を基底に、エネルギーの原点を :math:`U/2` に移す。隣への二つのホッピングを足すと "
 ":math:`\\varepsilon_k=-t(e^{ika}+e^{-ika})=-2t\\cos(ka)` となる位相の規約では、"
 msgstr ""
-"Consider a uniform infinite chain at half filling and zero temperature. In "
-"an antiferromagnetic solution, the potentials on even and odd sites for "
-"spin-up electrons become :math:`U/2-Um` and :math:`U/2+Um`, respectively. "
-"The period seen by an electron doubles from :math:`a` to :math:`2a`. Choose"
-" the two sublattices as the basis and shift the energy origin to "
-":math:`U/2`. In the phase convention where the sum of the two hops to "
-"neighbors is :math:`\\varepsilon_k=-t(e^{ika}+e^{-ika})=-2t\\cos(ka)`, we "
-"obtain"
+"Consider a uniform infinite chain at half filling and zero temperature. "
+"In an antiferromagnetic solution, the potentials on even and odd sites "
+"for spin-up electrons become :math:`U/2-Um` and :math:`U/2+Um`, "
+"respectively. The period seen by an electron doubles from :math:`a` to "
+":math:`2a`. Choose the two sublattices as the basis and shift the energy "
+"origin to :math:`U/2`. In the phase convention where the sum of the two "
+"hops to neighbors is "
+":math:`\\varepsilon_k=-t(e^{ika}+e^{-ika})=-2t\\cos(ka)`, we obtain"
 
-#: ../repo/electronic/hubbard_model.rst:182
+#: ../../electronic/hubbard_model.rst:182
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -455,33 +457,35 @@ msgstr ""
 "E_\\pm(k)&=\\pm E_k,\\qquad E_k=\\sqrt{\\varepsilon_k^2+(Um)^2}.\n"
 "\\end{aligned}"
 
-#: ../repo/electronic/hubbard_model.rst:191
+#: ../../electronic/hubbard_model.rst:191
 msgid ""
-"二種類のスピンの固有値は等しい。半充填では両スピンとも下のバンドだけを満たす。 折り畳んだゾーンの端 :math:`k=\\pm\\pi/(2a)` "
-"で :math:`\\varepsilon_k=0` となり、 軌道ギャップは :math:`2U|m|` である。\\ :ref:`SSH模型"
-"<tb-ssh>`\\ も周期の倍化でギャップを開くが、 "
+"二種類のスピンの固有値は等しい。半充填では両スピンとも下のバンドだけを満たす。 折り畳んだゾーンの端 "
+":math:`k=\\pm\\pi/(2a)` で :math:`\\varepsilon_k=0` となり、 軌道ギャップは "
+":math:`2U|m|` である。\\ :ref:`SSH模型<tb-ssh>`\\ も周期の倍化でギャップを開くが、 "
 "SSH模型で結合ごとに交替するのはホッピングで、Hubbard模型の反強磁性平均場でサイトごとに交替するのはスピン依存のポテンシャルである。"
 msgstr ""
 "The eigenvalues are the same for both spins. At half filling, both spins "
-"fill only the lower band. At the edge :math:`k=\\pm\\pi/(2a)` of the folded"
-" zone, :math:`\\varepsilon_k=0`, and the orbital gap is :math:`2U|m|`. The "
-":ref:`SSH model<tb-ssh>` also opens a gap by period doubling, but its "
-"hopping alternates from bond to bond. In the antiferromagnetic Hubbard mean"
-" field, a spin-dependent potential alternates from site to site."
+"fill only the lower band. At the edge :math:`k=\\pm\\pi/(2a)` of the "
+"folded zone, :math:`\\varepsilon_k=0`, and the orbital gap is "
+":math:`2U|m|`. The :ref:`SSH model<tb-ssh>` also opens a gap by period "
+"doubling, but its hopping alternates from bond to bond. In the "
+"antiferromagnetic Hubbard mean field, a spin-dependent potential "
+"alternates from site to site."
 
-#: ../repo/electronic/hubbard_model.rst:196
+#: ../../electronic/hubbard_model.rst:196
 msgid ""
 "交替磁化の値は、占めた軌道の重みから決まる。下のバンドの射影行列は :math:`(I-H_\\sigma/E_k)/2` なので、 "
 "1個の占有軌道の偶数・奇数サイトの重みの差は :math:`\\sigma Um/E_k` になる。 式\\ :eq:`hub-spin`\\ "
 "のスピン差と因子 :math:`1/2` を入れると"
 msgstr ""
-"The weights of the occupied orbitals determine the staggered magnetization."
-" Because the projector onto the lower band is :math:`(I-H_\\sigma/E_k)/2`, "
-"the difference in weight between even and odd sites for one occupied "
-"orbital is :math:`\\sigma Um/E_k`. Inserting the spin difference from Eq. "
-":eq:`hub-spin` and the factor :math:`1/2` gives"
+"The weights of the occupied orbitals determine the staggered "
+"magnetization. Because the projector onto the lower band is "
+":math:`(I-H_\\sigma/E_k)/2`, the difference in weight between even and "
+"odd sites for one occupied orbital is :math:`\\sigma Um/E_k`. Inserting "
+"the spin difference from Eq. :eq:`hub-spin` and the factor :math:`1/2` "
+"gives"
 
-#: ../repo/electronic/hubbard_model.rst:200
+#: ../../electronic/hubbard_model.rst:200
 msgid ""
 "m=\\frac1N\\sum_{k\\in {\\rm RBZ}}\\frac{Um}{E_k},\\qquad\n"
 "1=\\frac{U}{N}\\sum_{k\\in {\\rm RBZ}}\\frac1{E_k}\\quad(m\\ne0)."
@@ -489,198 +493,202 @@ msgstr ""
 "m=\\frac1N\\sum_{k\\in {\\rm RBZ}}\\frac{Um}{E_k},\\qquad\n"
 "1=\\frac{U}{N}\\sum_{k\\in {\\rm RBZ}}\\frac1{E_k}\\quad(m\\ne0)."
 
-#: ../repo/electronic/hubbard_model.rst:206
+#: ../../electronic/hubbard_model.rst:206
 msgid ""
 ":math:`N` は元のサイト数で、縮小ゾーン（RBZ）には :math:`N/2` 個の波数がある。右辺にさらにスピン縮退の2を掛けない。 "
 ":math:`m=0` はもとの方程式の解として常に残る。どちらが低いかは式\\ :eq:`hub-mf`\\ の二重計数を補正した "
 "1サイトあたりの全エネルギーで比べられる。"
 msgstr ""
-":math:`N` is the original number of sites, and the reduced Brillouin zone "
-"(RBZ) contains :math:`N/2` wavevectors. Do not multiply the right-hand side "
-"by an additional factor of 2 for spin degeneracy. :math:`m=0` always "
-"remains a solution of the original equation. To see which solution has "
+":math:`N` is the original number of sites, and the reduced Brillouin zone"
+" (RBZ) contains :math:`N/2` wavevectors. Do not multiply the right-hand "
+"side by an additional factor of 2 for spin degeneracy. :math:`m=0` always"
+" remains a solution of the original equation. To see which solution has "
 "lower energy, compare the total energies per site from Eq. :eq:`hub-mf`, "
 "including the double-counting correction."
 
-#: ../repo/electronic/hubbard_model.rst:210
-msgid "\\frac{E_{\\rm HF}}{N}=U(1/4+m^2)-\\frac{2}{N}\\sum_{k\\in {\\rm RBZ}} E_k ."
-msgstr "\\frac{E_{\\rm HF}}{N}=U(1/4+m^2)-\\frac{2}{N}\\sum_{k\\in {\\rm RBZ}} E_k ."
+#: ../../electronic/hubbard_model.rst:210
+msgid ""
+"\\frac{E_{\\rm HF}}{N}=U(1/4+m^2)-\\frac{2}{N}\\sum_{k\\in {\\rm RBZ}} "
+"E_k ."
+msgstr ""
+"\\frac{E_{\\rm HF}}{N}=U(1/4+m^2)-\\frac{2}{N}\\sum_{k\\in {\\rm RBZ}} "
+"E_k ."
 
-#: ../repo/electronic/hubbard_model.rst:215
+#: ../../electronic/hubbard_model.rst:215
 #, python-brace-format
 msgid ""
 "無限鎖では任意の :math:`U>0` で非零の解の方が低い。半充填の二つのフェルミ点は波数 :math:`\\pi/a` だけずらすと重なる "
 "（ネスティング）。その近くで :math:`|\\varepsilon_k|` はフェルミ点からの距離に比例する。 従って "
-":math:`m\\to0` で式\\ :eq:`hub-self`\\ の和を積分に移すと、端点付近の :math:`\\int \\mathrm "
-"dk/|k-k_{\\rm F}|` が対数発散する。 :math:`m` を増すと和は減り、式\\ :eq:`hub-energy`\\ "
-"は非零の自己無撞着解で最小になる。 これは\\ :ref:`Peierls不安定性<peierls-instability>`\\ "
-"の小さな二量化によるエネルギー利得と同じ形の特異性である。 一様な強磁性への不安定性は別の応答で決まる。単純な平均場のStoner条件は "
-":math:`U D(E_{\\rm F})>1` で、:math:`D` は常磁性バンドの1サイト・片スピンあたりの状態密度である "
-"[HubPenn1966]_。"
+":math:`m\\to0` で式\\ :eq:`hub-self`\\ の和を積分に移すと、端点付近の :math:`\\int "
+"\\mathrm dk/|k-k_{\\rm F}|` が対数発散する。 :math:`m` を増すと和は減り、式\\ :eq:`hub-"
+"energy`\\ は非零の自己無撞着解で最小になる。 これは\\ :ref:`Peierls不安定性<peierls-"
+"instability>`\\ の小さな二量化によるエネルギー利得と同じ形の特異性である。 "
+"一様な強磁性への不安定性は別の応答で決まる。単純な平均場のStoner条件は :math:`U D(E_{\\rm F})>1` "
+"で、:math:`D` は常磁性バンドの1サイト・片スピンあたりの状態密度である [HubPenn1966]_。"
 msgstr ""
 "For an infinite chain, a nonzero solution has lower energy for any "
-":math:`U>0`. At half filling, the two Fermi points coincide when shifted by "
-"wavevector :math:`\\pi/a` (nesting). Near them, :math:`|\\varepsilon_k|` is "
-"proportional to the distance from the nearest Fermi point. Consequently, "
-"when the sum in Eq. :eq:`hub-self` is converted into an integral in the "
-"limit :math:`m\\to0`, the contribution from :math:`\\int \\mathrm dk/|k-k_{\\rm "
-"F}|` near the endpoints diverges logarithmically. Increasing :math:`m` "
-"reduces the sum, so Eq. :eq:`hub-energy` is minimized at a nonzero "
-"self-consistent solution. This is the same type of singularity that "
-"produces the energy gain from a small dimerization in the :ref:`Peierls "
-"instability<peierls-instability>`. Instability toward uniform "
-"ferromagnetism is governed by a different response. The simple mean-field "
-"Stoner criterion is :math:`U D(E_{\\rm F})>1`, where :math:`D` is the "
-"density of states per site and per spin of the paramagnetic band "
-"[HubPenn1966]_."
+":math:`U>0`. At half filling, the two Fermi points coincide when shifted "
+"by wavevector :math:`\\pi/a` (nesting). Near them, "
+":math:`|\\varepsilon_k|` is proportional to the distance from the nearest"
+" Fermi point. Consequently, when the sum in Eq. :eq:`hub-self` is "
+"converted into an integral in the limit :math:`m\\to0`, the contribution "
+"from :math:`\\int \\mathrm dk/|k-k_{\\rm F}|` near the endpoints diverges"
+" logarithmically. Increasing :math:`m` reduces the sum, so Eq. :eq:`hub-"
+"energy` is minimized at a nonzero self-consistent solution. This is the "
+"same type of singularity that produces the energy gain from a small "
+"dimerization in the :ref:`Peierls instability<peierls-instability>`. "
+"Instability toward uniform ferromagnetism is governed by a different "
+"response. The simple mean-field Stoner criterion is :math:`U D(E_{\\rm "
+"F})>1`, where :math:`D` is the density of states per site and per spin of"
+" the paramagnetic band [HubPenn1966]_."
 
-#: ../repo/electronic/hubbard_model.rst:226
+#: ../../electronic/hubbard_model.rst:226
 msgid "電荷ギャップとMott絶縁体"
 msgstr "Charge Gap and the Mott Insulator"
 
-#: ../repo/electronic/hubbard_model.rst:228
+#: ../../electronic/hubbard_model.rst:228
 #, python-brace-format
 msgid ""
 "電子を一つ入れる場合と一つ取り去る場合のエネルギーを比べると、絶縁性を直接調べられる。 同じ格子に :math:`N_{\\rm e}` "
-"個の電子を置いた基底状態の全エネルギーを :math:`E(N_{\\rm e})` と書けば、 半充填の\\ :ref:`電荷ギャップ（基本ギャップ"
-"）<ionization-affinity-gap>`\\ は"
+"個の電子を置いた基底状態の全エネルギーを :math:`E(N_{\\rm e})` と書けば、 半充填の\\ "
+":ref:`電荷ギャップ（基本ギャップ）<ionization-affinity-gap>`\\ は"
 msgstr ""
-"Comparing the energies of adding and removing one electron directly probes "
-"insulating behavior. Let :math:`E(N_{\\rm e})` be the ground-state total "
-"energy of :math:`N_{\\rm e}` electrons on the same lattice. The "
+"Comparing the energies of adding and removing one electron directly "
+"probes insulating behavior. Let :math:`E(N_{\\rm e})` be the ground-state"
+" total energy of :math:`N_{\\rm e}` electrons on the same lattice. The "
 ":ref:`charge gap (fundamental gap)<ionization-affinity-gap>` at half "
 "filling is"
 
-#: ../repo/electronic/hubbard_model.rst:232
+#: ../../electronic/hubbard_model.rst:232
 #, python-brace-format
 msgid "\\Delta_{\\rm c}=E(N+1)+E(N-1)-2E(N) ."
 msgstr "\\Delta_{\\rm c}=E(N+1)+E(N-1)-2E(N) ."
 
-#: ../repo/electronic/hubbard_model.rst:237
+#: ../../electronic/hubbard_model.rst:237
 msgid ""
 "バンド絶縁体では、電子間の反発がなくても占有バンドと空バンドの間にギャップがある。 "
 "均一な半充填の鎖では非相互作用のバンドは途中までしか埋まらない。それでも反発によって電荷ギャップが開き、 熱力学極限で絶縁性を示す状態を "
 "**Mott絶縁体** と呼ぶ。極端な例は :math:`t=0` である。 "
 "半充填では反発をすべて避けられるが、電子を追加すれば必ず二重占有を一つ作るので、電荷ギャップは :math:`U` になる。"
 msgstr ""
-"In a band insulator, there is a gap between occupied and unoccupied bands "
-"even without electron–electron repulsion. In a uniform half-filled chain, "
-"the noninteracting band is only partly filled. Nevertheless, repulsion can "
-"open a charge gap; a state that is insulating in the thermodynamic limit "
-"for this reason is called a **Mott insulator**. An extreme example is "
-":math:`t=0`. At half filling there need be no double occupancy, but adding "
-"an electron necessarily produces one doubly occupied site, so the charge "
-"gap is :math:`U`."
+"In a band insulator, there is a gap between occupied and unoccupied bands"
+" even without electron–electron repulsion. In a uniform half-filled "
+"chain, the noninteracting band is only partly filled. Nevertheless, "
+"repulsion can open a charge gap; a state that is insulating in the "
+"thermodynamic limit for this reason is called a **Mott insulator**. An "
+"extreme example is :math:`t=0`. At half filling there need be no double "
+"occupancy, but adding an electron necessarily produces one doubly "
+"occupied site, so the charge gap is :math:`U`."
 
-#: ../repo/electronic/hubbard_model.rst:242
+#: ../../electronic/hubbard_model.rst:242
 msgid ""
 "一次元の半充填Hubbard模型では、厳密解でも任意の :math:`U>0` で電荷ギャップが開く [HubLiebWu1968]_。 "
 "一方、絶対零度のスピン相関は長距離で減衰し、反強磁性の長距離秩序はない [HubEssler2005]_。 "
 "平均場では、静的なスピン密度の交替によって軌道ギャップが開く。これに対し、一次元鎖の厳密解では、静的な磁気秩序がなくても電荷ギャップは開く。有限温度の連続スピン対称性の破れを制限するMermin–Wagnerの定理"
 " [HubMW1966]_ と、 ここでの絶対零度の結果は区別される。"
 msgstr ""
-"The exact solution of the one-dimensional, half-filled Hubbard model has a "
-"charge gap for any :math:`U>0` [HubLiebWu1968]_. Yet spin correlations at "
-"zero temperature decay over long distances, and there is no long-range "
-"antiferromagnetic order [HubEssler2005]_. In mean field, a static "
-"alternation of spin density opens an orbital gap. By contrast, in the exact"
-" one-dimensional chain a charge gap opens without static magnetic order. "
-"This zero-temperature result is distinct from the Mermin–Wagner theorem "
-"[HubMW1966]_, which restricts the breaking of continuous spin symmetry at "
-"finite temperature."
+"The exact solution of the one-dimensional, half-filled Hubbard model has "
+"a charge gap for any :math:`U>0` [HubLiebWu1968]_. Yet spin correlations "
+"at zero temperature decay over long distances, and there is no long-range"
+" antiferromagnetic order [HubEssler2005]_. In mean field, a static "
+"alternation of spin density opens an orbital gap. By contrast, in the "
+"exact one-dimensional chain a charge gap opens without static magnetic "
+"order. This zero-temperature result is distinct from the Mermin–Wagner "
+"theorem [HubMW1966]_, which restricts the breaking of continuous spin "
+"symmetry at finite temperature."
 
-#: ../repo/electronic/hubbard_model.rst:250
+#: ../../electronic/hubbard_model.rst:250
 msgid "説明用の事例"
 msgstr "Illustrative Examples"
 
-#: ../repo/electronic/hubbard_model.rst:253
+#: ../../electronic/hubbard_model.rst:253
 msgid "2サイトでのエネルギーとスピン密度"
 msgstr "Energy and Spin Density on Two Sites"
 
-#: ../repo/electronic/hubbard_model.rst:255
+#: ../../electronic/hubbard_model.rst:255
 msgid ""
 ":numref:`fig-hub-dimer`\\ は、2サイトの厳密解と行列式の解を同じ :math:`t` で比べたものである。 例えば "
-":math:`U=4t` では制限解の全エネルギーは0、非制限解は :math:`-0.5t`、厳密解は約 :math:`-0.828t` となる。 "
-"非制限解は二重占有を減らして制限解より低くなるが、一重項の重ね合わせが得るエネルギーのすべては取り込めない。"
+":math:`U=4t` では制限解の全エネルギーは0、非制限解は :math:`-0.5t`、厳密解は約 :math:`-0.828t` "
+"となる。 非制限解は二重占有を減らして制限解より低くなるが、一重項の重ね合わせが得るエネルギーのすべては取り込めない。"
 msgstr ""
 ":numref:`fig-hub-dimer` compares the exact two-site solution with the "
 "single-determinant solution at the same :math:`t`. At :math:`U=4t`, for "
 "example, the restricted solution has total energy 0, the unrestricted "
 "solution has :math:`-0.5t`, and the exact solution has approximately "
-":math:`-0.828t`. The unrestricted solution lowers the energy below that of "
-"the restricted solution by reducing double occupancy, but it cannot capture"
-" all the energy gained by the singlet superposition."
+":math:`-0.828t`. The unrestricted solution lowers the energy below that "
+"of the restricted solution by reducing double occupancy, but it cannot "
+"capture all the energy gained by the singlet superposition."
 
-#: ../repo/electronic/hubbard_model.rst:259
+#: ../../electronic/hubbard_model.rst:259
 msgid "反発がホッピングの2倍を超えると非制限解は制限解より低くなり、一方のサイトに有限のスピン密度が現れる。厳密解のスピン密度は全域で0。"
 msgstr ""
-"Once the repulsion exceeds twice the hopping, the unrestricted solution has"
-" lower energy than the restricted one, and one site develops a finite spin "
-"density. The exact spin density is zero everywhere."
+"Once the repulsion exceeds twice the hopping, the unrestricted solution "
+"has lower energy than the restricted one, and one site develops a finite "
+"spin density. The exact spin density is zero everywhere."
 
-#: ../repo/electronic/hubbard_model.rst:265
+#: ../../electronic/hubbard_model.rst:265
 msgid "上は全エネルギー、下は分岐後に正のスピン密度をもつサイトの電子数差 :math:`m_0`。縦の一点鎖線は非制限解の分岐点である。"
 msgstr ""
 "Top: total energy. Bottom: electron-number difference :math:`m_0` on the "
 "site with positive spin density after the bifurcation. The vertical dash-"
 "dotted line marks the bifurcation point of the unrestricted solution."
 
-#: ../repo/electronic/hubbard_model.rst:268
+#: ../../electronic/hubbard_model.rst:268
 msgid "開放端と周期境界の有限鎖"
 msgstr "Finite Chains with Open and Periodic Boundaries"
 
-#: ../repo/electronic/hubbard_model.rst:270
+#: ../../electronic/hubbard_model.rst:270
 msgid ""
 "有限鎖ではフェルミ点が許された波数に含まれるかで、弱い反発への応答が変わる。 :numref:`fig-hub-chains`\\ "
-"では半充填・絶対零度で各サイトの占有数を自己無撞着に求めた。 開放端では端と中央でスピン密度の大きさが異なるため、上段には式\\ :eq:`hub-"
-"spin`\\ のサイト平均を用いた。"
+"では半充填・絶対零度で各サイトの占有数を自己無撞着に求めた。 開放端では端と中央でスピン密度の大きさが異なるため、上段には式\\ :eq"
+":`hub-spin`\\ のサイト平均を用いた。"
 msgstr ""
 "In a finite chain, the response to weak repulsion depends on whether the "
 "Fermi points are among the allowed wavevectors. In :numref:`fig-hub-"
 "chains`, the site occupations were obtained self-consistently at half "
 "filling and zero temperature. Because spin-density magnitudes differ "
-"between the edges and the center with open boundaries, the top panel shows "
-"the site average in Eq. :eq:`hub-spin`."
+"between the edges and the center with open boundaries, the top panel "
+"shows the site average in Eq. :eq:`hub-spin`."
 
-#: ../repo/electronic/hubbard_model.rst:274
+#: ../../electronic/hubbard_model.rst:274
 msgid "弱い反発では開放端64サイトと周期62サイトの交替磁化は0で、周期64サイトだけが磁化をもつ。強い反発では3系列が近づく。"
 msgstr ""
-"At weak repulsion, the staggered magnetization is zero for the 64-site open"
-" chain and the 62-site periodic chain; only the 64-site periodic chain "
-"develops magnetization. At strong repulsion, the three series approach one "
-"another."
+"At weak repulsion, the staggered magnetization is zero for the 64-site "
+"open chain and the 62-site periodic chain; only the 64-site periodic "
+"chain develops magnetization. At strong repulsion, the three series "
+"approach one another."
 
-#: ../repo/electronic/hubbard_model.rst:280
+#: ../../electronic/hubbard_model.rst:280
 msgid "上は交替磁化、下は最高占有・最低非占有の一電子準位差。記号は計算点。周期64サイトの上段の原点（三角の白抜き）は、縮退準位をスピン対称に占めた場合。"
 msgstr ""
 "Top: staggered magnetization. Bottom: difference between the highest "
 "occupied and lowest unoccupied one-electron levels. Symbols denote "
-"calculated data points. The origin (open triangle) for the 64-site periodic"
-" chain in the top panel corresponds to filling the degenerate levels spin "
-"symmetrically."
+"calculated data points. The origin (open triangle) for the 64-site "
+"periodic chain in the top panel corresponds to filling the degenerate "
+"levels spin symmetrically."
 
-#: ../repo/electronic/hubbard_model.rst:282
+#: ../../electronic/hubbard_model.rst:282
 #, python-brace-format
 msgid ""
 "開放端64サイトでは :math:`U=0` で軌道ギャップが :math:`0.0967t` あり、弱い反発では交替磁化は生じない。 "
 "しきい値を求めるには、スピン対称な解に小さな局所スピン :math:`s_i=\\langle\\hat S_i^z\\rangle` "
 "を与え、その変化が反復で増幅するかを調べる。 占有・空準位がギャップで隔たった閉殻で最初の一回の変化を一次までとると、 "
 ":math:`s_i^{\\rm out}=U\\sum_j\\chi^0_{ij}s_j^{\\rm in}` となる。 実数の無摂動軌道 "
-":math:`\\phi_\\alpha(i)` の一次摂動から、占有軌道 :math:`\\alpha` と空軌道 :math:`\\beta` "
-"の寄与を足すと、"
+":math:`\\phi_\\alpha(i)` の一次摂動から、占有軌道 :math:`\\alpha` と空軌道 :math:`\\beta`"
+" の寄与を足すと、"
 msgstr ""
 "For the 64-site open chain, there is an orbital gap :math:`0.0967t` at "
-":math:`U=0`, and no staggered magnetization arises for weak repulsion. To "
-"find the threshold, impose a small local spin polarization "
-":math:`s_i=\\langle\\hat S_i^z\\rangle` on a spin-symmetric solution and test "
-"whether it grows under iteration. For a closed shell with a gap separating "
-"occupied and unoccupied levels, the first change to linear order is "
-":math:`s_i^{\\rm out}=U\\sum_j\\chi^0_{ij}s_j^{\\rm in}`. Summing the "
-"first-order contributions from each pair of an occupied orbital "
-":math:`\\alpha` and an unoccupied orbital :math:`\\beta`, using real "
-"unperturbed orbitals :math:`\\phi_\\alpha(i)`, gives"
+":math:`U=0`, and no staggered magnetization arises for weak repulsion. To"
+" find the threshold, impose a small local spin polarization "
+":math:`s_i=\\langle\\hat S_i^z\\rangle` on a spin-symmetric solution and "
+"test whether it grows under iteration. For a closed shell with a gap "
+"separating occupied and unoccupied levels, the first change to linear "
+"order is :math:`s_i^{\\rm out}=U\\sum_j\\chi^0_{ij}s_j^{\\rm in}`. "
+"Summing the first-order contributions from each pair of an occupied "
+"orbital :math:`\\alpha` and an unoccupied orbital :math:`\\beta`, using "
+"real unperturbed orbitals :math:`\\phi_\\alpha(i)`, gives"
 
-#: ../repo/electronic/hubbard_model.rst:288
+#: ../../electronic/hubbard_model.rst:288
 msgid ""
 "\\chi^0_{ij}=2\\sum_{\\alpha\\,{\\rm occ},\\,\\beta\\,{\\rm empty}}\n"
 "    \\frac{A_{i,\\alpha\\beta} A_{j,\\alpha\\beta}}{e_\\beta-e_\\alpha},\n"
@@ -690,7 +698,7 @@ msgstr ""
 "    \\frac{A_{i,\\alpha\\beta} A_{j,\\alpha\\beta}}{e_\\beta-e_\\alpha},\n"
 "\\qquad A_{i,\\alpha\\beta}=\\phi_\\alpha(i)\\phi_\\beta(i)."
 
-#: ../repo/electronic/hubbard_model.rst:295
+#: ../../electronic/hubbard_model.rst:295
 #, python-brace-format
 msgid ""
 "ここで :math:`e_\\alpha` は一電子準位である。最大固有値を :math:`\\lambda_{\\max}` "
@@ -704,24 +712,25 @@ msgid ""
 ":math:`2U|m|` は0に近づく。"
 msgstr ""
 "where :math:`e_\\alpha` are the one-electron levels. With "
-":math:`\\lambda_{\\max}` the largest eigenvalue, the threshold above which "
-"a small staggered polarization can persist is :math:`U_{\\rm "
+":math:`\\lambda_{\\max}` the largest eigenvalue, the threshold above "
+"which a small staggered polarization can persist is :math:`U_{\\rm "
 "c}=1/\\lambda_{\\max}`. For 16, 32, and 64 open sites, this gives "
 ":math:`U_{\\rm c}/t=1.288,1.141,1.023`. A periodic chain has a :ref"
 ":`finite-size gap<fc-periodic-comparison>` for :math:`N=4l+2`; the "
-"threshold falls to :math:`1.694,1.446,1.270` for 18, 34, and 62 sites. In "
-"contrast, the degenerate levels at :math:`k=\\pm\\pi/(2a)` are only half "
-"filled for the 64-site periodic chain. With half-filled degenerate levels, "
-"any positive repulsion selects a superposition of the two Fermi points and "
-"produces staggered magnetization. As :math:`U` approaches 0 from above, the"
-" pair of Fermi points contributes a residual :math:`|m|=1/N` in Eq. :eq"
-":`hub-self`, and the orbital gap :math:`2U|m|` approaches 0."
+"threshold falls to :math:`1.694,1.446,1.270` for 18, 34, and 62 sites. In"
+" contrast, the degenerate levels at :math:`k=\\pm\\pi/(2a)` are only half"
+" filled for the 64-site periodic chain. With half-filled degenerate "
+"levels, any positive repulsion selects a superposition of the two Fermi "
+"points and produces staggered magnetization. As :math:`U` approaches 0 "
+"from above, the pair of Fermi points contributes a residual "
+":math:`|m|=1/N` in Eq. :eq:`hub-self`, and the orbital gap :math:`2U|m|` "
+"approaches 0."
 
-#: ../repo/electronic/hubbard_model.rst:303
+#: ../../electronic/hubbard_model.rst:303
 msgid "6サイト環に電子を出し入れする"
 msgstr "Adding and Removing Electrons in a Six-Site Ring"
 
-#: ../repo/electronic/hubbard_model.rst:305
+#: ../../electronic/hubbard_model.rst:305
 #, python-brace-format
 msgid ""
 "周期6サイト、:math:`U=4t` で厳密対角化と非制限HFを比べる。 半充填では上・下が各3電子であり、占有配置は "
@@ -729,128 +738,129 @@ msgid ""
 ":`hub-charge`\\ に入れた。 "
 "各電子数で上・下の数の差を最小にした。HFでも電子数ごとに軌道を緩和し、交替磁化をもつ初期値と12通りの乱数初期値から得た最も低い解を用いた。"
 msgstr ""
-"We compare exact diagonalization and unrestricted HF on a periodic six-site"
-" ring at :math:`U=4t`. At half filling, there are 3 spin-up and 3 spin-down"
-" electrons, giving :math:`\\binom{6}{3}^2=400` occupation configurations. "
-"For the charge gap, we substituted the total energies for 5, 6, and 7 "
-"electrons into Eq. :eq:`hub-charge`, minimizing the difference between "
-"spin-up and spin-down counts for each electron number. In HF, we also "
-"relaxed the orbitals for each electron number and selected the lowest-"
-"energy solution found from an initial guess with staggered magnetization "
-"and 12 random initial guesses."
+"We compare exact diagonalization and unrestricted HF on a periodic six-"
+"site ring at :math:`U=4t`. At half filling, there are 3 spin-up and 3 "
+"spin-down electrons, giving :math:`\\binom{6}{3}^2=400` occupation "
+"configurations. For the charge gap, we substituted the total energies for"
+" 5, 6, and 7 electrons into Eq. :eq:`hub-charge`, minimizing the "
+"difference between spin-up and spin-down counts for each electron number."
+" In HF, we also relaxed the orbitals for each electron number and "
+"selected the lowest-energy solution found from an initial guess with "
+"staggered magnetization and 12 random initial guesses."
 
-#: ../repo/electronic/hubbard_model.rst:310
+#: ../../electronic/hubbard_model.rst:310
 msgid "6サイト環でのエネルギー、電荷ギャップ、スピン相関"
 msgstr "Energy, Charge Gap, and Spin Correlations on a Six-Site Ring"
 
-#: ../repo/electronic/hubbard_model.rst:314
+#: ../../electronic/hubbard_model.rst:314
 msgid "量"
 msgstr "Quantity"
 
-#: ../repo/electronic/hubbard_model.rst:315
+#: ../../electronic/hubbard_model.rst:315
 msgid "厳密対角化"
 msgstr "Exact diagonalization"
 
-#: ../repo/electronic/hubbard_model.rst:316
+#: ../../electronic/hubbard_model.rst:316
 msgid "非制限HF"
 msgstr "Unrestricted HF"
 
-#: ../repo/electronic/hubbard_model.rst:317
+#: ../../electronic/hubbard_model.rst:317
 msgid "半充填の1サイトあたりのエネルギー :math:`E/(Nt)`"
 msgstr "Energy per site at half filling :math:`E/(Nt)`"
 
-#: ../repo/electronic/hubbard_model.rst:318
+#: ../../electronic/hubbard_model.rst:318
 msgid "−0.6115"
 msgstr "−0.6115"
 
-#: ../repo/electronic/hubbard_model.rst:319
+#: ../../electronic/hubbard_model.rst:319
 msgid "−0.4727"
 msgstr "−0.4727"
 
-#: ../repo/electronic/hubbard_model.rst:320
+#: ../../electronic/hubbard_model.rst:320
 #, python-brace-format
 msgid "電荷ギャップ :math:`\\Delta_{\\rm c}/t`"
 msgstr "Charge gap :math:`\\Delta_{\\rm c}/t`"
 
-#: ../repo/electronic/hubbard_model.rst:321
+#: ../../electronic/hubbard_model.rst:321
 msgid "2.628"
 msgstr "2.628"
 
-#: ../repo/electronic/hubbard_model.rst:322
+#: ../../electronic/hubbard_model.rst:322
 msgid "2.745"
 msgstr "2.745"
 
-#: ../repo/electronic/hubbard_model.rst:323
+#: ../../electronic/hubbard_model.rst:323
 msgid "交替磁化の大きさ :math:`|m|`"
 msgstr "Magnitude of staggered magnetization :math:`|m|`"
 
-#: ../repo/electronic/hubbard_model.rst:324
+#: ../../electronic/hubbard_model.rst:324
 msgid "0"
 msgstr "0"
 
-#: ../repo/electronic/hubbard_model.rst:325
+#: ../../electronic/hubbard_model.rst:325
 msgid "0.379"
 msgstr "0.379"
 
-#: ../repo/electronic/hubbard_model.rst:326
+#: ../../electronic/hubbard_model.rst:326
 msgid "最近接 :math:`\\langle\\hat S_0^z\\hat S_1^z\\rangle`"
 msgstr "Nearest neighbor :math:`\\langle\\hat S_0^z\\hat S_1^z\\rangle`"
 
-#: ../repo/electronic/hubbard_model.rst:327
+#: ../../electronic/hubbard_model.rst:327
 msgid "−0.1089"
 msgstr "−0.1089"
 
-#: ../repo/electronic/hubbard_model.rst:328
+#: ../../electronic/hubbard_model.rst:328
 msgid "−0.1688"
 msgstr "−0.1688"
 
-#: ../repo/electronic/hubbard_model.rst:329
+#: ../../electronic/hubbard_model.rst:329
 msgid "向かい側 :math:`\\langle\\hat S_0^z\\hat S_3^z\\rangle`"
 msgstr "Opposite site :math:`\\langle\\hat S_0^z\\hat S_3^z\\rangle`"
 
-#: ../repo/electronic/hubbard_model.rst:330
+#: ../../electronic/hubbard_model.rst:330
 msgid "−0.0469"
 msgstr "−0.0469"
 
-#: ../repo/electronic/hubbard_model.rst:331
+#: ../../electronic/hubbard_model.rst:331
 msgid "−0.1448"
 msgstr "−0.1448"
 
-#: ../repo/electronic/hubbard_model.rst:333
+#: ../../electronic/hubbard_model.rst:333
 msgid ""
 "この環には :math:`U=0` でも :math:`2t` の有限サイズギャップがある。従って表の正の電荷ギャップだけでは、 "
 "熱力学極限でMott絶縁体になるかは判定できない。また :math:`U=4t` の中性環のHF軌道ギャップは :math:`3.631t` "
 "である。一方、電子数を変えて軌道を緩和し、 全エネルギーの差から求めた表の電荷ギャップは :math:`2.745t` で、両者は一致しない。"
 msgstr ""
 "This ring has a finite-size gap of :math:`2t` even at :math:`U=0`. A "
-"positive charge gap in the table alone therefore cannot establish whether "
-"the system becomes a Mott insulator in the thermodynamic limit. In "
+"positive charge gap in the table alone therefore cannot establish whether"
+" the system becomes a Mott insulator in the thermodynamic limit. In "
 "addition, the neutral ring at :math:`U=4t` has an HF orbital gap of "
 ":math:`3.631t`. The charge gap in the table, obtained from total-energy "
-"differences after varying the electron number and relaxing the orbitals, is"
-" :math:`2.745t`. The two gaps are not equal."
+"differences after varying the electron number and relaxing the orbitals, "
+"is :math:`2.745t`. The two gaps are not equal."
 
-#: ../repo/electronic/hubbard_model.rst:337
+#: ../../electronic/hubbard_model.rst:337
 #, python-brace-format
 msgid ""
 "厳密解でサイト0の平均スピンは0だが、隣との相関は負である。反対部分格子に属する2点を比べると、 "
 "最も遠いサイト3との相関の大きさは、隣との値の半分以下になる。HFではサイトの平均スピンが交互に向くので、 平均スピンの積は距離1でも3でも約 "
-":math:`-0.1436` である。表の二点相関にはこの積に同じスピンの交換も加わる。 スピン :math:`\\sigma` の一粒子密度行列を"
-" :math:`P^\\sigma_{ij}=\\langle\\hat c^\\dagger_{j\\sigma}\\hat "
+":math:`-0.1436` である。表の二点相関にはこの積に同じスピンの交換も加わる。 スピン :math:`\\sigma` "
+"の一粒子密度行列を :math:`P^\\sigma_{ij}=\\langle\\hat c^\\dagger_{j\\sigma}\\hat "
 "c_{i\\sigma}\\rangle` とすると、 一行列式では異なるサイトについて"
 msgstr ""
-"In the exact solution, the average spin at site 0 is 0, but its correlation"
-" with a neighbor is negative. Comparing sites on opposite sublattices, the "
-"magnitude of the correlation with the farthest site, site 3, is less than "
-"half the value for a neighbor. In HF, the average spins alternate, so the "
-"product of average spins is approximately :math:`-0.1436` at both "
-"separations 1 and 3. The two-point correlation in the table also includes "
-"same-spin exchange. Writing :math:`P^\\sigma_{ij}=\\langle\\hat "
-"c^\\dagger_{j\\sigma}\\hat c_{i\\sigma}\\rangle` for the one-particle "
-"density matrix of spin :math:`\\sigma`, for a single determinant and two "
-"distinct sites we obtain"
+"In the exact solution, the average spin at site 0 is 0, but its "
+"correlation with a neighbor is negative. Comparing sites on opposite "
+"sublattices, the magnitude of the correlation with the farthest site, "
+"site 3, is less than half the value for a neighbor. In HF, the average "
+"spins alternate, so the product of average spins is approximately "
+":math:`-0.1436` at both separations 1 and 3. The two-point correlation in"
+" the table also includes same-spin exchange. Writing "
+":math:`P^\\sigma_{ij}=\\langle\\hat c^\\dagger_{j\\sigma}\\hat "
+"c_{i\\sigma}\\rangle` for the one-particle density matrix of spin "
+":math:`\\sigma`, for a single determinant and two distinct sites we "
+"obtain"
 
-#: ../repo/electronic/hubbard_model.rst:343
+#: ../../electronic/hubbard_model.rst:343
 msgid ""
 "\\langle\\hat S_i^z\\hat S_j^z\\rangle_{\\rm HF}\n"
 "=\\frac{m_i m_j}{4}\n"
@@ -860,18 +870,18 @@ msgstr ""
 "=\\frac{m_i m_j}{4}\n"
 "   -\\frac{|P^\\uparrow_{ij}|^2+|P^\\downarrow_{ij}|^2}{4}\\quad(i\\ne j)."
 
-#: ../repo/electronic/hubbard_model.rst:350
+#: ../../electronic/hubbard_model.rst:350
 msgid "有限環の厳密解は、局所的に逆向きのスピンが現れやすいことを、一点の平均スピンを固定せずに表せる。"
 msgstr ""
 "The exact solution on a finite ring can capture the local tendency for "
-"spins to point in opposite directions without assigning a nonzero average "
-"spin to any site."
+"spins to point in opposite directions without assigning a nonzero average"
+" spin to any site."
 
-#: ../repo/electronic/hubbard_model.rst:355
+#: ../../electronic/hubbard_model.rst:355
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../repo/electronic/hubbard_model.rst:357
+#: ../../electronic/hubbard_model.rst:357
 #, python-brace-format
 msgid ""
 "水素原子のSTO-3Gの1s関数 [HubHehre1969]_ を式\\ :eq:`hub-integral`\\ "
@@ -880,39 +890,41 @@ msgid ""
 "水素原子鎖の事例で軌道ギャップから求めた有効ホッピングと組み合わせると、:math:`U_{\\rm bare}/t` はおよそ11となる。 "
 "孤立原子の裸の積分とバンドからの推定値を組み合わせた桁の目安であり、水素鎖の遮蔽された :math:`U/t` を決定した値ではない。"
 msgstr ""
-"Substituting the hydrogen STO-3G 1s function [HubHehre1969]_ into Eq. "
-":eq:`hub-integral` gives a one-center Coulomb integral of approximately "
+"Substituting the hydrogen STO-3G 1s function [HubHehre1969]_ into Eq. :eq"
+":`hub-integral` gives a one-center Coulomb integral of approximately "
 "0.7746 hartree (21.08 eV). We integrate over all quadruples of the three "
 "normalized s-type Gaussian functions, weight them by their contraction "
 "coefficients, and sum. Combining this result with an effective hopping "
 "estimated from the orbital gap in the hydrogen-chain example gives "
-":math:`U_{\\rm bare}/t` of roughly 11. This is only an order-of-magnitude "
-"estimate that pairs a bare integral for an isolated atom with a band "
+":math:`U_{\\rm bare}/t` of roughly 11. This is only an order-of-magnitude"
+" estimate that pairs a bare integral for an isolated atom with a band "
 "estimate; it does not determine the screened :math:`U/t` in a hydrogen "
 "chain."
 
-#: ../repo/electronic/hubbard_model.rst:362
+#: ../../electronic/hubbard_model.rst:362
 msgid ""
-"鎖の結合の強弱とスピンの交替は、別々の対称性の破れである。等間隔・均一電荷のスピン制限Hubbard模型では 式\\ :eq:`hub-mf`\\ "
-"が変えるのはサイトエネルギーだけであり、結合を自発的に交替させる項がない。 実際の水素鎖のRHFに現れる\\ :ref:`結合次数波<peierls-"
-"bond-order-wave>`\\ を記述するには、サイト間の反発に由来する交換など、結合間の有効ホッピングを変える項が効く。 "
+"鎖の結合の強弱とスピンの交替は、別々の対称性の破れである。等間隔・均一電荷のスピン制限Hubbard模型では 式\\ :eq:`hub-mf`\\"
+" が変えるのはサイトエネルギーだけであり、結合を自発的に交替させる項がない。 実際の水素鎖のRHFに現れる\\ :ref:`結合次数波"
+"<peierls-bond-order-wave>`\\ "
+"を記述するには、サイト間の反発に由来する交換など、結合間の有効ホッピングを変える項が効く。 "
 "また開放端の近くでは、端そのものが並進対称性を破るため、有限鎖に見える交替から直ちにバルクの自発的な秩序は判定できない。サイト間反発を含む拡張Hubbard模型にも結合秩序をもつ領域がある"
 " [HubNakamura2000]_。 π電子系で長距離の反発まで扱う模型にPariser–Parr–Pople模型がある。"
 msgstr ""
-"Bond-strength alternation and spin alternation break different symmetries. "
-"In a spin-restricted Hubbard model with uniform spacing and uniform charge, "
-"Eq. :eq:`hub-mf` shifts only the site energies and contains no term that "
-"spontaneously alternates the bonds. To describe the :ref:`bond-order "
-"wave<peierls-bond-order-wave>` found in RHF for a real hydrogen chain, "
-"terms that change the effective hopping from bond to bond, such as exchange "
-"associated with intersite repulsion, matter. In addition, near an open end "
-"the end itself breaks translational symmetry, so alternation seen there in "
-"a finite chain does not by itself establish spontaneous bulk order. "
-"Extended Hubbard models with intersite repulsion also have parameter "
-"regimes with bond order [HubNakamura2000]_. The Pariser–Parr–Pople model "
-"includes even long-range repulsion in π-electron systems."
+"Bond-strength alternation and spin alternation break different "
+"symmetries. In a spin-restricted Hubbard model with uniform spacing and "
+"uniform charge, Eq. :eq:`hub-mf` shifts only the site energies and "
+"contains no term that spontaneously alternates the bonds. To describe the"
+" :ref:`bond-order wave<peierls-bond-order-wave>` found in RHF for a real "
+"hydrogen chain, terms that change the effective hopping from bond to "
+"bond, such as exchange associated with intersite repulsion, matter. In "
+"addition, near an open end the end itself breaks translational symmetry, "
+"so alternation seen there in a finite chain does not by itself establish "
+"spontaneous bulk order. Extended Hubbard models with intersite repulsion "
+"also have parameter regimes with bond order [HubNakamura2000]_. The "
+"Pariser–Parr–Pople model includes even long-range repulsion in π-electron"
+" systems."
 
-#: ../repo/electronic/hubbard_model.rst:368
+#: ../../electronic/hubbard_model.rst:368
 msgid ""
 "非制限の一行列式は系全体の :math:`S_z` を保っても、一重項と他の全スピンの成分を混ぜうる。 "
 "2サイトで分岐した解には局所スピン密度があり、一重項以外の全スピン成分も混ざる。この全スピン成分の混ざりを\\ "
@@ -921,24 +933,25 @@ msgid ""
 "補助的なKohn–Sham行列式だけから、多電子の全スピンや長距離秩序は決められない。 有限の水素鎖のHF解の安定性はBénardとPaldus "
 "[HubBenard1980]_ が、原子間隔による絶縁性や磁気相関の変化はMottaら [HubMotta2020]_ が多体計算で調べている。"
 msgstr ""
-"Even when a single unrestricted determinant preserves :math:`S_z` for the "
-"whole system, it can mix singlet and other total-spin components. The two-"
-"site solutions that emerge at the bifurcation have local spin densities and"
-" contain nonsinglet total-spin components. This mixing is called :ref:`spin"
-" contamination<spin_restriction>`. The alternating spin density in an "
-"unrestricted Kohn–Sham (UKS) calculation of a hydrogen chain lowers the "
-"energy for the chosen functional. Neither the total spin of the interacting"
-" electrons nor long-range order can be established from the auxiliary "
-"Kohn–Sham determinant alone. Bénard and Paldus investigated the stability "
-"of HF solutions for finite hydrogen chains [HubBenard1980]_, and Motta et "
-"al. used many-body calculations to study how insulating behavior and "
-"magnetic correlations vary with interatomic spacing [HubMotta2020]_."
+"Even when a single unrestricted determinant preserves :math:`S_z` for the"
+" whole system, it can mix singlet and other total-spin components. The "
+"two-site solutions that emerge at the bifurcation have local spin "
+"densities and contain nonsinglet total-spin components. This mixing is "
+"called :ref:`spin contamination<spin_restriction>`. The alternating spin "
+"density in an unrestricted Kohn–Sham (UKS) calculation of a hydrogen "
+"chain lowers the energy for the chosen functional. Neither the total spin"
+" of the interacting electrons nor long-range order can be established "
+"from the auxiliary Kohn–Sham determinant alone. Bénard and Paldus "
+"investigated the stability of HF solutions for finite hydrogen chains "
+"[HubBenard1980]_, and Motta et al. used many-body calculations to study "
+"how insulating behavior and magnetic correlations vary with interatomic "
+"spacing [HubMotta2020]_."
 
-#: ../repo/electronic/hubbard_model.rst:375
+#: ../../electronic/hubbard_model.rst:375
 msgid "関連資料"
 msgstr "Related Resources"
 
-#: ../repo/electronic/hubbard_model.rst:377
+#: ../../electronic/hubbard_model.rst:377
 msgid ""
 ":ref:`スピン制限と非制限<spin_restriction>`、:ref:`有限鎖の準位と境界条件<finite-"
 "chain>`、:ref:`軌道ギャップと基本ギャップ<ionization-affinity-gap>`"
@@ -947,13 +960,13 @@ msgstr ""
 ":ref:`Finite-Chain Levels and Boundary Conditions<finite-chain>`, "
 ":ref:`Orbital and Fundamental Gaps<ionization-affinity-gap>`"
 
-#: ../repo/electronic/hubbard_model.rst:378
+#: ../../electronic/hubbard_model.rst:378
 msgid ":ref:`SSH模型<tb-ssh>`、:ref:`原子を固定した鎖の結合次数波<peierls-bond-order-wave>`"
 msgstr ""
 ":ref:`SSH Model<tb-ssh>`, :ref:`Bond-Order Wave in a Fixed-Atom Chain"
 "<peierls-bond-order-wave>`"
 
-#: ../repo/electronic/hubbard_model.rst:379
+#: ../../electronic/hubbard_model.rst:379
 msgid ""
 "`水素原子を並べると電子バンドは生まれるのか <https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`__"
@@ -962,83 +975,85 @@ msgstr ""
 "<https://example.quloud-"
 "platform.quemix.com/hydrogen_chain/band_formation.html>`__"
 
-#: ../repo/electronic/hubbard_model.rst:382
+#: ../../electronic/hubbard_model.rst:382
 msgid "参考文献"
 msgstr "References"
 
-#: ../repo/electronic/hubbard_model.rst:384
+#: ../../electronic/hubbard_model.rst:384
 msgid ""
 "A\\. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*, "
 "スピン制限・非制限HFと基底関数の積分 [Szabo1996]_."
 msgstr ""
-"A\\. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*, spin-restricted "
-"and unrestricted HF and basis-function integrals [Szabo1996]_."
+"A\\. Szabo and N. S. Ostlund, *Modern Quantum Chemistry*, spin-restricted"
+" and unrestricted HF and basis-function integrals [Szabo1996]_."
 
-#: ../repo/electronic/hubbard_model.rst:386
+#: ../../electronic/hubbard_model.rst:386
 msgid ""
-"J. Hubbard, “Electron correlations in narrow energy bands,” *Proc. R. Soc. "
-"Lond. A* **276**, 238–257 (1963), `doi:10.1098/rspa.1963.0204 "
+"J. Hubbard, “Electron correlations in narrow energy bands,” *Proc. R. "
+"Soc. Lond. A* **276**, 238–257 (1963), `doi:10.1098/rspa.1963.0204 "
 "<https://doi.org/10.1098/rspa.1963.0204>`__."
 msgstr ""
-"J. Hubbard, “Electron correlations in narrow energy bands,” *Proc. R. Soc. "
-"Lond. A* **276**, 238–257 (1963), `doi:10.1098/rspa.1963.0204 "
+"J. Hubbard, “Electron correlations in narrow energy bands,” *Proc. R. "
+"Soc. Lond. A* **276**, 238–257 (1963), `doi:10.1098/rspa.1963.0204 "
 "<https://doi.org/10.1098/rspa.1963.0204>`__."
 
-#: ../repo/electronic/hubbard_model.rst:388
+#: ../../electronic/hubbard_model.rst:388
 msgid ""
-"P. W. Anderson, “New approach to the theory of superexchange interactions,”"
-" *Phys. Rev.* **115**, 2–13 (1959), `doi:10.1103/PhysRev.115.2 "
-"<https://doi.org/10.1103/PhysRev.115.2>`__."
+"P. W. Anderson, “New approach to the theory of superexchange "
+"interactions,” *Phys. Rev.* **115**, 2–13 (1959), "
+"`doi:10.1103/PhysRev.115.2 <https://doi.org/10.1103/PhysRev.115.2>`__."
 msgstr ""
-"P. W. Anderson, “New approach to the theory of superexchange interactions,”"
-" *Phys. Rev.* **115**, 2–13 (1959), `doi:10.1103/PhysRev.115.2 "
-"<https://doi.org/10.1103/PhysRev.115.2>`__."
+"P. W. Anderson, “New approach to the theory of superexchange "
+"interactions,” *Phys. Rev.* **115**, 2–13 (1959), "
+"`doi:10.1103/PhysRev.115.2 <https://doi.org/10.1103/PhysRev.115.2>`__."
 
-#: ../repo/electronic/hubbard_model.rst:390
+#: ../../electronic/hubbard_model.rst:390
 msgid ""
-"D. R. Penn, “Stability theory of the magnetic phases for a simple model of "
-"the transition metals,” *Phys. Rev.* **142**, 350–365 (1966), "
-"`doi:10.1103/PhysRev.142.350 <https://doi.org/10.1103/PhysRev.142.350>`__."
+"D. R. Penn, “Stability theory of the magnetic phases for a simple model "
+"of the transition metals,” *Phys. Rev.* **142**, 350–365 (1966), "
+"`doi:10.1103/PhysRev.142.350 "
+"<https://doi.org/10.1103/PhysRev.142.350>`__."
 msgstr ""
-"D. R. Penn, “Stability theory of the magnetic phases for a simple model of "
-"the transition metals,” *Phys. Rev.* **142**, 350–365 (1966), "
-"`doi:10.1103/PhysRev.142.350 <https://doi.org/10.1103/PhysRev.142.350>`__."
+"D. R. Penn, “Stability theory of the magnetic phases for a simple model "
+"of the transition metals,” *Phys. Rev.* **142**, 350–365 (1966), "
+"`doi:10.1103/PhysRev.142.350 "
+"<https://doi.org/10.1103/PhysRev.142.350>`__."
 
-#: ../repo/electronic/hubbard_model.rst:392
+#: ../../electronic/hubbard_model.rst:392
 msgid ""
-"E. H. Lieb and F. Y. Wu, “Absence of Mott transition in an exact solution "
-"of the short-range, one-band model in one dimension,” *Phys. Rev. Lett.* "
-"**20**, 1445–1448 (1968), `doi:10.1103/PhysRevLett.20.1445 "
+"E. H. Lieb and F. Y. Wu, “Absence of Mott transition in an exact solution"
+" of the short-range, one-band model in one dimension,” *Phys. Rev. Lett.*"
+" **20**, 1445–1448 (1968), `doi:10.1103/PhysRevLett.20.1445 "
 "<https://doi.org/10.1103/PhysRevLett.20.1445>`__."
 msgstr ""
-"E. H. Lieb and F. Y. Wu, “Absence of Mott transition in an exact solution "
-"of the short-range, one-band model in one dimension,” *Phys. Rev. Lett.* "
-"**20**, 1445–1448 (1968), `doi:10.1103/PhysRevLett.20.1445 "
+"E. H. Lieb and F. Y. Wu, “Absence of Mott transition in an exact solution"
+" of the short-range, one-band model in one dimension,” *Phys. Rev. Lett.*"
+" **20**, 1445–1448 (1968), `doi:10.1103/PhysRevLett.20.1445 "
 "<https://doi.org/10.1103/PhysRevLett.20.1445>`__."
 
-#: ../repo/electronic/hubbard_model.rst:394
+#: ../../electronic/hubbard_model.rst:394
 msgid ""
-"F. H. L. Essler, H. Frahm, F. Göhmann, A. Klümper and V. E. Korepin, *The "
-"One-Dimensional Hubbard Model*, Cambridge University Press (2005)."
+"F. H. L. Essler, H. Frahm, F. Göhmann, A. Klümper and V. E. Korepin, *The"
+" One-Dimensional Hubbard Model*, Cambridge University Press (2005)."
 msgstr ""
-"F. H. L. Essler, H. Frahm, F. Göhmann, A. Klümper and V. E. Korepin, *The "
-"One-Dimensional Hubbard Model*, Cambridge University Press (2005)."
+"F. H. L. Essler, H. Frahm, F. Göhmann, A. Klümper and V. E. Korepin, *The"
+" One-Dimensional Hubbard Model*, Cambridge University Press (2005)."
 
-#: ../repo/electronic/hubbard_model.rst:396
+#: ../../electronic/hubbard_model.rst:396
 msgid ""
 "N. D. Mermin and H. Wagner, “Absence of ferromagnetism or "
-"antiferromagnetism in one- or two-dimensional isotropic Heisenberg models,”"
-" *Phys. Rev. Lett.* **17**, 1133–1136 (1966), "
+"antiferromagnetism in one- or two-dimensional isotropic Heisenberg "
+"models,” *Phys. Rev. Lett.* **17**, 1133–1136 (1966), "
 "`doi:10.1103/PhysRevLett.17.1133 "
 "<https://doi.org/10.1103/PhysRevLett.17.1133>`__."
 msgstr ""
 "N. D. Mermin and H. Wagner, “Absence of ferromagnetism or "
-"antiferromagnetism in one- or two-dimensional isotropic Heisenberg models,”"
-" *Phys. Rev. Lett.* **17**, 1133–1136 (1966), "
+"antiferromagnetism in one- or two-dimensional isotropic Heisenberg "
+"models,” *Phys. Rev. Lett.* **17**, 1133–1136 (1966), "
 "`doi:10.1103/PhysRevLett.17.1133 "
 "<https://doi.org/10.1103/PhysRevLett.17.1133>`__."
 
-#: ../repo/electronic/hubbard_model.rst:398
+#: ../../electronic/hubbard_model.rst:398
 msgid ""
 "W. J. Hehre, R. F. Stewart and J. A. Pople, “Self-consistent molecular-"
 "orbital methods. I. Use of Gaussian expansions of Slater-type atomic "
@@ -1050,36 +1065,37 @@ msgstr ""
 "orbitals,” *J. Chem. Phys.* **51**, 2657–2664 (1969), "
 "`doi:10.1063/1.1672392 <https://doi.org/10.1063/1.1672392>`__."
 
-#: ../repo/electronic/hubbard_model.rst:400
+#: ../../electronic/hubbard_model.rst:400
 msgid ""
-"M. Nakamura, “Tricritical behavior in the extended Hubbard chains,” *Phys. "
-"Rev. B* **61**, 16377–16392 (2000), `doi:10.1103/PhysRevB.61.16377 "
-"<https://doi.org/10.1103/PhysRevB.61.16377>`__."
+"M. Nakamura, “Tricritical behavior in the extended Hubbard chains,” "
+"*Phys. Rev. B* **61**, 16377–16392 (2000), `doi:10.1103/PhysRevB.61.16377"
+" <https://doi.org/10.1103/PhysRevB.61.16377>`__."
 msgstr ""
-"M. Nakamura, “Tricritical behavior in the extended Hubbard chains,” *Phys. "
-"Rev. B* **61**, 16377–16392 (2000), `doi:10.1103/PhysRevB.61.16377 "
-"<https://doi.org/10.1103/PhysRevB.61.16377>`__."
+"M. Nakamura, “Tricritical behavior in the extended Hubbard chains,” "
+"*Phys. Rev. B* **61**, 16377–16392 (2000), `doi:10.1103/PhysRevB.61.16377"
+" <https://doi.org/10.1103/PhysRevB.61.16377>`__."
 
-#: ../repo/electronic/hubbard_model.rst:402
+#: ../../electronic/hubbard_model.rst:402
 msgid ""
-"M. Bénard and J. Paldus, “Stability of Hartree–Fock solutions and symmetry "
-"breaking in the independent particle model,” *J. Chem. Phys.* **72**, "
-"6546–6559 (1980), `doi:10.1063/1.439112 "
+"M. Bénard and J. Paldus, “Stability of Hartree–Fock solutions and "
+"symmetry breaking in the independent particle model,” *J. Chem. Phys.* "
+"**72**, 6546–6559 (1980), `doi:10.1063/1.439112 "
 "<https://doi.org/10.1063/1.439112>`__."
 msgstr ""
-"M. Bénard and J. Paldus, “Stability of Hartree–Fock solutions and symmetry "
-"breaking in the independent particle model,” *J. Chem. Phys.* **72**, "
-"6546–6559 (1980), `doi:10.1063/1.439112 "
+"M. Bénard and J. Paldus, “Stability of Hartree–Fock solutions and "
+"symmetry breaking in the independent particle model,” *J. Chem. Phys.* "
+"**72**, 6546–6559 (1980), `doi:10.1063/1.439112 "
 "<https://doi.org/10.1063/1.439112>`__."
 
-#: ../repo/electronic/hubbard_model.rst:404
+#: ../../electronic/hubbard_model.rst:404
 msgid ""
 "M. Motta et al., “Ground-state properties of the hydrogen chain: "
-"dimerization, insulator-to-metal transition, and magnetic phases,” *Phys. "
-"Rev. X* **10**, 031058 (2020), `doi:10.1103/PhysRevX.10.031058 "
+"dimerization, insulator-to-metal transition, and magnetic phases,” *Phys."
+" Rev. X* **10**, 031058 (2020), `doi:10.1103/PhysRevX.10.031058 "
 "<https://doi.org/10.1103/PhysRevX.10.031058>`__."
 msgstr ""
 "M. Motta et al., “Ground-state properties of the hydrogen chain: "
-"dimerization, insulator-to-metal transition, and magnetic phases,” *Phys. "
-"Rev. X* **10**, 031058 (2020), `doi:10.1103/PhysRevX.10.031058 "
+"dimerization, insulator-to-metal transition, and magnetic phases,” *Phys."
+" Rev. X* **10**, 031058 (2020), `doi:10.1103/PhysRevX.10.031058 "
 "<https://doi.org/10.1103/PhysRevX.10.031058>`__."
+

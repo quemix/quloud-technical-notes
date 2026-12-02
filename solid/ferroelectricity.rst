@@ -46,7 +46,7 @@
 強誘電体を加熱すると、ある温度で自発分極が消え、電場をかけている間だけ分極が生じる相に移る。
 この高温の相を\ **常誘電相**\ （paraelectric phase）、転移温度を\ **キュリー温度**
 :math:`T_{\mathrm C}` と呼ぶ（\ :ref:`ソフトモードの記事<sm-definition>`\ の転移温度 :math:`T_{\mathrm c}` にあたる）。常誘電相では、弱い電場 :math:`E` に比例して分極が生じ、
-電気感受率 :math:`\chi` を使って :math:`P=\varepsilon_0\chi E` と書ける。強誘電体の常誘電相では、
+:ref:`電気感受率<dielectric-constant>` :math:`\chi` を使って :math:`P=\varepsilon_0\chi E` と書ける。強誘電体の常誘電相では、
 :math:`T_{\mathrm C}` に近づくと :math:`\chi` が大きくなり、
 
 .. math::
