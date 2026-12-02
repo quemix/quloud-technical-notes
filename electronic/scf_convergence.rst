@@ -232,7 +232,7 @@ Born–Oppenheimer分子動力学（BOMD）では、直前のイオン配置で�
 Kerkerは :math:`q_0=1`、DIISは直近6組までの残差、Broydenは :math:`H_0=I/\alpha` を使った。
 金属型の :math:`D_m` は :math:`k_{\rm TF}=1` の式\ :eq:`scf-metal-kernel`\ と同じ形なので、:math:`q_0=1` のKerkerでは
 全成分が毎回 :math:`1-\alpha=0.6` 倍になり、更新回数は :math:`L` によらない。
-この模型では、残差をエネルギーの勾配 :math:`-\partial E/\partial x_m` と同一視している。
+この模型では、残差をエネルギーの負の勾配 :math:`-\partial E/\partial x_m` と同一視している。
 
 表の線形混合の列では、セルを長くすると金属型だけが収束条件を外れる。
 

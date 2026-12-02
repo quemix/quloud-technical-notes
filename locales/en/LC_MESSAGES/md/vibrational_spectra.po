@@ -398,7 +398,7 @@ msgstr ""
 
 #: ../../md/vibrational_spectra.rst:174
 msgid "熱平均を取るとピークの面積が赤外強度になる"
-msgstr "Thermal Averaging Connects Peak Area to Infrared Intensity"
+msgstr "The Thermal Average Turns Peak Area into Infrared Intensity"
 
 #: ../../md/vibrational_spectra.rst:176
 msgid ""
@@ -553,7 +553,7 @@ msgstr ""
 
 #: ../../md/vibrational_spectra.rst:244
 msgid "説明用の事例：O–C–Oの四つの振動"
-msgstr "Illustrative Example: Four Vibrations of O–C–O"
+msgstr "Worked Example: Four Vibrations of O–C–O"
 
 #: ../../md/vibrational_spectra.rst:246
 #, python-brace-format

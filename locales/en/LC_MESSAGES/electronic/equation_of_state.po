@@ -418,7 +418,7 @@ msgstr ""
 
 #: ../../electronic/equation_of_state.rst:181
 msgid "説明用の事例：fcc結晶の格子和"
-msgstr "Illustrative Example: Lattice Sum for an fcc Crystal"
+msgstr "Worked Example: Lattice Sum for an fcc Crystal"
 
 #: ../../electronic/equation_of_state.rst:183
 #, python-brace-format

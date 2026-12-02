@@ -599,7 +599,7 @@ msgstr ""
 
 #: ../../electronic/hubbard_model.rst:250
 msgid "説明用の事例"
-msgstr "Illustrative Examples"
+msgstr "Worked Examples"
 
 #: ../../electronic/hubbard_model.rst:253
 msgid "2サイトでのエネルギーとスピン密度"
@@ -635,7 +635,7 @@ msgstr ""
 
 #: ../../electronic/hubbard_model.rst:268
 msgid "開放端と周期境界の有限鎖"
-msgstr "Finite Chains with Open and Periodic Boundaries"
+msgstr "Finite Chains with Open Boundaries and Periodic Boundaries"
 
 #: ../../electronic/hubbard_model.rst:270
 msgid ""
@@ -958,7 +958,7 @@ msgid ""
 msgstr ""
 ":ref:`Spin-Restricted and Unrestricted Calculations<spin_restriction>`, "
 ":ref:`Finite-Chain Levels and Boundary Conditions<finite-chain>`, "
-":ref:`Orbital and Fundamental Gaps<ionization-affinity-gap>`"
+":ref:`Orbital Gap and Fundamental Gap<ionization-affinity-gap>`"
 
 #: ../../electronic/hubbard_model.rst:378
 msgid ":ref:`SSH模型<tb-ssh>`、:ref:`原子を固定した鎖の結合次数波<peierls-bond-order-wave>`"

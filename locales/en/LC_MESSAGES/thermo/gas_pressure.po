@@ -580,7 +580,7 @@ msgstr ""
 
 #: ../../thermo/gas_pressure.rst:243
 msgid "説明用の事例"
-msgstr "Illustrative Examples"
+msgstr "Worked Examples"
 
 #: ../../thermo/gas_pressure.rst:246
 msgid "箱の粒子の質量を4倍にする"

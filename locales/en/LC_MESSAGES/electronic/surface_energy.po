@@ -494,7 +494,7 @@ msgstr ""
 
 #: ../../electronic/surface_energy.rst:211
 msgid "説明用の事例：層数、気相、表面相図"
-msgstr "Illustrative Example: Layer Count, Gas Phase, and Surface Phase Diagram"
+msgstr "Worked Example: Layer Count, Gas Phase, and Surface Phase Diagram"
 
 #: ../../electronic/surface_energy.rst:213
 #, python-brace-format

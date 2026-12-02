@@ -1,0 +1,934 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Technical
+# Notes package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 07:22+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../electronic/scf_convergence.rst:4
+msgid "SCFの収束と密度の混合"
+msgstr "SCF Convergence and Density Mixing"
+
+#: ../../electronic/scf_convergence.rst:6
+msgid ""
+"電子密度からポテンシャルを作り、軌道を解き直すと、初めに置いた密度とは少し違う密度が返ってくる。 "
+"その差を次の入力にどれだけ戻すかで、計算が解に近づくことも、二つの密度の間を行き来することもある。 "
+"この反復を波長ごとに調べると、金属の大きなセルで混合が難しくなる理由が分かる。エネルギーの変化が小さくなった後も、圧力を求めるにはどこまで密度を収束させる必要があるだろうか。"
+msgstr ""
+"When we build the potential from an electron density and solve for the "
+"orbitals again, the resulting density differs slightly from the input. "
+"Depending on how much of that difference goes into the next input, the "
+"calculation can approach a solution or oscillate between two densities. "
+"Examining the iteration one wavelength at a time shows why mixing becomes"
+" difficult in a large metallic cell. Once the energy changes very little,"
+" how much further must the density converge to give a reliable pressure?"
+
+#: ../../electronic/scf_convergence.rst:10
+msgid ""
+"**前提知識**: :ref:`Kohn–Sham方程式<kohn-sham-dft>`、:ref:`基底の打ち切り<basis-set-"
+"cutoff>`、:ref:`金属の占有とスメアリング<metal-bz-integration>`。"
+msgstr ""
+"**Prerequisites**: :ref:`Kohn–Sham Equations <kohn-sham-dft>`, :ref"
+":`Basis-Set Truncation <basis-set-cutoff>`, and :ref:`Metallic "
+"Occupations and Smearing <metal-bz-integration>`."
+
+#: ../../electronic/scf_convergence.rst:12
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../electronic/scf_convergence.rst:14
+msgid "自己無撞着計算（SCF）の残差を定義し、密度誤差の各成分が縮む条件を求める。"
+msgstr ""
+"Define the residual in a self-consistent field (SCF) calculation and "
+"derive the condition under which each component of the density error "
+"shrinks."
+
+#: ../../electronic/scf_convergence.rst:15
+msgid "長波長の密度揺らぎを抑える前処理と、反復の履歴から補正を選ぶ混合法の働きを説明する。"
+msgstr ""
+"Explain how preconditioning suppresses long-wavelength density "
+"fluctuations and how mixing methods use the iteration history to choose a"
+" correction."
+
+#: ../../electronic/scf_convergence.rst:16
+msgid "エネルギーと力・応力の誤差の次数を区別し、目的の量に必要な収束精度を判断する。"
+msgstr ""
+"Distinguish the order of the energy error from that of the force and "
+"stress errors, and judge how tightly to converge the calculation for the "
+"quantity of interest."
+
+#: ../../electronic/scf_convergence.rst:21
+msgid "入力密度、出力密度、残差"
+msgstr "Input Density, Output Density, and Residual"
+
+#: ../../electronic/scf_convergence.rst:23
+msgid ""
+"イオンの位置、セル、電子数を固定する。入力密度 :math:`n` からKohn–Sham方程式を一度解いて 出力密度を作る操作を "
+":math:`F` と書く。反復 :math:`i` で計算できる差が残差 :math:`R_i` である。"
+msgstr ""
+"Hold the ion positions, cell, and electron number fixed. Starting from "
+"the input density :math:`n`, solve the Kohn–Sham equations once to obtain"
+" the output density. Denote this map by :math:`F`. At iteration "
+":math:`i`, the difference between output and input is the residual "
+":math:`R_i`."
+
+#: ../../electronic/scf_convergence.rst:26
+#, python-brace-format
+msgid "n_{\\rm out}=F[n_i],\\qquad R_i=F[n_i]-n_i,\\qquad F[n_*]=n_* ."
+msgstr "n_{\\rm out}=F[n_i],\\qquad R_i=F[n_i]-n_i,\\qquad F[n_*]=n_* ."
+
+#: ../../electronic/scf_convergence.rst:31
+msgid ""
+"求めたい密度 :math:`n_*` はこの写像の不動点である。誤差 :math:`e_i=n_i-n_*` は解を知らないと測れないが、 "
+"残差は出力と入力だけで測れる。どちらの密度も同じ数の電子を含むため、残差の空間積分はゼロになる。"
+msgstr ""
+"The density :math:`n_*` we seek is a fixed point of this map. Measuring "
+"the error :math:`e_i=n_i-n_*` requires knowing the solution, but the "
+"output and input alone give the residual. Both densities contain the same"
+" number of electrons, so the spatial integral of the residual is zero."
+
+#: ../../electronic/scf_convergence.rst:34
+#, python-brace-format
+msgid ""
+"ここでは（Hartree）原子単位を使い、クーロン核は波数表示で :math:`4\\pi/G^2` "
+"となる。入力密度をわずかに変えると、有効ポテンシャルは :math:`\\delta v_{\\rm eff}=K\\delta n` "
+"だけ変わる。核 :math:`K=\\delta(v_{\\rm H}+v_{\\rm xc})/\\delta n` には "
+"Hartree項と交換相関項が入る。独立粒子の静的応答 :math:`\\chi_0` はこのポテンシャル変化を出力密度の変化に写す。 "
+"解の近くで一次まで取れば、"
+msgstr ""
+"We use Hartree atomic units, in which the Coulomb kernel in reciprocal "
+"space is :math:`4\\pi/G^2`. A small change in the input density changes "
+"the effective potential by :math:`\\delta v_{\\rm eff}=K\\delta n`. The "
+"kernel :math:`K=\\delta(v_{\\rm H}+v_{\\rm xc})/\\delta n` includes the "
+"Hartree and exchange-correlation terms. The static independent-particle "
+"response :math:`\\chi_0` maps this potential change to a change in the "
+"output density. To first order near the solution,"
+
+#: ../../electronic/scf_convergence.rst:39
+#, python-brace-format
+msgid ""
+"\\delta n_{\\rm out}=\\chi_0 K\\delta n,\\qquad\n"
+"R_i\\simeq -D e_i,\\qquad D=I-\\chi_0 K ."
+msgstr ""
+"\\delta n_{\\rm out}=\\chi_0 K\\delta n,\\qquad\n"
+"R_i\\simeq -D e_i,\\qquad D=I-\\chi_0 K ."
+
+#: ../../electronic/scf_convergence.rst:45
+msgid ""
+":math:`I` は恒等演算子である。Hartree項だけを残してクーロン核を :math:`v` とすると、 ポテンシャルに作用する誘電行列は"
+" :math:`\\varepsilon=I-v\\chi_0` となる（乱雑位相近似）。 密度に作用する :math:`D` "
+"では積の順序が逆になる。一様な系の各波数では両者は同じ数になる。"
+msgstr ""
+"Here :math:`I` is the identity operator. If we keep only the Hartree term"
+" and denote the Coulomb kernel by :math:`v`, the dielectric matrix acting"
+" on the potential is :math:`\\varepsilon=I-v\\chi_0` (the random phase "
+"approximation). In :math:`D`, which acts on the density, the factors "
+"appear in reverse order. In a homogeneous system the two matrices give "
+"the same scalar at each wave number."
+
+#: ../../electronic/scf_convergence.rst:52
+msgid "線形混合で誤差が縮む条件"
+msgstr "When Linear Mixing Reduces the Error"
+
+#: ../../electronic/scf_convergence.rst:54
+msgid ""
+"残差の一定割合 :math:`\\alpha` を入力に戻す方法を **線形混合** という。 式\\ :eq:`scf-response`\\ "
+"を代入すると、誤差の更新は"
+msgstr ""
+"Adding a fixed fraction :math:`\\alpha` of the residual to the input is "
+"called **linear mixing**. Substituting Equation :eq:`scf-response` gives "
+"the error update"
+
+#: ../../electronic/scf_convergence.rst:57
+#, python-brace-format
+msgid "n_{i+1}=n_i+\\alpha R_i,\\qquad e_{i+1}\\simeq(I-\\alpha D)e_i"
+msgstr "n_{i+1}=n_i+\\alpha R_i,\\qquad e_{i+1}\\simeq(I-\\alpha D)e_i"
+
+#: ../../electronic/scf_convergence.rst:62
+#, python-brace-format
+msgid ""
+"となる。:math:`D` が対角化でき、その固有値がすべて実数で正とする。:math:`\\chi_0` が負の半定値で :math:`K` "
+"が正の半定値なら、 :math:`D` は対称行列 :math:`I+(-\\chi_0)^{1/2}K(-\\chi_0)^{1/2}` "
+"と相似なので、この仮定が成り立つ。固有値 :math:`\\lambda` に沿う誤差は 1回で "
+":math:`1-\\alpha\\lambda` 倍になる。この数が負なら符号が反転し、絶対値が1以上なら誤差は減衰しない。 "
+"すべての成分が減衰する条件は :math:`0<\\alpha<2/\\lambda_{\\max}` である。"
+msgstr ""
+"Assume that :math:`D` is diagonalizable and that all its eigenvalues are "
+"real and positive. If :math:`\\chi_0` is negative semidefinite and "
+":math:`K` is positive semidefinite, this assumption holds because "
+":math:`D` is similar to the symmetric matrix "
+":math:`I+(-\\chi_0)^{1/2}K(-\\chi_0)^{1/2}`. For an eigenvalue "
+":math:`\\lambda`, each iteration multiplies the corresponding error "
+"component by :math:`1-\\alpha\\lambda`. A negative factor reverses the "
+"sign of that component. If the magnitude of the factor is one or greater,"
+" the component does not decay. All components decay if and only if "
+":math:`0<\\alpha<2/\\lambda_{\\max}`."
+
+#: ../../electronic/scf_convergence.rst:67
+#, python-brace-format
+msgid ""
+"最大と最小の固有値の成分が同じ絶対値で縮むように選ぶと、1回あたりの縮小率の最大値 "
+":math:`\\max_\\lambda|1-\\alpha\\lambda|` が最小になる。 "
+":math:`1-\\alpha\\lambda_{\\min}=-(1-\\alpha\\lambda_{\\max})` を解けば"
+msgstr ""
+"Choosing the mixing fraction so that the components with the largest and "
+"smallest eigenvalues shrink by the same factor in magnitude minimizes the"
+" largest one-step contraction factor "
+":math:`\\max_\\lambda|1-\\alpha\\lambda|`. Solving "
+":math:`1-\\alpha\\lambda_{\\min}=-(1-\\alpha\\lambda_{\\max})` gives"
+
+#: ../../electronic/scf_convergence.rst:70
+msgid ""
+"\\alpha_{\\rm opt}=\\frac{2}{\\lambda_{\\max}+\\lambda_{\\min}},\\qquad\n"
+"\\rho_{\\rm opt}=\\frac{\\kappa-1}{\\kappa+1},\\quad\n"
+"\\kappa=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}} ."
+msgstr ""
+"\\alpha_{\\rm opt}=\\frac{2}{\\lambda_{\\max}+\\lambda_{\\min}},\\qquad\n"
+"\\rho_{\\rm opt}=\\frac{\\kappa-1}{\\kappa+1},\\quad\n"
+"\\kappa=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}} ."
+
+#: ../../electronic/scf_convergence.rst:77
+#, python-brace-format
+msgid ""
+":math:`\\rho_{\\rm opt}` は、このとき最も遅い成分が1回の更新で縮む割合である。 固有値の比 "
+":math:`\\kappa` が大きいと、小さな混合割合で振動を止めても小さな固有値に対応する誤差は1回の更新でほとんど減らない。 "
+"これは線形化した反復の性質で、初期密度が解から遠い場合の収束を保証する条件ではない。"
+msgstr ""
+"Here :math:`\\rho_{\\rm opt}` is the contraction factor per update for "
+"the slowest component at this mixing fraction. For a large eigenvalue "
+"ratio :math:`\\kappa`, a small mixing fraction may stop the oscillation, "
+"yet each update barely reduces the error associated with a small "
+"eigenvalue. This result describes the linearized iteration. It gives no "
+"guarantee of convergence when the initial density is far from the "
+"solution."
+
+#: ../../electronic/scf_convergence.rst:84
+msgid "電荷のスロッシングとKerker型の前処理"
+msgstr "Charge Sloshing and Kerker Preconditioning"
+
+#: ../../electronic/scf_convergence.rst:86
+#, python-brace-format
+msgid ""
+"金属のセルの片側に電子がわずかに偏ると、長距離のHartreeポテンシャルが次の反復で電子を反対側に押し戻す。 "
+"偏りが向きを変えながら過大に補正される振動を **電荷のスロッシング** と呼ぶ。 "
+"3次元の一様金属で交換相関核を省き、長波長の応答をThomas–Fermi近似で表そう。 :math:`G=|\\boldsymbol "
+"G|>0`、遮蔽波数を :math:`k_{\\rm TF}`\\ （:math:`k_{\\rm TF}^2=4\\pi g(E_{\\rm "
+"F})`、:math:`g(E_{\\rm F})` は単位体積あたりのFermi準位の状態密度）とすると"
+msgstr ""
+"If electrons accumulate slightly on one side of a metallic cell, the "
+"long-range Hartree potential pushes them back to the other side at the "
+"next iteration. Repeated overcorrection reverses the imbalance on "
+"successive iterations, producing an oscillation called **charge "
+"sloshing**. Consider a homogeneous three-dimensional metal, omit the "
+"exchange-correlation kernel, and describe the long-wavelength response "
+"with the Thomas–Fermi approximation. With :math:`G=|\\boldsymbol G|>0` "
+"and Thomas–Fermi screening wave number :math:`k_{\\rm TF}` "
+"(:math:`k_{\\rm TF}^2=4\\pi g(E_{\\rm F})`, where :math:`g(E_{\\rm F})` "
+"is the density of states per unit volume at the Fermi level), we obtain"
+
+#: ../../electronic/scf_convergence.rst:91
+msgid ""
+"v(G)=\\frac{4\\pi}{G^2},\\quad \\chi_0(G)\\simeq-\\frac{k_{\\rm "
+"TF}^2}{4\\pi},\n"
+"\\qquad D(G)\\simeq 1+\\frac{k_{\\rm TF}^2}{G^2} ."
+msgstr ""
+"v(G)=\\frac{4\\pi}{G^2},\\quad \\chi_0(G)\\simeq-\\frac{k_{\\rm "
+"TF}^2}{4\\pi},\n"
+"\\qquad D(G)\\simeq 1+\\frac{k_{\\rm TF}^2}{G^2} ."
+
+#: ../../electronic/scf_convergence.rst:97
+msgid ""
+"長さ :math:`L` の方向の最小波数は :math:`2\\pi/L` である。セルを2倍にすると、その成分の :math:`D-1` "
+"は4倍になる。 一方、ギャップのある一様な絶縁体を模した長波長応答 :math:`\\chi_0(G)\\propto-G^2` "
+"なら、この発散は起こらない。"
+msgstr ""
+"Along a cell dimension of length :math:`L`, the smallest wave number is "
+":math:`2\\pi/L`. Doubling this length quadruples :math:`D-1` for that "
+"component. By contrast, a long-wavelength response of the form "
+":math:`\\chi_0(G)\\propto-G^2`, modeling a homogeneous insulator with a "
+"gap, has no such divergence."
+
+#: ../../electronic/scf_convergence.rst:100
+msgid "Kerker型の前処理 [ScfKerker]_ は、混合前の残差を波数ごとに重み付けする。"
+msgstr ""
+"Kerker preconditioning [ScfKerker]_ weights the residual at each wave "
+"number before mixing."
+
+#: ../../electronic/scf_convergence.rst:102
+#, python-brace-format
+msgid ""
+"n_{i+1}(G)=n_i(G)+\\alpha P(G)R_i(G),\\qquad\n"
+"P(G)=\\frac{G^2}{G^2+q_0^2} ."
+msgstr ""
+"n_{i+1}(G)=n_i(G)+\\alpha P(G)R_i(G),\\qquad\n"
+"P(G)=\\frac{G^2}{G^2+q_0^2} ."
+
+#: ../../electronic/scf_convergence.rst:108
+#, python-brace-format
+msgid ""
+":math:`q_0` はどの波長から補正を抑えるかを決める逆長さである。 上の金属模型では :math:`q_0=k_{\\rm TF}` "
+"と置くと :math:`P(G)D(G)=1` になり、全波長で誤差が同じ割合で縮む。 電子数を担う :math:`G=0` "
+"成分は初めから固定しておく。"
+msgstr ""
+"The inverse length :math:`q_0` sets the wavelength scale beyond which the"
+" correction is suppressed. In the metallic model above, choosing "
+":math:`q_0=k_{\\rm TF}` gives :math:`P(G)D(G)=1`, so the error contracts "
+"by the same factor at every wavelength. The :math:`G=0` component fixes "
+"the electron number and is held constant from the outset."
+
+#: ../../electronic/scf_convergence.rst:115
+msgid "Pulay混合で過去の残差を打ち消す"
+msgstr "Canceling Past Residuals with Pulay Mixing"
+
+#: ../../electronic/scf_convergence.rst:117
+msgid ""
+"複数の方向の誤差が混じると、一つの残差からは解の方向を決めにくい。 PulayのDIIS（direct inversion in the "
+"iterative subspace） [ScfPulay]_ を密度混合に用いると、 "
+"過去の入力と出力から次の入力を組み立てられる。同じ考え方は、それ以前にAnderson混合 [ScfAnderson]_ として示されている。"
+msgstr ""
+"When the error has components in several directions, a single residual "
+"gives little guidance about the direction of the solution. In density "
+"mixing, Pulay's direct inversion in the iterative subspace (DIIS) "
+"[ScfPulay]_ combines previous inputs and outputs to construct the next "
+"input. Anderson presented the same idea earlier as Anderson mixing "
+"[ScfAnderson]_."
+
+#: ../../electronic/scf_convergence.rst:121
+#, python-brace-format
+msgid ""
+"履歴にある入力を :math:`n_j`、残差を :math:`R_j` とする。係数 :math:`c_j` の和を1に保てば、 "
+"線形化した写像では、組み合わせた密度での残差は残差の同じ組み合わせになる。 実数の密度に対し、残差の内積行列を "
+":math:`B_{jk}=\\langle R_j,R_k\\rangle` と定める。 残差のノルムの2乗の半分に制約項を加えた量は"
+msgstr ""
+"Let the stored inputs be :math:`n_j` and the corresponding residuals "
+":math:`R_j`. If the coefficients :math:`c_j` sum to one, the residual at "
+"the combined density is the same linear combination of residuals for the "
+"linearized map. For real densities, define the matrix of residual inner "
+"products by :math:`B_{jk}=\\langle R_j,R_k\\rangle`. Adding a constraint "
+"term to half the squared norm of the combined residual gives"
+
+#: ../../electronic/scf_convergence.rst:126
+#, python-brace-format
+msgid ""
+"\\mathcal L=\\tfrac12 c^{\\mathsf T}Bc-\\eta(\\boldsymbol 1^{\\mathsf "
+"T}c-1)"
+msgstr ""
+"\\mathcal L=\\tfrac12 c^{\\mathsf T}Bc-\\eta(\\boldsymbol 1^{\\mathsf "
+"T}c-1)"
+
+#: ../../electronic/scf_convergence.rst:131
+msgid ""
+"である。:math:`\\boldsymbol 1` は全成分が1の列ベクトル、:math:`\\eta` はLagrange乗数である。 "
+":math:`c` と :math:`\\eta` で微分すると、求める係数と次の入力は"
+msgstr ""
+"Here :math:`\\boldsymbol 1` is a column vector of ones and :math:`\\eta` "
+"is a Lagrange multiplier. Differentiating with respect to :math:`c` and "
+":math:`\\eta` gives the following equations for the coefficients and the "
+"next input."
+
+#: ../../electronic/scf_convergence.rst:134
+#, python-brace-format
+msgid ""
+"Bc=\\eta\\boldsymbol 1,\\qquad \\boldsymbol 1^{\\mathsf T}c=1,\\qquad\n"
+"n_{i+1}=\\sum_j c_j(n_j+\\alpha R_j)"
+msgstr ""
+"Bc=\\eta\\boldsymbol 1,\\qquad \\boldsymbol 1^{\\mathsf T}c=1,\\qquad\n"
+"n_{i+1}=\\sum_j c_j(n_j+\\alpha R_j)"
+
+#: ../../electronic/scf_convergence.rst:140
+msgid ""
+"となる。似た残差だけが履歴に残ると係数を決めにくくなるため、履歴の長さや線形従属の扱いも反復に効く。 この混合法と、不完全な基底による\\ "
+":ref:`Pulay応力<pulay-stress>`\\ は、同じ人名を含む別の概念である。"
+msgstr ""
+"If the history contains only similar residuals, the coefficients are "
+"difficult to determine. The history length and the treatment of linear "
+"dependence therefore affect the iteration. This mixing method and "
+":ref:`Pulay stress <pulay-stress>` from an incomplete basis set are "
+"distinct concepts that bear Pulay's name."
+
+#: ../../electronic/scf_convergence.rst:146
+msgid "Broyden混合で密度の応答を見積もる"
+msgstr "Estimating the Density Response with Broyden Mixing"
+
+#: ../../electronic/scf_convergence.rst:148
+#, python-brace-format
+msgid ""
+"Broyden法 [ScfBroyden]_ は残差の変化を使ってヤコビ行列の近似を更新する。例えば :math:`D=-\\partial "
+"R/\\partial n` の 近似 :math:`H_i` を使い、:math:`H_i s_i=R_i` を解いて密度を "
+":math:`s_i` だけ進める。 次に測った残差との差を :math:`y_i=R_i-R_{i+1}` とすれば、更新後の行列には "
+":math:`H_{i+1}s_i=y_i` を要求できる。この条件を満たすランク1の補正の一つは"
+msgstr ""
+"Broyden's method [ScfBroyden]_ uses changes in the residual to update an "
+"approximate Jacobian. For example, approximate :math:`D=-\\partial "
+"R/\\partial n` by :math:`H_i`, solve :math:`H_i s_i=R_i`, and take the "
+"density step :math:`s_i`. Given the difference :math:`y_i=R_i-R_{i+1}` "
+"between the current and the next residual, we can require the updated "
+"matrix to satisfy :math:`H_{i+1}s_i=y_i`. One rank-one correction that "
+"meets this condition gives"
+
+#: ../../electronic/scf_convergence.rst:153
+msgid "H_{i+1}=H_i+\\frac{(y_i-H_i s_i)s_i^{\\mathsf T}}{s_i^{\\mathsf T}s_i} ."
+msgstr "H_{i+1}=H_i+\\frac{(y_i-H_i s_i)s_i^{\\mathsf T}}{s_i^{\\mathsf T}s_i} ."
+
+#: ../../electronic/scf_convergence.rst:158
+msgid ""
+"この補正を加えると、更新後の行列は、直前の密度変化から二つの反復の残差の差を再現する。電子状態計算向けにはJohnsonの改良法 "
+"[ScfJohnson]_ もある。 計算事例で使うQuantum "
+"ESPRESSOは密度をBroyden型で混合し、``mixing_beta`` は混合の割合、``mixing_mode`` "
+"は組み合わせる遮蔽（前処理）の種類 （``'plain'``、``'TF'``、``'local-TF'``）を指定する "
+"[BasisQeInput]_。 OpenMXの ``scf.Mixing.Type`` に指定する ``RMM-DIISK`` "
+"は、波数空間で表した電子密度を、Kerker型の重みを付けたPulay型の方法（RMM-DIIS）で混合する方式である "
+"[ScfOpenmxMixing]_。"
+msgstr ""
+"With this correction, the updated matrix maps the last density change to "
+"the difference between the residuals at the two iterations. Johnson "
+"developed a modified method for electronic structure calculations "
+"[ScfJohnson]_. The calculation examples use Quantum ESPRESSO, which mixes"
+" the density using a Broyden-type method. The parameter ``mixing_beta`` "
+"sets the mixing fraction and ``mixing_mode`` selects the type of "
+"screening (preconditioning) to use with it (``'plain'``, ``'TF'``, or "
+"``'local-TF'``) [BasisQeInput]_. In OpenMX, setting ``scf.Mixing.Type`` "
+"to ``RMM-DIISK`` mixes the electron density in Fourier space using a "
+"Pulay-type method (RMM-DIIS) with a Kerker-weighted metric "
+"[ScfOpenmxMixing]_."
+
+#: ../../electronic/scf_convergence.rst:166
+msgid "フェルミ準位付近の占有の振動"
+msgstr "Occupation Oscillations Near the Fermi Level"
+
+#: ../../electronic/scf_convergence.rst:168
+msgid ""
+"金属では、二つの準位が反復のたびにフェルミ準位をまたぐと、電子の占有先が交代する。 "
+"このような入れ替わりは密度を不連続に変え、解の近くで写像を線形化する根拠を失わせる。 \\ :ref:`スメアリング<smearing>`\\ "
+"を使うと、準位が動いても占有数が連続的に変化する。 幅を広げると写像は滑らかになるが、計算する占有分布とエネルギーも変わる。"
+msgstr ""
+"In a metal, if two levels cross the Fermi level at each iteration, the "
+"electrons switch between them. Such switches change the density "
+"discontinuously, undermining the linearization of the map near the "
+"solution. With :ref:`smearing <smearing>`, the occupations vary "
+"continuously as the levels move. Increasing the width smooths the map, "
+"but it also changes the calculated occupation distribution and energy."
+
+#: ../../electronic/scf_convergence.rst:176
+msgid "エネルギーと力・応力の収束判定"
+msgstr "Convergence Criteria for Energy, Forces, and Stress"
+
+#: ../../electronic/scf_convergence.rst:178
+msgid ""
+"自己無撞着な基底状態では、電子数を保つ密度変化に対してエネルギーが停留する [DftHohenberg1964]_ "
+"[DftKohnSham1965]_。 微分可能なエネルギー汎関数を固定構造・固定基底で展開すると、一次項は化学ポテンシャル "
+":math:`\\mu` と 電子数変化の積 :math:`\\mu\\int e_i\\,d\\boldsymbol r=0` "
+"になる。二次変分を :math:`A` とすれば"
+msgstr ""
+"At a self-consistent ground state, the energy is stationary under density"
+" variations that conserve electron number [DftHohenberg1964]_ "
+"[DftKohnSham1965]_. Expanding a differentiable energy functional at fixed"
+" structure and basis gives a first-order term equal to the chemical "
+"potential :math:`\\mu` times the change in electron number, namely "
+":math:`\\mu\\int e_i\\,d\\boldsymbol r=0`. Writing the second variation "
+"as :math:`A` gives"
+
+#: ../../electronic/scf_convergence.rst:182
+msgid "E[n_*+e_i]-E[n_*]=\\tfrac12\\langle e_i,A e_i\\rangle+O(\\|e_i\\|^3)."
+msgstr "E[n_*+e_i]-E[n_*]=\\tfrac12\\langle e_i,A e_i\\rangle+O(\\|e_i\\|^3)."
+
+#: ../../electronic/scf_convergence.rst:187
+msgid ""
+"入力密度から一度だけ軌道を解いて評価するHarris–Foulkesエネルギーも、自己無撞着点近傍で一次の誤差が消える [ScfHarris]_ "
+"[ScfFoulkes]_。ただし、連続する2回のエネルギー差は、真の解とのエネルギー差とは異なる。 Quantum ESPRESSOの "
+"``conv_thr`` はSCFによるエネルギー誤差の推定値に対する閾値（セル全体、Ry）である [BasisQeInput]_。"
+msgstr ""
+"The Harris–Foulkes energy, evaluated by solving for the orbitals just "
+"once from the input density, also has vanishing first-order error near "
+"self-consistency [ScfHarris]_ [ScfFoulkes]_. However, the energy change "
+"between successive iterations need not equal the energy error relative to"
+" the true solution. In Quantum ESPRESSO, ``conv_thr`` is a threshold on "
+"the estimated SCF energy error for the entire cell, in Ry "
+"[BasisQeInput]_."
+
+#: ../../electronic/scf_convergence.rst:191
+#, python-brace-format
+msgid ""
+"一方、イオン座標を :math:`X` とすると、イオンに働くHellmann–Feynman力には :math:`-\\int "
+"n\\,\\partial v_{\\rm ext}/\\partial X\\,d\\boldsymbol r` が入る。 密度を "
+":math:`e_i` だけ誤ったとき、この項の誤差は :math:`e_i` の一次である。 "
+"ひずみに関する微分から求める応力にも、一般に一次の誤差が残る。 "
+"密度誤差を1桁減らすと、エネルギー誤差は約2桁減るが、力の誤差は約1桁しか減らない。 そのため、エネルギー誤差の推定値（``conv_thr`` "
+"など）で止めた計算では、力や応力がまだ収束していないことがある。構造緩和では同じ構造のままSCF閾値を厳しくし、 "
+"力や応力の差が、緩和で判定したい力や応力より小さくなったかを調べる。"
+msgstr ""
+"For an ion coordinate :math:`X`, by contrast, the Hellmann–Feynman force "
+"on the ion contains :math:`-\\int n\\,\\partial v_{\\rm ext}/\\partial "
+"X\\,d\\boldsymbol r`. A density error :math:`e_i` gives this term an "
+"error of first order in :math:`e_i`. Stress, obtained by differentiating "
+"with respect to strain, generally retains a first-order error as well. "
+"Reducing the density error by one order of magnitude reduces the energy "
+"error by about two orders, but the force error by only about one. Forces "
+"or stress may therefore still be unconverged when the estimated energy "
+"error reaches the stopping threshold (such as ``conv_thr``). For "
+"structural relaxation, tighten the SCF threshold at the same structure "
+"and check whether the resulting changes in forces or stress are below the"
+" force or stress threshold used to judge relaxation."
+
+#: ../../electronic/scf_convergence.rst:201
+msgid "初期密度と複数の自己無撞着解"
+msgstr "Initial Densities and Multiple Self-Consistent Solutions"
+
+#: ../../electronic/scf_convergence.rst:203
+msgid ""
+"孤立原子の密度の重ね合わせは初期値の一例である。電子数が等しくても、初期のスピン配置が異なれば 別の不動点に達しうる。\\ "
+":ref:`スピン非制限計算<spin_restriction>`\\ や\\ :ref:`Hubbard模型の平均場<hubbard-mean-"
+"field>`\\ では、 残差が小さいことだけから最低エネルギーの解かどうかを決められない。"
+msgstr ""
+"One possible initial density is a superposition of isolated-atom "
+"densities. Even with the same electron number, different initial spin "
+"configurations can reach different fixed points. In :ref:`spin-"
+"unrestricted calculations <spin_restriction>` or the :ref:`mean field of "
+"the Hubbard model <hubbard-mean-field>`, a small residual alone cannot "
+"establish whether the solution has the lowest energy."
+
+#: ../../electronic/scf_convergence.rst:207
+msgid ""
+"Born–Oppenheimer分子動力学（BOMD）では、直前のイオン配置で求めた密度や軌道を次の初期値に使える。 "
+"ただし直前の密度をそのまま初期値に使うと時間反転対称性が崩れ、SCF誤差が力に残ると全エネルギーが系統的にずれうる。 拡張ラグランジアンBOMD "
+"[ScfNiklasson]_ は、密度の補助自由度を時間反転対称に時間発展させて初期値を作る。"
+msgstr ""
+"In Born–Oppenheimer molecular dynamics (BOMD), the density or orbitals "
+"from the previous ion configuration can provide the next initial guess. "
+"However, using the previous density directly breaks time-reversal "
+"symmetry. If SCF errors persist in the forces, the total energy can drift"
+" systematically. Extended Lagrangian BOMD [ScfNiklasson]_ constructs the "
+"initial guess by propagating auxiliary density degrees of freedom in a "
+"time-reversal symmetric manner."
+
+#: ../../electronic/scf_convergence.rst:214
+msgid "説明用の事例：周期セルの密度応答"
+msgstr "Worked Example: Density Response in a Periodic Cell"
+
+#: ../../electronic/scf_convergence.rst:216
+msgid ""
+"長波長成分の働きだけを取り出すため、1方向に並ぶ密度の余弦成分を使う。長さとエネルギーを模型単位で測り、 "
+":math:`m=1,\\ldots,L/2`、:math:`G_m=2\\pi m/L` とする。各成分の振幅 :math:`x_m` に強さ "
+":math:`h` の 外場が :math:`b_m=1/m` の重みで結合する。次のエネルギーの停留条件を残差ゼロの方程式として解く。"
+msgstr ""
+"To isolate the role of long wavelengths, we use cosine components of the "
+"density along one direction. We measure length and energy in model units "
+"and take :math:`m=1,\\ldots,L/2` and :math:`G_m=2\\pi m/L`. Each "
+"amplitude :math:`x_m` couples to an external field of strength :math:`h` "
+"with weight :math:`b_m=1/m`. We solve for the stationary point of the "
+"following energy by setting the residual to zero."
+
+#: ../../electronic/scf_convergence.rst:220
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"E(x,h)&=\\tfrac12\\sum_m D_m x_m^2-h\\sum_m b_m x_m,\\\\\n"
+"R_m&=h b_m-D_m x_m,\\qquad x_{*,m}=h b_m/D_m .\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"E(x,h)&=\\tfrac12\\sum_m D_m x_m^2-h\\sum_m b_m x_m,\\\\\n"
+"R_m&=h b_m-D_m x_m,\\qquad x_{*,m}=h b_m/D_m .\n"
+"\\end{aligned}"
+
+#: ../../electronic/scf_convergence.rst:228
+#, python-brace-format
+msgid ""
+"金属型は :math:`D_m=1+1/G_m^2`、絶縁体型は :math:`D_m=1+1/(1+G_m^2)` とした。 "
+"この模型はバンドを解かず、金属と絶縁体の長波長応答を直接与える。 :math:`h=1`、初期密度 "
+":math:`x=0`、:math:`\\alpha=0.4` とし、 "
+":math:`\\|R_i\\|_2/\\|R_0\\|_2<10^{-8}` に初めて達する更新回数を数えた。 Kerkerは "
+":math:`q_0=1`、DIISは直近6組までの残差、Broydenは :math:`H_0=I/\\alpha` を使った。 金属型の "
+":math:`D_m` は :math:`k_{\\rm TF}=1` の式\\ :eq:`scf-metal-kernel`\\ "
+"と同じ形なので、:math:`q_0=1` のKerkerでは 全成分が毎回 :math:`1-\\alpha=0.6` 倍になり、更新回数は "
+":math:`L` によらない。 この模型では、残差をエネルギーの負の勾配 :math:`-\\partial E/\\partial x_m` "
+"と同一視している。"
+msgstr ""
+"We use :math:`D_m=1+1/G_m^2` for a metal-like response and "
+":math:`D_m=1+1/(1+G_m^2)` for an insulator-like response. The model "
+"specifies the long-wavelength responses of a metal and an insulator "
+"directly, without a band-structure calculation. We take :math:`h=1`, the "
+"initial density :math:`x=0`, and :math:`\\alpha=0.4`, and count the "
+"updates until :math:`\\|R_i\\|_2/\\|R_0\\|_2<10^{-8}` first holds. Kerker"
+" mixing uses :math:`q_0=1`, DIIS uses residuals from up to the six most "
+"recent iterations, and Broyden mixing uses :math:`H_0=I/\\alpha`. The "
+"metal-like response :math:`D_m` has the same form as the response for "
+":math:`k_{\\rm TF}=1` in Equation :eq:`scf-metal-kernel`. With "
+":math:`q_0=1`, Kerker mixing therefore multiplies every error component "
+"by :math:`1-\\alpha=0.6` at each update, so the update count is "
+"independent of :math:`L`. In this model the residual is the negative "
+"energy gradient :math:`-\\partial E/\\partial x_m`."
+
+#: ../../electronic/scf_convergence.rst:237
+msgid "表の線形混合の列では、セルを長くすると金属型だけが収束条件を外れる。"
+msgstr ""
+"In the linear mixing column of the table, only the metal-like response "
+"fails the convergence condition as the cell grows longer."
+
+#: ../../electronic/scf_convergence.rst:239
+msgid "セル長と応答の型を変えたときの更新回数"
+msgstr "Number of updates for different cell lengths and response types."
+
+#: ../../electronic/scf_convergence.rst:242
+msgid "応答"
+msgstr "Response"
+
+#: ../../electronic/scf_convergence.rst:243
+msgid ":math:`L`"
+msgstr ":math:`L`"
+
+#: ../../electronic/scf_convergence.rst:244
+msgid "線形"
+msgstr "Linear mixing"
+
+#: ../../electronic/scf_convergence.rst:245
+msgid "Kerker"
+msgstr "Kerker"
+
+#: ../../electronic/scf_convergence.rst:246
+msgid "DIIS"
+msgstr "DIIS"
+
+#: ../../electronic/scf_convergence.rst:247
+msgid "Broyden"
+msgstr "Broyden"
+
+#: ../../electronic/scf_convergence.rst:248
+#: ../../electronic/scf_convergence.rst:254
+#: ../../electronic/scf_convergence.rst:260
+msgid "金属型"
+msgstr "Metal-like"
+
+#: ../../electronic/scf_convergence.rst:249
+#: ../../electronic/scf_convergence.rst:253
+#: ../../electronic/scf_convergence.rst:267
+#: ../../electronic/scf_convergence.rst:271
+msgid "8"
+msgstr "8"
+
+#: ../../electronic/scf_convergence.rst:250
+#: ../../electronic/scf_convergence.rst:268
+msgid "30"
+msgstr "30"
+
+#: ../../electronic/scf_convergence.rst:251
+#: ../../electronic/scf_convergence.rst:257
+#: ../../electronic/scf_convergence.rst:263
+msgid "37"
+msgstr "37"
+
+#: ../../electronic/scf_convergence.rst:252
+#: ../../electronic/scf_convergence.rst:270
+msgid "5"
+msgstr "5"
+
+#: ../../electronic/scf_convergence.rst:255
+#: ../../electronic/scf_convergence.rst:273
+msgid "16"
+msgstr "16"
+
+#: ../../electronic/scf_convergence.rst:256
+#: ../../electronic/scf_convergence.rst:262
+msgid "発散"
+msgstr "Diverges"
+
+#: ../../electronic/scf_convergence.rst:258
+#: ../../electronic/scf_convergence.rst:282
+msgid "12"
+msgstr "12"
+
+#: ../../electronic/scf_convergence.rst:259
+#: ../../electronic/scf_convergence.rst:283
+msgid "14"
+msgstr "14"
+
+#: ../../electronic/scf_convergence.rst:261
+#: ../../electronic/scf_convergence.rst:279
+msgid "32"
+msgstr "32"
+
+#: ../../electronic/scf_convergence.rst:264
+msgid "22"
+msgstr "22"
+
+#: ../../electronic/scf_convergence.rst:265
+msgid "17"
+msgstr "17"
+
+#: ../../electronic/scf_convergence.rst:266
+#: ../../electronic/scf_convergence.rst:272
+#: ../../electronic/scf_convergence.rst:278
+msgid "絶縁体型"
+msgstr "Insulator-like"
+
+#: ../../electronic/scf_convergence.rst:269
+msgid "65"
+msgstr "65"
+
+#: ../../electronic/scf_convergence.rst:274
+msgid "29"
+msgstr "29"
+
+#: ../../electronic/scf_convergence.rst:275
+msgid "174"
+msgstr "174"
+
+#: ../../electronic/scf_convergence.rst:276
+msgid "9"
+msgstr "9"
+
+#: ../../electronic/scf_convergence.rst:277
+msgid "13"
+msgstr "13"
+
+#: ../../electronic/scf_convergence.rst:280
+msgid "28"
+msgstr "28"
+
+#: ../../electronic/scf_convergence.rst:281
+msgid "615"
+msgstr "615"
+
+#: ../../electronic/scf_convergence.rst:285
+msgid ""
+"金属型の :math:`L=16` では :math:`D_1=7.48` で、線形混合は最長波長の誤差を毎回約 :math:`-1.99` "
+"倍する。 \\ :numref:`fig-scf-mixing-errors`\\ の左で、この系列だけが右上がりになる。 "
+"一方、絶縁体型では長波長を抑えすぎると収束が遅れる。表では同じKerker因子を使うと :math:`L=32` の絶縁体型に615回を要する。"
+msgstr ""
+"For the metal-like response with :math:`L=16`, we have :math:`D_1=7.48`, "
+"and linear mixing multiplies the longest-wavelength error by about "
+":math:`-1.99` at each iteration. Only this curve rises in the left panel "
+"of :numref:`fig-scf-mixing-errors`. For the insulator-like response, "
+"however, suppressing long wavelengths too strongly slows convergence. The"
+" table shows that with the same Kerker factor the insulator-like case at "
+":math:`L=32` takes 615 updates."
+
+#: ../../electronic/scf_convergence.rst:290
+msgid "金属型で線形混合の残差が増大し、他の3法では減衰する。密度誤差の方向を固定すると共役な力とエネルギーの誤差は異なる傾きを示す。"
+msgstr ""
+"For the metal-like response, the residual grows with linear mixing and "
+"decays with the other three methods. For a density error in a fixed "
+"direction, the errors in conjugate force and energy have different "
+"slopes."
+
+#: ../../electronic/scf_convergence.rst:295
+msgid "左は金属型（:math:`L=16`）で4法により密度を更新したときの相対残差（水平線は停止閾値）。右は密度を解から一定方向にずらしたときのエネルギーと共役な力の絶対誤差。"
+msgstr ""
+"The left panel shows the relative residual as four methods update the "
+"density for the metal-like response (:math:`L=16`). The horizontal line "
+"marks the stopping threshold. The right panel shows the absolute errors "
+"in energy and conjugate force when the density is displaced from the "
+"solution in a fixed direction."
+
+#: ../../electronic/scf_convergence.rst:297
+#, python-brace-format
+msgid ""
+"外場に共役な力は :math:`-\\partial E/\\partial h=\\sum_m b_m x_m` "
+"である。右図では、同じ金属型の系で :math:`x=(1+t)x_*` と置き、:math:`t` を1から :math:`10^{-6}` "
+"まで変えた。相対残差は :math:`|t|`、 エネルギー誤差は :math:`t^2\\sum_m D_m "
+"x_{*,m}^2/2`、力の絶対誤差は :math:`|t\\sum_m b_m x_{*,m}|` となる。 "
+"両対数で測った傾きはそれぞれ2と1である。"
+msgstr ""
+"The force conjugate to the external field is :math:`-\\partial "
+"E/\\partial h=\\sum_m b_m x_m`. In the right panel we use the same metal-"
+"like system, set :math:`x=(1+t)x_*`, and vary :math:`t` from 1 to "
+":math:`10^{-6}`. The relative residual is :math:`|t|`, the energy error "
+"is :math:`t^2\\sum_m D_m x_{*,m}^2/2`, and the absolute force error is "
+":math:`|t\\sum_m b_m x_{*,m}|`. On a log-log plot against relative "
+"residual, the energy error has slope 2 and the force error has slope 1."
+
+#: ../../electronic/scf_convergence.rst:305
+msgid "解釈と限界"
+msgstr "Interpretation and Limitations"
+
+#: ../../electronic/scf_convergence.rst:307
+msgid ""
+"この小さな模型は1方向の線形応答を指定している。実際の3次元結晶の反復回数や最適な混合割合は、 "
+"密度の非線形な応答、構造、占有、基底、初期値、前処理によって変わる。極端に近づいた原子や縮退した占有、 "
+"競合する磁気解が原因のときは、混合割合を小さくするだけでは解決しない。"
+msgstr ""
+"This small model specifies the linear response along one direction. In a "
+"real three-dimensional crystal the iteration count and optimal mixing "
+"fraction depend on the nonlinear density response, structure, "
+"occupations, basis, initial guess, and preconditioning. If the difficulty"
+" arises from atoms that are extremely close together, degenerate "
+"occupations, or competing magnetic solutions, reducing the mixing "
+"fraction alone will not resolve it."
+
+#: ../../electronic/scf_convergence.rst:311
+msgid ""
+"SCFの残差が小さいとは、選んだ計算条件で密度が自己無撞着になったという意味である。 \\ "
+":ref:`k点サンプリング<kpoint_sampling>`、\\ :ref:`基底の打ち切り<basis-set-"
+"cutoff>`、スメアリング幅を変えたときの "
+"物性値の収束には、それぞれ独立の検討が要る。ハイブリッド汎関数での交換の扱いや、共役勾配法などによる "
+"軌道の直接最小化では、反復の対象や誤差の測り方も変わる。"
+msgstr ""
+"A small SCF residual means that the density is self-consistent for the "
+"chosen calculation conditions. Convergence of the physical quantity of "
+"interest with respect to :ref:`k-point sampling <kpoint_sampling>`, :ref"
+":`basis-set truncation <basis-set-cutoff>`, and smearing width requires a"
+" separate check for each. The iterative variables and error measures also"
+" change when treating exchange in hybrid functionals or minimizing "
+"directly over orbitals, for example by the conjugate gradient method."
+
+#: ../../electronic/scf_convergence.rst:317
+msgid "関連資料"
+msgstr "Related Materials"
+
+#: ../../electronic/scf_convergence.rst:319
+msgid ":ref:`structure-optimization`"
+msgstr ":ref:`structure-optimization`"
+
+#: ../../electronic/scf_convergence.rst:320
+msgid ""
+"`CuとSiのk点収束 <https://example.quloud-"
+"platform.quemix.com/kpoints/kpoint_convergence.html>`_ と `計算条件と圧力のばらつき "
+"<https://example.quloud-platform.quemix.com/kpoints/reproduction.html>`_"
+msgstr ""
+"`How Many k-Points Are Needed? Convergence for Metallic Cu and "
+"Semiconducting Si <https://example.quloud-"
+"platform.quemix.com/kpoints/kpoint_convergence.html>`_ and `Calculation "
+"Conditions and Reproduction Procedure <https://example.quloud-"
+"platform.quemix.com/kpoints/reproduction.html>`_ (pressure variations)."
+
+#: ../../electronic/scf_convergence.rst:322
+msgid ""
+"`Cuの格子定数 <https://example.quloud-"
+"platform.quemix.com/cu_lattice/lattice_constant.html>`_"
+msgstr ""
+"`Determining the Lattice Constant of Cu from Energy and Stress "
+"<https://example.quloud-"
+"platform.quemix.com/cu_lattice/lattice_constant.html>`_"
+
+#: ../../electronic/scf_convergence.rst:325
+msgid "参考文献"
+msgstr "References"
+
+#: ../../electronic/scf_convergence.rst:327
+msgid ""
+"DFTK developers, `Self-consistent field methods "
+"<https://docs.dftk.org/stable/guide/self_consistent_field/>`_."
+msgstr ""
+"DFTK developers, `Self-consistent field methods "
+"<https://docs.dftk.org/stable/guide/self_consistent_field/>`_."
+
+#: ../../electronic/scf_convergence.rst:329
+msgid ""
+"G. P. Kerker, “Efficient iteration scheme for self-consistent "
+"pseudopotential calculations,” *Phys. Rev. B* **23**, 3082–3084 (1981), "
+"`doi:10.1103/PhysRevB.23.3082 "
+"<https://doi.org/10.1103/PhysRevB.23.3082>`__."
+msgstr ""
+"G. P. Kerker, “Efficient iteration scheme for self-consistent "
+"pseudopotential calculations,” *Phys. Rev. B* **23**, 3082–3084 (1981), "
+"`doi:10.1103/PhysRevB.23.3082 "
+"<https://doi.org/10.1103/PhysRevB.23.3082>`__."
+
+#: ../../electronic/scf_convergence.rst:331
+msgid ""
+"P. Pulay, “Convergence acceleration of iterative sequences. The case of "
+"SCF iteration,” *Chem. Phys. Lett.* **73**, 393–398 (1980), "
+"`doi:10.1016/0009-2614(80)80396-4 "
+"<https://doi.org/10.1016/0009-2614(80)80396-4>`__."
+msgstr ""
+"P. Pulay, “Convergence acceleration of iterative sequences. The case of "
+"SCF iteration,” *Chem. Phys. Lett.* **73**, 393–398 (1980), "
+"`doi:10.1016/0009-2614(80)80396-4 "
+"<https://doi.org/10.1016/0009-2614(80)80396-4>`__."
+
+#: ../../electronic/scf_convergence.rst:333
+msgid ""
+"D. G. Anderson, “Iterative procedures for nonlinear integral equations,” "
+"*J. ACM* **12**, 547–560 (1965), `doi:10.1145/321296.321305 "
+"<https://doi.org/10.1145/321296.321305>`__."
+msgstr ""
+"D. G. Anderson, “Iterative procedures for nonlinear integral equations,” "
+"*J. ACM* **12**, 547–560 (1965), `doi:10.1145/321296.321305 "
+"<https://doi.org/10.1145/321296.321305>`__."
+
+#: ../../electronic/scf_convergence.rst:335
+msgid ""
+"C. G. Broyden, “A class of methods for solving nonlinear simultaneous "
+"equations,” *Math. Comp.* **19**, 577–593 (1965), "
+"`doi:10.1090/S0025-5718-1965-0198670-6 "
+"<https://doi.org/10.1090/S0025-5718-1965-0198670-6>`__."
+msgstr ""
+"C. G. Broyden, “A class of methods for solving nonlinear simultaneous "
+"equations,” *Math. Comp.* **19**, 577–593 (1965), "
+"`doi:10.1090/S0025-5718-1965-0198670-6 "
+"<https://doi.org/10.1090/S0025-5718-1965-0198670-6>`__."
+
+#: ../../electronic/scf_convergence.rst:337
+msgid ""
+"D. D. Johnson, “Modified Broyden's method for accelerating convergence in"
+" self-consistent calculations,” *Phys. Rev. B* **38**, 12807–12813 "
+"(1988), `doi:10.1103/PhysRevB.38.12807 "
+"<https://doi.org/10.1103/PhysRevB.38.12807>`__."
+msgstr ""
+"D. D. Johnson, “Modified Broyden's method for accelerating convergence in"
+" self-consistent calculations,” *Phys. Rev. B* **38**, 12807–12813 "
+"(1988), `doi:10.1103/PhysRevB.38.12807 "
+"<https://doi.org/10.1103/PhysRevB.38.12807>`__."
+
+#: ../../electronic/scf_convergence.rst:339
+msgid ""
+"J. Harris, “Simplified method for calculating the energy of weakly "
+"interacting fragments,” *Phys. Rev. B* **31**, 1770–1779 (1985), "
+"`doi:10.1103/PhysRevB.31.1770 "
+"<https://doi.org/10.1103/PhysRevB.31.1770>`__."
+msgstr ""
+"J. Harris, “Simplified method for calculating the energy of weakly "
+"interacting fragments,” *Phys. Rev. B* **31**, 1770–1779 (1985), "
+"`doi:10.1103/PhysRevB.31.1770 "
+"<https://doi.org/10.1103/PhysRevB.31.1770>`__."
+
+#: ../../electronic/scf_convergence.rst:341
+msgid ""
+"W. M. C. Foulkes and R. Haydock, “Tight-binding models and density-"
+"functional theory,” *Phys. Rev. B* **39**, 12520–12536 (1989), "
+"`doi:10.1103/PhysRevB.39.12520 "
+"<https://doi.org/10.1103/PhysRevB.39.12520>`__."
+msgstr ""
+"W. M. C. Foulkes and R. Haydock, “Tight-binding models and density-"
+"functional theory,” *Phys. Rev. B* **39**, 12520–12536 (1989), "
+"`doi:10.1103/PhysRevB.39.12520 "
+"<https://doi.org/10.1103/PhysRevB.39.12520>`__."
+
+#: ../../electronic/scf_convergence.rst:343
+msgid ""
+"A. M. N. Niklasson, “Extended Born–Oppenheimer molecular dynamics,” "
+"*Phys. Rev. Lett.* **100**, 123004 (2008), "
+"`doi:10.1103/PhysRevLett.100.123004 "
+"<https://doi.org/10.1103/PhysRevLett.100.123004>`__."
+msgstr ""
+"A. M. N. Niklasson, “Extended Born–Oppenheimer molecular dynamics,” "
+"*Phys. Rev. Lett.* **100**, 123004 (2008), "
+"`doi:10.1103/PhysRevLett.100.123004 "
+"<https://doi.org/10.1103/PhysRevLett.100.123004>`__."
+
+#: ../../electronic/scf_convergence.rst:345
+msgid ""
+"OpenMX developers, “SCF convergence basics,” *OpenMX Ver. 4.0 User's "
+"Manual*, Sec. 16.1, `https://openmx-square.org/openmx_man4.0/s16_1_scf-"
+"convergence-overview.html <https://openmx-square.org/openmx_man4.0"
+"/s16_1_scf-convergence-overview.html>`__."
+msgstr ""
+"OpenMX developers, “SCF convergence basics,” *OpenMX Ver. 4.0 User's "
+"Manual*, Sec. 16.1, `https://openmx-square.org/openmx_man4.0/s16_1_scf-"
+"convergence-overview.html <https://openmx-square.org/openmx_man4.0"
+"/s16_1_scf-convergence-overview.html>`__."
+

@@ -46,6 +46,7 @@ solid/soft_mode
 solid/landau_theory
 md/index
 md/ensembles
+md/constraints
 md/heating_simulation
 md/rdf
 md/vibrational_spectra
@@ -90,6 +91,7 @@ electronic/dft_settings
 electronic/exchange_correlation
 electronic/orbital_energy_gap
 electronic/pseudopotential_basis
+electronic/scf_convergence
 electronic/structure_optimization
 electronic/equation_of_state
 electronic/defects_migration
@@ -101,6 +103,7 @@ solid/crystal_properties
 solid/ferroelectricity
 solid/polarization
 solid/ferroelectric_origin
+solid/dielectric_response
 solid/peierls_instability
 math/index
 hilbert/index

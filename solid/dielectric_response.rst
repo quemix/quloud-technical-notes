@@ -131,7 +131,7 @@
 長波長の静電極限では、横波の格子振動の分極は波数に垂直で、縦方向の分極電荷を生まない。
 電場で駆動したとき、横波の固有角振動数 :math:`\omega_{\rm TO}` は式\ :eq:`der-scalar-response`\ の分母がゼロになる **極** として現れる。
 これに対して電荷を外部から与えずに縦波を立てると、Gaussの法則 :math:`\boldsymbol q\cdot\boldsymbol D=0` により、
-縦成分は :math:`D_\parallel=0` となる。縦電場が有限であれば、:math:`D_\parallel=\varepsilon_0\varepsilon(\omega)E_\parallel` を
+縦成分は :math:`D_\parallel=0` となる。縦電場がゼロでなければ、:math:`D_\parallel=\varepsilon_0\varepsilon(\omega)E_\parallel` を
 満たすには :math:`\varepsilon(\omega)=0` が必要である。これが縦波の固有角振動数 :math:`\omega_{\rm LO}` を決める **零点** である。
 
 一つの極性モードでは、零点の条件を解き、その結果を静的な応答と組み合わせると
