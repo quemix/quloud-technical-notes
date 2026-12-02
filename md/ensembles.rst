@@ -99,11 +99,11 @@ NVE・NVT・NPTで固定する量
      - 孤立系の運動
    * - NVT（カノニカル）
      - 粒子数、体積、熱浴の温度
-     - 系のエネルギー、瞬間の温度、内部圧力
+     - 系のエネルギー、瞬間の温度、\ :ref:`内部圧力<virial-pressure>`
      - 指定体積での平均圧力
    * - NPT（等温等圧）
      - 粒子数、熱浴の温度、外圧
-     - 体積、系のエネルギー、瞬間の温度、内部圧力
+     - 体積、系のエネルギー、瞬間の温度、\ :ref:`内部圧力<virial-pressure>`
      - 外圧のもとでの平均体積や構造
 
 NVEでは、運動エネルギー :math:`K` とポテンシャルエネルギー :math:`U` が
@@ -181,7 +181,7 @@ Nosé–Hoover法は補助変数を使う決定論的な方法で、
 --------------------
 
 * `気体のモル体積 <https://example.quloud-platform.quemix.com/gas_laws/argon_molar_volume.html>`__
-  では、温度と体積を指定して平均圧力を求める。熱浴を使うNVTでは、圧力が応答となる。
+  では、温度と体積を指定して\ :ref:`平均圧力<gas-pressure>`\ を求める。熱浴を使うNVTでは、圧力が応答となる。
 * `CO₂の赤外スペクトル <https://example.quloud-platform.quemix.com/co2_ir/ir_spectrum.html>`__
   では、熱浴を外したNVEの軌跡から\ :ref:`分子振動<vibrational-spectra>`\ を読み取る。熱浴による運動の変化を
   避け、初速度で与えたエネルギーが振動としてどう現れるかを調べる。

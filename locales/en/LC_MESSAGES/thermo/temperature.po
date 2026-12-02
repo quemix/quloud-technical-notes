@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:04+0900\n"
+"POT-Creation-Date: 2026-12-02 22:42+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -486,6 +486,11 @@ msgstr "Related Materials"
 #: ../../thermo/temperature.rst:196
 msgid ":ref:`分子動力学法の温度制御<thermostat-barostat>`"
 msgstr ":ref:`Temperature Control in Molecular Dynamics <thermostat-barostat>`"
+
+#: ../../thermo/temperature.rst:197
+msgid ":ref:`気体の圧力と分子の運動<gas-pressure>`"
+msgstr ""
+":ref:`Gas Pressure and Molecular Motion <gas-pressure>`"
 
 #~ msgid ":math:`N` 個の粒子からなる系を考える。運動エネルギーを"
 #~ msgstr "Consider a system of :math:`N` particles. Take the kinetic energy to be"

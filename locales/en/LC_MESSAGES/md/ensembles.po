@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:09+0900\n"
+"POT-Creation-Date: 2026-12-02 22:42+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -242,8 +242,10 @@ msgid "粒子数、体積、熱浴の温度"
 msgstr "Particle count, volume, thermostat temperature"
 
 #: ../../md/ensembles.rst:102
-msgid "系のエネルギー、瞬間の温度、内部圧力"
-msgstr "System energy, instantaneous temperature, internal pressure"
+msgid "系のエネルギー、瞬間の温度、\\ :ref:`内部圧力<virial-pressure>`"
+msgstr ""
+"System energy, instantaneous temperature, :ref:`internal pressure "
+"<virial-pressure>`"
 
 #: ../../md/ensembles.rst:103
 msgid "指定体積での平均圧力"
@@ -258,8 +260,10 @@ msgid "粒子数、熱浴の温度、外圧"
 msgstr "Particle count, thermostat temperature, external pressure"
 
 #: ../../md/ensembles.rst:106
-msgid "体積、系のエネルギー、瞬間の温度、内部圧力"
-msgstr "Volume, system energy, instantaneous temperature, internal pressure"
+msgid "体積、系のエネルギー、瞬間の温度、\\ :ref:`内部圧力<virial-pressure>`"
+msgstr ""
+"Volume, system energy, instantaneous temperature, :ref:`internal pressure "
+"<virial-pressure>`"
 
 #: ../../md/ensembles.rst:107
 msgid "外圧のもとでの平均体積や構造"
@@ -417,13 +421,14 @@ msgstr "Choosing a Method in the Calculation Examples"
 #: ../../md/ensembles.rst:183
 msgid ""
 "`気体のモル体積 <https://example.quloud-"
-"platform.quemix.com/gas_laws/argon_molar_volume.html>`__ "
-"では、温度と体積を指定して平均圧力を求める。熱浴を使うNVTでは、圧力が応答となる。"
+"platform.quemix.com/gas_laws/argon_molar_volume.html>`__ では、温度と体積を指定して\\ "
+":ref:`平均圧力<gas-pressure>`\\ を求める。熱浴を使うNVTでは、圧力が応答となる。"
 msgstr ""
-"In `Molar Volume of a Gas <https://example.quloud-"
-"platform.quemix.com/gas_laws/argon_molar_volume.html>`__, the temperature"
-" and volume are specified to obtain the average pressure. Under NVT, with"
-" a thermostat, the pressure is the response."
+"In `Molar Volume of a Gas "
+"<https://example.quloud-platform.quemix.com/gas_laws/argon_molar_volume.html>`__, "
+"the temperature and volume are specified to obtain the :ref:`average "
+"pressure <gas-pressure>`. Under NVT, with a thermostat, the pressure is the "
+"response."
 
 #: ../../md/ensembles.rst:185
 msgid ""
