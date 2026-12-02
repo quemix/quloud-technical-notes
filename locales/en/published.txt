@@ -55,6 +55,7 @@ md/mlip
 thermo/index
 thermo/state_functions
 thermo/temperature
+thermo/gas_pressure
 thermo/internal_energy
 thermo/enthalpy
 thermo/entropy
@@ -80,6 +81,7 @@ ml/appendix/bayes_theorem
 electronic/index
 electronic/spin_treatment
 electronic/spin_restriction
+electronic/hubbard_model
 electronic/density_matrix_analysis
 electronic/lowdin
 electronic/pdos
