@@ -24,10 +24,9 @@ msgid "分子シミュレーション"
 msgstr "Molecular Simulation"
 
 #: ../../md/index.rst:4
-msgid "原子の運動を計算する方法と、軌跡から構造や相の変化、原子の拡散を読み取る方法を学びます。拡散の温度依存性を、1回の移動で越えるエネルギー障壁と結びつけて考えます。"
+msgid "原子の運動を計算する方法と、軌跡から構造や相の変化、分子の振動、原子の拡散を読み取る方法を学びます。拡散の温度依存性を、1回の移動で越えるエネルギー障壁と結びつけて考えます。"
 msgstr ""
-"Learn how to simulate atomic motion and read trajectories to identify "
-"changes in structure and phase, as well as atomic diffusion. Relate the "
-"temperature dependence of diffusion to the energy barrier an atom crosses"
-" in a single hop."
-
+"Learn how to calculate atomic motion and how to identify structural and "
+"phase changes, molecular vibrations, and atomic diffusion from "
+"trajectories. Relate the temperature dependence of diffusion to the "
+"energy barrier crossed in a single jump."

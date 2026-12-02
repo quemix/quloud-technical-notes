@@ -48,6 +48,7 @@ md/index
 md/ensembles
 md/heating_simulation
 md/rdf
+md/vibrational_spectra
 md/diffusion
 md/thermal_activation
 md/mlip
@@ -88,9 +89,12 @@ electronic/exchange_correlation
 electronic/orbital_energy_gap
 electronic/pseudopotential_basis
 electronic/structure_optimization
+electronic/equation_of_state
 electronic/defects_migration
 electronic/defect_formation
 electronic/neb
+electronic/surface_energy
+electronic/surfaces
 solid/crystal_properties
 solid/ferroelectricity
 solid/polarization

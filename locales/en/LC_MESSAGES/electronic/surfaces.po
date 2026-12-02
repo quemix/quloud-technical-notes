@@ -1,0 +1,31 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Technical
+# Notes package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 18:36+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../electronic/surfaces.rst:4
+msgid "表面"
+msgstr "Surfaces"
+
+#: ../../electronic/surfaces.rst:6
+msgid "結晶の一部を板状に切り出し、表面を作るのに必要なエネルギーを求めます。表面に出入りする原子を数え、温度と気体の分圧によってどの表面構造が安定になるかを学びます。"
+msgstr ""
+"Cut a slab from a crystal and find the energy required to create a "
+"surface. Account for the atoms exchanged with the gas and learn which "
+"surface structure is stable as temperature and gas partial pressure vary."

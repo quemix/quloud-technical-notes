@@ -1,0 +1,1006 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Technical
+# Notes package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 19:06+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../electronic/surface_energy.rst:4
+msgid "表面エネルギーと表面相図"
+msgstr "Surface Energy and Surface Phase Diagrams"
+
+#: ../../electronic/surface_energy.rst:6
+msgid ""
+"同じ結晶面でも、気相から原子を取り込むと、表面に並ぶ原子の数や配置が変わる。 "
+"原子数の異なる二つの構造のどちらが安定かを知るには、結晶表面のエネルギーに加え、 "
+"出入りした原子が気相で持っていた自由エネルギーも数える。これにより、分圧や温度を変えたときに 安定な表面が入れ替わる条件を求められる。"
+msgstr ""
+"Even on the same crystal face, taking up atoms from the gas phase changes"
+" the number and arrangement of surface atoms. To compare structures with "
+"different numbers of atoms, we account not only for the energy of the "
+"crystal surface but also for the free energy of the exchanged atoms in "
+"the gas phase. This gives the conditions under which the stable surface "
+"changes as partial pressure or temperature varies."
+
+#: ../../electronic/surface_energy.rst:11
+msgid ""
+"**前提知識**: :ref:`variable-cell-optimization`、:ref:`defect-formation`、:ref"
+":`chemical-potential-limits`、:ref:`chemical-potential`"
+msgstr ""
+"**Prerequisites**: :ref:`variable-cell-optimization`, :ref:`defect-"
+"formation`, :ref:`chemical-potential-limits`, :ref:`chemical-potential`"
+
+#: ../../electronic/surface_energy.rst:13
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../electronic/surface_energy.rst:15
+msgid "スラブの二つの表面に由来するエネルギーをバルクの寄与から分け、層数と真空層に対する収束を判断する。"
+msgstr ""
+"Separate the energy of the two surfaces of a slab from the bulk "
+"contribution, and assess convergence with respect to slab and vacuum "
+"thicknesses."
+
+#: ../../electronic/surface_energy.rst:16
+msgid "同じ裏面を持つスラブを用いて、組成の違う表面の安定性を比較する。"
+msgstr ""
+"Compare the stability of surfaces with different compositions using slabs"
+" that share the same back surface."
+
+#: ../../electronic/surface_energy.rst:17
+msgid "二原子分子の分配関数から気相の化学ポテンシャルを求め、表面相図の境界を温度と分圧に読み替える。"
+msgstr ""
+"Obtain the gas-phase chemical potential from the partition function of a "
+"diatomic molecule, and express surface phase boundaries in terms of "
+"temperature and partial pressure."
+
+#: ../../electronic/surface_energy.rst:22
+msgid "結晶を板状に切り出すスラブ模型"
+msgstr "The Slab Model: Cutting a Slice from a Crystal"
+
+#: ../../electronic/surface_energy.rst:24
+msgid ""
+"周期境界条件で表面を作るには、調べたい格子面に平行な板（スラブ）と真空層を一つのセルに収めて繰り返す。 "
+"面内には無限に広い表面ができる。面内の格子定数は、対象の結晶を支えるバルクに合わせる。 "
+"セルを厚くする操作には二種類あり、それぞれ抑える相互作用が違う。"
+msgstr ""
+"To model a surface under periodic boundary conditions, put a slab "
+"parallel to the target lattice plane and a vacuum layer in one cell and "
+"repeat it. This produces a surface of infinite lateral extent. Set the "
+"in-plane lattice constants to those of the underlying bulk crystal. There"
+" are two ways to thicken the cell, each suppressing a different "
+"interaction."
+
+#: ../../electronic/surface_energy.rst:28
+msgid "結晶の層を増やすと、表と裏の緩和や電子状態が分離し、中央の層がバルクに近づく。"
+msgstr ""
+"Increasing the number of crystal layers decouples the relaxations and "
+"electronic states of the front and back surfaces, bringing the central "
+"layers closer to the bulk."
+
+#: ../../electronic/surface_energy.rst:29
+msgid "真空を厚くすると、向かい合う周期像の電子密度の重なりが減る。スラブに双極子がある場合には静電場も検討する。"
+msgstr ""
+"Increasing the vacuum thickness reduces the overlap of electron density "
+"between opposing periodic images. If the slab has a dipole, also examine "
+"the electrostatic field."
+
+#: ../../electronic/surface_energy.rst:31
+msgid "片方の厚さを固定してもう片方を増やし、表面エネルギーや候補間の差の変化を見ると、 どちらの有限サイズ効果が判定に残っているかを区別できる。"
+msgstr ""
+"Hold one thickness fixed and increase the other. By tracking how the "
+"surface energy or the differences between candidates change, you can "
+"distinguish which finite-size effect still affects the result."
+
+#: ../../electronic/surface_energy.rst:37
+msgid "等価な二面の表面エネルギー"
+msgstr "Surface Energy of Two Equivalent Surfaces"
+
+#: ../../electronic/surface_energy.rst:39
+#, python-brace-format
+msgid ""
+"単体のバルクから、上下の表面が等価なスラブを切り出す。 バルク1原子あたりのエネルギーを :math:`e_{\\rm b}`、原子数を "
+":math:`N`、片面の面積を :math:`A` とすれば、 静止格子での表面エネルギー（片面・単位面積あたり）は、厚いスラブの極限で"
+msgstr ""
+"Cut a slab with equivalent top and bottom surfaces from an elemental bulk "
+"crystal. Let :math:`e_{\\rm b}` be the bulk energy per atom, :math:`N` the "
+"number of atoms, and :math:`A` the area of one face. In the thick-slab "
+"limit, the static-lattice surface energy per face per unit area is"
+
+#: ../../electronic/surface_energy.rst:43
+msgid "\\gamma=\\lim_{N\\to\\infty}\\frac{E_{\\rm slab}(N)-N e_{\\rm b}}{2A}"
+msgstr "\\gamma=\\lim_{N\\to\\infty}\\frac{E_{\\rm slab}(N)-N e_{\\rm b}}{2A}"
+
+#: ../../electronic/surface_energy.rst:48
+msgid ""
+"となる。スラブとバルクのエネルギー差は二つの表面を作る仕事である。例えば表面が一つのセルにつき二つとも同じように再構成すれば、 その仕事を "
+":math:`2A` で割ると片面の値になる。多成分の系では、各元素の原子数 :math:`N_i` に対応する リザーバーからの寄与 "
+":math:`\\sum_i N_i\\mu_i` を引く。上下の終端が異なると、この方法で得るのは二面の平均である。"
+msgstr ""
+"The difference between slab and bulk energies is the work required to "
+"create two surfaces. For example, if both surfaces reconstruct "
+"identically, dividing that work by :math:`2A` gives the value for one "
+"surface. In a multicomponent system, subtract the reservoir contribution "
+":math:`\\sum_i N_i\\mu_i` corresponding to the number of atoms "
+":math:`N_i` of each element. If the top and bottom terminations differ, "
+"this procedure yields the average of their surface energies."
+
+#: ../../electronic/surface_energy.rst:55
+msgid "層数に比例して増える参照エネルギーの誤差"
+msgstr "Reference-Energy Error That Grows with Layer Count"
+
+#: ../../electronic/surface_energy.rst:57
+#, python-brace-format
+msgid ""
+"厚いスラブのエネルギーを :math:`E_{\\rm slab}(N)=N e_{\\rm b}+2A\\gamma+r_N` と書く。 ここで"
+" :math:`r_N` は両面が独立になると消える補正である。別計算で得た参照値が :math:`e_{\\rm ref}=e_{\\rm "
+"b}-\\delta` なら、有限の :math:`N` で見積もった表面エネルギーは"
+msgstr ""
+"Write the energy of a thick slab as :math:`E_{\\rm slab}(N)=N e_{\\rm "
+"b}+2A\\gamma+r_N`, where :math:`r_N` is a correction that vanishes once "
+"the two surfaces become independent. If the reference from a separate "
+"calculation is :math:`e_{\\rm ref}=e_{\\rm b}-\\delta`, the surface "
+"energy estimated at finite :math:`N` is"
+
+#: ../../electronic/surface_energy.rst:61
+#, python-brace-format
+msgid "\\gamma_N^{\\rm ref}=\\gamma+\\frac{r_N}{2A}+\\frac{N\\delta}{2A}"
+msgstr "\\gamma_N^{\\rm ref}=\\gamma+\\frac{r_N}{2A}+\\frac{N\\delta}{2A}"
+
+#: ../../electronic/surface_energy.rst:66
+msgid ""
+"となる。厚さとともに小さくなるはずの :math:`r_N` と違い、参照の小さな誤差は層数とともに増幅される。 "
+"この誤差を抑えるには、バルクとスラブで格子定数、基底、逆空間の積分精度をそろえる。"
+msgstr ""
+"Unlike :math:`r_N`, which should decrease with thickness, a small error "
+"in the reference is amplified as the slab gains layers. To suppress this "
+"error, match the lattice constants, basis sets, and Brillouin-zone "
+"integration accuracy of the bulk and slab calculations."
+
+#: ../../electronic/surface_energy.rst:69
+#, python-brace-format
+msgid ""
+"同じ断面・終端で層を増やした一連の :math:`E_{\\rm slab}` からも参照を取れる。 "
+"隣り合う厚さでエネルギー差を追加原子数で割る方法 [SurfBoettger]_ と、 厚い領域で直線に当てはめる方法 [SurfFM]_ "
+"がある。後者では傾きがバルク1原子のエネルギー、 切片が二面の過剰エネルギーになる。薄いスラブの両面が干渉する領域を含めれば、切片にも誤差が残る。"
+msgstr ""
+"A bulk reference can also be obtained from a series of :math:`E_{\\rm "
+"slab}` at increasing layer counts and with the same cross section and "
+"termination. One method divides the energy difference between successive "
+"thicknesses by the number of added atoms [SurfBoettger]_. The other fits "
+"a straight line to the thick-slab regime [SurfFM]_. In the latter, the "
+"slope gives the bulk energy per atom and the intercept gives the excess "
+"energy of the two surfaces. Including thin slabs whose two surfaces "
+"interact leaves an error in the intercept as well."
+
+#: ../../electronic/surface_energy.rst:77
+msgid "非対称スラブの裏面と擬水素"
+msgstr "Back-Surface Treatment and Pseudo-hydrogen in Asymmetric Slabs"
+
+#: ../../electronic/surface_energy.rst:79
+msgid ""
+"一方の面だけを再構成・吸着させると、裏面の結合が切れたまま残ることがある。 "
+"裏面の原子をバルク位置に固定すると土台の変形を抑えられる。未結合の軌道（ダングリングボンド）を "
+"水素や擬水素で終端すると、そこに生じる状態と表面の電子とのやりとりを抑えられる。 "
+"裏面のどの原子座標を固定するかと、ダングリングボンドに何個の電子を供給するかは、別々に決める。"
+msgstr ""
+"Reconstructing only one face or placing adsorbates on it can leave broken"
+" bonds on the back surface. Fixing the back-surface atoms at bulk "
+"positions suppresses deformation of the support. Terminating dangling "
+"bonds with hydrogen or pseudo-hydrogen suppresses interaction between the"
+" states formed there and the surface electrons. Which back-surface "
+"coordinates to fix and how many electrons to supply to the dangling bonds"
+" are separate choices."
+
+#: ../../electronic/surface_energy.rst:84
+msgid ""
+"四配位のIII–V族化合物を結合ごとに数えると、III族は :math:`3/4` 個、V族は :math:`5/4` 個の価電子を "
+"各結合に供給する。裏面のIII族には :math:`5/4` 個、V族には :math:`3/4` 個を供給する擬水素を置くと "
+"結合あたり2電子になる [SurfShiraishi]_ 。分数はこの模型で擬水素に与える価数を表す。 "
+"表面再構成での占有の目安には電子計数則がある [SurfPashley]_ 。 "
+"同じ面積・裏面終端・固定条件の候補を比べると、表裏が十分に分離した極限で裏面の寄与が差から消える。"
+msgstr ""
+"In a fourfold-coordinated III–V compound, a group III atom contributes "
+":math:`3/4` valence electrons per bond and a group V atom contributes "
+":math:`5/4`. Placing pseudo-hydrogen that supplies :math:`5/4` electrons "
+"on back-surface group III atoms and :math:`3/4` on group V atoms gives "
+"two electrons per bond [SurfShiraishi]_. The fractions are the pseudo-"
+"hydrogen valences assigned in this model. The electron-counting rule "
+"provides a guide to occupancies in surface reconstructions "
+"[SurfPashley]_. When comparing candidates with the same area, back-"
+"surface termination, and constraints, the back-surface contribution "
+"cancels out of the differences once the front and back are sufficiently "
+"separated."
+
+#: ../../electronic/surface_energy.rst:93
+msgid "真空中の電場と双極子補正"
+msgstr "Electric Field in the Vacuum and Dipole Correction"
+
+#: ../../electronic/surface_energy.rst:95
+msgid ""
+"中性の板でも、表側と裏側で電荷の分布が違えば面に垂直な双極子を持ちうる。 "
+"孤立した板の静電ポテンシャルは、十分遠くでは両側で別々の定数に近づく。これを周期的につなぐと、 "
+"真空に人工的な一様電場が生じ、ポテンシャルが傾く。真空中に補償する双極子層を置く双極子補正は、 この人工的な電場を打ち消す "
+"[SurfNeugebauer]_ [SurfBengtsson]_ 。 "
+"補正後も真空厚を増やしたときのエネルギー差と、真空領域のポテンシャルが平らになるかが、周期像の影響の指標になる。"
+msgstr ""
+"Even a neutral slab can have a dipole normal to the surface if its charge"
+" distribution differs between the front and back. Far from an isolated "
+"slab, the electrostatic potential tends toward different constants on "
+"opposite sides. Joining these sides periodically creates a spurious "
+"uniform electric field in the vacuum and tilts the potential. A dipole "
+"correction places a compensating dipole layer in the vacuum to cancel "
+"this field [SurfNeugebauer]_ [SurfBengtsson]_. After correction, the "
+"change in energy differences with increasing vacuum thickness and whether"
+" the potential flattens in the vacuum region indicate the remaining "
+"periodic-image effects."
+
+#: ../../electronic/surface_energy.rst:104
+msgid "組成が変わるときの表面のギブズエネルギー"
+msgstr "Surface Gibbs Energy When Composition Changes"
+
+#: ../../electronic/surface_energy.rst:106
+#, python-brace-format
+msgid ""
+"温度 :math:`T`、リザーバーの化学ポテンシャル :math:`\\mu_i` が一定なら、スラブからリザーバーの寄与を "
+"引いた量で表面を比べられる。第一原理熱力学では、これをスラブのギブズエネルギー :math:`G_{\\rm slab}` と "
+"気相の熱力学から組み立てる [SurfReuter]_ 。片面の面積で割った **両面の和** を :math:`\\Omega_{\\rm "
+"cell}` と書けば"
+msgstr ""
+"At fixed temperature :math:`T` and reservoir chemical potentials "
+":math:`\\mu_i`, surfaces can be compared using the slab energy minus the "
+"reservoir contributions. In ab initio thermodynamics, this quantity is "
+"constructed from the slab Gibbs energy :math:`G_{\\rm slab}` and gas-"
+"phase thermodynamics [SurfReuter]_. Let :math:`\\Omega_{\\rm cell}` "
+"denote **the sum for both sides** divided by the area of one face:"
+
+#: ../../electronic/surface_energy.rst:110
+msgid ""
+"\\Omega_{\\rm cell}=\\frac{G_{\\rm slab}-\\sum_i N_i\\mu_i}{A}\n"
+"   =\\Omega_{\\rm top}+\\Omega_{\\rm back}."
+msgstr ""
+"\\Omega_{\\rm cell}=\\frac{G_{\\rm slab}-\\sum_i N_i\\mu_i}{A}\n"
+"   =\\Omega_{\\rm top}+\\Omega_{\\rm back}."
+
+#: ../../electronic/surface_energy.rst:116
+#, python-brace-format
+msgid ""
+"対称スラブでは :math:`\\Omega_{\\rm top}=\\Omega_{\\rm cell}/2` "
+"である。非対称スラブでも裏面を共通にすれば、 候補間の :math:`\\Delta\\Omega_{\\rm cell}` が、調べたい片面の差"
+" :math:`\\Delta\\Omega_{\\rm top}` を直接与える。 "
+"固体の体積仕事と候補間の振動自由エネルギー差が小さいとき、:math:`G_{\\rm slab}` の差を静止格子の全エネルギー差で近似する。"
+msgstr ""
+"For a symmetric slab, :math:`\\Omega_{\\rm top}=\\Omega_{\\rm cell}/2`. "
+"Even for asymmetric slabs, when the back surface is common, "
+":math:`\\Delta\\Omega_{\\rm cell}` between candidates directly gives the "
+"difference :math:`\\Delta\\Omega_{\\rm top}` for the surface of interest."
+" If pressure–volume work in the solid and differences in vibrational free"
+" energy are small, approximate the difference in :math:`G_{\\rm slab}` by"
+" the static-lattice total-energy difference."
+
+#: ../../electronic/surface_energy.rst:120
+msgid ""
+"バルクとの平衡条件は独立に選べる :math:`\\mu_i` の数を減らす。例えばAB結晶なら :math:`\\mu_{\\rm "
+"A}+\\mu_{\\rm B}=g_{\\rm AB}`\\ （右辺は式単位あたり）なので、 :math:`N_{\\rm A}g_{\\rm "
+"AB}+(N_{\\rm B}-N_{\\rm A})\\mu_{\\rm B}` をリザーバーの寄与として引ける。 "
+"単体の析出や競合する結晶相が許す\\ :ref:`化学ポテンシャルの範囲<chemical-potential-limits>`\\ の中で、 "
+"この残りの変数を動かす。気体分子と原子の交換が平衡にあると、例えば :math:`\\mu_{\\rm B}=\\mu_{{\\rm "
+"B}_2}/2` と書ける。"
+msgstr ""
+"Equilibrium with the bulk reduces the number of independent "
+":math:`\\mu_i`. For example, for an AB crystal, :math:`\\mu_{\\rm "
+"A}+\\mu_{\\rm B}=g_{\\rm AB}`, with the right-hand side expressed per "
+"formula unit. We can therefore subtract :math:`N_{\\rm A}g_{\\rm "
+"AB}+(N_{\\rm B}-N_{\\rm A})\\mu_{\\rm B}` as the reservoir contribution. "
+"Vary the remaining variable within the :ref:`chemical potential range "
+"<chemical-potential-limits>` allowed by elemental precipitation or "
+"formation of competing crystalline phases. If gas molecules and exchanged"
+" atoms are in equilibrium, we can write, for example, :math:`\\mu_{\\rm "
+"B}=\\mu_{{\\rm B}_2}/2`."
+
+#: ../../electronic/surface_energy.rst:129
+msgid "気体の分配関数から温度依存性を求める"
+msgstr "Obtaining the Temperature Dependence from the Gas Partition Function"
+
+#: ../../electronic/surface_energy.rst:131
+#, python-brace-format
+msgid ""
+"理想気体の分圧依存性は\\ :eq:`thermo-ideal-gas-mu`\\ で決まる。ここでは、標準圧力 "
+":math:`p^\\circ=1\\,\\mathrm{bar}` での温度依存性を、気体1分子が取れる状態の数から求める。 "
+"分子の並進にBoltzmann統計を使える希薄な二原子気体について、分子の電子エネルギーの極小 :math:`E_{\\rm tot}` "
+"を基準にする。 質量 :math:`m` の分子1個の分配関数と熱波長は"
+msgstr ""
+"The partial-pressure dependence of an ideal gas is given by :eq:`thermo-"
+"ideal-gas-mu`. Here we derive its temperature dependence at standard "
+"pressure :math:`p^\\circ=1\\,\\mathrm{bar}` from the states accessible to"
+" a gas molecule. For a dilute diatomic gas whose translational motion "
+"follows Boltzmann statistics, take the minimum molecular electronic "
+"energy :math:`E_{\\rm tot}` as the reference. For a molecule of mass "
+":math:`m`, the partition function and thermal wavelength are"
+
+#: ../../electronic/surface_energy.rst:136
+msgid ""
+"q=e^{-E_{\\rm tot}/k_{\\rm B}T}\n"
+"   \\frac{V}{\\Lambda^3} q_{\\rm rot}q_{\\rm vib}q_{\\rm el},\n"
+"\\qquad \\Lambda=\\frac{h}{\\sqrt{2\\pi m k_{\\rm B}T}}."
+msgstr ""
+"q=e^{-E_{\\rm tot}/k_{\\rm B}T}\n"
+"   \\frac{V}{\\Lambda^3} q_{\\rm rot}q_{\\rm vib}q_{\\rm el},\n"
+"\\qquad \\Lambda=\\frac{h}{\\sqrt{2\\pi m k_{\\rm B}T}}."
+
+#: ../../electronic/surface_energy.rst:143
+#, python-brace-format
+msgid ""
+"並進には体積 :math:`V` が入る。同種分子 :math:`N` 個では区別のつかない入れ替えを除き :math:`Z=q^N/N!` "
+"となる。正準分配関数から得るのはHelmholtz自由エネルギー :math:`F` である。 Stirlingの公式と "
+":math:`pV=Nk_{\\rm B}T` を使うと"
+msgstr ""
+"Translation brings in the volume :math:`V`. For :math:`N` identical "
+"molecules, dividing out indistinguishable permutations gives "
+":math:`Z=q^N/N!`. The canonical partition function yields the Helmholtz "
+"free energy :math:`F`. Using Stirling's formula and :math:`pV=Nk_{\\rm "
+"B}T` gives"
+
+#: ../../electronic/surface_energy.rst:147
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"F&=-k_{\\rm B}T\\ln Z\\simeq-Nk_{\\rm B}T[\\ln(q/N)+1],\\\\\n"
+"\\mu&=\\frac{F+pV}{N}=-k_{\\rm B}T\\ln(q/N).\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"F&=-k_{\\rm B}T\\ln Z\\simeq-Nk_{\\rm B}T[\\ln(q/N)+1],\\\\\n"
+"\\mu&=\\frac{F+pV}{N}=-k_{\\rm B}T\\ln(q/N).\n"
+"\\end{aligned}"
+
+#: ../../electronic/surface_energy.rst:155
+#, python-brace-format
+msgid ""
+"回転には剛体回転子、振動には調和振動子を使う。回転定数 :math:`B_{\\rm e}` と調和振動の波数 "
+":math:`\\tilde\\nu` はともに長さの逆数で、エネルギーに直す係数は :math:`hc` である。 "
+"電子励起を無視できる温度で基底電子状態の縮重度を :math:`g_{\\rm el}` とすると"
+msgstr ""
+"Use a rigid rotor for rotation and a harmonic oscillator for vibration. "
+"Both the rotational constant :math:`B_{\\rm e}` and the harmonic "
+"vibrational wavenumber :math:`\\tilde\\nu` have units of inverse length; "
+"the conversion factor to energy is :math:`hc`. At temperatures where "
+"electronic excitation is negligible, let :math:`g_{\\rm el}` be the "
+"degeneracy of the electronic ground state:"
+
+#: ../../electronic/surface_energy.rst:159
+msgid ""
+"q_{\\rm rot}\\simeq\\frac{k_{\\rm B}T}{s hcB_{\\rm e}},\\qquad\n"
+"q_{\\rm vib}=\\frac{\\exp[-hc\\tilde\\nu/(2k_{\\rm B}T)]}\n"
+"                {1-\\exp[-hc\\tilde\\nu/(k_{\\rm B}T)]},\\qquad q_{\\rm "
+"el}=g_{\\rm el}."
+msgstr ""
+"q_{\\rm rot}\\simeq\\frac{k_{\\rm B}T}{s hcB_{\\rm e}},\\qquad\n"
+"q_{\\rm vib}=\\frac{\\exp[-hc\\tilde\\nu/(2k_{\\rm B}T)]}\n"
+"                {1-\\exp[-hc\\tilde\\nu/(k_{\\rm B}T)]},\\qquad q_{\\rm "
+"el}=g_{\\rm el}."
+
+#: ../../electronic/surface_energy.rst:166
+#, python-brace-format
+msgid ""
+"回転の和を積分で近似する条件は :math:`k_{\\rm B}T\\gg hcB_{\\rm e}` である。 対称数 :math:`s` "
+"は同核二原子分子で2、異核で1である。ここでは熱化学表の慣例に合わせ、核スピンの一定の重みを除く。 "
+"振動準位を井戸の底から測ると、最低準位でもエネルギーは :math:`hc\\tilde\\nu/2` "
+"である。これが振動分配関数の分子の指数因子を与える。"
+msgstr ""
+"The condition for approximating the rotational sum by an integral is "
+":math:`k_{\\rm B}T\\gg hcB_{\\rm e}`. The symmetry number :math:`s` is 2 "
+"for a homonuclear diatomic molecule and 1 for a heteronuclear one. "
+"Following the convention of thermochemical tables, we omit the constant "
+"nuclear-spin weight. With vibrational levels measured from the bottom of "
+"the well, even the lowest level has energy :math:`hc\\tilde\\nu/2`. This "
+"gives the exponential factor in the numerator of the vibrational "
+"partition function."
+
+#: ../../electronic/surface_energy.rst:170
+#, python-brace-format
+msgid ":math:`V/N=k_{\\rm B}T/p` を入れると並進項の体積が消え、標準状態の値は"
+msgstr ""
+"Substituting :math:`V/N=k_{\\rm B}T/p` eliminates the volume from the "
+"translational term and gives the standard-state value:"
+
+#: ../../electronic/surface_energy.rst:172
+msgid ""
+"\\mu^\\circ(T)-E_{\\rm tot}=-k_{\\rm B}T\n"
+" \\ln\\!\\left[\\frac{k_{\\rm B}T}{p^\\circ\\Lambda^3}\\,\n"
+"            q_{\\rm rot}q_{\\rm vib}g_{\\rm el}\\right]"
+msgstr ""
+"\\mu^\\circ(T)-E_{\\rm tot}=-k_{\\rm B}T\n"
+" \\ln\\!\\left[\\frac{k_{\\rm B}T}{p^\\circ\\Lambda^3}\\,\n"
+"            q_{\\rm rot}q_{\\rm vib}g_{\\rm el}\\right]"
+
+#: ../../electronic/surface_energy.rst:179
+#, python-brace-format
+msgid ""
+"となる。右辺は1分子あたりで、分圧 :math:`p` では :math:`k_{\\rm B}T\\ln(p/p^\\circ)` を加える。 "
+"電子エネルギーに零点エネルギーをあらかじめ足して基準とする場合は、:math:`q_{\\rm vib}` の分子を1にする。 "
+"両方に入れると零点エネルギーを二重に数える。"
+msgstr ""
+"The right-hand side is per molecule. At partial pressure :math:`p`, add "
+":math:`k_{\\rm B}T\\ln(p/p^\\circ)`. If the zero-point energy has already"
+" been added to the electronic energy as the reference, set the numerator "
+"of :math:`q_{\\rm vib}` to 1. Including it in both places counts it "
+"twice."
+
+#: ../../electronic/surface_energy.rst:186
+msgid "表面相図の傾きと相境界"
+msgstr "Slopes and Phase Boundaries in a Surface Phase Diagram"
+
+#: ../../electronic/surface_energy.rst:188
+#, python-brace-format
+msgid ""
+"片面の余分な原子数を :math:`n_j` とし、候補 :math:`j` の片面・単位面積あたりの ギブズエネルギーを "
+":math:`\\Omega_j` と書く。基準 :math:`\\mu^{\\rm ref}` からの差を "
+":math:`\\Delta\\mu=\\mu-\\mu^{\\rm ref}`、:math:`\\Delta\\mu=0` "
+"での片面セルあたりの過剰量を :math:`C_j` とすれば"
+msgstr ""
+"Let :math:`n_j` be the number of excess atoms on one face, and denote the"
+" Gibbs energy per face per unit area of candidate :math:`j` by "
+":math:`\\Omega_j`. Let :math:`\\Delta\\mu=\\mu-\\mu^{\\rm ref}` be the "
+"change from the reference :math:`\\mu^{\\rm ref}`, and let :math:`C_j` be"
+" the excess per surface cell at :math:`\\Delta\\mu=0`:"
+
+#: ../../electronic/surface_energy.rst:192
+#, python-brace-format
+msgid ""
+"\\Omega_j=\\frac{C_j-n_j\\Delta\\mu}{A},\\qquad\n"
+"\\Delta\\mu_{jk}=\\frac{C_j-C_k}{n_j-n_k}\\quad(n_j\\ne n_k)."
+msgstr ""
+"\\Omega_j=\\frac{C_j-n_j\\Delta\\mu}{A},\\qquad\n"
+"\\Delta\\mu_{jk}=\\frac{C_j-C_k}{n_j-n_k}\\quad(n_j\\ne n_k)."
+
+#: ../../electronic/surface_energy.rst:198
+#, python-brace-format
+msgid ""
+"原子を多く含む面ほど、気相の化学ポテンシャルが上がると大きく安定化する。 各 :math:`\\Delta\\mu` "
+"で最も低い直線をたどった線が表面相図を与え、その線上の交点で安定相が入れ替わる。 二原子分子を供給源に選んだときは、境界 "
+":math:`\\Delta\\mu_{jk}` と温度を決めれば境界の分圧も決まる。"
+msgstr ""
+"Surfaces with more atoms are stabilized more strongly as the gas-phase "
+"chemical potential increases. The lowest line at each :math:`\\Delta\\mu`"
+" defines the surface phase diagram, and the stable phase switches at "
+"intersections on that lower envelope. If a diatomic molecule supplies the"
+" exchanged atoms, specifying the boundary :math:`\\Delta\\mu_{jk}` and "
+"the temperature also fixes the partial pressure at the boundary:"
+
+#: ../../electronic/surface_energy.rst:202
+msgid ""
+"\\ln(p_{jk}/p^\\circ)=\n"
+"\\frac{2(\\mu^{\\rm ref}+\\Delta\\mu_{jk})-\\mu^\\circ_{{\\rm "
+"B}_2}(T)}{k_{\\rm B}T}."
+msgstr ""
+"\\ln(p_{jk}/p^\\circ)=\n"
+"\\frac{2(\\mu^{\\rm ref}+\\Delta\\mu_{jk})-\\mu^\\circ_{{\\rm "
+"B}_2}(T)}{k_{\\rm B}T}."
+
+#: ../../electronic/surface_energy.rst:211
+msgid "説明用の事例：層数、気相、表面相図"
+msgstr "Illustrative Example: Layer Count, Gas Phase, and Surface Phase Diagram"
+
+#: ../../electronic/surface_energy.rst:213
+#, python-brace-format
+msgid ""
+"**スラブの層数。** fcc(100)面を切り出し、格子定数 :math:`a=1.55\\sigma`、 距離 "
+":math:`2.5\\sigma` 未満で働くLennard–Jones相互作用 "
+":math:`4\\epsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]` を使う。 "
+"面内の基本セルは1層あたり1原子、:math:`A=a^2/2`、層間隔は :math:`a/2` である。 "
+"真空を相互作用距離より厚く取り、切った結合の寄与だけを比べるため原子を緩和しない。 面に垂直な方向に :math:`k` "
+"層隔たった隣接ベクトルは、:math:`N` 層の板では :math:`\\max(N-|k|,0)` "
+"回使える。この数を対のエネルギーに掛けて足し、二重計数を除くため2で割った。"
+msgstr ""
+"**Number of slab layers.** Cut an fcc(100) surface at lattice constant "
+":math:`a=1.55\\sigma` and use a Lennard–Jones pair potential "
+":math:`4\\epsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]` acting below distance "
+":math:`2.5\\sigma`. The in-plane primitive cell has one atom per layer, "
+":math:`A=a^2/2`, and interlayer spacing :math:`a/2`. Use vacuum thicker "
+"than the interaction range and do not relax the atoms, so only the "
+"contribution of broken bonds is compared. Neighbor vectors separated by "
+":math:`k` layers normal to the surface occur :math:`\\max(N-|k|,0)` times"
+" in a slab with :math:`N` layers. Multiply this count by the pair energy,"
+" sum over neighbors, and divide by 2 to avoid double counting."
+
+#: ../../electronic/surface_energy.rst:220
+msgid "同じ格子和を使うと3層から一定。バルク参照を1原子あたり0.02だけ低くすると厚いほど表面エネルギーが増える。"
+msgstr ""
+"With a consistent lattice-sum reference, the value is constant from 3 "
+"layers onward. Lowering the bulk reference by 0.02 per atom leads to a "
+"larger apparent surface energy for thicker slabs."
+
+#: ../../electronic/surface_energy.rst:225
+msgid ""
+"片面・単位面積あたりの表面エネルギー。丸はスラブと同じ相互作用で求めたバルク参照、 四角は参照を :math:`0.02\\epsilon` "
+"下げた場合。点線は最後の8点への直線当てはめで得た切片を :math:`2A` で割った値。"
+msgstr ""
+"Surface energy per face per unit area. Circles use a bulk reference "
+"obtained with the same interaction as the slab. Squares show the result "
+"when that reference is lowered by :math:`0.02\\epsilon`. The dotted line "
+"is the intercept of a linear fit to the last 8 points divided by "
+":math:`2A`."
+
+#: ../../electronic/surface_energy.rst:228
+msgid ""
+":numref:`fig-surface-layers`\\ の丸は3層で :math:`2.647\\,\\epsilon/\\sigma^2`"
+" に達し、切片からも同じ値を得る。 この模型では3層先までしか相互作用が届かない。一方、誤った参照で求めた四角は20層で "
+":math:`2.813\\,\\epsilon/\\sigma^2` となり、厚くしても改善しない。"
+msgstr ""
+"The circles in :numref:`fig-surface-layers` reach "
+":math:`2.647\\,\\epsilon/\\sigma^2` at 3 layers, and the intercept gives "
+"the same value. In this model, interactions extend only as far as 3 "
+"layers away. By contrast, the squares obtained with the incorrect "
+"reference reach :math:`2.813\\,\\epsilon/\\sigma^2` at 20 layers. Making "
+"the slab thicker does not remedy the error."
+
+#: ../../electronic/surface_energy.rst:232
+#, python-brace-format
+msgid ""
+"**気体の温度依存性。** H₂、N₂、O₂の基底状態の分光定数 [SurfHuber]_ と\\ :eq:`surf-gas-"
+"standard`\\ から、 300〜1500 Kで気体の寄与を求めた。回転定数と振動波数の組（cm⁻¹）は順に (60.853, "
+"4401.21)、(1.99824, 2358.57)、(1.4456, 1580.19) である。 "
+"次表の振動の列には零点エネルギーを含めた。O₂の基底状態は三重項なので、電子項の分だけ化学ポテンシャルが :math:`k_{\\rm "
+"B}T\\ln 3` 下がる。"
+msgstr ""
+"**Temperature dependence of gases.** Gas-phase contributions were "
+"calculated from 300 to 1500 K using the ground-state spectroscopic "
+"constants [SurfHuber]_ and :eq:`surf-gas-standard` for H₂, N₂, and O₂. The "
+"pairs of rotational constant and vibrational wavenumber (in cm⁻¹) are "
+"(60.853, 4401.21), (1.99824, 2358.57), and (1.4456, 1580.19), respectively. "
+"The vibrational column includes the zero-point energy. Because O₂ has a "
+"triplet ground state, the electronic term lowers the chemical potential by "
+":math:`k_{\\rm B}T\\ln 3`."
+
+#: ../../electronic/surface_energy.rst:237
+msgid "標準圧力での化学ポテンシャルと1000 Kでの内訳（電子エネルギー基準、eV/分子）"
+msgstr ""
+"Chemical potential at standard pressure and contributions at 1000 K "
+"(electronic-energy reference, eV/molecule)"
+
+#: ../../electronic/surface_energy.rst:240
+#: ../../electronic/surface_energy.rst:274
+msgid "気体"
+msgstr "Gas"
+
+#: ../../electronic/surface_energy.rst:241
+msgid "並進"
+msgstr "Translation"
+
+#: ../../electronic/surface_energy.rst:242
+msgid "回転"
+msgstr "Rotation"
+
+#: ../../electronic/surface_energy.rst:243
+msgid "振動"
+msgstr "Vibration"
+
+#: ../../electronic/surface_energy.rst:244
+msgid "電子"
+msgstr "Electronic"
+
+#: ../../electronic/surface_energy.rst:245
+msgid "計（1000 K）"
+msgstr "Total (1000 K)"
+
+#: ../../electronic/surface_energy.rst:246
+#: ../../electronic/surface_energy.rst:279
+msgid "H₂"
+msgstr "H₂"
+
+#: ../../electronic/surface_energy.rst:247
+msgid "−1.264"
+msgstr "−1.264"
+
+#: ../../electronic/surface_energy.rst:248
+msgid "−0.150"
+msgstr "−0.150"
+
+#: ../../electronic/surface_energy.rst:249
+msgid "+0.273"
+msgstr "+0.273"
+
+#: ../../electronic/surface_energy.rst:250
+#: ../../electronic/surface_energy.rst:256
+msgid "0"
+msgstr "0"
+
+#: ../../electronic/surface_energy.rst:251
+msgid "−1.142"
+msgstr "−1.142"
+
+#: ../../electronic/surface_energy.rst:252
+#: ../../electronic/surface_energy.rst:284
+msgid "N₂"
+msgstr "N₂"
+
+#: ../../electronic/surface_energy.rst:253
+msgid "−1.604"
+msgstr "−1.604"
+
+#: ../../electronic/surface_energy.rst:254
+msgid "−0.445"
+msgstr "−0.445"
+
+#: ../../electronic/surface_energy.rst:255
+msgid "+0.143"
+msgstr "+0.143"
+
+#: ../../electronic/surface_energy.rst:257
+msgid "−1.905"
+msgstr "−1.905"
+
+#: ../../electronic/surface_energy.rst:258
+#: ../../electronic/surface_energy.rst:289
+msgid "O₂"
+msgstr "O₂"
+
+#: ../../electronic/surface_energy.rst:259
+msgid "−1.621"
+msgstr "−1.621"
+
+#: ../../electronic/surface_energy.rst:260
+msgid "−0.472"
+msgstr "−0.472"
+
+#: ../../electronic/surface_energy.rst:261
+msgid "+0.089"
+msgstr "+0.089"
+
+#: ../../electronic/surface_energy.rst:262
+msgid "−0.095"
+msgstr "−0.095"
+
+#: ../../electronic/surface_energy.rst:263
+msgid "−2.100"
+msgstr "−2.100"
+
+#: ../../electronic/surface_energy.rst:265
+#, python-brace-format
+msgid ""
+"熱化学表と比較するにはエネルギーの原点をそろえる。JANAFのギブズエネルギー関数 "
+":math:`\\Phi(T)=-[G^\\circ_{\\rm m}(T)-H^\\circ_{\\rm m}(298.15\\,{\\rm "
+"K})]/T` は1 molあたりの量である。 模型の298.15 "
+"Kのエンタルピーには並進と体積仕事、回転、零点を含む振動の内部エネルギーを足す。 Chaseの熱化学データ [SurfChase]_ "
+"に対するShomate近似からは、標準モルエントロピーと 298.15 Kからのエンタルピー変化を使って同じ関数を求められる。"
+msgstr ""
+"To compare with thermochemical tables, align the energy reference. The "
+"JANAF Gibbs energy function :math:`\\Phi(T)=-[G^\\circ_{\\rm "
+"m}(T)-H^\\circ_{\\rm m}(298.15\\,{\\rm K})]/T` is a molar quantity. For "
+"the model enthalpy at 298.15 K, add the internal energies of translation "
+"(with the pressure–volume work), rotation, and vibration including the "
+"zero-point energy. From the Shomate approximation to Chase's "
+"thermochemical data [SurfChase]_, the same function can be obtained using"
+" standard molar entropy and the enthalpy change from 298.15 K."
+
+#: ../../electronic/surface_energy.rst:271
+msgid "温度による化学ポテンシャルの変化とギブズエネルギー関数の照合"
+msgstr ""
+"Temperature dependence of the chemical potential and comparison with the "
+"Gibbs energy function"
+
+#: ../../electronic/surface_energy.rst:275
+msgid "化学ポテンシャル（300 → 1500 K）"
+msgstr "Chemical potential (300 → 1500 K)"
+
+#: ../../electronic/surface_energy.rst:276
+msgid "300 K"
+msgstr "300 K"
+
+#: ../../electronic/surface_energy.rst:277
+msgid "1000 K"
+msgstr "1000 K"
+
+#: ../../electronic/surface_energy.rst:278
+msgid "1500 K"
+msgstr "1500 K"
+
+#: ../../electronic/surface_energy.rst:280
+msgid "−0.042 → −2.034"
+msgstr "−0.042 → −2.034"
+
+#: ../../electronic/surface_energy.rst:281
+msgid "130.34 / 130.68"
+msgstr "130.34 / 130.68"
+
+#: ../../electronic/surface_energy.rst:282
+msgid "145.14 / 145.54"
+msgstr "145.14 / 145.54"
+
+#: ../../electronic/surface_energy.rst:283
+msgid "154.16 / 154.65"
+msgstr "154.16 / 154.65"
+
+#: ../../electronic/surface_energy.rst:285
+msgid "−0.359 → −3.125"
+msgstr "−0.359 → −3.125"
+
+#: ../../electronic/surface_energy.rst:286
+msgid "191.56 / 191.61"
+msgstr "191.56 / 191.61"
+
+#: ../../electronic/surface_energy.rst:287
+msgid "206.64 / 206.71"
+msgstr "206.64 / 206.71"
+
+#: ../../electronic/surface_energy.rst:288
+msgid "216.17 / 216.28"
+msgstr "216.17 / 216.28"
+
+#: ../../electronic/surface_energy.rst:290
+msgid "−0.450 → −3.400"
+msgstr "−0.450 → −3.400"
+
+#: ../../electronic/surface_energy.rst:291
+msgid "205.08 / 205.15"
+msgstr "205.08 / 205.15"
+
+#: ../../electronic/surface_energy.rst:292
+msgid "220.75 / 220.87"
+msgstr "220.75 / 220.87"
+
+#: ../../electronic/surface_energy.rst:293
+msgid "230.81 / 231.00"
+msgstr "230.81 / 231.00"
+
+#: ../../electronic/surface_energy.rst:295
+#, python-brace-format
+msgid ""
+"化学ポテンシャルは :math:`\\mu^\\circ-E_{\\rm tot}`\\ （eV/分子）。右3列は :math:`\\Phi` "
+"の模型値 / 熱化学データの近似値（J mol⁻¹ K⁻¹）。"
+msgstr ""
+"The chemical potential is :math:`\\mu^\\circ-E_{\\rm tot}` (eV/molecule)."
+" The last three columns show model values followed by approximate values "
+"from thermochemical data for :math:`\\Phi` (J mol⁻¹ K⁻¹)."
+
+#: ../../electronic/surface_energy.rst:297
+msgid ""
+"軽いH₂は回転準位の間隔が広く、低温側では回転の積分近似が粗い。模型には回転と振動の結合、 "
+"振動の非調和性、電子励起も入れていない。一定の縮重度や零点の基準の違いをそろえた後にも、小さな差が残る。"
+msgstr ""
+"In light H₂, the rotational energy levels are widely spaced, making the "
+"integral approximation to the rotational sum less accurate at low "
+"temperatures. The model also omits rotation–vibration coupling, "
+"vibrational anharmonicity, and electronic excitation. Small differences "
+"remain even after accounting for constant degeneracies and aligning the "
+"zero-point references."
+
+#: ../../electronic/surface_energy.rst:300
+msgid ""
+"**仮想的な三つの終端。** 面積10 Å²のセルで余分な原子が0、1、2個のとき、 :math:`C_j` "
+"をそれぞれ0.90、0.60、0.50 eVとした。これは直線の読み方を見るための模式値である。"
+msgstr ""
+"**Three hypothetical terminations.** For a cell of area 10 Å² with 0, 1, "
+"and 2 excess atoms, :math:`C_j` were set to 0.90, 0.60, and 0.50 eV, "
+"respectively. These illustrative values show how to read the lines."
+
+#: ../../electronic/surface_energy.rst:303
+msgid "化学ポテンシャルを上げると、最も低い直線が余分な原子0個、1個、2個の順で交代する。"
+msgstr ""
+"As the chemical potential increases, the lowest line switches from 0 to 1"
+" to 2 excess atoms."
+
+#: ../../electronic/surface_energy.rst:308
+msgid "片面のギブズエネルギー。線種は片面セルに加えた原子の個数、太い部分は各条件で最も低い候補、 縦の点線は安定な候補が交代する化学ポテンシャルを表す。"
+msgstr ""
+"Gibbs energy of one surface. Line styles distinguish the number of excess"
+" atoms added per surface cell. Thick segments show the lowest candidate "
+"under each condition, and vertical dotted lines mark chemical potentials "
+"where the stable candidate changes."
+
+#: ../../electronic/surface_energy.rst:311
+#, python-brace-format
+msgid ""
+":numref:`fig-surface-phase`\\ では、左から順に原子を1個ずつ多く含む候補が選ばれ、 相境界は "
+":math:`\\Delta\\mu=-0.30,-0.10\\,\\mathrm{eV}` にある。 "
+"余分な原子が0個と2個の候補を表す直線も交わるが、その交点では1個の候補の :math:`\\Omega_j` "
+"がさらに低い。したがって、この交点は相境界にならない。"
+msgstr ""
+"In :numref:`fig-surface-phase`, moving from left to right favors "
+"candidates containing one more atom at each step, with phase boundaries "
+"at :math:`\\Delta\\mu=-0.30,-0.10\\,\\mathrm{eV}`. The lines for 0 and 2 "
+"excess atoms also intersect, but there the candidate with 1 excess atom "
+"has a lower :math:`\\Omega_j`. That intersection is therefore not a phase"
+" boundary."
+
+#: ../../electronic/surface_energy.rst:315
+#, python-brace-format
+msgid ""
+"例えば交換する原子をH、基準を孤立H₂の電子エネルギーの半分とする。 300 Kでの分子の値 :math:`\\mu^\\circ-E_{\\rm"
+" tot}=-0.04249\\,\\mathrm{eV}` を\\ :eq:`surf-boundary-pressure`\\ に入れると、 "
+"1個と2個の境界（原子あたり−0.10 eV）は、水素分圧 :math:`2.26\\times10^{-3}\\,\\mathrm{bar}` "
+"に対応する。"
+msgstr ""
+"For example, let the exchanged atom be H and take half the electronic "
+"energy of an isolated H₂ molecule as the reference. Substituting the 300 "
+"K molecular value :math:`\\mu^\\circ-E_{\\rm "
+"tot}=-0.04249\\,\\mathrm{eV}` into :eq:`surf-boundary-pressure` gives "
+"hydrogen partial pressure :math:`2.26\\times10^{-3}\\,\\mathrm{bar}` at "
+"the boundary between 1 and 2 atoms (−0.10 eV per atom)."
+
+#: ../../electronic/surface_energy.rst:322
+msgid "解釈と限界"
+msgstr "Interpretation and Limitations"
+
+#: ../../electronic/surface_energy.rst:324
+#, python-brace-format
+msgid ""
+"温度とともに無視しにくくなるのは、候補間のエントロピー差である [SurfReuter]_ 。 例えば1セルあたり0.05 "
+"eVの静的な差に対し、振動や吸着原子の配置に由来する エントロピー差が :math:`k_{\\rm B}` なら、約580 Kで "
+":math:`T|\\Delta S|` が並ぶ。 これは仮定した差から決まる尺度であり、どの表面にも共通する温度ではない。 "
+"競合する構造のエネルギーが近い場合には、比較的低温でも相の順序や境界が変わりうる。"
+msgstr ""
+"As temperature rises, the entropy difference between candidates is harder"
+" to neglect [SurfReuter]_. For example, if the static energy difference "
+"is 0.05 eV per cell and the entropy difference from vibrations or "
+"adsorbate configurations is :math:`k_{\\rm B}`, :math:`T|\\Delta S|` "
+"becomes comparable to the static difference at about 580 K. This "
+"temperature scale follows from the assumed difference and is not "
+"universal. When competing structures are close in energy, their stability"
+" order and phase boundaries can change even at relatively low "
+"temperatures."
+
+#: ../../electronic/surface_energy.rst:330
+msgid ""
+"相図で最安定と呼べるのは、与えた候補と許した交換過程の範囲内である。初期の吸着サイトが異なると、 :ref:`構造最適化<structure-"
+"optimization>`\\ で別の局所極小に達することがある。また成長中には、 "
+"供給した気体の分圧と、表面が平衡にあると仮定した分圧が一致するとは限らない。 `GaN表面の相図と分圧モデルの適用範囲 "
+"<https://example.quloud-"
+"platform.quemix.com/gan_surface/phase_diagram.html#gan-scope>`__ では、 "
+"気相の供給条件をどのように表面の比較に用いたかを読める。"
+msgstr ""
+"A phase is most stable in the diagram only among the candidates and "
+"exchange processes considered. Different initial adsorption sites can "
+"lead to different local minima in :ref:`structure optimization "
+"<structure-optimization>`. During growth, the inlet gas partial pressure "
+"does not necessarily match the partial pressure assumed to be in "
+"equilibrium with the surface. `GaN Surface Phase Diagrams and the Scope "
+"of the Partial-Pressure Model <https://example.quloud-"
+"platform.quemix.com/gan_surface/phase_diagram.html#gan-scope>`__ explains"
+" how gas-phase supply conditions were used to compare surfaces."
+
+#: ../../electronic/surface_energy.rst:337
+msgid "関連資料"
+msgstr "Related Resources"
+
+#: ../../electronic/surface_energy.rst:339
+msgid ":ref:`chemical-potential-limits`、:ref:`chemical-potential`"
+msgstr ":ref:`chemical-potential-limits`, :ref:`chemical-potential`"
+
+#: ../../electronic/surface_energy.rst:340
+msgid ""
+"`GaN表面の相図 <https://example.quloud-"
+"platform.quemix.com/gan_surface/phase_diagram.html>`__"
+msgstr ""
+"`GaN Surface Phase Diagrams <https://example.quloud-"
+"platform.quemix.com/gan_surface/phase_diagram.html>`__"
+
+#: ../../electronic/surface_energy.rst:343
+msgid "参考文献"
+msgstr "References"
+
+#: ../../electronic/surface_energy.rst:345
+msgid ""
+"D\\. A. McQuarrie, *Statistical Mechanics*, University Science Books. "
+"理想気体の分子分配関数。"
+msgstr ""
+"D\\. A. McQuarrie, *Statistical Mechanics*, University Science Books. "
+"Molecular partition functions for ideal gases."
+
+#: ../../electronic/surface_energy.rst:347
+msgid ""
+"J\\. C. Boettger, “Nonconvergence of surface energies obtained from thin-"
+"film calculations,” *Phys. Rev. B* **49**, 16798 (1994). "
+"https://doi.org/10.1103/PhysRevB.49.16798"
+msgstr ""
+"J\\. C. Boettger, “Nonconvergence of surface energies obtained from thin-"
+"film calculations,” *Phys. Rev. B* **49**, 16798 (1994). "
+"https://doi.org/10.1103/PhysRevB.49.16798"
+
+#: ../../electronic/surface_energy.rst:348
+msgid ""
+"V\\. Fiorentini and M. Methfessel, “Extracting convergent surface "
+"energies from slab calculations,” *J. Phys.: Condens. Matter* **8**, 6525"
+" (1996). https://doi.org/10.1088/0953-8984/8/36/005"
+msgstr ""
+"V\\. Fiorentini and M. Methfessel, “Extracting convergent surface "
+"energies from slab calculations,” *J. Phys.: Condens. Matter* **8**, 6525"
+" (1996). https://doi.org/10.1088/0953-8984/8/36/005"
+
+#: ../../electronic/surface_energy.rst:349
+msgid ""
+"K\\. Shiraishi, “A new slab model approach for electronic structure "
+"calculation of polar semiconductor surface,” *J. Phys. Soc. Jpn.* **59**,"
+" 3455 (1990). https://doi.org/10.1143/JPSJ.59.3455"
+msgstr ""
+"K\\. Shiraishi, “A new slab model approach for electronic structure "
+"calculation of polar semiconductor surface,” *J. Phys. Soc. Jpn.* **59**,"
+" 3455 (1990). https://doi.org/10.1143/JPSJ.59.3455"
+
+#: ../../electronic/surface_energy.rst:350
+msgid ""
+"M\\. D. Pashley, “Electron counting model and its application to island "
+"structures on molecular-beam epitaxy grown GaAs(001) and ZnSe(001),” "
+"*Phys. Rev. B* **40**, 10481 (1989). "
+"https://doi.org/10.1103/PhysRevB.40.10481"
+msgstr ""
+"M\\. D. Pashley, “Electron counting model and its application to island "
+"structures on molecular-beam epitaxy grown GaAs(001) and ZnSe(001),” "
+"*Phys. Rev. B* **40**, 10481 (1989). "
+"https://doi.org/10.1103/PhysRevB.40.10481"
+
+#: ../../electronic/surface_energy.rst:351
+msgid ""
+"J\\. Neugebauer and M. Scheffler, “Adsorbate-substrate and adsorbate-"
+"adsorbate interactions of Na and K adlayers on Al(111),” *Phys. Rev. B* "
+"**46**, 16067 (1992). https://doi.org/10.1103/PhysRevB.46.16067"
+msgstr ""
+"J\\. Neugebauer and M. Scheffler, “Adsorbate-substrate and adsorbate-"
+"adsorbate interactions of Na and K adlayers on Al(111),” *Phys. Rev. B* "
+"**46**, 16067 (1992). https://doi.org/10.1103/PhysRevB.46.16067"
+
+#: ../../electronic/surface_energy.rst:352
+msgid ""
+"L\\. Bengtsson, “Dipole correction for surface supercell calculations,” "
+"*Phys. Rev. B* **59**, 12301 (1999). "
+"https://doi.org/10.1103/PhysRevB.59.12301"
+msgstr ""
+"L\\. Bengtsson, “Dipole correction for surface supercell calculations,” "
+"*Phys. Rev. B* **59**, 12301 (1999). "
+"https://doi.org/10.1103/PhysRevB.59.12301"
+
+#: ../../electronic/surface_energy.rst:353
+msgid ""
+"K\\. Reuter and M. Scheffler, “Composition, structure, and stability of "
+"RuO₂(110) as a function of oxygen pressure,” *Phys. Rev. B* **65**, "
+"035406 (2001). https://doi.org/10.1103/PhysRevB.65.035406"
+msgstr ""
+"K\\. Reuter and M. Scheffler, “Composition, structure, and stability of "
+"RuO₂(110) as a function of oxygen pressure,” *Phys. Rev. B* **65**, "
+"035406 (2001). https://doi.org/10.1103/PhysRevB.65.035406"
+
+#: ../../electronic/surface_energy.rst:354
+msgid ""
+"K\\. P. Huber and G. Herzberg, *Constants of Diatomic Molecules* (1979), "
+"NIST Chemistry WebBook, 基底電子状態の分光定数。 `H₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000>`__ 、`N₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1000>`__ 、`O₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000>`__ 。"
+msgstr ""
+"K\\. P. Huber and G. Herzberg, *Constants of Diatomic Molecules* (1979), "
+"NIST Chemistry WebBook, ground-electronic-state spectroscopic constants. "
+"`H₂ <https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000>`__, "
+"`N₂ <https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1000>`__, "
+"and `O₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000>`__."
+
+#: ../../electronic/surface_energy.rst:355
+msgid ""
+"M\\. W. Chase, Jr., *NIST-JANAF Thermochemical Tables*, 4th ed. (1998). "
+"NIST Chemistry WebBook の標準状態の熱化学関数とShomate係数。 `H₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1>`__ 、`N₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1>`__ 、`O₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1>`__ 。"
+msgstr ""
+"M\\. W. Chase, Jr., *NIST-JANAF Thermochemical Tables*, 4th ed. (1998). "
+"Standard-state thermochemical functions and Shomate coefficients from the"
+" NIST Chemistry WebBook. `H₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1>`__, `N₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1>`__, and `O₂ "
+"<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1>`__."
+
