@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:14+0900\n"
+"POT-Creation-Date: 2026-12-03 13:10+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -100,17 +100,20 @@ msgid ""
 "で定まる。固有ベクトルは実数で正規直交とした。分子中の :math:`N` 原子の変位には "
 "剛体並進の3自由度と、一般の非直線分子なら剛体回転の3自由度が含まれる。 "
 "直線分子では軸まわりに回しても原子位置が変わらず、独立な回転は二つである。 これらを除いた振動自由度は、非直線分子で "
-":math:`3N-6`、直線分子で :math:`3N-5` となる。"
+":math:`3N-6`、直線分子で :math:`3N-5` となる。 エネルギーまたは力の\\ :ref:`有限差分<finite-"
+"difference-formulas>`\\ を使えば、軌跡を計算せずにこの行列を組み立てられる。"
 msgstr ""
-"Choose real, orthonormal eigenvectors. The displacements of the :math:`N`"
-" atoms in a molecule include three degrees of freedom for rigid-body "
+"Choose real, orthonormal eigenvectors. The displacements of the :math:`N` "
+"atoms in a molecule include three degrees of freedom for rigid-body "
 "translation and, in a general nonlinear molecule, three for rigid-body "
-"rotation. For a linear molecule, rotation about the molecular axis leaves"
-" the atoms in place, so there are only two independent rotations. "
-"Removing rigid-body motion leaves :math:`3N-6` vibrational degrees of "
-"freedom for a nonlinear molecule and :math:`3N-5` for a linear one."
+"rotation. For a linear molecule, rotation about the molecular axis leaves "
+"the atoms in place, so there are only two independent rotations. Removing "
+"rigid-body motion leaves :math:`3N-6` vibrational degrees of freedom for a "
+"nonlinear molecule and :math:`3N-5` for a linear one. With :ref:`finite "
+"differences <finite-difference-formulas>` of energies or forces, this "
+"matrix can be assembled without computing a trajectory."
 
-#: ../../md/vibrational_spectra.rst:40
+#: ../../md/vibrational_spectra.rst:41
 msgid ""
 "例えば直線状のO–C–Oでは、軸方向の二つの伸縮に、軸と直交する二方向の屈曲を合わせて4自由度になる。 "
 "孤立した直線分子では二方向の屈曲が等価で、同じ振動数を持つ。スペクトルでは同じ位置に二つの寄与が重なる。"
@@ -121,11 +124,11 @@ msgstr ""
 "and have the same frequency, so their contributions appear at the same "
 "place in the spectrum."
 
-#: ../../md/vibrational_spectra.rst:46
+#: ../../md/vibrational_spectra.rst:47
 msgid "赤外の選択則：振動で双極子が変わる条件"
 msgstr "Infrared Selection Rules: When Vibration Changes the Dipole"
 
-#: ../../md/vibrational_spectra.rst:48
+#: ../../md/vibrational_spectra.rst:49
 msgid ""
 "赤外光の電場と分子が電気双極子を通して相互作用するとき、吸収にはその向きの双極子の変化が要る。 基準座標で分子の双極子モーメント "
 ":math:`\\boldsymbol\\mu` を一次まで展開すると"
@@ -135,7 +138,7 @@ msgstr ""
 "direction of the field. Expanding the molecular dipole moment "
 ":math:`\\boldsymbol\\mu` to first order in the normal coordinates gives"
 
-#: ../../md/vibrational_spectra.rst:51
+#: ../../md/vibrational_spectra.rst:52
 #, python-brace-format
 msgid ""
 "\\boldsymbol\\mu=\\boldsymbol\\mu_0+\\sum_k\\boldsymbol d_k Q_k+O(Q^2),\n"
@@ -146,7 +149,7 @@ msgstr ""
 "\\qquad \\boldsymbol d_k=\n"
 "\\left(\\frac{\\partial\\boldsymbol\\mu}{\\partial Q_k}\\right)_0."
 
-#: ../../md/vibrational_spectra.rst:58
+#: ../../md/vibrational_spectra.rst:59
 msgid ""
 ":math:`\\boldsymbol d_k` がゼロでないモードが、この近似で赤外活性である。 "
 "CO₂の対称伸縮では両方のC–O結合が同時に同じだけ伸び、中心のCを通る反転対称性を保つ。 "
@@ -164,11 +167,11 @@ msgstr ""
 "axis. Bending changes the dipole perpendicular to the axis. Raman "
 "activity instead depends on how polarizability changes during vibration."
 
-#: ../../md/vibrational_spectra.rst:67
+#: ../../md/vibrational_spectra.rst:68
 msgid "赤外強度と偏光方向"
 msgstr "Infrared Intensity and Polarization Direction"
 
-#: ../../md/vibrational_spectra.rst:69
+#: ../../md/vibrational_spectra.rst:70
 #, python-brace-format
 msgid ""
 "光の電場の単位ベクトルを :math:`\\hat{\\boldsymbol e}` とすると、一つの基準振動の吸収帯の 積分強度は "
@@ -183,11 +186,11 @@ msgstr ""
 "the gas phase, the orientational average is :math:`|\\boldsymbol "
 "d_k|^2/3`. Omitting common factors, the infrared intensity :math:`A_k` is"
 
-#: ../../md/vibrational_spectra.rst:73
+#: ../../md/vibrational_spectra.rst:74
 msgid "A_k\\propto|\\boldsymbol d_k|^2"
 msgstr "A_k\\propto|\\boldsymbol d_k|^2"
 
-#: ../../md/vibrational_spectra.rst:78
+#: ../../md/vibrational_spectra.rst:79
 msgid ""
 "である [IrWilson]_ 。モード間で比較するには\\ :eq:`irx-modes`\\ と同じ質量重み付きの規格化を使う。 "
 "縮重した振動が分離できない場合、観測されるのはそれらの積分強度の和である。"
@@ -197,11 +200,11 @@ msgstr ""
 " resolved, the observed intensity is the sum of their integrated "
 "intensities."
 
-#: ../../md/vibrational_spectra.rst:84
+#: ../../md/vibrational_spectra.rst:85
 msgid "同じ運動が続く時間を測る自己相関関数"
 msgstr "Using the Autocorrelation Function to See How Long Motion Persists"
 
-#: ../../md/vibrational_spectra.rst:86
+#: ../../md/vibrational_spectra.rst:87
 msgid ""
 "軌跡では、分子の向きや振動の位相が時々刻々と変わる。それでも、ある時刻の双極子が "
 "一周期後の双極子と同じ向きを向きやすければ、二つの内積に周期が残る。 定常状態で二つの量を時間差 :math:`\\tau` "
@@ -215,7 +218,7 @@ msgstr ""
 "correlation function. The dipole autocorrelation, which uses the same "
 "quantity at both times, is"
 
-#: ../../md/vibrational_spectra.rst:91
+#: ../../md/vibrational_spectra.rst:92
 msgid ""
 "\\delta\\boldsymbol\\mu(t)=\\boldsymbol\\mu(t)-\\langle\\boldsymbol\\mu\\rangle,"
 "\n"
@@ -227,7 +230,7 @@ msgstr ""
 "\\qquad C(\\tau)=\\langle\\delta\\boldsymbol\\mu(t)\\cdot\n"
 "                      \\delta\\boldsymbol\\mu(t+\\tau)\\rangle"
 
-#: ../../md/vibrational_spectra.rst:98
+#: ../../md/vibrational_spectra.rst:99
 msgid ""
 "である。平均は平衡分布から選んだ初期状態にわたって取る。十分に状態を巡る定常軌跡なら、 "
 "時刻の原点をずらして平均することもできる。調和的で互いに独立な振動では、長い1本の軌跡で位相を "
@@ -239,11 +242,11 @@ msgstr ""
 "independent harmonic vibrations, phase averaging over a single long "
 "trajectory does not change the energy initially assigned to each mode."
 
-#: ../../md/vibrational_spectra.rst:105
+#: ../../md/vibrational_spectra.rst:106
 msgid "パワースペクトルから赤外吸収へ"
 msgstr "From Power Spectrum to Infrared Absorption"
 
-#: ../../md/vibrational_spectra.rst:107
+#: ../../md/vibrational_spectra.rst:108
 msgid ""
 "自己相関関数を時間差についてフーリエ変換すると、双極子の揺らぎがどの振動数にどれだけあるかが分かる。 "
 "両側の角振動数を使い、符号と規格化を次のように取る。観測時間を :math:`L` とすると、 Wiener–Khinchinの定理から"
@@ -254,7 +257,7 @@ msgstr ""
 "normalization convention. For observation time :math:`L`, the "
 "Wiener–Khinchin theorem gives"
 
-#: ../../md/vibrational_spectra.rst:111
+#: ../../md/vibrational_spectra.rst:112
 #, python-brace-format
 msgid ""
 "S_{\\mu}(\\omega)=\\int_{-\\infty}^{\\infty}C(\\tau)e^{-i\\omega\\tau}\\,\\mathrm"
@@ -271,7 +274,7 @@ msgstr ""
 "dt\\right|^2\n"
 "\\right\\rangle ."
 
-#: ../../md/vibrational_spectra.rst:119
+#: ../../md/vibrational_spectra.rst:120
 msgid ""
 "ここで絶対値の二乗はベクトルの各成分の二乗絶対値の和である。時間原点をずらした相関を "
 "変換する方法と、双極子の軌跡を直接変換して二乗する方法は、この同じスペクトルを推定する。"
@@ -281,7 +284,7 @@ msgstr ""
 "time origins and taking the squared magnitude of the Fourier transform of"
 " the dipole trajectory are two ways to estimate the same spectrum."
 
-#: ../../md/vibrational_spectra.rst:122
+#: ../../md/vibrational_spectra.rst:123
 msgid ""
 "有限の軌跡でもこの対応を確かめられる。平均を引いた :math:`n` 個の双極子を :math:`\\boldsymbol x_j` とし、 "
 "遅れ :math:`\\ell` について、両時刻が軌跡内にある組だけを足す。すべての遅れで同じ :math:`n` で割れば、"
@@ -291,7 +294,7 @@ msgstr ""
 "For lag :math:`\\ell`, sum only pairs for which both times lie within the"
 " trajectory. Dividing by the same :math:`n` for each lag gives"
 
-#: ../../md/vibrational_spectra.rst:125
+#: ../../md/vibrational_spectra.rst:126
 #, python-brace-format
 msgid ""
 "C_\\ell=\\frac1n\\sum_{j=0}^{n-1-\\ell}\\boldsymbol x_j\\cdot\\boldsymbol"
@@ -302,7 +305,7 @@ msgstr ""
 " x_{j+\\ell},\n"
 "\\qquad C_{-\\ell}=C_\\ell\\quad(0\\le\\ell<n)."
 
-#: ../../md/vibrational_spectra.rst:131
+#: ../../md/vibrational_spectra.rst:132
 msgid ""
 "双極子の離散フーリエ変換の絶対値二乗を展開し、時刻差 :math:`\\ell` ごとに項をまとめると、 "
 "一定の規格化因子を除いて、この相関列の離散フーリエ変換に一致する。FFTで相関を求めるときに列の長さをゼロ埋めで :math:`2n` "
@@ -315,7 +318,7 @@ msgstr ""
 "padding to length :math:`2n` prevents spurious time pairs from wrapping "
 "around from the end of the trajectory to the start."
 
-#: ../../md/vibrational_spectra.rst:135
+#: ../../md/vibrational_spectra.rst:136
 #, python-brace-format
 msgid ""
 "光の吸収には双極子の揺らぎに加えて振動数の重みが付く。古典的な熱平衡の線形応答では、 電場に応答する分極の散逸成分は揺動散逸定理により "
@@ -330,11 +333,11 @@ msgstr ""
 " neglecting the frequency dependence of the refractive index gives the "
 "following frequency dependence of the classical absorption coefficient:"
 
-#: ../../md/vibrational_spectra.rst:140
+#: ../../md/vibrational_spectra.rst:141
 msgid "\\alpha(\\omega)\\propto \\frac{\\omega^2}{k_{\\rm B}T}\\,S_\\mu(\\omega)"
 msgstr "\\alpha(\\omega)\\propto \\frac{\\omega^2}{k_{\\rm B}T}\\,S_\\mu(\\omega)"
 
-#: ../../md/vibrational_spectra.rst:145
+#: ../../md/vibrational_spectra.rst:146
 msgid ""
 "となる [IrSilvestrelli]_ 。等方系の係数や体積による規格化を省いている。 :math:`S_\\mu` "
 "自体を縦軸にした図と吸収の図とでは、異なる振動数の帯を比較したときの面積比が変わる。"
@@ -343,11 +346,11 @@ msgstr ""
 "normalization by volume. Plotting :math:`S_\\mu` itself instead of "
 "absorption changes the area ratios of bands at different frequencies."
 
-#: ../../md/vibrational_spectra.rst:151
+#: ../../md/vibrational_spectra.rst:152
 msgid "有限時間によるピーク幅と窓関数"
 msgstr "Peak Width and Window Functions for Finite Trajectories"
 
-#: ../../md/vibrational_spectra.rst:153
+#: ../../md/vibrational_spectra.rst:154
 msgid ""
 "間隔 :math:`\\Delta t` で保存した :math:`n` 点の軌跡では、離散フーリエ変換の観測時間は "
 ":math:`L=n\\Delta t` である。波数 :math:`\\tilde\\nu` を用いる分光の単位では、光速を :math:`c`"
@@ -358,7 +361,7 @@ msgstr ""
 "transform is :math:`L=n\\Delta t`. In spectroscopic units using "
 "wavenumber :math:`\\tilde\\nu`, let :math:`c` be the speed of light:"
 
-#: ../../md/vibrational_spectra.rst:156
+#: ../../md/vibrational_spectra.rst:157
 #, python-brace-format
 msgid ""
 "\\tilde\\nu=\\frac{\\omega}{2\\pi c},\\qquad\n"
@@ -369,7 +372,7 @@ msgstr ""
 "\\Delta\\tilde\\nu=\\frac{1}{cL},\\qquad\n"
 "\\tilde\\nu_{\\rm Nyquist}=\\frac{1}{2c\\Delta t}."
 
-#: ../../md/vibrational_spectra.rst:163
+#: ../../md/vibrational_spectra.rst:164
 msgid ""
 "近い二つの振動を判別するには長い観測時間が要る。時間間隔を粗くすると高い振動数は "
 "ナイキスト上限を超え、低い振動数に折り返される。MDを細かく積分しても、保存した点がまばらならこの上限は低い。"
@@ -379,7 +382,7 @@ msgstr ""
 "limit and alias to lower ones. Even with a small MD integration step, "
 "saving points only occasionally lowers this limit."
 
-#: ../../md/vibrational_spectra.rst:166
+#: ../../md/vibrational_spectra.rst:167
 msgid ""
 "有限長の軌跡をそのまま切り出す（矩形窓）と、端点で位相がつながらない振動のパワーは周囲の波数に漏れる。 "
 "端をなだらかにゼロへ下げるHann窓は、遠くへの漏れを抑える代わりに、主ピークを広げる。 "
@@ -396,11 +399,11 @@ msgstr ""
 "transform points and yields a finer plot, but adds no time information "
 "for resolving separate vibrations."
 
-#: ../../md/vibrational_spectra.rst:174
+#: ../../md/vibrational_spectra.rst:175
 msgid "熱平均を取るとピークの面積が赤外強度になる"
 msgstr "The Thermal Average Turns Peak Area into Infrared Intensity"
 
-#: ../../md/vibrational_spectra.rst:176
+#: ../../md/vibrational_spectra.rst:177
 msgid ""
 "一つの調和振動について、質量重み付き座標を :math:`Q(t)=Q_0\\cos(\\omega_k t+\\phi)` と書く。 初期位相 "
 ":math:`\\phi` を一様に平均すると和の位相で振動する項が消え、時間差に依存する項が残る。 "
@@ -412,7 +415,7 @@ msgstr ""
 "the phases and retains the time-lag terms. Since "
 ":math:`\\delta\\boldsymbol\\mu=\\boldsymbol d_k Q`,"
 
-#: ../../md/vibrational_spectra.rst:180
+#: ../../md/vibrational_spectra.rst:181
 #, python-brace-format
 msgid ""
 "\\langle "
@@ -425,7 +428,7 @@ msgstr ""
 "\\qquad C_k(\\tau)=|\\boldsymbol d_k|^2\\langle "
 "Q^2\\rangle_\\phi\\cos(\\omega_k\\tau)."
 
-#: ../../md/vibrational_spectra.rst:186
+#: ../../md/vibrational_spectra.rst:187
 msgid ""
 "同じ余弦のフーリエ変換が、正と負の角振動数に対となる線を作る。正の周波数のピーク面積は :math:`|\\boldsymbol "
 "d_k|^2\\langle Q^2\\rangle_\\phi` に比例する。"
@@ -434,7 +437,7 @@ msgstr ""
 "and negative angular frequencies. The positive-frequency peak area is "
 "proportional to :math:`|\\boldsymbol d_k|^2\\langle Q^2\\rangle_\\phi`."
 
-#: ../../md/vibrational_spectra.rst:189
+#: ../../md/vibrational_spectra.rst:190
 #, python-brace-format
 msgid ""
 "S_{\\mu,k}(\\omega)=\\pi|\\boldsymbol d_k|^2\\langle Q^2\\rangle_\\phi\n"
@@ -443,7 +446,7 @@ msgstr ""
 "S_{\\mu,k}(\\omega)=\\pi|\\boldsymbol d_k|^2\\langle Q^2\\rangle_\\phi\n"
 "    [\\delta(\\omega-\\omega_k)+\\delta(\\omega+\\omega_k)]."
 
-#: ../../md/vibrational_spectra.rst:195
+#: ../../md/vibrational_spectra.rst:196
 #, python-brace-format
 msgid ""
 "さらに古典的な熱平衡で平均すると、\\ :eq:`temp8`\\ の等分配から調和振動の ポテンシャルエネルギーの平均は "
@@ -460,7 +463,7 @@ msgstr ""
 "therefore proportional to :math:`|\\boldsymbol d_k|^2` in :eq:`irx-"
 "intensity`."
 
-#: ../../md/vibrational_spectra.rst:200
+#: ../../md/vibrational_spectra.rst:201
 msgid ""
 "1本の短い定エネルギー（NVE）軌跡では、各モードに入ったエネルギーが異なり、ピークの面積比にもその差が現れる。 "
 "高さにはさらに線幅、窓関数、離散波数に対するピーク位置が効く。熱平衡でも、 "
@@ -473,11 +476,11 @@ msgstr ""
 "equilibrium, comparing the intensities of bands with different shapes and"
 " widths requires their areas."
 
-#: ../../md/vibrational_spectra.rst:207
+#: ../../md/vibrational_spectra.rst:208
 msgid "非調和性と基本振動数"
 msgstr "Anharmonicity and Fundamental Frequencies"
 
-#: ../../md/vibrational_spectra.rst:209
+#: ../../md/vibrational_spectra.rst:210
 msgid ""
 "平衡構造での曲率から求めた調和振動数と、量子準位の基底状態から第一励起状態への エネルギー差を :math:`hc` "
 "で割った基本波数は、非調和なポテンシャルでは一般に異なる。 古典MDでは振動の周期が振幅に依存する。双極子に :math:`Q_1Q_2` "
@@ -492,7 +495,7 @@ msgstr ""
 "difference frequencies (combination and difference bands). Mode coupling "
 "through anharmonic forces also alters the spectrum."
 
-#: ../../md/vibrational_spectra.rst:214
+#: ../../md/vibrational_spectra.rst:215
 msgid ""
 "二つのモードで :math:`\\omega_1\\approx2\\omega_2` のとき、ポテンシャルの :math:`Q_1Q_2^2` "
 "の項を介して エネルギーをやりとりできる。量子論で近接した同じ対称性の基本音と倍音などの準位が混ざり、 "
@@ -504,11 +507,11 @@ msgstr ""
 "symmetry, such as a fundamental and an overtone, mix and change the "
 "spectral lines' positions and intensities [IrFermi]_."
 
-#: ../../md/vibrational_spectra.rst:221
+#: ../../md/vibrational_spectra.rst:222
 msgid "Car–Parrinello法の仮想質量と振動数"
 msgstr "Fictitious Mass and Frequencies in the Car–Parrinello Method"
 
-#: ../../md/vibrational_spectra.rst:223
+#: ../../md/vibrational_spectra.rst:224
 #, python-brace-format
 msgid ""
 ":ref:`Car–Parrinello法<cpmd-lagrangian>`\\ では、電子軌道を仮想質量 :math:`\\mu_{\\rm "
@@ -516,15 +519,15 @@ msgid ""
 "仮想的な電子の運動エネルギーにも核速度の二乗に比例する成分が生じる [IrTangney]_ 。 この成分を一つのモードの正の質量補正 "
 ":math:`\\Delta M` で近似し、ばね定数 :math:`K` が同じとすれば"
 msgstr ""
-"In the :ref:`Car–Parrinello method <cpmd-lagrangian>`, electronic orbitals "
-"are propagated as dynamical variables with fictitious mass :math:`\\mu_{\\rm "
-"e}` [MdCarParrinello1985]_. As the orbitals follow the nuclei, the "
-"fictitious electronic kinetic energy acquires a contribution proportional "
-"to the squared nuclear velocities [IrTangney]_. Approximate this "
-"contribution for one mode as a positive mass correction :math:`\\Delta M`, "
-"and assume the force constant :math:`K` is unchanged:"
+"In the :ref:`Car–Parrinello method <cpmd-lagrangian>`, electronic "
+"orbitals are propagated as dynamical variables with fictitious mass "
+":math:`\\mu_{\\rm e}` [MdCarParrinello1985]_. As the orbitals follow the "
+"nuclei, the fictitious electronic kinetic energy acquires a contribution "
+"proportional to the squared nuclear velocities [IrTangney]_. Approximate "
+"this contribution for one mode as a positive mass correction "
+":math:`\\Delta M`, and assume the force constant :math:`K` is unchanged:"
 
-#: ../../md/vibrational_spectra.rst:228
+#: ../../md/vibrational_spectra.rst:229
 msgid ""
 "\\frac{\\omega_{\\rm CP}}{\\omega_{\\rm BO}}\n"
 "\\simeq\\sqrt{\\frac{K/(M+\\Delta M)}{K/M}}\n"
@@ -534,7 +537,7 @@ msgstr ""
 "\\simeq\\sqrt{\\frac{K/(M+\\Delta M)}{K/M}}\n"
 "=\\left(1+\\frac{\\Delta M}{M}\\right)^{-1/2}."
 
-#: ../../md/vibrational_spectra.rst:235
+#: ../../md/vibrational_spectra.rst:236
 msgid ""
 ":math:`M` はこのモードを実変位で書いたときの核の有効質量である。軌道がどれほど核に追随するかで "
 "補正量は変わり、電子の仮想質量そのものを各核に足す計算にはならない。 同じ核配置・初速度・電子状態の条件でBorn–Oppenheimer "
@@ -551,11 +554,11 @@ msgstr ""
 "the frequency reduction caused by the mass correction that arises as the "
 "orbitals follow the nuclei."
 
-#: ../../md/vibrational_spectra.rst:244
+#: ../../md/vibrational_spectra.rst:245
 msgid "説明用の事例：O–C–Oの四つの振動"
 msgstr "Worked Example: Four Vibrations of O–C–O"
 
-#: ../../md/vibrational_spectra.rst:246
+#: ../../md/vibrational_spectra.rst:247
 #, python-brace-format
 msgid ""
 "選択則と熱平均を別々に調べるため、向きを固定した直線3原子分子の小振幅模型を使う。 O、C、Oの質量を16、12、16 u、部分電荷を "
@@ -579,13 +582,13 @@ msgstr ""
 "length. These vectors contain neither center-of-mass translation nor "
 "molecular rotation."
 
-#: ../../md/vibrational_spectra.rst:254
+#: ../../md/vibrational_spectra.rst:255
 msgid "部分電荷を :math:`z_i e` とすると、座標の変位から双極子への変換は"
 msgstr ""
 "For partial charges :math:`z_i e`, the relation between coordinate "
 "displacements and dipole changes is"
 
-#: ../../md/vibrational_spectra.rst:256
+#: ../../md/vibrational_spectra.rst:257
 msgid ""
 "\\delta\\boldsymbol\\mu=\\sum_i z_i e\\,\\delta\\boldsymbol r_i,\\qquad\n"
 "\\boldsymbol d_k=\\sum_i\\frac{z_i e}{\\sqrt{m_i}}\\boldsymbol e_{k,i}."
@@ -593,7 +596,7 @@ msgstr ""
 "\\delta\\boldsymbol\\mu=\\sum_i z_i e\\,\\delta\\boldsymbol r_i,\\qquad\n"
 "\\boldsymbol d_k=\\sum_i\\frac{z_i e}{\\sqrt{m_i}}\\boldsymbol e_{k,i}."
 
-#: ../../md/vibrational_spectra.rst:262
+#: ../../md/vibrational_spectra.rst:263
 #, python-brace-format
 msgid ""
 "対称伸縮では両端の酸素の寄与が相殺する。他の3モードでは :math:`|\\boldsymbol "
@@ -606,7 +609,7 @@ msgstr ""
 "bending directions therefore gives an equilibrium area ratio of 2 between"
 " the bending and antisymmetric-stretch bands."
 
-#: ../../md/vibrational_spectra.rst:266
+#: ../../md/vibrational_spectra.rst:267
 msgid ""
 "**同じ軌跡を違う長さで観測する。** 調和ポテンシャル :math:`\\sum_k\\omega_k^2Q_k^2/2` の運動方程式を "
 "時間刻み0.25 fsの速度Verlet法で進め、毎ステップの双極子を保存した。初期変位はゼロ、四つの "
@@ -623,14 +626,14 @@ msgstr ""
 "multiplied by the squared angular frequency. The vertical axis omits "
 "factors common to absorption at all frequencies."
 
-#: ../../md/vibrational_spectra.rst:271
+#: ../../md/vibrational_spectra.rst:272
 msgid "双極子には屈曲と逆対称伸縮が現れ、対称伸縮は座標にだけ現れる。短い軌跡では屈曲帯が広がる。"
 msgstr ""
 "Bending and antisymmetric stretch appear in the dipole signal, whereas "
 "symmetric stretch appears only in the coordinate signal. A shorter "
 "trajectory broadens the bending band."
 
-#: ../../md/vibrational_spectra.rst:276
+#: ../../md/vibrational_spectra.rst:277
 msgid ""
 "上段は2.048 ps、Hann窓。実線は双極子、破線は対称伸縮の座標に同じ振動数の重みを掛けたもの。 "
 "各曲線をその最大値で規格化した。下段は屈曲帯の拡大（対数軸）で、各系列を帯の最大値で割った。 "
@@ -644,7 +647,7 @@ msgstr ""
 "windows, and squares the long rectangular window. Symbols mark the "
 "wavenumbers of the discrete transform."
 
-#: ../../md/vibrational_spectra.rst:280
+#: ../../md/vibrational_spectra.rst:281
 msgid ""
 ":numref:`fig-ir-finite-spectrum`\\ の上段の破線は、1330 "
 "cm⁻¹付近で対称伸縮が実際に励起されていることを示す。 その位置に実線の帯がないのは、両端の電荷の寄与が相殺するためである。 "
@@ -662,7 +665,7 @@ msgstr ""
 "16.29 cm⁻¹. At the same duration, the Hann window gives smaller "
 "components away from the center than the rectangular window does."
 
-#: ../../md/vibrational_spectra.rst:286
+#: ../../md/vibrational_spectra.rst:287
 #, python-brace-format
 msgid ""
 "**初速度による高さと面積の違い。** 屈曲二方向の初速度をともに :math:`v_{\\rm b}`、 逆対称伸縮の初速度を "
@@ -679,60 +682,60 @@ msgstr ""
 "multiplied each value in the same absorption spectrum by the wavenumber "
 "spacing and summed over the interval."
 
-#: ../../md/vibrational_spectra.rst:291
+#: ../../md/vibrational_spectra.rst:292
 msgid "屈曲帯 / 逆対称伸縮帯（初期変位はすべてゼロ）"
 msgstr "Bending band / antisymmetric-stretch band (all initial displacements zero)"
 
-#: ../../md/vibrational_spectra.rst:294
+#: ../../md/vibrational_spectra.rst:295
 #, python-brace-format
 msgid "初速度の比 :math:`v_{\\rm b}/v_{\\rm a}`"
 msgstr "Initial velocity ratio :math:`v_{\\rm b}/v_{\\rm a}`"
 
-#: ../../md/vibrational_spectra.rst:295
+#: ../../md/vibrational_spectra.rst:296
 msgid "高さの比"
 msgstr "Height ratio"
 
-#: ../../md/vibrational_spectra.rst:296
+#: ../../md/vibrational_spectra.rst:297
 msgid "面積の比"
 msgstr "Area ratio"
 
-#: ../../md/vibrational_spectra.rst:297
+#: ../../md/vibrational_spectra.rst:298
 msgid "1/2"
 msgstr "1/2"
 
-#: ../../md/vibrational_spectra.rst:298
+#: ../../md/vibrational_spectra.rst:299
 msgid "0.429"
 msgstr "0.429"
 
-#: ../../md/vibrational_spectra.rst:299
+#: ../../md/vibrational_spectra.rst:300
 msgid "0.498"
 msgstr "0.498"
 
-#: ../../md/vibrational_spectra.rst:300
+#: ../../md/vibrational_spectra.rst:301
 msgid "1"
 msgstr "1"
 
-#: ../../md/vibrational_spectra.rst:301
+#: ../../md/vibrational_spectra.rst:302
 msgid "1.714"
 msgstr "1.714"
 
-#: ../../md/vibrational_spectra.rst:302
+#: ../../md/vibrational_spectra.rst:303
 msgid "1.994"
 msgstr "1.994"
 
-#: ../../md/vibrational_spectra.rst:303
+#: ../../md/vibrational_spectra.rst:304
 msgid "2"
 msgstr "2"
 
-#: ../../md/vibrational_spectra.rst:304
+#: ../../md/vibrational_spectra.rst:305
 msgid "6.856"
 msgstr "6.856"
 
-#: ../../md/vibrational_spectra.rst:305
+#: ../../md/vibrational_spectra.rst:306
 msgid "7.975"
 msgstr "7.975"
 
-#: ../../md/vibrational_spectra.rst:307
+#: ../../md/vibrational_spectra.rst:308
 #, python-brace-format
 msgid ""
 "どの行も双極子の変化率は同じだが、特定のモードに最初に入れた運動エネルギーに応じてどちらの比も変わる。 "
@@ -747,13 +750,13 @@ msgstr ""
 "normal distributions of variance :math:`k_{\\rm B}T`, and each trajectory"
 " was propagated in NVE for the same duration."
 
-#: ../../md/vibrational_spectra.rst:312
+#: ../../md/vibrational_spectra.rst:313
 msgid "独立な初期条件ごとに面積を足すと、屈曲帯と逆対称伸縮帯の比は4096本で1.998となる。"
 msgstr ""
 "When areas are summed over independent initial conditions, the bending-"
 "to-antisymmetric-stretch area ratio is 1.998 at 4096 trajectories."
 
-#: ../../md/vibrational_spectra.rst:317
+#: ../../md/vibrational_spectra.rst:318
 msgid "実線は、左からその本数までに得た屈曲帯の総面積を逆対称伸縮帯の総面積で割った値。 破線は等分配と二重縮重から得た面積比。横軸は対数目盛。"
 msgstr ""
 "The solid curve shows the cumulative bending-band area divided by the "
@@ -761,7 +764,7 @@ msgstr ""
 " on the horizontal axis. The dashed curve shows the area ratio from "
 "equipartition and twofold degeneracy. The horizontal axis is logarithmic."
 
-#: ../../md/vibrational_spectra.rst:320
+#: ../../md/vibrational_spectra.rst:321
 msgid ""
 ":numref:`fig-ir-ensemble`\\ の面積比は1本目で4.41、64本で2.11、4096本で1.998となる。 "
 "各軌跡で求めた比の平均ではなく、スペクトルを平均した後の面積比を計算した。 "
@@ -773,7 +776,7 @@ msgstr ""
 "trajectories. Simply propagating a single initial condition for longer "
 "does not redistribute energy among the modes of this harmonic model."
 
-#: ../../md/vibrational_spectra.rst:324
+#: ../../md/vibrational_spectra.rst:325
 #, python-brace-format
 msgid ""
 "**非調和項を加える。** 逆対称伸縮だけに正の四次項を加えると、大振幅で復元力が強くなる。 任意のエネルギー単位 :math:`E_*` "
@@ -792,11 +795,11 @@ msgstr ""
 ":math:`\\lambda=0.08`. These values describe classical motion at the "
 "specified amplitude."
 
-#: ../../md/vibrational_spectra.rst:334
+#: ../../md/vibrational_spectra.rst:335
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../md/vibrational_spectra.rst:336
+#: ../../md/vibrational_spectra.rst:337
 #, python-brace-format
 msgid ""
 "実験の吸収線と比較する際には、どの振動数を測ったかをそろえる。平衡構造のヘッセ行列からは調和振動数、 "
@@ -815,7 +818,7 @@ msgstr ""
 " classical correlation functions also involve approximations "
 "[IrRamirez]_."
 
-#: ../../md/vibrational_spectra.rst:341
+#: ../../md/vibrational_spectra.rst:342
 msgid ""
 "分子が回転すると、分子内の電荷配置が同じでも実験室系での双極子の向きが変わる。 "
 "分子固定系での振動の解析と、回転を含む気相の測定では、相関関数に入る運動が異なる。 また、無限に繰り返す結晶の\\ :ref:`分極"
@@ -829,11 +832,11 @@ msgstr ""
 "obtained by simply summing products of partial charges and positions as "
 "for a finite molecule."
 
-#: ../../md/vibrational_spectra.rst:346
+#: ../../md/vibrational_spectra.rst:347
 msgid "関連資料"
 msgstr "Related Resources"
 
-#: ../../md/vibrational_spectra.rst:348
+#: ../../md/vibrational_spectra.rst:349
 msgid ""
 ":ref:`md-force-evaluation`、:ref:`ph-normal-modes`、:ref:`periodic-"
 "polarization`"
@@ -841,7 +844,7 @@ msgstr ""
 ":ref:`md-force-evaluation`, :ref:`ph-normal-modes`, :ref:`periodic-"
 "polarization`"
 
-#: ../../md/vibrational_spectra.rst:349
+#: ../../md/vibrational_spectra.rst:350
 msgid ""
 "`CO₂の赤外スペクトル <https://example.quloud-"
 "platform.quemix.com/co2_ir/ir_spectrum.html>`__ "
@@ -851,11 +854,11 @@ msgstr ""
 "platform.quemix.com/co2_ir/ir_spectrum.html>`__ compares BOMD and the "
 "Car–Parrinello method under the same initial conditions."
 
-#: ../../md/vibrational_spectra.rst:352
+#: ../../md/vibrational_spectra.rst:353
 msgid "参考文献"
 msgstr "References"
 
-#: ../../md/vibrational_spectra.rst:354
+#: ../../md/vibrational_spectra.rst:355
 msgid ""
 "D\\. A. McQuarrie, *Statistical Mechanics*, University Science Books. "
 "平衡の時間相関関数。"
@@ -863,33 +866,33 @@ msgstr ""
 "D\\. A. McQuarrie, *Statistical Mechanics*, University Science Books. "
 "Equilibrium time correlation functions."
 
-#: ../../md/vibrational_spectra.rst:356
-msgid ""
-"E\\. B. Wilson, Jr., J. C. Decius and P. C. Cross, *Molecular Vibrations*"
-" (McGraw-Hill, 1955)."
-msgstr ""
-"E\\. B. Wilson, Jr., J. C. Decius and P. C. Cross, *Molecular Vibrations*"
-" (McGraw-Hill, 1955)."
-
 #: ../../md/vibrational_spectra.rst:357
 msgid ""
-"P\\. L. Silvestrelli, M. Bernasconi and M. Parrinello, “Ab initio "
-"infrared spectrum of liquid water,” *Chem. Phys. Lett.* **277**, 478–482 "
-"(1997). https://doi.org/10.1016/S0009-2614(97)00930-5"
+"E\\. B. Wilson, Jr., J. C. Decius and P. C. Cross, *Molecular Vibrations*"
+" (McGraw-Hill, 1955)."
 msgstr ""
-"P\\. L. Silvestrelli, M. Bernasconi and M. Parrinello, “Ab initio "
-"infrared spectrum of liquid water,” *Chem. Phys. Lett.* **277**, 478–482 "
-"(1997). https://doi.org/10.1016/S0009-2614(97)00930-5"
+"E\\. B. Wilson, Jr., J. C. Decius and P. C. Cross, *Molecular Vibrations*"
+" (McGraw-Hill, 1955)."
 
 #: ../../md/vibrational_spectra.rst:358
 msgid ""
+"P\\. L. Silvestrelli, M. Bernasconi and M. Parrinello, “Ab initio "
+"infrared spectrum of liquid water,” *Chem. Phys. Lett.* **277**, 478–482 "
+"(1997). https://doi.org/10.1016/S0009-2614(97)00930-5"
+msgstr ""
+"P\\. L. Silvestrelli, M. Bernasconi and M. Parrinello, “Ab initio "
+"infrared spectrum of liquid water,” *Chem. Phys. Lett.* **277**, 478–482 "
+"(1997). https://doi.org/10.1016/S0009-2614(97)00930-5"
+
+#: ../../md/vibrational_spectra.rst:359
+msgid ""
 "E\\. Fermi, “Über den Ramaneffekt des Kohlendioxyds,” *Z. Phys.* **71**, "
 "250–259 (1931). https://doi.org/10.1007/BF01341712"
 msgstr ""
 "E\\. Fermi, “Über den Ramaneffekt des Kohlendioxyds,” *Z. Phys.* **71**, "
 "250–259 (1931). https://doi.org/10.1007/BF01341712"
 
-#: ../../md/vibrational_spectra.rst:359
+#: ../../md/vibrational_spectra.rst:360
 msgid ""
 "P\\. Tangney and S. Scandolo, “How well do Car–Parrinello simulations "
 "reproduce the Born–Oppenheimer surface? Theory and examples,” *J. Chem. "
@@ -899,7 +902,7 @@ msgstr ""
 "reproduce the Born–Oppenheimer surface? Theory and examples,” *J. Chem. "
 "Phys.* **116**, 14–24 (2002). https://doi.org/10.1063/1.1423331"
 
-#: ../../md/vibrational_spectra.rst:360
+#: ../../md/vibrational_spectra.rst:361
 msgid ""
 "R\\. Ramírez, T. López-Ciudad, P. Kumar P and D. Marx, “Quantum "
 "corrections to classical time-correlation functions: Hydrogen bonding and"

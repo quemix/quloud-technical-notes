@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:14+0900\n"
+"POT-Creation-Date: 2026-12-03 13:10+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -140,16 +140,18 @@ msgstr ""
 #: ../../md/ensembles.rst:62
 msgid ""
 "**経験的ポテンシャル** では、原子間距離や結合角などの関数を定め、パラメータを "
-"実験値や参照計算に合わせる。関数を評価するだけなので計算量は一般に小さい。 適用範囲は、関数の形とパラメータを調整した構造や組成で決まる。"
+"実験値や参照計算に合わせる。関数を評価するだけなので計算量は一般に小さい。 適用範囲は、関数の形とパラメータを調整した構造や組成で決まる。 "
+"点電荷が周期像から受ける力は、\\ :ref:`Ewald和やPME<long-range-electrostatics>`\\ で評価できる。"
 msgstr ""
-"With an **empirical potential**, you specify a function of quantities "
-"such as interatomic distances and bond angles and fit its parameters to "
-"experimental values or reference calculations. Evaluating the function is"
-" generally inexpensive. Its range of applicability depends on the "
-"functional form and the structures and compositions used to fit the "
-"parameters."
+"With an **empirical potential**, you specify a function of quantities such "
+"as interatomic distances and bond angles and fit its parameters to "
+"experimental values or reference calculations. Evaluating the function is "
+"generally inexpensive. Its range of applicability depends on the functional "
+"form and the structures and compositions used to fit the parameters. The "
+"forces that point charges receive from periodic images can be evaluated "
+"with :ref:`Ewald summation or PME <long-range-electrostatics>`."
 
-#: ../../md/ensembles.rst:66
+#: ../../md/ensembles.rst:67
 msgid ""
 "**第一原理分子動力学** （AIMD、FPMD）では、電子状態計算から力を求める。 :ref:`Born–Oppenheimer MD（BOMD"
 "）<ab-initio-md>`\\ では、更新した原子核の配置ごとに電子の基底状態を求め、 "
@@ -162,17 +164,17 @@ msgstr ""
 "In **ab initio molecular dynamics** (AIMD, FPMD), forces come from "
 "electronic structure calculations. In :ref:`Born–Oppenheimer MD (BOMD) "
 "<ab-initio-md>`, the electronic ground state is found for each updated "
-"nuclear configuration, and the forces on the nuclei are calculated from its "
-"energy. Solving the electronic problem iteratively makes each step costly. "
-"The phenomena accessible and the accuracy depend on the ground-state "
-"approximation and the electronic structure method. In the "
+"nuclear configuration, and the forces on the nuclei are calculated from "
+"its energy. Solving the electronic problem iteratively makes each step "
+"costly. The phenomena accessible and the accuracy depend on the ground-"
+"state approximation and the electronic structure method. In the "
 ":ref:`Car–Parrinello method <cpmd-lagrangian>`, electronic wavefunctions "
 "are propagated with the nuclei as dynamical variables carrying a "
 ":ref:`fictitious mass <cp-frequency-shift>`. Keeping the wavefunctions "
-"close to the ground state allows forces to be evaluated without solving for "
-"the ground state at each step [MdCarParrinello1985]_."
+"close to the ground state allows forces to be evaluated without solving "
+"for the ground state at each step [MdCarParrinello1985]_."
 
-#: ../../md/ensembles.rst:74
+#: ../../md/ensembles.rst:75
 msgid ""
 "\\ :ref:`機械学習原子間ポテンシャル<mlip>`\\ （MLIP）では、参照計算のエネルギーや力を "
 "学習したモデルから力を得る。電子状態の反復計算を学習済みモデルの評価に置き換えることで、 "
@@ -187,11 +189,11 @@ msgstr ""
 " represented in the training data, the predicted forces may differ from "
 "the reference forces."
 
-#: ../../md/ensembles.rst:82
+#: ../../md/ensembles.rst:83
 msgid "NVE・NVT・NPTで固定する量"
 msgstr "Quantities Held Fixed in NVE, NVT, and NPT"
 
-#: ../../md/ensembles.rst:84
+#: ../../md/ensembles.rst:85
 msgid ""
 "統計アンサンブルとは、同じ巨視的条件にある系が取りうる微視的状態と、その 出現確率をまとめたものである。以下では :math:`N` "
 "を粒子数、:math:`V` を体積、 :math:`E` を系の全エネルギー、:math:`T` を熱浴の温度、:math:`P` "
@@ -203,75 +205,75 @@ msgstr ""
 "the total energy of the system, :math:`T` the thermostat temperature, and"
 " :math:`P` the external pressure."
 
-#: ../../md/ensembles.rst:92
+#: ../../md/ensembles.rst:93
 msgid "アンサンブル"
 msgstr "Ensemble"
 
-#: ../../md/ensembles.rst:93
+#: ../../md/ensembles.rst:94
 msgid "固定する量"
 msgstr "Quantities held fixed"
 
-#: ../../md/ensembles.rst:94
+#: ../../md/ensembles.rst:95
 msgid "主に揺らぐ量"
 msgstr "Main fluctuating quantities"
 
-#: ../../md/ensembles.rst:95
+#: ../../md/ensembles.rst:96
 msgid "用途"
 msgstr "Use"
 
-#: ../../md/ensembles.rst:96
+#: ../../md/ensembles.rst:97
 msgid "NVE（ミクロカノニカル）"
 msgstr "NVE (microcanonical)"
 
-#: ../../md/ensembles.rst:97
+#: ../../md/ensembles.rst:98
 msgid "粒子数、体積、全エネルギー"
 msgstr "Particle count, volume, total energy"
 
-#: ../../md/ensembles.rst:98
+#: ../../md/ensembles.rst:99
 msgid "運動エネルギー、瞬間の温度"
 msgstr "Kinetic energy, instantaneous temperature"
 
-#: ../../md/ensembles.rst:99
+#: ../../md/ensembles.rst:100
 msgid "孤立系の運動"
 msgstr "Motion of an isolated system"
 
-#: ../../md/ensembles.rst:100
+#: ../../md/ensembles.rst:101
 msgid "NVT（カノニカル）"
 msgstr "NVT (canonical)"
 
-#: ../../md/ensembles.rst:101
+#: ../../md/ensembles.rst:102
 msgid "粒子数、体積、熱浴の温度"
 msgstr "Particle count, volume, thermostat temperature"
 
-#: ../../md/ensembles.rst:102
+#: ../../md/ensembles.rst:103
 msgid "系のエネルギー、瞬間の温度、\\ :ref:`内部圧力<virial-pressure>`"
 msgstr ""
 "System energy, instantaneous temperature, :ref:`internal pressure "
 "<virial-pressure>`"
 
-#: ../../md/ensembles.rst:103
+#: ../../md/ensembles.rst:104
 msgid "指定体積での平均圧力"
 msgstr "Average pressure at a specified volume"
 
-#: ../../md/ensembles.rst:104
+#: ../../md/ensembles.rst:105
 msgid "NPT（等温等圧）"
 msgstr "NPT (isothermal-isobaric)"
 
-#: ../../md/ensembles.rst:105
+#: ../../md/ensembles.rst:106
 msgid "粒子数、熱浴の温度、外圧"
 msgstr "Particle count, thermostat temperature, external pressure"
 
-#: ../../md/ensembles.rst:106
+#: ../../md/ensembles.rst:107
 msgid "体積、系のエネルギー、瞬間の温度、\\ :ref:`内部圧力<virial-pressure>`"
 msgstr ""
 "Volume, system energy, instantaneous temperature, :ref:`internal pressure"
 " <virial-pressure>`"
 
-#: ../../md/ensembles.rst:107
+#: ../../md/ensembles.rst:108
 msgid "外圧のもとでの平均体積や構造"
 msgstr "Average volume or structure under external pressure"
 
-#: ../../md/ensembles.rst:109
+#: ../../md/ensembles.rst:110
 msgid ""
 "NVEでは、運動エネルギー :math:`K` とポテンシャルエネルギー :math:`U` が "
 "互いに変換されても、その和は連続時間の運動方程式で保存される。 :eq:`md-newton`\\ "
@@ -282,7 +284,7 @@ msgstr ""
 "interconvert. Equation :eq:`md-newton`\\  shows that one increases at the"
 " same rate as the other decreases."
 
-#: ../../md/ensembles.rst:113
+#: ../../md/ensembles.rst:114
 #, python-brace-format
 msgid ""
 "E=K+U,\\qquad K=\\sum_i \\frac{m_i|\\boldsymbol v_i|^2}{2},\\qquad\n"
@@ -293,14 +295,14 @@ msgstr ""
 "\\frac{dE}{dt}=\\sum_i\\boldsymbol v_i\\cdot(\\boldsymbol F_i+\\nabla_i "
 "U)=0."
 
-#: ../../md/ensembles.rst:119
+#: ../../md/ensembles.rst:120
 msgid "数値積分した軌跡では :math:`E` の小さな変動がありうる。時間とともに一方向へ ずれていく場合は、時間刻みや力の精度を見直す手がかりになる。"
 msgstr ""
 "In a numerically integrated trajectory, :math:`E` may fluctuate slightly."
 " If it drifts in one direction over time, revisit the time step or the "
 "accuracy of the forces."
 
-#: ../../md/ensembles.rst:122
+#: ../../md/ensembles.rst:123
 #, python-brace-format
 msgid ""
 "NVTでは、平衡での微視的状態の確率密度は相空間の標準的な体積要素に対して :math:`\\exp[-E/(k_{\\mathrm B}T)]`"
@@ -319,11 +321,11 @@ msgstr ""
 "B}T)]`. The temperature and external pressure define this equilibrium "
 "distribution [MdAndersen1980]_."
 
-#: ../../md/ensembles.rst:132
+#: ../../md/ensembles.rst:133
 msgid "熱浴と圧力浴"
 msgstr "Thermostats and Barostats"
 
-#: ../../md/ensembles.rst:134
+#: ../../md/ensembles.rst:135
 msgid ""
 "サーモスタットは熱浴とのエネルギー交換を、バロスタットは外圧のもとでの セルの変化を表すアルゴリズムである。古典的な系で運動の独立な自由度を "
 ":math:`f` とすると、瞬間の温度の推定量 :math:`T_{\\mathrm{kin}}` は"
@@ -333,7 +335,7 @@ msgstr ""
 "system with :math:`f` independent degrees of freedom for motion, the "
 "instantaneous temperature estimator :math:`T_{\\mathrm{kin}}` is given by"
 
-#: ../../md/ensembles.rst:138
+#: ../../md/ensembles.rst:139
 msgid ""
 "\\langle K\\rangle=\\frac{f}{2}k_{\\mathrm B}T,\\qquad\n"
 "T_{\\mathrm{kin}}(t)=\\frac{2K(t)}{f k_{\\mathrm B}}"
@@ -341,7 +343,7 @@ msgstr ""
 "\\langle K\\rangle=\\frac{f}{2}k_{\\mathrm B}T,\\qquad\n"
 "T_{\\mathrm{kin}}(t)=\\frac{2K(t)}{f k_{\\mathrm B}}"
 
-#: ../../md/ensembles.rst:144
+#: ../../md/ensembles.rst:145
 msgid ""
 "である。重心運動を除いたり結合長を拘束したりする場合、:math:`f` から :ref:`対応する自由度<constraint-degrees-"
 "of-freedom>`\\ を引く。熱平衡でも :math:`T_{\\mathrm{kin}}` は揺らぐ。 "
@@ -359,7 +361,7 @@ msgstr ""
 "reproduce the variance of the canonical distribution [MdBerendsen1984]_ "
 "[MdBussi2007]_."
 
-#: ../../md/ensembles.rst:151
+#: ../../md/ensembles.rst:152
 msgid ""
 "正準分布のサンプリングには、揺らぎを保つ温度制御を使う。 Bussiらの\\ :ref:`確率的速度スケーリング<stochastic-"
 "velocity-rescaling>`\\ は、平均を戻す効果に加え、正準分布に 必要な揺らぎを与える [MdBussi2007]_。\\ "
@@ -370,18 +372,18 @@ msgid ""
 msgstr ""
 "To sample the canonical distribution, use a thermostat that preserves "
 "fluctuations. In addition to restoring the mean, the :ref:`stochastic "
-"velocity rescaling <stochastic-velocity-rescaling>` method of Bussi et al. "
-"produces the fluctuations required by the canonical distribution "
+"velocity rescaling <stochastic-velocity-rescaling>` method of Bussi et "
+"al. produces the fluctuations required by the canonical distribution "
 "[MdBussi2007]_. :ref:`Langevin dynamics <langevin-dynamics>` combines "
 "friction with a matching random force and preserves the canonical "
 "distribution in continuous time [MdLeimkuhler2013]_. The Nosé–Hoover "
 "thermostat is deterministic and uses auxiliary variables to make the "
 "canonical distribution invariant. How well the trajectory explores that "
-"distribution also depends on the system. For a simple harmonic oscillator, "
-"some regions may remain unvisited under Nosé–Hoover dynamics "
+"distribution also depends on the system. For a simple harmonic "
+"oscillator, some regions may remain unvisited under Nosé–Hoover dynamics "
 "[MdHoover1985]_."
 
-#: ../../md/ensembles.rst:159
+#: ../../md/ensembles.rst:160
 msgid ""
 "等方的な圧力制御ではセルの拡大・縮小で体積が変わる。結晶の軸比や角度が変わる "
 "相転移を調べる場合は、その変形を許すセル自由度が要る。外圧が一定でも、 内部圧力とセルの大きさは揺らぐ [MdParrinello1981]_。"
@@ -392,11 +394,11 @@ msgstr ""
 "those deformations. The internal pressure and cell size fluctuate even at"
 " constant external pressure [MdParrinello1981]_."
 
-#: ../../md/ensembles.rst:166
+#: ../../md/ensembles.rst:167
 msgid "平衡化と測定区間"
 msgstr "Equilibration and the Production Period"
 
-#: ../../md/ensembles.rst:168
+#: ../../md/ensembles.rst:169
 msgid ""
 "初期条件の影響を減らすため、計算の始めに平衡化の区間を設ける。温度が先に 安定しても、密度や結晶の変形の緩和にはさらに時間がかかる場合がある。 "
 "測定の開始時刻を決める際は、目的の量について平均や揺らぎが時間とともに 系統的に変わっていないかを見る。"
@@ -407,7 +409,7 @@ msgstr ""
 " production period, check whether the mean or fluctuations of the "
 "quantity of interest are still changing systematically over time."
 
-#: ../../md/ensembles.rst:173
+#: ../../md/ensembles.rst:174
 msgid ""
 "平衡化後も時刻が近い観測値は互いに似通う。多数のフレームを保存しても、 独立な観測の数は同じ割合で増えない。軌跡をブロックに分け、ブロックの "
 "長さを延ばしながら平均のばらつきを評価すると、時刻間の相関を無視して 不確かさを小さく見積もることを避けられる "
@@ -420,11 +422,11 @@ msgstr ""
 "increase the block length. This helps avoid underestimating uncertainty "
 "by ignoring correlations between times [MdFlyvbjerg1989]_."
 
-#: ../../md/ensembles.rst:181
+#: ../../md/ensembles.rst:182
 msgid "計算事例での使い分け"
 msgstr "Choosing a Method in the Calculation Examples"
 
-#: ../../md/ensembles.rst:183
+#: ../../md/ensembles.rst:184
 msgid ""
 "`気体のモル体積 <https://example.quloud-"
 "platform.quemix.com/gas_laws/argon_molar_volume.html>`__ では、温度と体積を指定して\\ "
@@ -435,7 +437,7 @@ msgstr ""
 " and volume are specified to obtain the :ref:`average pressure <gas-"
 "pressure>`. Under NVT, with a thermostat, the pressure is the response."
 
-#: ../../md/ensembles.rst:185
+#: ../../md/ensembles.rst:186
 msgid ""
 "`CO₂の赤外スペクトル <https://example.quloud-"
 "platform.quemix.com/co2_ir/ir_spectrum.html>`__ では、熱浴を外したNVEの軌跡から\\ "
@@ -449,7 +451,7 @@ msgstr ""
 "motion and lets us examine how the energy supplied through initial "
 "velocities appears as vibrations."
 
-#: ../../md/ensembles.rst:188
+#: ../../md/ensembles.rst:189
 msgid ""
 "`BaTiO₃の構造相転移 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/phase_transition.html>`__ "
@@ -463,11 +465,11 @@ msgstr ""
 "temperature changes over time. Evaluating equilibrium at each temperature"
 " requires accounting for the hold time and structural relaxation."
 
-#: ../../md/ensembles.rst:196
+#: ../../md/ensembles.rst:197
 msgid "説明用の事例：時間刻みと振動子"
 msgstr "Worked Example: Time Step and a Harmonic Oscillator"
 
-#: ../../md/ensembles.rst:198
+#: ../../md/ensembles.rst:199
 #, python-brace-format
 msgid ""
 "時間刻みを選ぶ目安は、追いたい最速の振動を1周期あたり何回更新できるかである。 1次元調和振動子 :math:`m\\ddot "
@@ -481,7 +483,7 @@ msgstr ""
 "using Equation \\ :eq:`md-velocity-verlet`\\ . Let :math:`\\tau_{\\rm "
 "osc}=2\\pi/\\omega` be the exact period."
 
-#: ../../md/ensembles.rst:203
+#: ../../md/ensembles.rst:204
 msgid ""
 ":math:`h=\\omega\\Delta t`、:math:`X=x/x_0`、:math:`W=v/(\\omega x_0)` "
 "とおく。半ステップの速度を位置の式へ代入し、更新後の位置を使って速度を求めると、 次の時刻の :math:`(X',W')` は"
@@ -491,7 +493,7 @@ msgstr ""
 " using the updated position to calculate the velocity gives the next "
 "state :math:`(X',W')`:"
 
-#: ../../md/ensembles.rst:207
+#: ../../md/ensembles.rst:208
 msgid ""
 "X'=(1-h^2/2)X+hW,\\qquad\n"
 "W'=(1-h^2/2)W-h(1-h^2/4)X"
@@ -499,7 +501,7 @@ msgstr ""
 "X'=(1-h^2/2)X+hW,\\qquad\n"
 "W'=(1-h^2/2)W-h(1-h^2/4)X"
 
-#: ../../md/ensembles.rst:213
+#: ../../md/ensembles.rst:214
 msgid ""
 "である。この更新で :math:`W^2+(1-h^2/4)X^2` は保存される。 :math:`0<h<2` "
 "では軌道が有界で、1ステップあたりの位相の進みは :math:`\\arccos(1-h^2/2)` になる。全エネルギーを初期値 "
@@ -513,61 +515,61 @@ msgstr ""
 "conditions, :math:`(E-E_0)/E_0=(h^2/4)(X^2-1)`. The amplitude of the "
 "total energy fluctuations is proportional to the square of the time step."
 
-#: ../../md/ensembles.rst:220
+#: ../../md/ensembles.rst:221
 msgid "厳密な周期を分割して10周期ぶん積分した結果"
 msgstr ""
 "Results of integrating over 10 exact periods with different numbers of "
 "steps per period."
 
-#: ../../md/ensembles.rst:225
+#: ../../md/ensembles.rst:226
 msgid "1周期の刻み数"
 msgstr "Steps per period"
 
-#: ../../md/ensembles.rst:226
+#: ../../md/ensembles.rst:227
 msgid "全エネルギーの最大相対偏差"
 msgstr "Maximum relative deviation in total energy"
 
-#: ../../md/ensembles.rst:227
+#: ../../md/ensembles.rst:228
 msgid "数値的な周期／厳密な周期"
 msgstr "Numerical period / exact period"
 
-#: ../../md/ensembles.rst:228
+#: ../../md/ensembles.rst:229
 msgid "50"
 msgstr "50"
 
-#: ../../md/ensembles.rst:229
+#: ../../md/ensembles.rst:230
 msgid "0.395%"
 msgstr "0.395%"
 
-#: ../../md/ensembles.rst:230
+#: ../../md/ensembles.rst:231
 msgid "0.9993"
 msgstr "0.9993"
 
-#: ../../md/ensembles.rst:231
+#: ../../md/ensembles.rst:232
 msgid "20"
 msgstr "20"
 
-#: ../../md/ensembles.rst:232
+#: ../../md/ensembles.rst:233
 msgid "2.467%"
 msgstr "2.467%"
 
-#: ../../md/ensembles.rst:233
+#: ../../md/ensembles.rst:234
 msgid "0.9959"
 msgstr "0.9959"
 
-#: ../../md/ensembles.rst:234
+#: ../../md/ensembles.rst:235
 msgid "10"
 msgstr "10"
 
-#: ../../md/ensembles.rst:235
+#: ../../md/ensembles.rst:236
 msgid "9.868%"
 msgstr "9.868%"
 
-#: ../../md/ensembles.rst:236
+#: ../../md/ensembles.rst:237
 msgid "0.9831"
 msgstr "0.9831"
 
-#: ../../md/ensembles.rst:238
+#: ../../md/ensembles.rst:239
 msgid ""
 "この振動子では1周期を20分割しても、エネルギーは最大約2.5%ずれる。 :numref:`fig-md-verlet-step`\\ "
 "では、刻みが粗いと変動幅が広がる。 数値的な周期も短くなるため、変動幅に加えて、観測したい振動数の変化も 刻み選びの手がかりになる。"
@@ -578,24 +580,24 @@ msgstr ""
 "consider both the amplitude of the deviations and the change in the "
 "frequency of interest when choosing the time step."
 
-#: ../../md/ensembles.rst:243
+#: ../../md/ensembles.rst:244
 msgid "周期を50、20、10分割したときの相対エネルギーの時系列。10分割が最も大きく変動する。"
 msgstr ""
 "Relative energy deviation over time for 50, 20, and 10 steps per period. "
 "The fluctuations are largest with 10 steps per period."
 
-#: ../../md/ensembles.rst:248
+#: ../../md/ensembles.rst:249
 msgid "はじめの3周期での全エネルギーのずれ。横軸は厳密な周期で割った時刻。 実線、破線、一点鎖線は1周期あたり50、20、10ステップを表す。"
 msgstr ""
 "Deviation in total energy over the first three periods. The horizontal "
 "axis gives time divided by the exact period. The solid, dashed, and dash-"
 "dot lines show 50, 20, and 10 steps per period, respectively."
 
-#: ../../md/ensembles.rst:254
+#: ../../md/ensembles.rst:255
 msgid "説明用の事例：粒子数による温度の揺らぎ"
 msgstr "Worked Example: Temperature Fluctuations and Particle Count"
 
-#: ../../md/ensembles.rst:256
+#: ../../md/ensembles.rst:257
 #, python-brace-format
 msgid ""
 "正準分布では、温度制御が適切でも、小さい系ほど瞬間の温度が大きく揺らぐ。 独立な二次形式の運動自由度が :math:`f` "
@@ -610,7 +612,7 @@ msgstr ""
 "variances, convert to temperature using Equation :eq:`md-kinetic-"
 "temperature`\\ , and divide the resulting standard deviation by the mean:"
 
-#: ../../md/ensembles.rst:261
+#: ../../md/ensembles.rst:262
 msgid ""
 "\\frac{\\operatorname{SD}(T_{\\rm kin})}{T}\n"
 "=\\frac{\\sqrt{f(k_{\\rm B}T)^2/2}}{f k_{\\rm B}T/2}\n"
@@ -620,7 +622,7 @@ msgstr ""
 "=\\frac{\\sqrt{f(k_{\\rm B}T)^2/2}}{f k_{\\rm B}T/2}\n"
 "=\\sqrt{\\frac{2}{f}}."
 
-#: ../../md/ensembles.rst:268
+#: ../../md/ensembles.rst:269
 msgid ""
 "3次元で重心運動だけを除くなら :math:`f=3N-3` となる。:math:`N=32,256,2048` "
 "に対する相対標準偏差は、順に14.66%、5.11%、1.80%である。 全自由度を数える場合の導出は\\ "
@@ -634,11 +636,11 @@ msgstr ""
 "mean temperature depends on correlations between times as well as on the "
 "instantaneous temperature fluctuations."
 
-#: ../../md/ensembles.rst:276
+#: ../../md/ensembles.rst:277
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../md/ensembles.rst:278
+#: ../../md/ensembles.rst:279
 msgid ""
 "**刻みの収束。** 調和振動子の変動幅は一つの振動と積分法から得た目安である。 実際の系は速い衝突や\\ :ref:`拘束<md-"
 "constraints>`、電子状態の数値誤差も含む。刻みを半分にして、 エネルギーの一方向のずれと、目的の振動数や圧力の両方が変わるかを見る。"
@@ -651,7 +653,7 @@ msgstr ""
 "changes in both the one-directional energy drift and the observable of "
 "interest, such as frequency or pressure."
 
-#: ../../md/ensembles.rst:281
+#: ../../md/ensembles.rst:282
 msgid ""
 "**平衡分布と時間相関。** 正準分布を再現するサーモスタットでも、摩擦や 温度調整は軌跡の時間相関を変えうる。振動スペクトルと平衡平均では、 "
 "同じ温度制御が適切かを別々に判断する。"
@@ -662,7 +664,7 @@ msgstr ""
 "trajectory. Assess separately whether the same thermostat is suitable for"
 " vibrational spectra and for equilibrium averages."
 
-#: ../../md/ensembles.rst:284
+#: ../../md/ensembles.rst:285
 msgid ""
 "**観測時間。** 温度の揺らぎが理論値に近い場合でも、相の切り替わりなど 遅い過程を観測できたかは別に評価する。初期構造を変えた軌跡を比べると、"
 " 一つの構造にとどまったために平均が安定して見える場合を見分けられる。"
@@ -673,23 +675,23 @@ msgstr ""
 "start from different structures can reveal when an average appears stable"
 " because the system stayed in a single structure."
 
-#: ../../md/ensembles.rst:291
+#: ../../md/ensembles.rst:292
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../md/ensembles.rst:293
+#: ../../md/ensembles.rst:294
 msgid ":ref:`temperature`"
 msgstr ":ref:`temperature`"
 
-#: ../../md/ensembles.rst:294
+#: ../../md/ensembles.rst:295
 msgid ":ref:`周期境界条件<pbc-allowed-wavevectors>`"
 msgstr ":ref:`Periodic Boundary Conditions <pbc-allowed-wavevectors>`"
 
-#: ../../md/ensembles.rst:299
+#: ../../md/ensembles.rst:300
 msgid "参考文献"
 msgstr "References"
 
-#: ../../md/ensembles.rst:301
+#: ../../md/ensembles.rst:302
 msgid ""
 "W. C. Swope et al., *J. Chem. Phys.* **76**, 637–649 (1982). "
 "`doi:10.1063/1.442716 <https://doi.org/10.1063/1.442716>`_."
@@ -697,7 +699,7 @@ msgstr ""
 "W. C. Swope et al., *J. Chem. Phys.* **76**, 637–649 (1982). "
 "`doi:10.1063/1.442716 <https://doi.org/10.1063/1.442716>`_."
 
-#: ../../md/ensembles.rst:303
+#: ../../md/ensembles.rst:304
 msgid ""
 "H. C. Andersen, *J. Chem. Phys.* **72**, 2384–2393 (1980). "
 "`doi:10.1063/1.439486 <https://doi.org/10.1063/1.439486>`_."
@@ -705,7 +707,7 @@ msgstr ""
 "H. C. Andersen, *J. Chem. Phys.* **72**, 2384–2393 (1980). "
 "`doi:10.1063/1.439486 <https://doi.org/10.1063/1.439486>`_."
 
-#: ../../md/ensembles.rst:305
+#: ../../md/ensembles.rst:306
 msgid ""
 "G. Bussi, D. Donadio, and M. Parrinello, *J. Chem. Phys.* **126**, 014101"
 " (2007). `doi:10.1063/1.2408420 <https://doi.org/10.1063/1.2408420>`_."
@@ -713,7 +715,7 @@ msgstr ""
 "G. Bussi, D. Donadio, and M. Parrinello, *J. Chem. Phys.* **126**, 014101"
 " (2007). `doi:10.1063/1.2408420 <https://doi.org/10.1063/1.2408420>`_."
 
-#: ../../md/ensembles.rst:307
+#: ../../md/ensembles.rst:308
 msgid ""
 "H. J. C. Berendsen, J. P. M. Postma, W. F. van Gunsteren, A. DiNola, and "
 "J. R. Haak, *J. Chem. Phys.* **81**, 3684–3690 (1984). "
@@ -723,7 +725,7 @@ msgstr ""
 "J. R. Haak, *J. Chem. Phys.* **81**, 3684–3690 (1984). "
 "`doi:10.1063/1.448118 <https://doi.org/10.1063/1.448118>`_."
 
-#: ../../md/ensembles.rst:310
+#: ../../md/ensembles.rst:311
 msgid ""
 "B. Leimkuhler and C. Matthews, *Appl. Math. Res. Express* **2013**, 34–56"
 " (2013). `doi:10.1093/amrx/abs010 "
@@ -733,7 +735,7 @@ msgstr ""
 " (2013). `doi:10.1093/amrx/abs010 "
 "<https://doi.org/10.1093/amrx/abs010>`_."
 
-#: ../../md/ensembles.rst:313
+#: ../../md/ensembles.rst:314
 msgid ""
 "W. G. Hoover, *Phys. Rev. A* **31**, 1695–1697 (1985). "
 "`doi:10.1103/PhysRevA.31.1695 "
@@ -743,7 +745,7 @@ msgstr ""
 "`doi:10.1103/PhysRevA.31.1695 "
 "<https://doi.org/10.1103/PhysRevA.31.1695>`_."
 
-#: ../../md/ensembles.rst:315
+#: ../../md/ensembles.rst:316
 msgid ""
 "M. Parrinello and A. Rahman, *J. Appl. Phys.* **52**, 7182–7190 (1981). "
 "`doi:10.1063/1.328693 <https://doi.org/10.1063/1.328693>`_."
@@ -751,7 +753,7 @@ msgstr ""
 "M. Parrinello and A. Rahman, *J. Appl. Phys.* **52**, 7182–7190 (1981). "
 "`doi:10.1063/1.328693 <https://doi.org/10.1063/1.328693>`_."
 
-#: ../../md/ensembles.rst:317
+#: ../../md/ensembles.rst:318
 msgid ""
 "H. Flyvbjerg and H. G. Petersen, *J. Chem. Phys.* **91**, 461–466 (1989)."
 " `doi:10.1063/1.457480 <https://doi.org/10.1063/1.457480>`_."
@@ -759,7 +761,7 @@ msgstr ""
 "H. Flyvbjerg and H. G. Petersen, *J. Chem. Phys.* **91**, 461–466 (1989)."
 " `doi:10.1063/1.457480 <https://doi.org/10.1063/1.457480>`_."
 
-#: ../../md/ensembles.rst:319
+#: ../../md/ensembles.rst:320
 msgid ""
 "R. Car and M. Parrinello, “Unified Approach for Molecular Dynamics and "
 "Density-Functional Theory,” *Phys. Rev. Lett.* **55**, 2471–2474 (1985). "
