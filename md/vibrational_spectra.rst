@@ -220,7 +220,7 @@ Wiener–Khinchinの定理から
 Car–Parrinello法の仮想質量と振動数
 -----------------------------------
 
-:ref:`Car–Parrinello法<md-force-evaluation>`\ では、電子軌道を仮想質量 :math:`\mu_{\rm e}` を持つ
+:ref:`Car–Parrinello法<cpmd-lagrangian>`\ では、電子軌道を仮想質量 :math:`\mu_{\rm e}` を持つ
 力学変数として伝播する [MdCarParrinello1985]_ 。軌道が原子核の動きに追随すると、
 仮想的な電子の運動エネルギーにも核速度の二乗に比例する成分が生じる [IrTangney]_ 。
 この成分を一つのモードの正の質量補正 :math:`\Delta M` で近似し、ばね定数 :math:`K` が同じとすれば
@@ -356,5 +356,5 @@ O、C、Oの質量を16、12、16 u、部分電荷を :math:`(-1,+2,-1)e` とす
 .. [IrWilson] E\. B. Wilson, Jr., J. C. Decius and P. C. Cross, *Molecular Vibrations* (McGraw-Hill, 1955).
 .. [IrSilvestrelli] P\. L. Silvestrelli, M. Bernasconi and M. Parrinello, “Ab initio infrared spectrum of liquid water,” *Chem. Phys. Lett.* **277**, 478–482 (1997). https://doi.org/10.1016/S0009-2614(97)00930-5
 .. [IrFermi] E\. Fermi, “Über den Ramaneffekt des Kohlendioxyds,” *Z. Phys.* **71**, 250–259 (1931). https://doi.org/10.1007/BF01341712
-.. [IrTangney] P\. Tangney and S. Scandolo, “How well do Car–Parrinello simulations reproduce the Born–Oppenheimer surface? Theory and examples,” *J. Chem. Phys.* **116**, 14–24 (2002). https://doi.org/10.1063/1.1423940
+.. [IrTangney] P\. Tangney and S. Scandolo, “How well do Car–Parrinello simulations reproduce the Born–Oppenheimer surface? Theory and examples,” *J. Chem. Phys.* **116**, 14–24 (2002). https://doi.org/10.1063/1.1423331
 .. [IrRamirez] R\. Ramírez, T. López-Ciudad, P. Kumar P and D. Marx, “Quantum corrections to classical time-correlation functions: Hydrogen bonding and anharmonic floppy modes,” *J. Chem. Phys.* **121**, 3973–3983 (2004).

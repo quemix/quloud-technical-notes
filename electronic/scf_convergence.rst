@@ -204,7 +204,7 @@ Quantum ESPRESSOの ``conv_thr`` はSCFによるエネルギー誤差の推定�
 別の不動点に達しうる。\ :ref:`スピン非制限計算<spin_restriction>`\ や\ :ref:`Hubbard模型の平均場<hubbard-mean-field>`\ では、
 残差が小さいことだけから最低エネルギーの解かどうかを決められない。
 
-Born–Oppenheimer分子動力学（BOMD）では、直前のイオン配置で求めた密度や軌道を次の初期値に使える。
+:ref:`Born–Oppenheimer分子動力学（BOMD）<ab-initio-md>`\ では、直前のイオン配置で求めた密度や軌道を次の初期値に使える。
 ただし直前の密度をそのまま初期値に使うと時間反転対称性が崩れ、SCF誤差が力に残ると全エネルギーが系統的にずれうる。
 拡張ラグランジアンBOMD [ScfNiklasson]_ は、密度の補助自由度を時間反転対称に時間発展させて初期値を作る。
 
