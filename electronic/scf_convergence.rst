@@ -330,8 +330,8 @@ SADに対応する原子密度では、各スピンの対角要素を1/2、非�
 場を外した時点ですでにエネルギーが下がる。その軌道から反復すると、スピン密度の符号が交替する解に着く。陽子間反発を含む1サイトあたりのエネルギーは、
 制限解の :math:`-0.62888t` から :math:`-0.67501t` に下がった。解の近くで反復の速さを決めるのは、式\ :eq:`scf-condition`\ で見た誤差の縮小率である。エネルギーの安定性は軌道変化に対して判定する。
 
-`水素鎖のRKS-PBE計算 <https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#rks-pbe>`__\ では、長い鎖でコア推定が反復上限に達し、SADで解が得られた。
-1サイト1軌道の模型では、核近くでの軌道の広がりは固定されている。模型で確かめたのは、遮蔽を省いた初期密度から最初の対角化で大きなサイト間の電荷移動が起きることである。\ `水素鎖の非制限計算 <https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#id7>`__\ でも、スピン状態の探索には初期軌道に交互の場を使っている。
+`水素鎖のRKS-PBE計算 <https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#hchain-reproduction-rks-pbe>`__\ では、長い鎖でコア推定が反復上限に達し、SADで解が得られた。
+1サイト1軌道の模型では、核近くでの軌道の広がりは固定されている。模型で確かめたのは、遮蔽を省いた初期密度から最初の対角化で大きなサイト間の電荷移動が起きることである。\ `水素鎖の非制限計算 <https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#hchain-reproduction-unrestricted>`__\ でも、スピン状態の探索には初期軌道に交互の場を使っている。
 次の周期セルの例では、初期密度の誤差を波長ごとに分け、混合法によって各成分の減り方がどう変わるかを調べる。
 
 

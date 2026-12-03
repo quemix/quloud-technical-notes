@@ -151,7 +151,7 @@ Choderaの方法では、先頭から :math:`k` 点を捨て、残りの :math:`
 式\ :eq:`st-standard-error`\ はそのばらつきから、全軌跡を合わせた平均のSEを求める。
 軌跡内で求めた各平均のSEを :math:`u_j` とすれば、独立性から全平均の分散は
 :math:`\sum_j u_j^2/J^2` とも見積もれる。軌跡平均が独立な同一の正規分布に従う場合でも、軌跡間の標本分散の相対標準偏差は :math:`\sqrt{2/(J-1)}` であり、少数の軌跡では大きく振れる。
-それを考慮しても軌跡間のSEが明らかに大きい場合、各軌跡で見えなかった遅い変動や、軌跡ごとに異なる初期過渡が候補になる。
+それを考慮しても、軌跡間で見積もった全平均のSEが、軌跡内のSEから伝播した値より明らかに大きい場合、各軌跡で見えなかった遅い変動や、軌跡ごとに異なる初期過渡が候補になる。
 
 独立で同じ正規分布に従う軌跡平均なら、母平均の両側95%信頼区間は
 :math:`\bar Y\pm t_{0.975,J-1}\,\mathrm{SE}(\bar Y)` である。推定した分散の自由度は :math:`J-1` しかない。
@@ -185,7 +185,7 @@ Choderaの方法では、先頭から :math:`k` 点を捨て、残りの :math:`
 比の分母がその標準誤差と同程度なら、ゼロ近くを通る揺らぎを一次展開で扱うのは難しい。
 
 状態点を同じ時刻で区切り、第 :math:`\ell` ブロックの各点での平均を並べたベクトルを :math:`\boldsymbol p_\ell` とする。
-等しい長さでほぼ独立な :math:`M` 組があれば、組の標本共分散を :math:`M` で割ると、全区間の平均どうしの共分散が得られる。
+等しい長さでほぼ独立な :math:`M` 組があれば、組の標本共分散を :math:`M` で割ると、全区間の平均どうしの共分散を推定できる。
 
 .. math::
    :label: stat-block-cov
@@ -382,7 +382,7 @@ Sokalの窓は遅れ13で止まり、谷の底付近までを含む。
 
 * `気体の統計誤差と有限サイズ <https://example.quloud-platform.quemix.com/gas_laws/reproduction.html#gas-reproduction-statistics>`__
   は、シード間・軌跡内のSEを比べ、体積間で同じシードを共有する圧力からフィット係数へ誤差を伝播している。
-* `気体の時間相関と追加の対照 <https://example.quloud-platform.quemix.com/gas_laws/reproduction.html#id14>`__
+* `気体の時間相関と追加の対照 <https://example.quloud-platform.quemix.com/gas_laws/reproduction.html#gas-reproduction-correlation>`__
   は、圧力の相関時間をブロック長と比べている。
 
 参考文献

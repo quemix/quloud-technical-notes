@@ -148,8 +148,8 @@ Matbench Discovery [MlipRiebesell2025]_ は結晶の安定性の判定を主に�
 チェックポイント・タスク・D3の有無を記録する理由
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-`BaTiO₃の相転移の比較 <https://example.quloud-platform.quemix.com/BaTiO3/phase_transition.html>`__\ は、UMAについてチェックポイントと無機材料タスクを併記している。
-再現には、学習済みの重みを特定するモデル名と版、タスク、追加の分散補正の有無、計算ソフトの版を残す。
+`BaTiO₃の相転移の比較 <https://example.quloud-platform.quemix.com/BaTiO3/phase_transition.html>`__\ は、UMAについてモデルの大きさ（UMA-S）と無機材料のタスク ``omat`` を書いている。
+再現には、タスクに加えて、学習済みの重みを特定するモデル名と版（例えば ``uma-s-1p1``）、追加の分散補正の有無、計算ソフトの版を残す。
 これで同じ設定のエネルギー面を呼び出し、その上で目的の性質を検証できる。
 
 

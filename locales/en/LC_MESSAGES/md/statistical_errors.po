@@ -1,0 +1,1092 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Technical
+# Notes package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 16:02+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../md/statistical_errors.rst:4
+msgid "MDの統計誤差：相関時間と誤差の伝播"
+msgstr "Statistical Errors in MD: Correlation Times and Error Propagation"
+
+#: ../../md/statistical_errors.rst:6
+msgid ""
+"圧力を同じ軌跡から2倍の頻度で保存したら、平均圧力の精度も上がるだろうか。 "
+"隣り合う値がほぼ同じなら、細かく保存しても新たに観測した揺らぎは少ない。 逆に、振動の山に谷が続けば、山と谷を合わせた平均の揺らぎは小さくなる。 "
+"どちらの効果も、時刻の異なる観測値の共分散を足すと分かる。"
+msgstr ""
+"If you record the pressure twice as often along the same trajectory, will"
+" the mean pressure be more precise? When consecutive values are nearly "
+"identical, the extra samples capture few new fluctuations. Conversely, "
+"when a trough follows a peak, averaging the two reduces the fluctuations "
+"in the mean. Summing the covariances between observations at different "
+"times accounts for both effects."
+
+#: ../../md/statistical_errors.rst:11
+msgid ""
+"**前提知識**: :ref:`ブロック平均<block-average>`、:ref:`独立な軌跡と乱数のシード<random-"
+"seeds>`、:ref:`平衡化と測定区間<equilibration>`。"
+msgstr ""
+"**Prerequisites**: :ref:`Block Averaging <block-average>`, "
+":ref:`Independent Trajectories and Random Seeds <random-seeds>`, and "
+":ref:`Equilibration and the Production Period <equilibration>`."
+
+#: ../../md/statistical_errors.rst:13
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../md/statistical_errors.rst:15
+msgid "積分自己相関時間から平均の標準誤差を求め、ブロック平均や独立な軌跡からの見積もりと照合する。"
+msgstr ""
+"Calculate the standard error of the mean from the integrated "
+"autocorrelation time and compare it with estimates from block averaging "
+"and independent trajectories."
+
+#: ../../md/statistical_errors.rst:16
+msgid "測定の開始時刻と相関和の打ち切りをどう決めるか、短い記録で遅い変動を見逃すのはなぜかを説明する。"
+msgstr ""
+"Explain how to choose the start of the production period and where to "
+"truncate the correlation sum, and why a short record can miss slow "
+"fluctuations."
+
+#: ../../md/statistical_errors.rst:17
+msgid "同じ配置やシードを共有する量の差・比・フィット係数に、共分散を含めて誤差を伝播する。"
+msgstr ""
+"Propagate errors, including covariances, to differences, ratios, and fit "
+"coefficients for quantities that share configurations or random seeds."
+
+#: ../../md/statistical_errors.rst:22
+msgid "平均の分散と積分自己相関時間"
+msgstr "Variance of the Mean and the Integrated Autocorrelation Time"
+
+#: ../../md/statistical_errors.rst:24
+msgid ""
+"平衡化した軌跡で、観測量 :math:`X` を間隔 :math:`\\delta t` ごとに :math:`n` 回記録する。 "
+"瞬間値の標準偏差は系そのものの揺らぎを表し、 時間平均の標準偏差（標準誤差、SE）は平均の推定精度を表す。 定常な系列の母平均を "
+":math:`\\mu`、保存間隔で数えた遅れを :math:`d` （式\\ :eq:`gp-sem`\\ の "
+":math:`j`）とする。自己共分散と自己相関を"
+msgstr ""
+"After equilibration, record the observable :math:`X` at intervals of "
+":math:`\\delta t` for a total of :math:`n` observations. The standard "
+"deviation of the instantaneous values measures the fluctuations of the "
+"system itself. The standard deviation of the time average, or standard "
+"error (SE), measures the precision of the estimated mean. Let "
+":math:`\\mu` be the population mean of the stationary series. Denote the "
+"lag in sampling intervals by :math:`d` (Equation \\ :eq:`gp-sem`\\  uses "
+":math:`j` for this lag). Define the autocovariance and autocorrelation by"
+
+#: ../../md/statistical_errors.rst:29
+#, python-brace-format
+msgid ""
+"C_d=\\langle(X_i-\\mu)(X_{i+d}-\\mu)\\rangle,\\qquad\n"
+"s^2=C_0>0,\\qquad c_d=C_d/s^2"
+msgstr ""
+"C_d=\\langle(X_i-\\mu)(X_{i+d}-\\mu)\\rangle,\\qquad\n"
+"s^2=C_0>0,\\qquad c_d=C_d/s^2"
+
+#: ../../md/statistical_errors.rst:35
+msgid ""
+"とする。平均の分散には、正の遅れ :math:`d` ごとに :math:`n-d` 組の共分散が両方向から寄与する。 圧力についての式\\ "
+":eq:`gp-sem`\\ の角括弧を :math:`g_n` とおくと、任意のこのような観測量について"
+msgstr ""
+"At each positive lag :math:`d`, the :math:`n-d` pairs contribute to the "
+"variance of the mean through their covariances in both time orders. "
+"Denote the term in square brackets in the pressure formula, Equation \\ "
+":eq:`gp-sem`\\ , by :math:`g_n`. Then for any such observable,"
+
+#: ../../md/statistical_errors.rst:38
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"g_n &=1+2\\sum_{d=1}^{n-1}(1-d/n)c_d,\\qquad\n"
+"\\mathrm{Var}(\\bar X)=s^2g_n/n,\\\\\n"
+"g &=\\lim_{n\\to\\infty}g_n=1+2\\sum_{d=1}^{\\infty}c_d .\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"g_n &=1+2\\sum_{d=1}^{n-1}(1-d/n)c_d,\\qquad\n"
+"\\mathrm{Var}(\\bar X)=s^2g_n/n,\\\\\n"
+"g &=\\lim_{n\\to\\infty}g_n=1+2\\sum_{d=1}^{\\infty}c_d .\n"
+"\\end{aligned}"
+
+#: ../../md/statistical_errors.rst:47
+msgid ""
+"最後の極限では相関が絶対可和であるとした。:math:`g` を **統計的非効率** と呼ぶ。 :math:`g>0` "
+"で測定時間が十分長ければ、平均の分散は独立な標本を :math:`n/g` 個取った場合とほぼ等しい。 "
+"この個数が有効標本数である。負の相関が十分強ければ :math:`g<1` にもなる。"
+msgstr ""
+"The last limit assumes that the correlations are absolutely summable. The"
+" quantity :math:`g` is called the **statistical inefficiency**. If "
+":math:`g>0` and the production period is long enough, the variance of the"
+" mean is approximately the same as for :math:`n/g` independent samples. "
+"This number is the effective sample size. Negative correlations can be "
+"strong enough to give :math:`g<1`."
+
+#: ../../md/statistical_errors.rst:51
+msgid "**積分自己相関時間** は相関の符号も含めた面積である。ここでは片側を足し、時間の単位を付けて"
+msgstr ""
+"The **integrated autocorrelation time** is the signed area under the "
+"autocorrelation curve. Using a one-sided sum, we define it in units of "
+"time as"
+
+#: ../../md/statistical_errors.rst:53
+#, python-brace-format
+msgid ""
+"\\tau_{\\rm int}=\\delta t\\left(\\tfrac12+\\sum_{d\\ge1}c_d\\right)\n"
+"              =\\tfrac12 g\\,\\delta t"
+msgstr ""
+"\\tau_{\\rm int}=\\delta t\\left(\\tfrac12+\\sum_{d\\ge1}c_d\\right)\n"
+"              =\\tfrac12 g\\,\\delta t"
+
+#: ../../md/statistical_errors.rst:59
+#, python-brace-format
+msgid ""
+"と定義する。独立な標本では :math:`\\tau_{\\rm int}=\\delta t/2` となる。標本間隔を単位にすると、 "
+"この流儀では :math:`\\tau_{\\rm int}/\\delta t=g/2` だが、両側を足した :math:`g` "
+"自体を相関時間と呼ぶ流儀もある。 Chodera [StatChodera]_ は遅れゼロの項を除いた和を :math:`\\tau` "
+"とし、:math:`g=1+2\\tau` と書く。原著の有限長の和には式\\ :eq:`stat-inefficiency`\\ "
+"と同じ重みが付き、長い記録の極限では :math:`\\tau=\\tau_{\\rm int}/\\delta t-1/2` となる。 例えば "
+":math:`c_d=\\phi^d`、:math:`|\\phi|<1` なら、幾何級数の和は :math:`\\phi/(1-\\phi)` "
+"であり、"
+msgstr ""
+"For independent samples, :math:`\\tau_{\\rm int}=\\delta t/2`. In units "
+"of the sampling interval, this convention gives :math:`\\tau_{\\rm "
+"int}/\\delta t=g/2`, but another convention calls the two-sided sum "
+":math:`g` itself the correlation time. Chodera [StatChodera]_ denotes the"
+" sum excluding lag zero by :math:`\\tau` and writes :math:`g=1+2\\tau`. "
+"The finite sum in that paper uses the same weights as Equation \\ :eq"
+":`stat-inefficiency`\\  and gives :math:`\\tau=\\tau_{\\rm int}/\\delta "
+"t-1/2` in the limit of a long record. For example, if :math:`c_d=\\phi^d`"
+" with :math:`|\\phi|<1`, the geometric series sums to "
+":math:`\\phi/(1-\\phi)`, giving"
+
+#: ../../md/statistical_errors.rst:64
+msgid "\\frac{\\tau_{\\rm int}}{\\delta t}=\\frac{1+\\phi}{2(1-\\phi)} ."
+msgstr "\\frac{\\tau_{\\rm int}}{\\delta t}=\\frac{1+\\phi}{2(1-\\phi)} ."
+
+#: ../../md/statistical_errors.rst:69
+msgid "正の相関が長く続くほど同じ長さの軌跡から得る平均の標準誤差は大きくなる。"
+msgstr ""
+"The longer positive correlations persist, the larger the standard error "
+"of the mean for a trajectory of a given length."
+
+#: ../../md/statistical_errors.rst:74
+msgid "標本自己相関をどこで打ち切るか"
+msgstr "Where to Truncate the Sample Autocorrelation"
+
+#: ../../md/statistical_errors.rst:76
+msgid "有限の記録では、相関の尾をどこまで足すかが問題になる。標本平均 :math:`\\bar X` を引いて"
+msgstr ""
+"A finite record raises the question of how much of the correlation tail "
+"to include. With the sample mean :math:`\\bar X` subtracted from each "
+"observation, the sample autocovariance, sample autocorrelation, and "
+"truncated sum are"
+
+#: ../../md/statistical_errors.rst:78
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\widehat C_d &=\\frac1n\\sum_{i=1}^{n-d}(X_i-\\bar X)(X_{i+d}-\\bar "
+"X),\\\\\n"
+"\\widehat c_d &=\\widehat C_d/\\widehat C_0,\\qquad\n"
+"T(W)=\\tfrac12+\\sum_{d=1}^{W}\\widehat c_d\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\widehat C_d &=\\frac1n\\sum_{i=1}^{n-d}(X_i-\\bar X)(X_{i+d}-\\bar "
+"X),\\\\\n"
+"\\widehat c_d &=\\widehat C_d/\\widehat C_0,\\qquad\n"
+"T(W)=\\tfrac12+\\sum_{d=1}^{W}\\widehat c_d\n"
+"\\end{aligned}"
+
+#: ../../md/statistical_errors.rst:87
+msgid ""
+"とすれば、:math:`\\delta t\\,T(W)` が遅れ :math:`W` で打ち切った推定値である。 共分散の和を対の数 "
+":math:`n-d` で規格化する流儀もある。どちらも長い遅れには対が少なく、雑音の影響を受ける。 とくに上式の :math:`1/n` "
+"の規格化では全遅れを足すと :math:`T(n-1)=0` になる。 "
+"標本平均からの偏差の総和がゼロなので、全時刻対の積を足してもゼロになるためである。"
+msgstr ""
+"Then :math:`\\delta t\\,T(W)` estimates the integrated autocorrelation "
+"time with truncation at lag :math:`W`. Another convention normalizes the "
+"covariance sum by the number of pairs, :math:`n-d`. With either "
+"convention, few pairs contribute at long lags, so noise affects the "
+"estimates there. In particular, with the :math:`1/n` normalization above,"
+" summing over all lags gives :math:`T(n-1)=0`. The deviations from the "
+"sample mean sum to zero, so their products summed over all pairs of times"
+" also sum to zero."
+
+#: ../../md/statistical_errors.rst:92
+msgid ""
+"**自己無撞着な窓。** Sokalの方法では、定数 :math:`K` を選び、:math:`W\\ge K T(W)` "
+"を初めて満たす整数で止める。 ほぼ指数的に減衰する相関なら、短い窓で尾を切り落とす偏りと、長い窓で足す雑音の兼ね合いを取れる "
+"[StatSokal]_。"
+msgstr ""
+"**Self-consistent window.** In Sokal's method, choose a constant "
+":math:`K` and stop at the first integer that satisfies :math:`W\\ge K "
+"T(W)`. For correlations that decay approximately exponentially, this "
+"balances the bias from truncating the tail with a short window against "
+"the noise included with a long window [StatSokal]_."
+
+#: ../../md/statistical_errors.rst:94
+#, python-brace-format
+msgid ""
+"**初期正系列。** Geyerの方法では :math:`\\widehat c_{2r}+\\widehat c_{2r+1}` を対の番号 "
+":math:`r=0` から調べ、 最初の非正の組の直前までを採る。最終の遅れを :math:`W` とすれば推定値は同じ "
+":math:`T(W)` である。 母集団の対和の正値性は定常な可逆マルコフ連鎖について導かれた性質である [StatGeyer]_。 "
+"下の慣性をもつLangevin運動では、位置と速度の連鎖は運動量を反転して初めて時間を逆にたどれる。通常の詳細つり合いを仮定できず、振動する位置相関の対和は負にもなる。"
+" 気体の計算事例でも初めて非正となる対の直前で止めるが、対は遅れ1と2、3と4の順で組む。"
+msgstr ""
+"**Initial positive sequence.** Geyer's method examines the pair sums "
+":math:`\\widehat c_{2r}+\\widehat c_{2r+1}` starting at pair index "
+":math:`r=0` and stops just before the first nonpositive sum. If the last "
+"lag retained is :math:`W`, the estimate is again :math:`T(W)`. The "
+"positivity of the population pair sums was derived for a stationary "
+"reversible Markov chain [StatGeyer]_. In the example of Langevin dynamics"
+" with inertia below, tracing the chain of positions and velocities "
+"backward in time requires reversing the momentum. Ordinary detailed "
+"balance cannot be assumed, and pairs of oscillating position correlations"
+" can have negative sums. The gas calculation example also stops just "
+"before the first nonpositive pair sum, but it pairs lags 1 and 2, then 3 "
+"and 4, and so on."
+
+#: ../../md/statistical_errors.rst:103
+msgid "ブロック長を変えたときの平坦部"
+msgstr "The Plateau as the Block Length Varies"
+
+#: ../../md/statistical_errors.rst:105
+#, python-brace-format
+msgid ""
+"同じ相関の効果は、連続する観測値をまとめた\\ :ref:`ブロック平均<block-average>`\\ にも現れる "
+"[MdFlyvbjerg1989]_。 :math:`n=Mb` として、長さ :math:`b` の各ブロックの平均を "
+":math:`p_\\ell` とする。 式\\ :eq:`stat-inefficiency`\\ を一つのブロックに適用すると "
+":math:`\\mathrm{Var}(p_\\ell)=s^2g_b/b` となる。 ブロック間の相関が無視でき、かつ :math:`g_b`"
+" が極限に近づけば、全区間の平均には"
+msgstr ""
+"The same effect of correlations appears in \\ :ref:`block averaging "
+"<block-average>`\\ , which groups consecutive observations "
+"[MdFlyvbjerg1989]_. Let :math:`n=Mb` and denote the mean of each block of"
+" length :math:`b` by :math:`p_\\ell`. Applying Equation \\ :eq:`stat-"
+"inefficiency`\\  to one block gives "
+":math:`\\mathrm{Var}(p_\\ell)=s^2g_b/b`. If correlations between blocks "
+"are negligible and :math:`g_b` approaches its limiting value, the squared"
+" standard error of the mean over the full record satisfies"
+
+#: ../../md/statistical_errors.rst:110
+msgid ""
+"\\mathrm{SE}^2(\\bar X)\\simeq\\frac{\\mathrm{Var}(p_\\ell)}{M}\n"
+"    \\simeq\\frac{2s^2\\tau_{\\rm int}}{n\\,\\delta t}"
+msgstr ""
+"\\mathrm{SE}^2(\\bar X)\\simeq\\frac{\\mathrm{Var}(p_\\ell)}{M}\n"
+"    \\simeq\\frac{2s^2\\tau_{\\rm int}}{n\\,\\delta t}"
+
+#: ../../md/statistical_errors.rst:116
+msgid ""
+"が得られる。正の相関が続く範囲では、短いブロックを長くすると :math:`g_b` が増え、SEの見積もりも増える。 "
+"相関が減衰する時間に比べてブロックが十分長くなると、一つの平均の分散 :math:`s^2g_b/b\\simeq s^2g/b` とブロック数 "
+":math:`M=n/b` がともに :math:`1/b` に比例する。 両者の比がほぼ一定になるので、式\\ :eq:`gp-"
+"blocks`\\ で見積もる全体のSEは横ばいになる。"
+msgstr ""
+"As long as positive correlations persist, increasing the length of short "
+"blocks increases :math:`g_b` and hence the estimated SE. Once blocks are "
+"long compared with the correlation decay time, both the variance of a "
+"single block mean, :math:`s^2g_b/b\\simeq s^2g/b`, and the number of "
+"blocks, :math:`M=n/b`, are proportional to :math:`1/b`. Their ratio is "
+"nearly constant, so the SE of the overall mean estimated from Equation \\"
+" :eq:`gp-blocks`\\  levels off."
+
+#: ../../md/statistical_errors.rst:120
+#, python-brace-format
+msgid ""
+"平坦に見える区間は、残るブロック数と合わせて読む。独立で正規分布に従うブロック平均なら、 標本分散を母分散で割って :math:`M-1` "
+"倍した量は自由度 :math:`M-1` のカイ二乗分布に従う。 その分散は :math:`2(M-1)` なので、**分散の推定値** "
+"の相対標準偏差は :math:`\\sqrt{2/(M-1)}` である。 平方根を一次まで展開すると、SE自体の相対標準偏差は約 "
+":math:`1/\\sqrt{2(M-1)}` になる。 "
+"試したブロック長のうち最大のSEを採ると、偶然大きく振れた推定値を選びやすい。さらに相関が振動する量では、負の相関を取り落とす長さで系統的に大きな値が出る。"
+msgstr ""
+"Interpret an apparent plateau in light of the number of blocks left. "
+"Consider block averaging with independent, normally distributed block "
+"means. Their sample variance divided by the population variance and "
+"multiplied by :math:`M-1` has a chi-squared distribution with :math:`M-1`"
+" degrees of freedom. This distribution has variance :math:`2(M-1)`, so "
+"the relative standard deviation of the **variance estimate** is "
+":math:`\\sqrt{2/(M-1)}`. A first-order expansion of the square root gives"
+" a relative standard deviation of approximately :math:`1/\\sqrt{2(M-1)}` "
+"for the SE itself. Taking the largest SE across the block lengths tested "
+"favors estimates that happen to fluctuate upward. Moreover, for "
+"observables with oscillating correlations, block lengths that miss "
+"negative correlations yield systematically high estimates."
+
+#: ../../md/statistical_errors.rst:129
+msgid "過渡を捨てる長さと有効標本数"
+msgstr "Length of the Discarded Transient and the Effective Sample Size"
+
+#: ../../md/statistical_errors.rst:131
+msgid ""
+":ref:`平衡化<equilibration>`\\ の初期過渡が残ると、平均は初期配置に偏る。長く捨てるほど、今度は平均に使える標本が減る。 "
+"Choderaの方法では、先頭から :math:`k` 点を捨て、残りの :math:`n-k` 点から統計的非効率 "
+":math:`\\widehat g_k` を見積もる。 有効標本数が最大になる :math:`k` を選ぶ [StatChodera]_。"
+msgstr ""
+"If an initial transient from :ref:`equilibration <equilibration>`\\  "
+"persists, the initial configuration still biases the mean. But the more "
+"data you discard, the fewer samples remain for averaging. Chodera's "
+"method discards the first :math:`k` samples and uses the remaining "
+":math:`n-k` to estimate the statistical inefficiency :math:`\\widehat "
+"g_k`. It selects the value of :math:`k` that maximizes the effective "
+"sample size [StatChodera]_."
+
+#: ../../md/statistical_errors.rst:135
+#, python-brace-format
+msgid "k_*=\\mathop{\\rm arg\\,max}_{k}\\frac{n-k}{\\widehat g_k} ."
+msgstr "k_*=\\mathop{\\rm arg\\,max}_{k}\\frac{n-k}{\\widehat g_k} ."
+
+#: ../../md/statistical_errors.rst:140
+msgid "実際に候補を比べるときは、残りが短すぎて相関を見積もれない開始位置を除く。"
+msgstr ""
+"When comparing candidate starting points in practice, exclude those that "
+"leave too little data to estimate the correlations."
+
+#: ../../md/statistical_errors.rst:142
+msgid ""
+"測定区間を前半と後半に分け、平均の差がその不確かさに比べて大きければ、過渡や遅い変動を疑う。 "
+"両半分が同じ準安定状態にとどまる場合は、平均が一致しても、ほかの状態の重みは測れていない。"
+msgstr ""
+"Split the production period in half. If the difference between the two "
+"means is large compared with its uncertainty, suspect a transient or slow"
+" fluctuations. If both halves remain in the same metastable state, even "
+"agreement between their means leaves the weights of other states "
+"undetermined."
+
+#: ../../md/statistical_errors.rst:148
+msgid "独立な軌跡が少ないときの信頼区間"
+msgstr "Confidence Intervals from Few Independent Trajectories"
+
+#: ../../md/statistical_errors.rst:150
+#, python-brace-format
+msgid ""
+"同じ条件の\\ :ref:`独立な軌跡<random-seeds>` :math:`J` 本から、一つずつ平均 :math:`Y_j` を取る。 "
+"式\\ :eq:`st-standard-error`\\ はそのばらつきから、全軌跡を合わせた平均のSEを求める。 軌跡内で求めた各平均のSEを"
+" :math:`u_j` とすれば、独立性から全平均の分散は :math:`\\sum_j u_j^2/J^2` "
+"とも見積もれる。軌跡平均が独立な同一の正規分布に従う場合でも、軌跡間の標本分散の相対標準偏差は :math:`\\sqrt{2/(J-1)}` "
+"であり、少数の軌跡では大きく振れる。 "
+"それを考慮しても、軌跡間で見積もった全平均のSEが、軌跡内のSEから伝播した値より明らかに大きい場合、各軌跡で見えなかった遅い変動や、軌跡ごとに異なる初期過渡が候補になる。"
+msgstr ""
+"For \\ :ref:`independent trajectories <random-seeds>` under the same "
+"conditions, let :math:`J` be the number of trajectories. Calculate one mean "
+":math:`Y_j` per trajectory. Equation \\ :eq:`st-standard-error`\\  uses the "
+"spread of these means to estimate the SE of the mean over all trajectories. "
+"If :math:`u_j` is the SE of each mean estimated within its trajectory, "
+"independence gives another estimate of the variance of the overall mean, "
+":math:`\\sum_j u_j^2/J^2`. Even for independent trajectory means with the "
+"same normal distribution, the relative standard deviation of the "
+"between-trajectory sample variance is :math:`\\sqrt{2/(J-1)}`, so this "
+"variance can fluctuate substantially when there are few trajectories. If, "
+"even after allowing for this variability, the SE of the overall mean "
+"estimated across trajectories is clearly larger than the value propagated "
+"from the within-trajectory SEs, possible explanations include slow "
+"fluctuations missed within individual trajectories or initial transients "
+"that differ from one trajectory to another."
+
+#: ../../md/statistical_errors.rst:156
+#, python-brace-format
+msgid ""
+"独立で同じ正規分布に従う軌跡平均なら、母平均の両側95%信頼区間は :math:`\\bar Y\\pm "
+"t_{0.975,J-1}\\,\\mathrm{SE}(\\bar Y)` である。推定した分散の自由度は :math:`J-1` しかない。 "
+"3本では区間の半幅が1標準誤差の4.30倍に達する。軌跡内と軌跡間のSEの大きい方を採る方法にも、95%という被覆率の保証はない。"
+msgstr ""
+"For independent trajectory means drawn from the same normal distribution,"
+" Student's t distribution gives the two-sided 95% confidence interval for"
+" the population mean, :math:`\\bar Y\\pm "
+"t_{0.975,J-1}\\,\\mathrm{SE}(\\bar Y)`. The variance estimate has only "
+":math:`J-1` degrees of freedom. With three trajectories, the half-width "
+"of the interval reaches 4.30 times the standard error. Taking the larger "
+"of the within- and between-trajectory SE estimates does not guarantee 95%"
+" coverage either."
+
+#: ../../md/statistical_errors.rst:163
+msgid "差・比・フィット係数に残る共分散"
+msgstr "Covariances in Differences, Ratios, and Fit Coefficients"
+
+#: ../../md/statistical_errors.rst:165
+#, python-brace-format
+msgid ""
+"同じ配置やシードで求めた二つの平均から差を取ると、共通の揺らぎが打ち消し合うことがある。 計算条件を変えた\\ :ref:`対照の差"
+"<precision-checks>`\\ の不確かさには、この対応関係が効く。 平均のベクトルを "
+":math:`\\bar{\\boldsymbol X}`、その期待値を "
+":math:`\\boldsymbol\\mu`、平均どうしの共分散行列を :math:`\\Sigma` とする。 滑らかな関数 "
+":math:`f` を期待値のまわりで一次まで展開する **デルタ法** では、"
+msgstr ""
+"When two means are calculated using the same configurations or seeds, "
+"shared fluctuations can cancel in their difference. This pairing affects "
+"the uncertainty in \\ :ref:`differences between control calculations "
+"<precision-checks>`\\  made with different calculation settings. Let "
+":math:`\\bar{\\boldsymbol X}` be the vector of means, "
+":math:`\\boldsymbol\\mu` its expectation, and :math:`\\Sigma` the "
+"covariance matrix of the means. Expanding a smooth function :math:`f` to "
+"first order about the expectation gives the **delta method** "
+"approximation"
+
+#: ../../md/statistical_errors.rst:170
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"f(\\bar{\\boldsymbol X})-f(\\boldsymbol\\mu)\n"
+"   &\\simeq \\nabla f(\\boldsymbol\\mu)^\\mathsf{T}\n"
+"                      (\\bar{\\boldsymbol X}-\\boldsymbol\\mu),\\\\\n"
+"\\mathrm{Var}\\big[f(\\bar{\\boldsymbol X})\\big]\n"
+"   &\\simeq \\nabla f^\\mathsf{T}\\Sigma\\,\\nabla f .\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"f(\\bar{\\boldsymbol X})-f(\\boldsymbol\\mu)\n"
+"   &\\simeq \\nabla f(\\boldsymbol\\mu)^\\mathsf{T}\n"
+"                      (\\bar{\\boldsymbol X}-\\boldsymbol\\mu),\\\\\n"
+"\\mathrm{Var}\\big[f(\\bar{\\boldsymbol X})\\big]\n"
+"   &\\simeq \\nabla f^\\mathsf{T}\\Sigma\\,\\nabla f .\n"
+"\\end{aligned}"
+
+#: ../../md/statistical_errors.rst:181
+#, python-brace-format
+msgid ""
+"例えば第一の平均から第二の平均を引く差では勾配が :math:`(1,-1)` であり、 分散は厳密に "
+":math:`\\Sigma_{11}+\\Sigma_{22}-2\\Sigma_{12}` になる。 第一を第二で割る比では勾配は "
+":math:`(1/\\mu_2,-\\mu_1/\\mu_2^2)`、 正の平均の自然対数では導関数は :math:`1/\\mu` "
+"である。実際には平均と共分散を標本から推定する。 比の分母がその標準誤差と同程度なら、ゼロ近くを通る揺らぎを一次展開で扱うのは難しい。"
+msgstr ""
+"For example, the difference obtained by subtracting the second mean from "
+"the first has gradient :math:`(1,-1)` and variance exactly "
+":math:`\\Sigma_{11}+\\Sigma_{22}-2\\Sigma_{12}`. For the ratio of the "
+"first mean to the second, the gradient is "
+":math:`(1/\\mu_2,-\\mu_1/\\mu_2^2)`. For the natural logarithm of a "
+"positive mean, the derivative is :math:`1/\\mu`. In practice, the means "
+"and covariances are estimated from the sample. If the denominator of a "
+"ratio is comparable to its standard error, a first-order expansion has "
+"difficulty describing fluctuations that take it close to zero."
+
+#: ../../md/statistical_errors.rst:187
+msgid ""
+"状態点を同じ時刻で区切り、第 :math:`\\ell` ブロックの各点での平均を並べたベクトルを :math:`\\boldsymbol "
+"p_\\ell` とする。 等しい長さでほぼ独立な :math:`M` 組があれば、組の標本共分散を :math:`M` "
+"で割ると、全区間の平均どうしの共分散を推定できる。"
+msgstr ""
+"Divide the records at all state points into blocks at the same times. For "
+"block :math:`\\ell`, collect the means at the different state points into a "
+"vector :math:`\\boldsymbol p_\\ell`. For :math:`M` nearly independent sets of "
+"equal length, the sample covariance of these vectors divided by :math:`M` "
+"estimates the covariance of the means over the full record."
+
+#: ../../md/statistical_errors.rst:190
+#, python-brace-format
+msgid ""
+"\\widehat\\Sigma=\\frac{1}{M(M-1)}\\sum_{\\ell=1}^M\n"
+"  (\\boldsymbol p_\\ell-\\bar{\\boldsymbol X})(\\boldsymbol "
+"p_\\ell-\\bar{\\boldsymbol X})^\\mathsf{T} ."
+msgstr ""
+"\\widehat\\Sigma=\\frac{1}{M(M-1)}\\sum_{\\ell=1}^M\n"
+"  (\\boldsymbol p_\\ell-\\bar{\\boldsymbol X})(\\boldsymbol "
+"p_\\ell-\\bar{\\boldsymbol X})^\\mathsf{T} ."
+
+#: ../../md/statistical_errors.rst:196
+#, python-brace-format
+msgid ""
+"複数の状態点に直線を当てはめるときも、共有した揺らぎは傾きと切片で違う効き方をする。 例えばモル体積 :math:`V_{\\rm m}` "
+"を指定した気体では、その逆数を横軸に取り、狭い体積範囲で圧力を直線で近似する。 状態点ごとの縦軸の平均を並べて "
+":math:`\\boldsymbol y` とし、横軸 :math:`x_i` は既知とする。 行が :math:`(x_i,1)` の行列 "
+":math:`H` と係数 :math:`\\boldsymbol a`\\ （傾き、切片）を使うと、 正定値の共分散 "
+":math:`\\Sigma` が既知で :math:`H` の列が独立な場合、一般化最小二乗は"
+msgstr ""
+"When a line is fitted to several state points, shared fluctuations also "
+"affect the slope and intercept differently. For a gas at specified molar "
+"volumes :math:`V_{\\rm m}`, for example, plot pressure against reciprocal"
+" molar volume and approximate it by a line over a narrow volume range. "
+"Collect the mean response at each state point in a vector "
+":math:`\\boldsymbol y` and take the horizontal coordinates :math:`x_i` as"
+" known. Use rows of the form :math:`(x_i,1)` for the design matrix "
+":math:`H`. The coefficient vector :math:`\\boldsymbol a`\\  contains the "
+"slope and intercept, in that order. If the positive definite covariance "
+"matrix :math:`\\Sigma` is known and the columns of :math:`H` are linearly"
+" independent, generalized least squares gives"
+
+#: ../../md/statistical_errors.rst:202
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"L&=(H^\\mathsf{T}\\Sigma^{-1}H)^{-1}H^\\mathsf{T}\\Sigma^{-1},\\\\\n"
+"\\widehat{\\boldsymbol a}&=L\\boldsymbol y,\\qquad\n"
+"\\mathrm{Cov}(\\widehat{\\boldsymbol a})=L\\Sigma L^\\mathsf{T}.\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"L&=(H^\\mathsf{T}\\Sigma^{-1}H)^{-1}H^\\mathsf{T}\\Sigma^{-1},\\\\\n"
+"\\widehat{\\boldsymbol a}&=L\\boldsymbol y,\\qquad\n"
+"\\mathrm{Cov}(\\widehat{\\boldsymbol a})=L\\Sigma L^\\mathsf{T}.\n"
+"\\end{aligned}"
+
+#: ../../md/statistical_errors.rst:211
+#, python-brace-format
+msgid ""
+"これは残差 :math:`\\boldsymbol r=\\boldsymbol y-H\\boldsymbol a` の二次形式 "
+":math:`\\boldsymbol r^\\mathsf{T}\\Sigma^{-1}\\boldsymbol r` "
+"を最小にする解である。通常の最小二乗では :math:`L=(H^\\mathsf{T}H)^{-1}H^\\mathsf{T}` を使い、 同じ"
+" :math:`L\\Sigma L^\\mathsf{T}` で実際の共分散を伝播できる。式\\ :eq:`stat-block-cov`\\ "
+"の標本共分散の階数は高々 :math:`M-1` なので、組の数 :math:`M` が状態点の数以下なら逆行列は存在しない。"
+msgstr ""
+"For the residual vector :math:`\\boldsymbol r=\\boldsymbol "
+"y-H\\boldsymbol a`, this solution minimizes the quadratic form "
+":math:`\\boldsymbol r^\\mathsf{T}\\Sigma^{-1}\\boldsymbol r`. Ordinary "
+"least squares uses :math:`L=(H^\\mathsf{T}H)^{-1}H^\\mathsf{T}`, and the "
+"same expression :math:`L\\Sigma L^\\mathsf{T}` propagates the actual "
+"covariance. The sample covariance matrix in Equation \\ :eq:`stat-block-"
+"cov`\\  has rank at most :math:`M-1`, so its matrix inverse does not "
+"exist if the number of sets :math:`M` is less than or equal to the number"
+" of state points."
+
+#: ../../md/statistical_errors.rst:218
+msgid "対応するブロックを一緒に除くジャックナイフ"
+msgstr "A Jackknife That Removes Matching Blocks Together"
+
+#: ../../md/statistical_errors.rst:220
+#, python-brace-format
+msgid ""
+"平均から作る非線形な量でも、同じ時刻のブロックを全状態点で一緒に除けば、対応を保ったまま誤差を推定できる。 等しい長さでほぼ独立な "
+":math:`M` ブロックから、一つずつ除いて平均・比やフィットをやり直す。 結果を :math:`f_{(-\\ell)}`、その "
+":math:`M` 通りの平均を :math:`\\bar f_{(-)}` とすると、ブロック・ジャックナイフの分散推定値は"
+msgstr ""
+"Even for nonlinear quantities calculated from means, removing the same "
+"time block at every state point preserves the pairing when estimating "
+"errors. Given :math:`M` nearly independent blocks of equal length, omit "
+"one at a time and recompute the means, ratios, or fits. Denote the result"
+" by :math:`f_{(-\\ell)}`. If the :math:`M` results have mean :math:`\\bar"
+" f_{(-)}`, the block jackknife estimate of the variance is"
+
+#: ../../md/statistical_errors.rst:224
+msgid ""
+"\\widehat{\\mathrm{Var}}_{\\rm jack}(f)\n"
+"    =\\frac{M-1}{M}\\sum_{\\ell=1}^{M}(f_{(-\\ell)}-\\bar f_{(-)})^2 ."
+msgstr ""
+"\\widehat{\\mathrm{Var}}_{\\rm jack}(f)\n"
+"    =\\frac{M-1}{M}\\sum_{\\ell=1}^{M}(f_{(-\\ell)}-\\bar f_{(-)})^2 ."
+
+#: ../../md/statistical_errors.rst:230
+msgid ""
+"各回に残すデータの大部分が重なるので、独立な :math:`M` 回の推定とみなしてその分散を :math:`M` で割ることはできない。 "
+"線形な量なら上式はブロックごとの値から求めた平均の分散に一致する。 "
+"ブロック・ブートストラップでは、対応するブロックの組を単位に復元抽出し、組み直した系列ごとに目的量を計算する。"
+msgstr ""
+"The data retained in different jackknife samples largely overlap, so "
+"treating the results as :math:`M` independent estimates and dividing "
+"their variance by :math:`M` would be incorrect. For a linear quantity, "
+"the expression above equals the variance of the mean estimated from the "
+"individual block values. The block bootstrap uses resampling with "
+"replacement, taking each set of matching blocks as a unit and computing "
+"the quantity of interest for each resampled series."
+
+#: ../../md/statistical_errors.rst:237
+msgid "説明用の事例：符号の変わる相関、遅い揺らぎ、共有する揺らぎ"
+msgstr ""
+"Worked Examples: Sign-Changing Correlations, Slow Fluctuations, and "
+"Shared Fluctuations"
+
+#: ../../md/statistical_errors.rst:240
+msgid "振動の山と谷をどこまで足すか"
+msgstr "How Many Peaks and Troughs of an Oscillation to Sum"
+
+#: ../../md/statistical_errors.rst:242
+#, python-brace-format
+msgid ""
+"位置の相関が負になる例を、ばねにつないだ粒子の\\ :ref:`Langevin運動<langevin-dynamics>`\\ で作る。 "
+"質量、ばね定数、:math:`k_{\\rm B}T` をすべて1とする模型単位で、摩擦係数は :math:`\\gamma=0.35`、 "
+"保存間隔は :math:`\\delta t=0.25` "
+"とした。平衡分布から出発し、線形な運動方程式の厳密な時間発展で65,536点の位置を記録した。 連続時間の位置相関 :math:`c(t)` "
+"は減衰振動の方程式 :math:`c''+\\gamma c'+c=0` を満たし、記録する相関は "
+":math:`c_d=c(d\\,\\delta t)` である。 初期条件 :math:`c(0)=1,\\ c'(0)=0` から"
+msgstr ""
+"The \\ :ref:`Langevin dynamics <langevin-dynamics>`\\  of a particle "
+"attached to a spring provides an example in which the position "
+"autocorrelation becomes negative. In model units where the mass, spring "
+"constant, and :math:`k_{\\rm B}T` are all one, we used a friction "
+"coefficient of :math:`\\gamma=0.35` and a sampling interval of "
+":math:`\\delta t=0.25`. Starting from the equilibrium distribution, we "
+"recorded 65,536 positions using the exact time evolution of the linear "
+"equations of motion. The continuous-time position autocorrelation "
+":math:`c(t)` obeys the damped oscillation equation :math:`c''+\\gamma "
+"c'+c=0`, and the sampled correlation is :math:`c_d=c(d\\,\\delta t)`. The"
+" initial conditions :math:`c(0)=1,\\ c'(0)=0` give"
+
+#: ../../md/statistical_errors.rst:248
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\omega&=\\sqrt{1-\\gamma^2/4},\\qquad t=d\\,\\delta t,\\\\\n"
+"c_d&=e^{-\\gamma t/2}\n"
+"     \\left(\\cos\\omega t+\\frac{\\gamma}{2\\omega}\\sin\\omega "
+"t\\right).\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\omega&=\\sqrt{1-\\gamma^2/4},\\qquad t=d\\,\\delta t,\\\\\n"
+"c_d&=e^{-\\gamma t/2}\n"
+"     \\left(\\cos\\omega t+\\frac{\\gamma}{2\\omega}\\sin\\omega "
+"t\\right).\n"
+"\\end{aligned}"
+
+#: ../../md/statistical_errors.rst:257
+msgid ""
+"この :math:`c_d` を式\\ :eq:`stat-tau`\\ で無限に足した厳密値は、保存間隔を単位として1.400である。 "
+"連続時間では、振動方程式を積分して :math:`\\int_0^\\infty c(t)\\,dt=\\gamma=0.35` "
+"（模型単位）を得る。これも保存間隔0.25の約1.4倍である。 次の表では、同じ位置系列に三つの打ち切り方を適用する。推定した相関時間から式\\ "
+":eq:`stat-block-limit`\\ で平均位置のSEを求めた。"
+msgstr ""
+"Summing :math:`c_d` to infinity in Equation \\ :eq:`stat-tau`\\  gives an"
+" exact integrated autocorrelation time of 1.400 sampling intervals. In "
+"continuous time, integrating the oscillator equation gives "
+":math:`\\int_0^\\infty c(t)\\,dt=\\gamma=0.35` in model units, again "
+"about 1.4 times the sampling interval of 0.25. The table applies three "
+"truncation rules to the same position series. We used Equation \\ :eq"
+":`stat-block-limit`\\  to obtain the SE of the mean position from each "
+"estimated correlation time."
+
+#: ../../md/statistical_errors.rst:261
+msgid "打ち切り方で変わる平均位置の不確かさ"
+msgstr ""
+"The estimated uncertainty in the mean position depends on the truncation "
+"rule."
+
+#: ../../md/statistical_errors.rst:264
+msgid "打ち切り方"
+msgstr "Truncation rule"
+
+#: ../../md/statistical_errors.rst:265
+msgid "最後の遅れ"
+msgstr "Last lag"
+
+#: ../../md/statistical_errors.rst:266
+msgid "相関時間 / 保存間隔"
+msgstr "Correlation time / sampling interval"
+
+#: ../../md/statistical_errors.rst:267
+msgid "平均位置のSE"
+msgstr "SE of the mean position"
+
+#: ../../md/statistical_errors.rst:268
+msgid "理論値"
+msgstr "Theoretical value"
+
+#: ../../md/statistical_errors.rst:269
+msgid "相関時間は無限和"
+msgstr "Infinite sum for the correlation time"
+
+#: ../../md/statistical_errors.rst:270
+msgid "1.400"
+msgstr "1.400"
+
+#: ../../md/statistical_errors.rst:271
+msgid "0.00654"
+msgstr "0.00654"
+
+#: ../../md/statistical_errors.rst:272
+msgid "固定の窓"
+msgstr "Fixed window"
+
+#: ../../md/statistical_errors.rst:273
+msgid "128"
+msgstr "128"
+
+#: ../../md/statistical_errors.rst:274
+msgid "1.384"
+msgstr "1.384"
+
+#: ../../md/statistical_errors.rst:275
+msgid "0.00650"
+msgstr "0.00650"
+
+#: ../../md/statistical_errors.rst:276
+msgid "自己無撞着な窓（:math:`K=6`）"
+msgstr "Self-consistent window (:math:`K=6`)"
+
+#: ../../md/statistical_errors.rst:277
+msgid "13"
+msgstr "13"
+
+#: ../../md/statistical_errors.rst:278
+msgid "1.852"
+msgstr "1.852"
+
+#: ../../md/statistical_errors.rst:279
+msgid "0.00751"
+msgstr "0.00751"
+
+#: ../../md/statistical_errors.rst:280
+msgid "初期正系列"
+msgstr "Initial positive sequence"
+
+#: ../../md/statistical_errors.rst:281
+msgid "7"
+msgstr "7"
+
+#: ../../md/statistical_errors.rst:282
+msgid "4.354"
+msgstr "4.354"
+
+#: ../../md/statistical_errors.rst:283
+msgid "0.01152"
+msgstr "0.01152"
+
+#: ../../md/statistical_errors.rst:285
+#, python-brace-format
+msgid ""
+"表の理論値では相関時間に無限和を使い、SEには全65,536点の平均に対する有限長の式\\ :eq:`stat-inefficiency`\\ "
+"を使った。 固定の窓での推定値1.384と厳密値1.400の差は、標本による振れの範囲にある。相関が十分に減衰する遅れまで取り "
+":math:`W\\ll n` としたときのSokalの近似 [StatSokal]_ では、 :math:`T(W)` の標準偏差は "
+":math:`(\\tau_{\\rm int}/\\delta t)\\sqrt{2(2W+1)/n}` であり、:math:`W=128` "
+"で約0.124になる。"
+msgstr ""
+"For the theoretical values in the table, we used the infinite sum for the"
+" correlation time and the finite-record expression in Equation \\ :eq"
+":`stat-inefficiency`\\  for the SE of the mean over all 65,536 samples. "
+"The difference between the fixed-window estimate of 1.384 and the exact "
+"value of 1.400 is within the range of sampling fluctuations. If the "
+"window extends to a lag at which correlations have decayed sufficiently "
+"and :math:`W\\ll n`, Sokal's approximation [StatSokal]_ gives the "
+"standard deviation of :math:`T(W)` as :math:`(\\tau_{\\rm int}/\\delta "
+"t)\\sqrt{2(2W+1)/n}`, or about 0.124 at :math:`W=128`."
+
+#: ../../md/statistical_errors.rst:289
+msgid "位置の自己相関が負の谷を通って減衰する。ブロックから求めた標準誤差はいったん厳密値を越え、長いブロックで近づく。"
+msgstr ""
+"The position autocorrelation decays through a negative trough. As block "
+"length increases, the block estimate of the standard error of the mean "
+"first rises above the exact value and then approaches it for long blocks."
+
+#: ../../md/statistical_errors.rst:294
+msgid ""
+"平衡にある調和振動子の位置。左は理論の相関（実線）と標本自己相関（丸）。縦の破線は初期正系列の打ち切り、縦の点線は自己無撞着な窓の打ち切りを示す。"
+" 右は同じ記録から求めた平均位置の標準誤差（丸と実線）と、全記録長での厳密値（破線）。"
+msgstr ""
+"The figure compares sample and exact results for the position of a "
+"harmonic oscillator in equilibrium. On the left, the solid line shows the"
+" exact position autocorrelation and the circles show the sample "
+"autocorrelation. The vertical dashed line marks the cutoff for the "
+"initial positive sequence, and the vertical dotted line marks the cutoff "
+"for the self-consistent window. On the right, the circles and solid line "
+"show the block estimate of the standard error of the mean position from "
+"the same record. The dashed line gives the exact value for this record "
+"length."
+
+#: ../../md/statistical_errors.rst:297
+msgid ""
+":numref:`fig-stat-oscillator`\\ "
+"の左で初期正系列が止まるのは遅れ7で、位置相関が負に転じる直前である。負の谷は一つも足していない。 "
+"Sokalの窓は遅れ13で止まり、谷の底付近までを含む。"
+msgstr ""
+"In the left panel of :numref:`fig-stat-oscillator`\\ , the initial "
+"positive sequence stops at lag 7, just before the position "
+"autocorrelation turns negative. It includes none of the negative trough. "
+"Sokal's window stops at lag 13, near the bottom of the trough."
+
+#: ../../md/statistical_errors.rst:300
+#, python-brace-format
+msgid ""
+"右でブロック長を1、8、128点にするとSEは0.00390、0.00955、0.00673となる。ブロック内の遅れは :math:`b` "
+"未満に限られ、 式\\ :eq:`stat-inefficiency`\\ の重み :math:`1-d/b` "
+"は長い遅れほど小さい。8点では正の山だけを含み、16点でも負の谷の重みは小さい。 理論相関から計算すると "
+":math:`g_8=5.96`、:math:`g_{16}=5.54` で、どちらも :math:`g=2.80` を上回る。 "
+"8点でブロック間の相関を無視したSEは、理論上も全記録の平均の厳密なSEより約46 %大きい。"
+msgstr ""
+"In the right panel, block lengths of 1, 8, and 128 samples give SEs of "
+"0.00390, 0.00955, and 0.00673, respectively. Within a block, all lags are"
+" less than :math:`b`, and in Equation \\ :eq:`stat-inefficiency`\\  the "
+"weight :math:`1-d/b` decreases with lag. An eight-sample block includes "
+"only the positive peak, and even a 16-sample block gives little weight to"
+" the negative trough. The theoretical correlations give :math:`g_8=5.96` "
+"and :math:`g_{16}=5.54`, both larger than :math:`g=2.80`. Even in theory,"
+" ignoring correlations between eight-sample blocks gives an SE about 46% "
+"larger than the exact SE of the mean over the full record."
+
+#: ../../md/statistical_errors.rst:306
+msgid "小さい振幅の遅い変動を見落とす例"
+msgstr "Missing a Slow Fluctuation of Small Amplitude"
+
+#: ../../md/statistical_errors.rst:308
+#, python-brace-format
+msgid ""
+"単位分散の独立な二つの過程 :math:`A,B` を足して :math:`X=A+0.25B` とする。 どちらも係数 "
+":math:`\\phi` の一次自己回帰過程で、:math:`\\phi_A=e^{-1},\\ \\phi_B=e^{-1/200}` "
+"とした。 減衰の時定数は1点と200点である。共分散は :math:`C_d=\\phi_A^d+0.25^2\\phi_B^d` なので、 "
+"遅い成分の重みは小さくても、尾を足した相関時間は式\\ :eq:`stat-geometric`\\ の分散加重平均で12.78標本間隔になる。"
+msgstr ""
+"Combine two independent unit-variance processes :math:`A,B` to form "
+":math:`X=A+0.25B`. Each is a first-order autoregressive process (AR(1)) "
+"with coefficient :math:`\\phi`. The two coefficients are "
+":math:`\\phi_A=e^{-1},\\ \\phi_B=e^{-1/200}`. Their decay time constants "
+"are 1 and 200 sampling intervals, respectively. The covariance is "
+":math:`C_d=\\phi_A^d+0.25^2\\phi_B^d`. Although the slow component "
+"carries little weight, summing the tail gives a correlation time of 12.78"
+" sampling intervals, the variance-weighted average of the two values from"
+" Equation \\ :eq:`stat-geometric`\\ ."
+
+#: ../../md/statistical_errors.rst:313
+msgid ""
+"平衡分布から独立に始めた96本で、各軌跡の最初の128点と全32,768点を比べた。 "
+"短い記録でブロック長を4、8、16点に変えても、SEの中央値は0.116、0.119、0.125とあまり変わらない。 "
+"一方、128点平均の厳密なSEは0.260、独立な96個の軌跡平均の標準偏差は0.253である。この標準偏差は、128点の軌跡を1本取ったときのSEを軌跡間の散らばりから見積もった値である。"
+" 短い記録でほぼ一定に見える :math:`B` の寄与は、軌跡内で標本平均を引くと見えにくい。"
+msgstr ""
+"For 96 trajectories started independently from the equilibrium "
+"distribution, we compared the first 128 samples of each trajectory with "
+"the full record of 32,768 samples. For the short records, changing the "
+"block length to 4, 8, and 16 samples hardly changes the median SE, which "
+"is 0.116, 0.119, and 0.125, respectively. Yet the exact SE of a "
+"128-sample mean is roughly twice as large (0.260). The standard deviation"
+" of the 96 independent trajectory means is 0.253. It estimates the SE of "
+"a single 128-sample mean from the spread across trajectories. Subtracting"
+" the sample mean within each trajectory makes the contribution from "
+":math:`B` hard to see because it appears nearly constant in a short "
+"record."
+
+#: ../../md/statistical_errors.rst:318
+msgid ""
+"初期正系列で求めた相関時間の中央値は、短い記録では1.11標本間隔、長い記録では10.30標本間隔になった。 "
+"ブロック長1,024点でのSEの中央値は0.0264である。全32,768点の平均の厳密なSEは0.0287である。 "
+"短い記録で平坦に見えた範囲だけからは、遅い成分があるかどうかは決まらない。"
+msgstr ""
+"The median correlation time estimated with the initial positive sequence "
+"was 1.11 sampling intervals for the short records and 10.30 for the long "
+"records. With a block length of 1,024 samples, the median SE was 0.0264. "
+"The exact SE of the mean over all 32,768 samples is 0.0287. The apparent "
+"plateau in the short records alone cannot establish whether a slow "
+"component is present."
+
+#: ../../md/statistical_errors.rst:323
+msgid "三つの状態点に同じ揺らぎが入る例"
+msgstr "A Fluctuation Shared by Three State Points"
+
+#: ../../md/statistical_errors.rst:325
+#, python-brace-format
+msgid ""
+"横軸 :math:`x_i=-1,0,1` の三点で、独立な32組のブロックを採る。 第 :math:`\\ell` "
+"組の縦軸を、共通の標準正規乱数 :math:`Z_\\ell` と各点に独立な標準正規乱数 :math:`\\epsilon_{\\ell i}`"
+" を使い"
+msgstr ""
+"At the three horizontal coordinates :math:`x_i=-1,0,1`, take 32 "
+"independent sets of blocks. For set :math:`\\ell`, combine a standard "
+"normal draw :math:`Z_\\ell` shared by all three points with independent "
+"standard normal draws :math:`\\epsilon_{\\ell i}`, one at each point. The"
+" response at each point is"
+
+#: ../../md/statistical_errors.rst:328
+#, python-brace-format
+msgid "Y_{\\ell i}=2+x_i+Z_\\ell+0.5\\,\\epsilon_{\\ell i}"
+msgstr "Y_{\\ell i}=2+x_i+Z_\\ell+0.5\\,\\epsilon_{\\ell i}"
+
+#: ../../md/statistical_errors.rst:333
+msgid ""
+"とする。点間の差や傾きでは :math:`Z_\\ell` が消え、切片にはそのまま残る。 "
+"三点の分散が等しく共通項が一様なこの模型では、一般化最小二乗と通常の最小二乗の係数は一致する。 各点の平均を順に "
+":math:`y_1,y_2,y_3` とすると、中央から左を引いた差は :math:`y_2-y_1`、 傾きは "
+":math:`(y_3-y_1)/2`、切片は三点の平均である。"
+msgstr ""
+"The shared term :math:`Z_\\ell` cancels in differences between points and"
+" in the slope, but contributes in full to the intercept. In this model "
+"the three points have equal variances and the common term is the same at "
+"every point, so generalized least squares and ordinary least squares give"
+" the same coefficients. Denote the means from left to right by "
+":math:`y_1,y_2,y_3`. The difference obtained by subtracting the left mean"
+" from the middle one is :math:`y_2-y_1`. The slope is "
+":math:`(y_3-y_1)/2`, and the intercept is the average of the three means."
+
+#: ../../md/statistical_errors.rst:338
+#, python-brace-format
+msgid ""
+"この実験を独立に10,000回繰り返し、各回に推定値から両側へ :math:`t_{0.975,31}` 倍のSEを取った。 "
+"表はその区間が真値（差と傾きは1、切片は2）を含んだ割合、すなわち被覆率である。"
+msgstr ""
+"We repeated this experiment independently 10,000 times. In each "
+"repetition, the interval extended :math:`t_{0.975,31}` times the SE on "
+"either side of the estimate. The table gives the coverage, the fraction "
+"of intervals containing the true value (1 for both the difference and the"
+" slope, and 2 for the intercept)."
+
+#: ../../md/statistical_errors.rst:341
+msgid "同じ32組から推定した95%区間の被覆率（%）"
+msgstr ""
+"Coverage is the percentage of 95% intervals that contain the true value. "
+"All three methods use the same 32 sets of blocks."
+
+#: ../../md/statistical_errors.rst:344
+msgid "誤差の求め方"
+msgstr "Method for estimating uncertainty"
+
+#: ../../md/statistical_errors.rst:345
+msgid "差"
+msgstr "Difference"
+
+#: ../../md/statistical_errors.rst:346
+msgid "傾き"
+msgstr "Slope"
+
+#: ../../md/statistical_errors.rst:347
+msgid "切片"
+msgstr "Intercept"
+
+#: ../../md/statistical_errors.rst:348
+msgid "平均の共分散行列の対角だけを使う"
+msgstr "Covariance matrix of the means (diagonal elements only)"
+
+#: ../../md/statistical_errors.rst:349 ../../md/statistical_errors.rst:350
+msgid "99.99"
+msgstr "99.99"
+
+#: ../../md/statistical_errors.rst:351
+msgid "78.75"
+msgstr "78.75"
+
+#: ../../md/statistical_errors.rst:352
+msgid "平均の共分散行列の全成分を使う"
+msgstr "Covariance matrix of the means (all elements)"
+
+#: ../../md/statistical_errors.rst:353 ../../md/statistical_errors.rst:357
+msgid "95.28"
+msgstr "95.28"
+
+#: ../../md/statistical_errors.rst:354 ../../md/statistical_errors.rst:358
+msgid "94.88"
+msgstr "94.88"
+
+#: ../../md/statistical_errors.rst:355 ../../md/statistical_errors.rst:359
+msgid "95.05"
+msgstr "95.05"
+
+#: ../../md/statistical_errors.rst:356
+msgid "組ごとに除くジャックナイフ"
+msgstr "Jackknife omitting one set at a time"
+
+#: ../../md/statistical_errors.rst:361
+msgid ""
+"例えば切片のSEの厳密値は0.184で、対角だけを使った推定値の平均は0.113、全成分を使うと0.183だった。 "
+"共有する揺らぎが正の共分散を作るこの模型では、共分散を無視すると差と傾きの区間は広すぎ、切片の区間は狭すぎる。 "
+"全成分を使う方法とジャックナイフの一致は、三つの推定値がいずれも平均の線形結合であることによる。"
+msgstr ""
+"For example, the exact SE of the intercept is 0.184. The estimated SE "
+"averaged 0.113 using only the diagonal and 0.183 using the full matrix. "
+"In this model, the shared fluctuations produce positive covariance. "
+"Ignoring it makes the intervals for the difference and slope too wide and"
+" the interval for the intercept too narrow. Using the full covariance "
+"matrix gives the same results as the jackknife because all three "
+"estimates are linear combinations of the means."
+
+#: ../../md/statistical_errors.rst:369
+msgid "解釈と限界：観測量ごとに測定時間を決める"
+msgstr ""
+"Interpretation and Limitations: Choosing the Production Time for Each "
+"Observable"
+
+#: ../../md/statistical_errors.rst:371
+msgid ""
+"温度の平均が安定しても、体積や圧力、ポテンシャルエネルギーが同じ相関時間を持つ理由はない。 "
+"測りたい量に寄与する最も遅い変動を何度も観測する時間が必要になる。測定区間とシードを変え、 "
+"相関和、ブロック長ごとのSE、独立な軌跡の散らばりが同じ程度の不確かさを示すかを調べる。 "
+"どの軌跡も訪れていない状態や、力場・時間刻みの偏りは、この統計誤差に含まれない。"
+msgstr ""
+"Even when the mean temperature has stabilized, there is no reason for "
+"volume, pressure, or potential energy to have the same correlation time "
+"as temperature. The production period must be long enough to observe the "
+"slowest fluctuation contributing to the quantity of interest many times. "
+"Vary the production period and the seed, and check whether the "
+"correlation sum, the SE at different block lengths, and the spread across"
+" independent trajectories indicate comparable uncertainties. This "
+"statistical error does not account for states that no trajectory has "
+"visited or for bias from the force field or the time step."
+
+#: ../../md/statistical_errors.rst:376
+msgid ""
+"平均を報告するときは、測定開始時刻、保存間隔、測定時間、軌跡数に加え、窓またはブロック長と残ったブロック数を記す。 "
+"誤差棒には1標準誤差か95%区間かを明示する。標準誤差を有効数字1〜2桁に丸め、平均も同じ小数位まで示せば、 測定で区別できる桁が読み取れる。"
+msgstr ""
+"When reporting a mean, give the production start time, sampling interval,"
+" production duration, and number of trajectories. Specify the window or "
+"block length and the number of blocks remaining. State whether the error "
+"bars represent one standard error or a 95% interval. Rounding the "
+"standard error to one or two significant figures and reporting the mean "
+"to the same decimal place shows which digits the measurement can resolve."
+
+#: ../../md/statistical_errors.rst:381
+msgid "関連資料"
+msgstr "Related Materials"
+
+#: ../../md/statistical_errors.rst:383
+msgid ""
+"`気体の統計誤差と有限サイズ <https://example.quloud-"
+"platform.quemix.com/gas_laws/reproduction.html#gas-reproduction-"
+"statistics>`__ は、シード間・軌跡内のSEを比べ、体積間で同じシードを共有する圧力からフィット係数へ誤差を伝播している。"
+msgstr ""
+"The calculation example on `statistical error and finite size in gases "
+"<https://example.quloud-platform.quemix.com/gas_laws/reproduction.html"
+"#gas-reproduction-statistics>`__ compares the SE estimated across seeds "
+"with the SE estimated within trajectories. It propagates errors from "
+"pressures obtained with the same seeds at different volumes to the fit "
+"coefficients."
+
+#: ../../md/statistical_errors.rst:385
+msgid ""
+"`気体の時間相関と追加の対照 <https://example.quloud-"
+"platform.quemix.com/gas_laws/reproduction.html#gas-reproduction-"
+"correlation>`__ は、圧力の相関時間をブロック長と比べている。"
+msgstr ""
+"The calculation example on `time correlations and additional controls for"
+" gases <https://example.quloud-"
+"platform.quemix.com/gas_laws/reproduction.html#gas-reproduction-"
+"correlation>`__ compares the pressure correlation time with the block "
+"length."
+
+#: ../../md/statistical_errors.rst:389
+msgid "参考文献"
+msgstr "References"
+
+#: ../../md/statistical_errors.rst:391
+msgid ""
+"A. Sokal, “Monte Carlo Methods in Statistical Mechanics: Foundations and "
+"New Algorithms,” in *Functional Integration*, NATO ASI Series B **361**, "
+"131–192 (1997). `doi:10.1007/978-1-4899-0319-8_6 "
+"<https://doi.org/10.1007/978-1-4899-0319-8_6>`_."
+msgstr ""
+"A. Sokal, “Monte Carlo Methods in Statistical Mechanics: Foundations and "
+"New Algorithms,” in *Functional Integration*, NATO ASI Series B **361**, "
+"131–192 (1997). `doi:10.1007/978-1-4899-0319-8_6 "
+"<https://doi.org/10.1007/978-1-4899-0319-8_6>`_."
+
+#: ../../md/statistical_errors.rst:394
+msgid ""
+"C. J. Geyer, “Practical Markov Chain Monte Carlo,” *Statistical Science* "
+"**7**, 473–483 (1992). `doi:10.1214/ss/1177011137 "
+"<https://doi.org/10.1214/ss/1177011137>`_."
+msgstr ""
+"C. J. Geyer, “Practical Markov Chain Monte Carlo,” *Statistical Science* "
+"**7**, 473–483 (1992). `doi:10.1214/ss/1177011137 "
+"<https://doi.org/10.1214/ss/1177011137>`_."
+
+#: ../../md/statistical_errors.rst:396
+msgid ""
+"J. D. Chodera, “A Simple Method for Automated Equilibration Detection in "
+"Molecular Simulations,” *J. Chem. Theory Comput.* **12**, 1799–1805 "
+"(2016). `doi:10.1021/acs.jctc.5b00784 "
+"<https://doi.org/10.1021/acs.jctc.5b00784>`_."
+msgstr ""
+"J. D. Chodera, “A Simple Method for Automated Equilibration Detection in "
+"Molecular Simulations,” *J. Chem. Theory Comput.* **12**, 1799–1805 "
+"(2016). `doi:10.1021/acs.jctc.5b00784 "
+"<https://doi.org/10.1021/acs.jctc.5b00784>`_."
+

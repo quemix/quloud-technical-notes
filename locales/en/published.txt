@@ -50,6 +50,7 @@ md/stochastic_thermostats
 md/constraints
 md/long_range_electrostatics
 md/floating_point_precision
+md/statistical_errors
 md/ab_initio_md
 md/heating_simulation
 md/rdf
