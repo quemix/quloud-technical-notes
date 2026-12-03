@@ -1,0 +1,6 @@
+/* Option, added only when QULOUD_PLAIN_KEYWORD_LINKS is set at build time (conf.py):
+   a link on a keyword of the sentence (see _ext/link_kinds.py) takes the text color
+   and shows the link color only while the reader points at it. */
+.bd-article .keyword-link > a:not(:hover, :focus-visible) {
+    color: inherit;
+}

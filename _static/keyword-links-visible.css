@@ -1,5 +1,5 @@
 /* Development aid, added only when QULOUD_SHOW_KEYWORD_LINKS is set at build time (conf.py):
-   mark the keyword links, which otherwise take the text color, with a dotted underline. */
+   mark the keyword links with a dotted underline. */
 .bd-article .keyword-link > a {
     text-decoration: underline dotted var(--pst-color-link);
     text-decoration-thickness: max(1px, .0625rem);

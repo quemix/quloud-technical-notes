@@ -2,8 +2,9 @@
 
 A ``:ref:`` link with its own text in running prose (``:ref:`格子定数<lattice-metric>```)
 puts a link on a keyword of the sentence. Such keyword links are wrapped in
-``<span class="keyword-link">`` so that the stylesheet can show them in the text
-color until the reader points at them.
+``<span class="keyword-link">`` so that a stylesheet can show them apart from the
+other links: with ``QULOUD_PLAIN_KEYWORD_LINKS`` (conf.py) they take the text color
+until the reader points at them. By default they keep the link color like the rest.
 
 These ``:ref:`` links name a section and keep the usual link color:
 

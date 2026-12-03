@@ -67,7 +67,11 @@ quloud_partner_sites = {
 }
 html_static_path = ['_static']
 html_css_files = ['custom.css', 'language-switcher.css']
-# 開発用: QULOUD_SHOW_KEYWORD_LINKS=1 で、本文と同じ色のキーワードのリンクに点線の下線を付ける。
+# 試し用: QULOUD_PLAIN_KEYWORD_LINKS=1 で、文中のキーワードのリンクを本文と同じ色にする（ホバーでリンクの色）。
+# 既定（公開サイト）は、どのリンクも下線なしのリンクの色。
+if os.environ.get('QULOUD_PLAIN_KEYWORD_LINKS'):
+    html_css_files.append('keyword-links-plain.css')
+# 開発用: QULOUD_SHOW_KEYWORD_LINKS=1 で、キーワードのリンクに点線の下線を付ける。
 # 公開サイトのビルドでは設定しない。
 if os.environ.get('QULOUD_SHOW_KEYWORD_LINKS'):
     html_css_files.append('keyword-links-visible.css')

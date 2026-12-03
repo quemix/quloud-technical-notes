@@ -53,9 +53,3 @@ nav.bd-links .bd-links__title-link:hover {
 .bd-article a:focus-visible {
     text-decoration: none;
 }
-
-/* A link on a keyword of the sentence (see _ext/link_kinds.py) takes the text color
-   and shows the link color only while the reader points at it. */
-.bd-article .keyword-link > a:not(:hover, :focus-visible) {
-    color: inherit;
-}
