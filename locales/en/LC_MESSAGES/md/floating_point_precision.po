@@ -1,0 +1,891 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Quemix inc
+# This file is distributed under the same license as the Quloud Technical
+# Notes package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:48+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../md/floating_point_precision.rst:4
+msgid "浮動小数点の精度：混合精度と倍精度"
+msgstr "Floating-Point Precision: Mixed Precision and Double Precision"
+
+#: ../../md/floating_point_precision.rst:6
+msgid ""
+"分子動力学（MD）の時間刻みを半分にすると、運動方程式を離散化する誤差は通常小さくなる。 "
+"一方、結合長を保つために原子を動かす距離も短くなり、座標の丸めがその補正に対して目立ってくる。 "
+"圧力に現れるのは、位置補正から求めた拘束力を使うか、さらに速度補正の力積を加えるかによって異なる。"
+msgstr ""
+"Halving the time step in molecular dynamics (MD) usually reduces the "
+"error from discretizing the equations of motion. At the same time, it "
+"shortens the distance an atom must move to maintain a bond length, so "
+"coordinate roundoff becomes more significant relative to that correction."
+" The effect of roundoff on pressure depends on whether the pressure "
+"calculation uses the constraint force inferred from the position "
+"correction alone or also includes the impulse from the velocity "
+"correction."
+
+#: ../../md/floating_point_precision.rst:10
+msgid ""
+"**前提知識**: :ref:`molecular-dynamics`、:ref:`md-constraints`、:ref:`long-"
+"range-electrostatics`"
+msgstr ""
+"**Prerequisites**: :ref:`molecular-dynamics`, :ref:`md-constraints`, :ref"
+":`long-range-electrostatics`"
+
+#: ../../md/floating_point_precision.rst:12
+msgid "**学習目標**:"
+msgstr "**Learning objectives**:"
+
+#: ../../md/floating_point_precision.rst:14
+msgid "浮動小数点数の間隔から座標の分解能を見積もり、足す順序で和が変わる理由を説明する。"
+msgstr ""
+"Estimate coordinate resolution from the spacing of floating-point numbers"
+" and explain why the sum depends on the order of addition."
+
+#: ../../md/floating_point_precision.rst:15
+msgid "位置補正の大きさを座標の間隔と比べ、拘束の解き方によって圧力への丸めの伝わり方が変わる理由を説明する。"
+msgstr ""
+"Compare the size of the position correction with the coordinate spacing "
+"and explain why the constraint algorithm affects how roundoff propagates "
+"to the pressure."
+
+#: ../../md/floating_point_precision.rst:16
+msgid "精度と刻みを独立に変え、観測量の差を統計誤差と比べて、必要な演算精度を判断する。"
+msgstr ""
+"Vary the arithmetic precision and time step independently and compare "
+"differences in observables with statistical errors to determine the "
+"precision required."
+
+#: ../../md/floating_point_precision.rst:21
+msgid "表現できる数の間隔と単位丸め誤差"
+msgstr "Spacing of Representable Numbers and Unit Roundoff"
+
+#: ../../md/floating_point_precision.rst:23
+msgid ""
+"浮動小数点数が表す数の間隔は、座標の単位を固定しても一定ではない。 IEEE 754の2進形式 [FpIEEE]_ "
+"で、正の正規数は先頭の1を含む有効桁数を :math:`p`、 2進の指数を :math:`e` として"
+msgstr ""
+"The spacing of floating-point numbers varies even when coordinates are "
+"expressed in fixed units. In the IEEE 754 binary formats [FpIEEE]_, let "
+":math:`p` be the number of significant bits including the leading one, "
+"and let :math:`e` be the binary exponent. A positive normal number has "
+"the form"
+
+#: ../../md/floating_point_precision.rst:27
+#, python-brace-format
+msgid ""
+"x=(1.b_1\\ldots b_{p-1})_2\\,2^e,\\qquad\n"
+"2^e\\le x<2^{e+1},\\qquad \\Delta x=2^{e+1-p}"
+msgstr ""
+"x=(1.b_1\\ldots b_{p-1})_2\\,2^e,\\qquad\n"
+"2^e\\le x<2^{e+1},\\qquad \\Delta x=2^{e+1-p}"
+
+#: ../../md/floating_point_precision.rst:33
+msgid ""
+"の形を取る。最後の桁を一つ増やしたときの間隔が :math:`\\Delta x` である。 単精度（binary32）は "
+":math:`p=24`、倍精度（binary64）は :math:`p=53` で、 10進ではそれぞれおよそ7桁、16桁に対応する。"
+msgstr ""
+"Incrementing the last digit by one gives the spacing :math:`\\Delta x`. "
+"Single precision (binary32) has :math:`p=24`, and double precision "
+"(binary64) has :math:`p=53`, corresponding to about 7 and 16 decimal "
+"digits, respectively."
+
+#: ../../md/floating_point_precision.rst:37
+msgid ""
+"ここでは最も近い数へ丸め、ちょうど中点なら末尾のビットが偶数になる方を選ぶ。 **機械イプシロン** "
+"を1の次に大きい数と1との差、**単位丸め誤差** :math:`u` をその半分と定義する。 1回の正しく丸められる四則演算で、厳密な結果 "
+":math:`z` が正規数の範囲内にあるとき"
+msgstr ""
+"We round to the nearest representable number, breaking ties by choosing "
+"the value whose least significant bit is zero. We define **machine "
+"epsilon** as the difference between one and the next larger representable"
+" number, and the **unit roundoff** :math:`u` as half that difference. For"
+" a single correctly rounded addition, subtraction, multiplication, or "
+"division whose exact result :math:`z` lies in the normal range,"
+
+#: ../../md/floating_point_precision.rst:41
+#, python-brace-format
+msgid ""
+"\\epsilon_{\\rm mach}=2^{1-p},\\quad u=2^{-p},\\qquad\n"
+"\\operatorname{fl}(z)=z(1+\\delta),\\quad |\\delta|\\le u ."
+msgstr ""
+"\\epsilon_{\\rm mach}=2^{1-p},\\quad u=2^{-p},\\qquad\n"
+"\\operatorname{fl}(z)=z(1+\\delta),\\quad |\\delta|\\le u ."
+
+#: ../../md/floating_point_precision.rst:47
+#, python-brace-format
+msgid ""
+"これは :math:`z` の近くの間隔の半分が :math:`u|z|` 以下だからである。 :math:`u` は単精度で "
+":math:`2^{-24}\\simeq5.96\\times10^{-8}`、倍精度で "
+":math:`2^{-53}\\simeq1.11\\times10^{-16}`。オーバーフローや、非正規数領域でのアンダーフローには "
+"この相対誤差の評価をそのまま使えない。"
+msgstr ""
+"The bound follows because half the spacing near :math:`z` is at most "
+":math:`u|z|`. The unit roundoff :math:`u` is "
+":math:`2^{-24}\\simeq5.96\\times10^{-8}` in single precision and "
+":math:`2^{-53}\\simeq1.11\\times10^{-16}` in double precision. This "
+"relative error bound does not apply directly to overflow or to underflow "
+"in the subnormal range."
+
+#: ../../md/floating_point_precision.rst:55
+msgid "力やエネルギーを足す順序"
+msgstr "The Order of Summing Forces and Energies"
+
+#: ../../md/floating_point_precision.rst:57
+#, python-brace-format
+msgid ""
+"力の成分や運動エネルギーを集計するとき、1回の和で捨てた桁を次の和で使うことはできない。 例えば単精度で1に :math:`2^{-24}` "
+"を足すと、ちょうど中点なので1に丸まる。 同じ小さい数を二つ、先に足すと :math:`2^{-23}` となり、今度は1に足しても消えない。 "
+"加算の結合則は、各段階で丸めると一般には成り立たない。"
+msgstr ""
+"When summing force components or contributions to the kinetic energy, "
+"digits lost in one addition are unavailable in the next. For example, in "
+"single precision, adding :math:`2^{-24}` to one lands exactly halfway "
+"between adjacent numbers and rounds to one. Adding two of the small "
+"numbers first gives :math:`2^{-23}`, which survives when added to one. "
+"Addition is generally no longer associative when each step is rounded."
+
+#: ../../md/floating_point_precision.rst:62
+msgid ""
+"逐次和の誤差が取りうる範囲は、各項が何回丸めを通るかから求められる [FpHigham]_。 すでに表現できている :math:`n` 個の入力 "
+":math:`x_i` に対し、:math:`\\hat s_1=x_1` から始めると"
+msgstr ""
+"A bound on the error in recursive (sequential) summation follows from "
+"counting how many rounding steps each term passes through [FpHigham]_. "
+"For :math:`n` already representable inputs :math:`x_i`, start at "
+":math:`\\hat s_1=x_1`. Then"
+
+#: ../../md/floating_point_precision.rst:65
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\hat s_j&=(\\hat s_{j-1}+x_j)(1+\\delta_j),\\\\\n"
+"\\hat s_3&=(x_1+x_2)(1+\\delta_2)(1+\\delta_3)+x_3(1+\\delta_3).\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\hat s_j&=(\\hat s_{j-1}+x_j)(1+\\delta_j),\\\\\n"
+"\\hat s_3&=(x_1+x_2)(1+\\delta_2)(1+\\delta_3)+x_3(1+\\delta_3).\n"
+"\\end{aligned}"
+
+#: ../../md/floating_point_precision.rst:73
+#, python-brace-format
+msgid ""
+"一般に各項には高々 :math:`n-1` 個の因子が掛かる。ある項の因子の個数を :math:`m` とする。 :math:`m u<1` "
+"なら、これらの積と1との差は絶対値で :math:`\\gamma_m=m u/(1-m u)` 以下である（[FpHighamBook]_ "
+"の補題3.1）。 実際、積を展開し、:math:`u^k` の係数を :math:`\\binom{m}{k}\\le m^k` "
+"と見積もると幾何級数で抑えられる。 したがって :math:`(n-1)u<1` なら"
+msgstr ""
+"In general, each term is multiplied by at most :math:`n-1` factors. Let "
+":math:`m` be the number of factors for a particular term. If :math:`m "
+"u<1`, their product differs from one by at most :math:`\\gamma_m=m u/(1-m"
+" u)` in absolute value (Lemma 3.1 of [FpHighamBook]_). To see this, "
+"expand the product and bound the coefficient of :math:`u^k` using "
+":math:`\\binom{m}{k}\\le m^k`; the sum is then bounded by a geometric "
+"series. Thus, if :math:`(n-1)u<1`,"
+
+#: ../../md/floating_point_precision.rst:78
+#, python-brace-format
+msgid ""
+"\\left|\\hat s_n-\\sum_i x_i\\right|\n"
+"    \\le \\gamma_{n-1}\\sum_i|x_i| ."
+msgstr ""
+"\\left|\\hat s_n-\\sum_i x_i\\right|\n"
+"    \\le \\gamma_{n-1}\\sum_i|x_i| ."
+
+#: ../../md/floating_point_precision.rst:84
+msgid "真の和がゼロでなければ、この絶対誤差の上界を真の和の絶対値で割ると"
+msgstr ""
+"If the exact sum is nonzero, dividing this absolute error bound by the "
+"magnitude of the exact sum gives"
+
+#: ../../md/floating_point_precision.rst:86
+#, python-brace-format
+msgid ""
+"\\frac{|\\hat s_n-\\sum_i x_i|}{|\\sum_i x_i|}\n"
+"\\le \\gamma_{n-1}\\frac{\\sum_i |x_i|}{|\\sum_i x_i|}"
+msgstr ""
+"\\frac{|\\hat s_n-\\sum_i x_i|}{|\\sum_i x_i|}\n"
+"\\le \\gamma_{n-1}\\frac{\\sum_i |x_i|}{|\\sum_i x_i|}"
+
+#: ../../md/floating_point_precision.rst:91
+msgid "となる。正負の項が相殺して和が小さくなるほど、相対誤差の上界は大きくなる。"
+msgstr ""
+"The more strongly positive and negative terms cancel, the smaller the "
+"magnitude of the sum and the larger the relative error bound."
+
+#: ../../md/floating_point_precision.rst:93
+msgid ""
+"一方、各加算の丸めによる符号付きの誤差が独立で、平均ゼロ、同程度の分散なら、誤差の和の標準偏差は "
+"加算回数の平方根に比例する。分子系のすべての和がこの仮定を満たすわけではない。"
+msgstr ""
+"By contrast, if the signed rounding errors in individual additions are "
+"independent with zero mean and comparable variances, the standard deviation "
+"of their sum is proportional to the square root of the number of additions. "
+"Some sums in molecular systems violate these assumptions."
+
+#: ../../md/floating_point_precision.rst:96
+msgid ""
+"ペアごとの和では、隣り合う二つずつを足して段数をほぼ :math:`\\log_2 n` に減らす。 "
+"Kahanの補償和では、部分和に加えたときに失った端数を別の変数で見積もり、次の加数に戻す。 "
+"並列計算では粒子の分担や集計の木によって加算順が変わるため、同じ入力から得た力にも下位桁の差が生じる。"
+msgstr ""
+"Pairwise summation adds adjacent pairs, reducing the number of stages to "
+"about :math:`\\log_2 n`. Kahan compensated summation estimates the part "
+"lost on adding a term to the partial sum, stores it in a separate "
+"variable, and restores it to the next addend. In parallel calculations, "
+"particle assignments and the reduction tree affect the addition order, so"
+" even identical inputs can give forces that differ in their low-order "
+"digits."
+
+#: ../../md/floating_point_precision.rst:103
+msgid "桁落ちと座標の分解能"
+msgstr "Cancellation and Coordinate Resolution"
+
+#: ../../md/floating_point_precision.rst:105
+msgid ""
+"近い二つの値を引くと、入力にすでに含まれていた誤差が小さい差に対して目立つ。 それぞれに最大 :math:`u|x|,u|y|` "
+"の表現誤差がある場合、引き算自体を厳密に行っても、 ゼロでない差に対する相対誤差の上界は"
+msgstr ""
+"When two nearby values are subtracted, errors already present in the "
+"inputs become more significant relative to the small difference. Suppose "
+"the two representation errors are at most :math:`u|x|,u|y|`, "
+"respectively. Even if the subtraction itself is exact, the relative error"
+" in a nonzero difference is bounded by"
+
+#: ../../md/floating_point_precision.rst:109
+#, python-brace-format
+msgid ""
+"\\frac{|(\\hat x-\\hat y)-(x-y)|}{|x-y|}\n"
+"\\le u\\frac{|x|+|y|}{|x-y|}"
+msgstr ""
+"\\frac{|(\\hat x-\\hat y)-(x-y)|}{|x-y|}\n"
+"\\le u\\frac{|x|+|y|}{|x-y|}"
+
+#: ../../md/floating_point_precision.rst:115
+msgid ""
+"である。全エネルギーから微小変位に伴う変化を取り出すときも、元のエネルギーの精度が\\ :ref:`有限差分の誤差<finite-"
+"difference-errors>`\\ に効く。"
+msgstr ""
+"Similarly, when a small displacement produces a change in total energy, "
+"the precision of the original energies affects the :ref:`finite-"
+"difference errors <finite-difference-errors>` in extracting that change."
+
+#: ../../md/floating_point_precision.rst:117
+#, python-brace-format
+msgid ""
+"箱の一辺を :math:`L` とし、正の座標 :math:`x` を保存する。式\\ :eq:`fp-spacing`\\ より、 "
+"隣り合う数の間隔は :math:`u x<\\Delta x\\le2u x`、最近接丸めで位置がずれる量の上限は :math:`\\Delta "
+"x/2\\le u x` である。 したがって :math:`x=L` 付近の間隔の目安は :math:`uL` から :math:`2uL` "
+"になる。 10 nmから次に大きい数までの間隔は、単精度で :math:`2^{-20}\\simeq9.54\\times10^{-7}` "
+"nm、 倍精度で :math:`2^{-49}\\simeq1.78\\times10^{-15}` nmである。"
+msgstr ""
+"Consider a box of side :math:`L` in which we store a positive coordinate "
+":math:`x`. By Equation :eq:`fp-spacing`, the spacing between adjacent "
+"numbers satisfies :math:`u x<\\Delta x\\le2u x`, and rounding to nearest "
+"displaces the position by at most half a spacing, :math:`\\Delta x/2\\le "
+"u x`. Thus near :math:`x=L` the spacing is roughly between :math:`uL` and"
+" :math:`2uL`. The spacing from 10 nm to the next larger number is "
+":math:`2^{-20}\\simeq9.54\\times10^{-7}` nm in single precision and "
+":math:`2^{-49}\\simeq1.78\\times10^{-15}` nm in double precision."
+
+#: ../../md/floating_point_precision.rst:123
+msgid "保存済みの座標を後から倍精度に変換しても、単精度で同じ値に丸められた二つの位置は区別できない。"
+msgstr ""
+"Converting stored coordinates to double precision later cannot "
+"distinguish two positions already rounded to the same single-precision "
+"value."
+
+#: ../../md/floating_point_precision.rst:128
+msgid "NVEでのエネルギーの振れとドリフト"
+msgstr "Energy Fluctuation and Drift in NVE"
+
+#: ../../md/floating_point_precision.rst:130
+msgid ""
+"熱浴を外したNVEで全エネルギーを追うと、時間の離散化と丸めの両方が現れる。 滑らかな力を使い安定な刻みで積分した\\ :ref:`調和振動子"
+"<md-oscillator-example>`\\ では、 速度Verlet法で得たエネルギーは周期的に振れ、その振幅は小さい刻みで "
+":math:`\\Delta t^2` に比例する。"
+msgstr ""
+"Tracking the total energy in an NVE simulation with the thermostat "
+"removed reveals the effects of both time discretization and roundoff. For"
+" a :ref:`harmonic oscillator <md-oscillator-example>` integrated with a "
+"smooth force and a stable time step, the energy obtained with the "
+"velocity Verlet algorithm oscillates periodically. At small time steps "
+"its amplitude scales as :math:`\\Delta t^2`."
+
+#: ../../md/floating_point_precision.rst:134
+#, python-brace-format
+msgid ""
+"丸めで加わる誤差が各ステップで独立かつ平均ゼロなら、その累積はランダムウォークのように広がる。 固定した時間 :math:`T` "
+"では、同じ大きさの丸めが蓄積する誤差の目安は :math:`u\\sqrt{T/\\Delta t}` に比例する。 "
+"この仮定の下では、刻みを縮めると :math:`\\Delta t^2` の離散化誤差と丸めのどちらが支配的かが入れ替わる。 "
+"丸めに偏りがある場合や拘束の解き残しが続く場合には、一方向のドリフトも生じうる。 "
+"同じ物理時間では細かい刻みほど演算回数が増える。振れ幅、単位時間当たりの傾き、独立な軌跡間のばらつきを "
+"分けて比べると、1本の軌跡の終点だけでは見えない違いが分かる。"
+msgstr ""
+"If the roundoff errors introduced at successive steps are independent and"
+" have zero mean, their accumulation spreads like a random walk. Over a "
+"fixed time :math:`T`, the typical accumulated error from roundoff of a "
+"given size scales as :math:`u\\sqrt{T/\\Delta t}`. Under this assumption,"
+" reducing the time step shifts the dominant source of error from the "
+":math:`\\Delta t^2` discretization error to roundoff. Biased roundoff or "
+"persistent residual errors in solving the constraints can also cause a "
+"drift in one direction. A smaller time step requires more operations over"
+" the same physical time. Comparing the fluctuation amplitude, drift per "
+"unit time, and spread across independent trajectories separately reveals "
+"differences that the endpoint of a single trajectory cannot show."
+
+#: ../../md/floating_point_precision.rst:144
+msgid "位置補正から拘束力のビリアルへ"
+msgstr "From Position Corrections to the Virial of Constraint Forces"
+
+#: ../../md/floating_point_precision.rst:146
+msgid ""
+"結合長を固定する\\ :ref:`SHAKEとRATTLE<shake-rattle>`\\ は、自由に進めた仮の位置 "
+":math:`\\boldsymbol r'_i` を補正する。 質量 :math:`m_i` の原子に働く拘束力を "
+":math:`\\boldsymbol "
+"G_i^n=-\\sum_k\\lambda_k\\nabla_i\\sigma_k(\\boldsymbol r^n)` とする。 拘束条件 "
+":math:`\\sigma_k=0` の勾配はステップの出発点で評価する [MdcShake]_ [MdcRattle]_。 蛙跳び法"
+"（leap-frog）では、半ステップの速度を :math:`\\boldsymbol G_i^n\\Delta t/m_i` "
+"だけ変え、その速度で位置を更新する。したがって"
+msgstr ""
+"To keep bond lengths fixed, :ref:`SHAKE and RATTLE <shake-rattle>` "
+"correct the unconstrained trial positions :math:`\\boldsymbol r'_i`. For "
+"an atom of mass :math:`m_i`, denote the constraint force by "
+":math:`\\boldsymbol "
+"G_i^n=-\\sum_k\\lambda_k\\nabla_i\\sigma_k(\\boldsymbol r^n)`. The "
+"gradient of the constraint :math:`\\sigma_k=0` is evaluated at the start "
+"of the step [MdcShake]_ [MdcRattle]_. The leap-frog algorithm changes the"
+" half-step velocity by :math:`\\boldsymbol G_i^n\\Delta t/m_i` and "
+"updates the position with that velocity. It follows that"
+
+#: ../../md/floating_point_precision.rst:151
+#, python-brace-format
+msgid ""
+"\\Delta\\boldsymbol r_i^{\\rm c}=\\boldsymbol r_i^{n+1}-\\boldsymbol r'_i"
+"\n"
+"     =\\frac{\\Delta t^2}{m_i}\\boldsymbol G_i^n,\\qquad\n"
+"\\delta\\boldsymbol G_i^n=\\frac{m_i}{\\Delta "
+"t^2}\\,\\delta(\\Delta\\boldsymbol r_i^{\\rm c})."
+msgstr ""
+"\\Delta\\boldsymbol r_i^{\\rm c}=\\boldsymbol r_i^{n+1}-\\boldsymbol r'_i"
+"\n"
+"     =\\frac{\\Delta t^2}{m_i}\\boldsymbol G_i^n,\\qquad\n"
+"\\delta\\boldsymbol G_i^n=\\frac{m_i}{\\Delta "
+"t^2}\\,\\delta(\\Delta\\boldsymbol r_i^{\\rm c})."
+
+#: ../../md/floating_point_precision.rst:158
+msgid ""
+"速度Verlet法では最初の力で半ステップだけ速度を更新するため、同じ位置補正から最初の力を求める係数は :math:`2m_i/\\Delta "
+"t^2` となる（式\\ :eq:`mdc-position-step`\\ ）。"
+msgstr ""
+"In the velocity Verlet algorithm, the initial force updates the velocity "
+"for only half a step. The factor that converts the same position "
+"correction to the initial force is therefore :math:`2m_i/\\Delta t^2` "
+"(Equation :eq:`mdc-position-step`)."
+
+#: ../../md/floating_point_precision.rst:161
+msgid ""
+"結合ベクトルは、箱内に保存した二つの絶対座標の差から作る。各座標の大きさが :math:`L` 程度なら、 差を取る前に生じる丸めは "
+":math:`uL` 程度まであり、刻みを縮めても小さくならない。 これに対し、円運動で必要な向心方向の補正は :math:`\\Delta "
+"t^2` に比例して小さくなる。 同じ位置の不確かさを力に換算すると、刻みを半分にしたときの誤差は4倍になる。"
+msgstr ""
+"The bond vector is the difference between two absolute coordinates stored"
+" in the box. If each coordinate is of order :math:`L`, the roundoff "
+"before subtraction can be of order :math:`uL`, independent of the time "
+"step. By contrast, the centripetal correction required for circular "
+"motion decreases in proportion to :math:`\\Delta t^2`. When the same "
+"position uncertainty is converted to a force error, halving the time step"
+" quadruples that error."
+
+#: ../../md/floating_point_precision.rst:166
+msgid ""
+"この力が圧力にどう入るかは、\\ :ref:`ビリアルと圧力<virial-pressure>`\\ の式\\ :eq:`gp-virial`\\"
+" から分かる。 瞬間圧力 :math:`P` は運動エネルギー :math:`K` と力のビリアル :math:`W` から "
+":math:`3VP=2K+W` で求まる。 原子1から2への結合ベクトルを :math:`\\boldsymbol q`、原子2への拘束力を "
+":math:`\\boldsymbol G_2=-\\boldsymbol G_1` とすると、 同じ配置・体積 :math:`V` "
+"での力の誤差は圧力に"
+msgstr ""
+"The relation between the :ref:`virial and pressure <virial-pressure>` in "
+"Equation :eq:`gp-virial` shows how this force enters the pressure. The "
+"instantaneous pressure :math:`P` follows from the kinetic energy "
+":math:`K` and force virial :math:`W` through :math:`3VP=2K+W`. Let "
+":math:`\\boldsymbol q` be the bond vector from atom 1 to atom 2, and let "
+":math:`\\boldsymbol G_2=-\\boldsymbol G_1` be the constraint force on "
+"atom 2. At the same configuration and volume :math:`V`, a force error "
+"contributes the following pressure error."
+
+#: ../../md/floating_point_precision.rst:171
+#, python-brace-format
+msgid "\\delta P_{\\rm c}=\\frac{\\boldsymbol q\\cdot\\delta\\boldsymbol G_2}{3V}"
+msgstr "\\delta P_{\\rm c}=\\frac{\\boldsymbol q\\cdot\\delta\\boldsymbol G_2}{3V}"
+
+#: ../../md/floating_point_precision.rst:176
+msgid ""
+"だけ寄与する。RATTLEでは位置補正が速度にもたらした半径方向のずれを同じステップの速度補正で除く。 "
+"その二つの力積をビリアルに入れると、位置補正だけに現れた増幅の大部分が相殺される。"
+msgstr ""
+"In RATTLE, the velocity correction in the same step removes the radial "
+"velocity error introduced by the position correction. Including both "
+"impulses in the virial cancels most of the amplification seen with the "
+"position correction alone."
+
+#: ../../md/floating_point_precision.rst:182
+msgid "軌跡の一致と平均量の一致"
+msgstr "Agreement of Trajectories and Agreement of Averages"
+
+#: ../../md/floating_point_precision.rst:184
+msgid ""
+"カオス的な系では近い初期状態からの軌跡の差が、初期には指数関数的に広がりうる。 丸めで生じた小さな力の差も増幅される。\\ "
+":ref:`乱数のシード<random-seeds>`\\ を同じにしても、 精度や並列度を変えた二つの軌跡の座標はやがて一致しなくなる。"
+msgstr ""
+"In a chaotic system, trajectories from nearby initial states can "
+"initially separate exponentially. Small force differences from roundoff "
+"are amplified as well. Even with identical :ref:`random seeds <random-"
+"seeds>`, trajectories computed at different precisions or levels of "
+"parallelism eventually give different coordinates."
+
+#: ../../md/floating_point_precision.rst:188
+msgid ""
+"観測したい量が平衡での平均圧力なら、個々の配置が一致する必要はない。 "
+"同じ分布を標本化できていれば、異なる軌跡も統計誤差の範囲で整合する平均を与える。 "
+"逆に、長い軌跡や複数の独立な試行でも消えない差は、精度や積分条件による系統差の候補である。"
+msgstr ""
+"For an observable such as the equilibrium mean pressure, individual "
+"configurations need not coincide. If the trajectories sample the same "
+"distribution, different trajectories give averages consistent within "
+"statistical error. Conversely, a difference that persists over long "
+"trajectories or multiple independent trials may be systematic and due to "
+"the precision or integration settings."
+
+#: ../../md/floating_point_precision.rst:195
+msgid "混合精度で保持する量"
+msgstr "Quantities Stored in Mixed Precision"
+
+#: ../../md/floating_point_precision.rst:197
+msgid ""
+"混合精度計算は、丸めの影響と計算費用を考えて量ごとに表現の精度を選ぶ。 GROMACS "
+"2026.2のマニュアルでは、標準の混合精度版は座標・速度・力を単精度で保持し、 "
+"正負の寄与を集計するビリアルを倍精度で扱う。集計を倍精度で行っても、 すでに座標や力を単精度で表したときの誤差は残る。"
+msgstr ""
+"In mixed precision, the choice of precision for each quantity depends on "
+"the effect of roundoff and the computational cost. According to the "
+"GROMACS 2026.2 manual, the standard mixed precision build stores "
+"coordinates, velocities, and forces in single precision and uses double "
+"precision for the virial, which sums contributions of both signs. Even "
+"with double precision accumulation, errors introduced when the "
+"coordinates or forces were stored in single precision remain."
+
+#: ../../md/floating_point_precision.rst:202
+msgid ""
+"同マニュアルによると、ビリアルは異符号の力の寄与を足し合わせるため力より精度が低いが、通常の計算ではビリアル自体の揺らぎが大きい。 "
+"倍精度を使う例には、基準振動解析のための共役勾配法やL-BFGSによる極小化とHessianの計算・対角化、長時間のエネルギー保存がある。"
+msgstr ""
+"According to the same manual, the virial is less precise than the forces "
+"because it sums force contributions of opposite signs, but the virial "
+"itself fluctuates widely in typical calculations. Examples of uses for "
+"double precision include normal mode analysis, with conjugate gradient or"
+" L-BFGS minimization followed by calculation and diagonalization of the "
+"Hessian, and simulations that require long-term energy conservation."
+
+#: ../../md/floating_point_precision.rst:205
+#, python-brace-format
+msgid ""
+":ref:`PMEの許容誤差<pme-parameters>`\\ は、実空間に割り当てる電位の減衰を指定する。 GROMACS 2026.2の "
+"``ewald-rtol`` の既定値 :math:`10^{-5}` は単精度の :math:`u` の約168倍である。 "
+"許容誤差を小さくしても、保存済みの座標の有効桁は増えない。"
+msgstr ""
+"The :ref:`PME tolerance <pme-parameters>` specifies the attenuation of "
+"the potential assigned to real space. In GROMACS 2026.2 the default "
+"``ewald-rtol`` value of :math:`10^{-5}` is about 168 times the single-"
+"precision value of :math:`u`. Reducing the tolerance does not add "
+"significant digits to stored coordinates."
+
+#: ../../md/floating_point_precision.rst:212
+msgid "説明用の事例：加算順序と自由回転子の圧力"
+msgstr "Worked Example: Summation Order and the Pressure of Free Rotors"
+
+#: ../../md/floating_point_precision.rst:214
+#, python-brace-format
+msgid ""
+"まず1と :math:`2^{-24}` が1万個ある同じ数列を足す。真の和は "
+":math:`1+10000\\times2^{-24}=1.00059604644775390625` である。 "
+"単精度で1から順に足すと1のままで、誤差は :math:`-5.96\\times10^{-4}`。 "
+"小さな数を先にまとめるか、Kahanの補償和で足すと、この例では単精度でも真の和が得られる。 倍精度ではどちらの順序の逐次和も厳密であった。"
+msgstr ""
+"First consider summing one and 10,000 copies of :math:`2^{-24}`. The "
+"exact sum is :math:`1+10000\\times2^{-24}=1.00059604644775390625`. In "
+"single precision, starting at one and adding each small term in turn "
+"leaves the sum at one, with an error of :math:`-5.96\\times10^{-4}`. "
+"Summing the small terms first or using Kahan compensated summation "
+"recovers the exact sum in single precision in this example. In double "
+"precision, sequential summation was exact in either order."
+
+#: ../../md/floating_point_precision.rst:220
+msgid ""
+"刻みを縮めると平均圧力もずれるのだろうか。分子間力のない剛体二原子分子 :math:`N=32` 個を 一辺 :math:`L` "
+"が8または32の周期箱に置き、丸めの伝わり方を取り出すため熱浴は使わず、蛙跳び法とSHAKEで模型時間0.5だけ進めた。 "
+"模型単位で原子質量・結合長 :math:`d`・重心の速さ・半ステップの相対速度の大きさ :math:`v` はすべて1である。 "
+"重心は箱内に一様に置き、全分子が :math:`z` 方向へ進む。結合は :math:`xy` 面内で一様な初期方位から回転する。 "
+"厳密な運動では回転の運動項と向心力のビリアルが相殺し、並進だけで圧力 :math:`P_0=2N/(3L^3)` が決まる。"
+msgstr ""
+"Does a smaller time step also shift the mean pressure? We placed "
+":math:`N=32` rigid diatomic molecules with no intermolecular forces in a "
+"periodic box whose side length :math:`L` was either 8 or 32. To isolate "
+"how roundoff propagates, we advanced them for 0.5 model time units using "
+"leap-frog and SHAKE without a thermostat. In model units the atomic mass,"
+" bond length :math:`d`, center-of-mass speed, and half-step relative "
+"speed :math:`v` are all one. The centers of mass are uniformly "
+"distributed in the box, and all molecules travel in the :math:`z` "
+"direction. The bonds rotate in the :math:`xy` plane from uniformly "
+"distributed initial orientations. For the exact motion, the rotational "
+"kinetic term and the virial of the centripetal forces cancel, leaving "
+"translation alone to determine the pressure :math:`P_0=2N/(3L^3)`."
+
+#: ../../md/floating_point_precision.rst:226
+msgid ""
+"原子の絶対座標を単精度または倍精度で保存し、結合には最小像の差を使う。 仮の結合 :math:`\\boldsymbol q'` に対し "
+":math:`|\\boldsymbol q'+a\\boldsymbol q_n|=d` を満たす小さい補正を求め、 原子2を "
+":math:`a\\boldsymbol q_n/2`、原子1を逆向きに同じ距離だけ動かす。補正後に座標を箱に折り返し、 "
+"実際の変位から次の半ステップの速度を求める。この模型では位置補正に対応する拘束力をビリアルに入れる。 前後の半ステップの運動エネルギーを "
+":math:`K_-,K_+` とすると、式\\ :eq:`gp-virial`\\ は"
+msgstr ""
+"We store absolute atomic coordinates in single precision or double "
+"precision and use their minimum-image difference for each bond. Given a "
+"trial bond vector :math:`\\boldsymbol q'`, we find the small correction "
+"satisfying :math:`|\\boldsymbol q'+a\\boldsymbol q_n|=d`. We move atom 2 "
+"by :math:`a\\boldsymbol q_n/2` and atom 1 by the same distance in the "
+"opposite direction. After folding the corrected coordinates back into the"
+" box, we use the actual displacement to calculate the next half-step "
+"velocity. The model includes the constraint force associated with the "
+"position correction in the virial. With :math:`K_-,K_+` denoting the "
+"kinetic energy values at the preceding and following half steps, Equation"
+" :eq:`gp-virial` becomes"
+
+#: ../../md/floating_point_precision.rst:232
+#, python-brace-format
+msgid ""
+"3V P_n=K_-+K_+ + \\sum_{\\rm mol}\\frac{a|\\boldsymbol q_n|^2}{2\\Delta "
+"t^2}"
+msgstr ""
+"3V P_n=K_-+K_+ + \\sum_{\\rm mol}\\frac{a|\\boldsymbol q_n|^2}{2\\Delta "
+"t^2}"
+
+#: ../../md/floating_point_precision.rst:237
+msgid "となる。単精度でも分子間の集計は倍精度で行った。"
+msgstr ""
+"Even for the single-precision calculation, we summed over molecules in "
+"double precision."
+
+#: ../../md/floating_point_precision.rst:239
+msgid ""
+"図の右の横軸には、1ステップで原子に必要な補正を、代表的な座標の間隔で割った比を使う。 厳密な蛙跳び軌道では相対速度は長さ "
+":math:`v\\Delta t` の弦に沿う。隣り合う2本の弦が張る回転角を :math:`\\theta` とすると "
+":math:`2d\\sin(\\theta/2)=v\\Delta t`。結合の二階差分の長さは "
+":math:`2d(1-\\cos\\theta)` で、 等質量の各原子が受け持つ補正の大きさはその半分の :math:`v^2\\Delta "
+"t^2/(2d)` になる。 分母の :math:`\\Delta x` には箱の上半分 :math:`[L/2,L)` "
+"における単精度の間隔を用いた。"
+msgstr ""
+"The horizontal axis of the right panel gives the correction required per "
+"atom in one step divided by a representative coordinate spacing. On the "
+"exact leap-frog trajectory, the relative velocity points along a chord of"
+" length :math:`v\\Delta t`. If :math:`\\theta` is the angle of rotation "
+"between consecutive chords, then :math:`2d\\sin(\\theta/2)=v\\Delta t`. "
+"The second difference of the bond vector has magnitude "
+":math:`2d(1-\\cos\\theta)`, and the correction for each of the two equal-"
+"mass atoms is half as large, :math:`v^2\\Delta t^2/(2d)`. For the "
+"denominator :math:`\\Delta x` we used the single-precision spacing in the"
+" upper half of the box, :math:`[L/2,L)`."
+
+#: ../../md/floating_point_precision.rst:245
+#, python-brace-format
+msgid ""
+"各ステップで単精度と倍精度の圧力差を :math:`e=(P_{32}-P_{64})/P_0` とした。 瞬間値の差は全ステップ・全シードの "
+":math:`\\sqrt{\\langle e^2\\rangle}` で比べる。 平均の差には独立に用意した16組の初期条件を使う。各組で "
+":math:`e` の時間平均を取り、 16個の平均値の標本標準偏差を :math:`\\sqrt{16}` で割って標準誤差を求めた。"
+msgstr ""
+"At each step we defined the normalized pressure difference between single"
+" precision and double precision as :math:`e=(P_{32}-P_{64})/P_0`. We "
+"compare instantaneous differences using :math:`\\sqrt{\\langle "
+"e^2\\rangle}` over all steps and seeds. To compare means, we used 16 "
+"independently prepared sets of initial conditions. We took the time "
+"average of :math:`e` for each set and divided the sample standard "
+"deviation of the 16 averages by :math:`\\sqrt{16}` to obtain the standard"
+" error."
+
+#: ../../md/floating_point_precision.rst:252
+msgid "刻みを半分にすると圧力差のRMSは約4倍になる。補正が座標の間隔より小さい条件では平均の差は負になる。"
+msgstr ""
+"Halving the time step increases the RMS pressure difference by a factor "
+"of about four. The mean pressure difference is negative when the "
+"correction is smaller than the coordinate spacing."
+
+#: ../../md/floating_point_precision.rst:256
+msgid ""
+"自由回転子の圧力差（単精度−倍精度、基準圧力で規格化）。左は全ステップ・全シードの二乗平均平方根（RMS）、 "
+"右は符号付き平均を百分率で示す（縦軸はゼロ付近が線形、その外側が対数目盛）。誤差棒は独立な16シードの時間平均から求めた1標準誤差。各対は同じ初期条件から出発した。"
+msgstr ""
+"For the free rotors, we subtracted the double-precision pressure from the"
+" single-precision pressure and divided the difference by the reference "
+"pressure. The left panel shows the root mean square (RMS) over all time "
+"steps and seeds. The right panel shows the signed mean as a percentage, "
+"on a vertical scale that is linear near zero and logarithmic elsewhere. "
+"The error bars show one standard error calculated from the time averages "
+"for 16 independent seeds. Each pair of runs started from the same initial"
+" conditions."
+
+#: ../../md/floating_point_precision.rst:259
+#, python-brace-format
+msgid ""
+":numref:`fp-pressure-fig`\\ の左では、どちらの箱でも刻みを半分にするとRMSが約4倍になった。 "
+"倍精度の基準圧力に対する相対RMS誤差は、全条件で最大でも :math:`6.4\\times10^{-10}` だった。 "
+"右では、補正と間隔の比が4のときに正だった平均の差が、比が1になると両方の箱で約 :math:`-0.33` %に転じた。 "
+"比が0.25のとき、RMSはそれぞれ0.084と0.085でほぼ等しいが、平均は一つの曲線には重ならない。小さい箱では "
+":math:`-1.82\\pm0.16` %、 大きい箱では :math:`-1.22\\pm0.15` %で、同じシードごとに取った箱間の差は"
+" :math:`0.60\\pm0.10` ポイントだった。"
+msgstr ""
+"In the left panel of :numref:`fp-pressure-fig`, halving the time step "
+"increased the RMS pressure difference by a factor of about four in both "
+"boxes. The relative RMS error of the double-precision pressure with "
+"respect to the reference pressure was at most :math:`6.4\\times10^{-10}` "
+"across all conditions. In the right panel, the mean pressure difference "
+"was positive at a correction-to-spacing ratio of 4 and turned negative at"
+" a ratio of 1, reaching about :math:`-0.33` % in both boxes. At a ratio "
+"of 0.25, the RMS values are nearly equal (0.084 and 0.085), but the means"
+" do not fall on a single curve. They are :math:`-1.82\\pm0.16` % in the "
+"smaller box and :math:`-1.22\\pm0.15` % in the larger box. The difference"
+" for matching seeds (larger box minus smaller box) was "
+":math:`0.60\\pm0.10` percentage points."
+
+#: ../../md/floating_point_precision.rst:265
+#, python-brace-format
+msgid ""
+"速度Verlet法とRATTLEを使うと、同じ自由回転子でも圧力に残る誤差は変わる。 位置補正で原子2に加える力積を "
+":math:`\\boldsymbol J_1` とすると、補正後の相対速度 :math:`\\boldsymbol w_{1/2}` には "
+":math:`\\boldsymbol J_1/\\mu` が含まれる（換算質量 :math:`\\mu=1/2`）。新しい結合の単位ベクトルを "
+":math:`\\hat{\\boldsymbol q}` とすると、 速度補正で原子2に加わる力積は :math:`\\boldsymbol "
+"J_2=-\\mu\\hat{\\boldsymbol q}(\\hat{\\boldsymbol q}\\cdot\\boldsymbol "
+"w_{1/2})` である。 したがって :math:`\\boldsymbol J_1` "
+"の誤差のうち、新しい結合に沿う成分には逆向きの力積が働く。 ビリアルには :math:`(\\boldsymbol "
+"q_n\\cdot\\boldsymbol J_1+\\boldsymbol q_{n+1}\\cdot\\boldsymbol "
+"J_2)/\\Delta t` が入る。"
+msgstr ""
+"Using the velocity Verlet algorithm with RATTLE changes the residual "
+"pressure error even for the same free rotor. Let :math:`\\boldsymbol J_1`"
+" be the impulse applied to atom 2 in the position correction. The "
+"corrected relative velocity :math:`\\boldsymbol w_{1/2}` contains a "
+"contribution :math:`\\boldsymbol J_1/\\mu`, with reduced mass "
+":math:`\\mu=1/2`. If :math:`\\hat{\\boldsymbol q}` is the unit vector "
+"along the new bond, the velocity correction supplies the impulse "
+":math:`\\boldsymbol J_2=-\\mu\\hat{\\boldsymbol q}(\\hat{\\boldsymbol "
+"q}\\cdot\\boldsymbol w_{1/2})`. Thus the second impulse opposes the "
+"component of the error in :math:`\\boldsymbol J_1` along the new bond. "
+"The virial includes :math:`(\\boldsymbol q_n\\cdot\\boldsymbol "
+"J_1+\\boldsymbol q_{n+1}\\cdot\\boldsymbol J_2)/\\Delta t`."
+
+#: ../../md/floating_point_precision.rst:272
+#, python-brace-format
+msgid ""
+"この打ち消しだけを調べる対照では、絶対座標の差を取らず、結合と相対速度を直接保存した。 "
+"箱長32、64分子、重心速度の大きさ1、初期相対速度の大きさ0.5〜1.5の一様乱数、模型時間2の計算で、 刻み "
+":math:`1/512,1/1024,1/2048` の順に、最初の力積だけのビリアルによる圧力差（単精度−倍精度、:math:`P_0` "
+"単位）のRMSは :math:`3.24\\times10^{-4},1.37\\times10^{-3},6.80\\times10^{-3}`"
+" となった。 ステップ冒頭の運動項と両力積を入れた圧力差のRMSは "
+":math:`5.19\\times10^{-7},1.02\\times10^{-6},2.01\\times10^{-6}` である。 "
+"内積で半径方向の微小な速度を取り出す際の丸めを力に換算すると :math:`1/\\Delta t` "
+"が掛かる。この範囲で合計のRMSは刻みを半分にすると約2倍になった。 倍精度だけでもこの圧力推定式には :math:`\\Delta t^2` "
+"に比例する離散化の偏りがあるため、精度間の差を取って比較した。"
+msgstr ""
+"To isolate this cancellation in a control calculation, we stored the bond"
+" vectors and relative velocities directly, avoiding subtraction of "
+"absolute coordinates. We used a box of side 32, 64 molecules, a center-"
+"of-mass velocity of magnitude 1, initial relative speeds drawn uniformly "
+"from 0.5 to 1.5, and a duration of 2 model time units. At time steps "
+":math:`1/512,1/1024,1/2048`, the RMS pressure differences (single "
+"precision minus double precision, in units of :math:`P_0`) from the "
+"virial of the first impulse alone were "
+":math:`3.24\\times10^{-4},1.37\\times10^{-3},6.80\\times10^{-3}`, "
+"respectively. Including the kinetic term at the start of the step and "
+"both impulses gave RMS differences of "
+":math:`5.19\\times10^{-7},1.02\\times10^{-6},2.01\\times10^{-6}`. When "
+"roundoff in the dot product that extracts the small radial velocity is "
+"converted to a force, it acquires a factor of :math:`1/\\Delta t`. In "
+"this range, the total RMS pressure difference roughly doubled on halving "
+"the time step. Even in double precision, this pressure estimator has a "
+"discretization bias proportional to :math:`\\Delta t^2`, so we compared "
+"differences between precisions."
+
+#: ../../md/floating_point_precision.rst:283
+msgid "精度を変えた対照計算の読み方"
+msgstr "Reading Control Calculations at Different Precisions"
+
+#: ../../md/floating_point_precision.rst:285
+msgid ""
+"同じ力場・拘束法・許容誤差・刻みで演算精度だけを変えると、差を精度に帰属しやすい。 "
+"次に各精度で刻みだけを半分にすると、倍精度でも残る刻み依存性と、単精度側で顕著になるずれを分けて調べられる。 "
+"拘束のある系のほかに、拘束のない系を置くと、拘束力を介さない経路で差が出るかを調べられる。"
+msgstr ""
+"Varying only the arithmetic precision while holding the force field, "
+"constraint method, tolerance, and time step fixed makes it easier to "
+"attribute differences to precision. Then halving only the time step at "
+"each precision separates the time-step dependence that persists in double"
+" precision from deviations that become prominent in single precision. "
+"Including an unconstrained system alongside the constrained system tests "
+"whether differences can arise independently of constraint forces."
+
+#: ../../md/floating_point_precision.rst:289
+#, python-brace-format
+msgid ""
+"平均値の比較には同じ物理時間を取り、相関のあるフレームを独立と数えずに\\ :ref:`ブロック平均<block-average>`\\ や "
+"独立な軌跡から平均の標準誤差を見積もる。独立な二群の標準誤差が :math:`s_1,s_2` なら、 平均の差の標準誤差は "
+":math:`\\sqrt{s_1^2+s_2^2}`。同じ初期状態から短時間ずつ対にして測る場合は、 "
+"対応する差を取り、その差の平均の標準誤差を求める。"
+msgstr ""
+"Compare means over the same physical time. Estimate the standard error of"
+" the mean using :ref:`block averaging <block-average>` or independent "
+"trajectories, without counting correlated frames as independent. If two "
+"independent groups have standard errors :math:`s_1,s_2`, the standard "
+"error of the difference of their means is :math:`\\sqrt{s_1^2+s_2^2}`. "
+"For paired short runs from common initial states, take the difference "
+"within each pair and find the standard error of the mean of those "
+"differences."
+
+#: ../../md/floating_point_precision.rst:297
+msgid "解釈と限界"
+msgstr "Interpretation and Limitations"
+
+#: ../../md/floating_point_precision.rst:299
+msgid ""
+"蛙跳び法とSHAKEの模型では、刻みを縮めると瞬間圧力の精度差が増し、平均にも標準誤差を上回るずれが現れた。 "
+"平均の差は条件によって正にも負にもなった。補正と座標の間隔の比は、どこで丸めが目立つかの目安になる。"
+msgstr ""
+"In the leap-frog and SHAKE model, reducing the time step increased the "
+"difference between precisions in the instantaneous pressure and produced "
+"a shift in the mean that exceeded the standard error. The mean difference"
+" was positive under some conditions and negative under others. The ratio "
+"of the correction to the coordinate spacing indicates where roundoff "
+"becomes appreciable."
+
+#: ../../md/floating_point_precision.rst:302
+msgid ""
+"5気体の計算事例では、拘束のある分子は共通して混合精度の平均圧力が高く、拘束のないArでは差はほぼゼロだった。 "
+"刻みを縮めた条件の差は統計誤差より十分大きく、CO₂ではLINCSの次数と反復数をそろえた対照でも残る。 "
+"事例の温度から熱的な回転を仮定し、直線剛体の端の原子が接線から円軌道へ戻る距離を見積もると、 "
+"この距離と座標の間隔の比が小さい条件ほど観測された精度差は大きかった。 "
+"接線からのずれは、同じ速さ・半径で前の弦をもう1ステップ延長したときの補正の、最低次で半分に当たる。 "
+"CO₂の標準刻みの比較では精度とともにLINCSの設定も異なる。"
+msgstr ""
+"In the five-gas calculation example, every constrained molecular species "
+"had a higher mean pressure in mixed precision, whereas the difference was"
+" nearly zero for unconstrained Ar. At the smaller time step the "
+"differences were well above statistical error. For CO₂, the difference "
+"persisted in a control calculation with the same LINCS order and "
+"iteration count at both precisions. Assuming thermal rotation at the "
+"temperature of the example, we estimated the distance an end atom of a "
+"linear rigid molecule must move from the tangent back to its circular "
+"path. The observed difference between precisions was greater when the "
+"ratio of this distance to the coordinate spacing was smaller. To leading "
+"order, the deviation from the tangent is half the correction required "
+"after extending the preceding chord for one more step at the same speed "
+"and radius. In the CO₂ comparison at the standard time step, the LINCS "
+"settings differed along with the precision."
+
+#: ../../md/floating_point_precision.rst:309
+msgid ""
+"模型で再現したのは、細かい刻みで平均にも精度差が出る傾向までで、事例に共通する正の符号は説明できない。 事例のGROMACSの "
+"``integrator = sd`` は蛙跳び更新に摩擦と雑音を加え、拘束にはLINCSを使う。 "
+"CO₂では2本の結合の補正も連成する。座標の分解能、拘束の解き方、ビリアルの評価のどれが平均の差にどれだけ寄与したかは、この比較だけでは決まらない。"
+msgstr ""
+"The model reproduces the tendency for a difference between precisions to "
+"appear even in the mean at small time steps, but it cannot explain the "
+"consistently positive sign in the calculation example. The example uses "
+"GROMACS with ``integrator = sd``, which adds friction and noise to the "
+"leap-frog update, and uses LINCS for the constraints. In CO₂, corrections"
+" to the two bonds are also coupled. This comparison alone cannot "
+"determine how much coordinate resolution, the constraint algorithm, or "
+"the evaluation of the virial contributes to the mean difference."
+
+#: ../../md/floating_point_precision.rst:314
+msgid "関連資料"
+msgstr "Related Materials"
+
+#: ../../md/floating_point_precision.rst:316
+msgid ""
+":ref:`constraint-accuracy`、:ref:`constraint-degrees-of-freedom`、:ref"
+":`random-seeds`"
+msgstr ""
+":ref:`constraint-accuracy`, :ref:`constraint-degrees-of-freedom`, :ref"
+":`random-seeds`"
+
+#: ../../md/floating_point_precision.rst:317
+msgid ""
+"計算事例：`5気体の圧力と演算精度 <https://example.quloud-"
+"platform.quemix.com/gas_laws/five_gases_avogadro.html#fig-five-gas-"
+"pressure>`__、 `混合精度で刻みを変えた対照 <https://example.quloud-"
+"platform.quemix.com/gas_laws/reproduction.html#tab-mixed-timestep>`__"
+msgstr ""
+"Calculation examples: `Pressure and arithmetic precision for five gases "
+"<https://example.quloud-"
+"platform.quemix.com/gas_laws/five_gases_avogadro.html#fig-five-gas-"
+"pressure>`__, `Control calculations varying the time step in mixed "
+"precision <https://example.quloud-"
+"platform.quemix.com/gas_laws/reproduction.html#tab-mixed-timestep>`__"
+
+#: ../../md/floating_point_precision.rst:321
+msgid "参考文献"
+msgstr "References"
+
+#: ../../md/floating_point_precision.rst:323
+msgid ""
+"GROMACS 2026.2, `Mixed or Double precision "
+"<https://manual.gromacs.org/2026.2/reference-manual/definitions.html"
+"#mixed-or-double-precision>`__、 `MDP options: Bonds "
+"<https://manual.gromacs.org/2026.2/user-guide/mdp-options.html#bonds>`__、"
+" `Stochastic dynamics <https://manual.gromacs.org/2026.2/reference-"
+"manual/algorithms/stochastic-dynamics.html>`__。"
+msgstr ""
+"GROMACS 2026.2, `Mixed or Double precision "
+"<https://manual.gromacs.org/2026.2/reference-manual/definitions.html"
+"#mixed-or-double-precision>`__, `MDP options: Bonds "
+"<https://manual.gromacs.org/2026.2/user-guide/mdp-options.html#bonds>`__,"
+" and `Stochastic dynamics <https://manual.gromacs.org/2026.2/reference-"
+"manual/algorithms/stochastic-dynamics.html>`__."
+
+#: ../../md/floating_point_precision.rst:327
+msgid ""
+"N\\. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed."
+" (SIAM, 2002). https://doi.org/10.1137/1.9780898718027"
+msgstr ""
+"N\\. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed."
+" (SIAM, 2002). https://doi.org/10.1137/1.9780898718027"
+
+#: ../../md/floating_point_precision.rst:329
+msgid ""
+"IEEE, *IEEE Standard for Floating-Point Arithmetic*, IEEE Std 754-2019 "
+"(2019), 1–84. https://doi.org/10.1109/IEEESTD.2019.8766229"
+msgstr ""
+"IEEE, *IEEE Standard for Floating-Point Arithmetic*, IEEE Std 754-2019 "
+"(2019), 1–84. https://doi.org/10.1109/IEEESTD.2019.8766229"
+
+#: ../../md/floating_point_precision.rst:330
+msgid ""
+"N\\. J. Higham, “The accuracy of floating point summation,” *SIAM J. Sci."
+" Comput.* **14**, 783–799 (1993). https://doi.org/10.1137/0914050"
+msgstr ""
+"N\\. J. Higham, “The accuracy of floating point summation,” *SIAM J. Sci."
+" Comput.* **14**, 783–799 (1993). https://doi.org/10.1137/0914050"
+

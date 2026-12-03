@@ -48,6 +48,8 @@ md/index
 md/ensembles
 md/stochastic_thermostats
 md/constraints
+md/long_range_electrostatics
+md/floating_point_precision
 md/ab_initio_md
 md/heating_simulation
 md/rdf
@@ -96,6 +98,7 @@ electronic/pseudopotential_basis
 electronic/scf_convergence
 electronic/structure_optimization
 electronic/equation_of_state
+electronic/harmonic_frequencies
 electronic/defects_migration
 electronic/defect_formation
 electronic/neb

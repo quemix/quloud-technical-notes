@@ -90,7 +90,7 @@ IEEE 754の2進形式 [FpIEEE]_ で、正の正規数は先頭の1を含む有�
 
 となる。正負の項が相殺して和が小さくなるほど、相対誤差の上界は大きくなる。
 
-一方、加算ごとの **絶対** 誤差が独立、平均ゼロ、同程度の分散なら、誤差の和の標準偏差は
+一方、各加算の丸めによる符号付きの誤差が独立で、平均ゼロ、同程度の分散なら、誤差の和の標準偏差は
 加算回数の平方根に比例する。分子系のすべての和がこの仮定を満たすわけではない。
 
 ペアごとの和では、隣り合う二つずつを足して段数をほぼ :math:`\log_2 n` に減らす。
@@ -115,7 +115,7 @@ Kahanの補償和では、部分和に加えたときに失った端数を別の
 である。全エネルギーから微小変位に伴う変化を取り出すときも、元のエネルギーの精度が\ :ref:`有限差分の誤差<finite-difference-errors>`\ に効く。
 
 箱の一辺を :math:`L` とし、正の座標 :math:`x` を保存する。式\ :eq:`fp-spacing`\ より、
-隣り合う数の間隔は :math:`u x<\Delta x\le2u x`、最近接丸めで位置がずれる量は :math:`\Delta x/2\le u x` である。
+隣り合う数の間隔は :math:`u x<\Delta x\le2u x`、最近接丸めで位置がずれる量の上限は :math:`\Delta x/2\le u x` である。
 したがって :math:`x=L` 付近の間隔の目安は :math:`uL` から :math:`2uL` になる。
 10 nmから次に大きい数までの間隔は、単精度で :math:`2^{-20}\simeq9.54\times10^{-7}` nm、
 倍精度で :math:`2^{-49}\simeq1.78\times10^{-15}` nmである。
@@ -265,7 +265,7 @@ GROMACS 2026.2の ``ewald-rtol`` の既定値 :math:`10^{-5}` は単精度の :m
 速度Verlet法とRATTLEを使うと、同じ自由回転子でも圧力に残る誤差は変わる。
 位置補正で原子2に加える力積を :math:`\boldsymbol J_1` とすると、補正後の相対速度 :math:`\boldsymbol w_{1/2}` には
 :math:`\boldsymbol J_1/\mu` が含まれる（換算質量 :math:`\mu=1/2`）。新しい結合の単位ベクトルを :math:`\hat{\boldsymbol q}` とすると、
-速度補正は :math:`\boldsymbol J_2=-\mu\hat{\boldsymbol q}(\hat{\boldsymbol q}\cdot\boldsymbol w_{1/2})` である。
+速度補正で原子2に加わる力積は :math:`\boldsymbol J_2=-\mu\hat{\boldsymbol q}(\hat{\boldsymbol q}\cdot\boldsymbol w_{1/2})` である。
 したがって :math:`\boldsymbol J_1` の誤差のうち、新しい結合に沿う成分には逆向きの力積が働く。
 ビリアルには :math:`(\boldsymbol q_n\cdot\boldsymbol J_1+\boldsymbol q_{n+1}\cdot\boldsymbol J_2)/\Delta t` が入る。
 
