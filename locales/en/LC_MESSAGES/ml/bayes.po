@@ -941,11 +941,11 @@ msgstr ""
 #, python-brace-format
 msgid ""
 "同時分布の共分散行列\\ :math:`\\boldsymbol{R}`\\ は、\\ "
-":ref:`ブロック行列の逆行列の公式<matform_block>`\\ で求まる。"
+":secref:`ブロック行列の逆行列の公式<matform_block>`\\ で求まる。"
 msgstr ""
 "The covariance matrix \\ :math:`\\boldsymbol{R}`\\  of the joint "
-"distribution follows from the \\ :ref:`formula for the inverse of a block"
-" matrix <matform_block>`\\ ."
+"distribution follows from the \\ :secref:`formula for the inverse of a "
+"block matrix <matform_block>`\\ ."
 
 #: ../../ml/bayes.rst:385
 #, python-brace-format
@@ -1279,11 +1279,14 @@ msgstr ""
 "\n"
 
 #: ../../ml/bayes.rst:511
-msgid "最後に\\ :ref:`ブロック行列の行列式の公式<matform_blockdet>`\\ で係数を整理すると、予測密度は次のガウス分布となる。"
+msgid ""
+"最後に\\ :secref:`ブロック行列の行列式の公式<matform_blockdet>`\\ "
+"で係数を整理すると、予測密度は次のガウス分布となる。"
 msgstr ""
-"Finally, simplifying the normalization factor with the \\ :ref:`formula "
-"for the determinant of a block matrix <matform_blockdet>`\\  gives the "
-"following Gaussian distribution for the predictive density."
+"Finally, simplifying the normalization factor with the \\ "
+":secref:`formula for the determinant of a block matrix "
+"<matform_blockdet>`\\  gives the following Gaussian distribution for the "
+"predictive density."
 
 #: ../../ml/bayes.rst:513
 msgid ""

@@ -190,7 +190,7 @@
 式\ :eq:`mat_penrose`\ の4条件が従う（たとえば :math:`\boldsymbol{A}\boldsymbol{A}^{+}\boldsymbol{A} = \boldsymbol{A}\boldsymbol{I} = \boldsymbol{A}`）。
 
 最小二乗法では、一般化逆行列によって残差二乗和を最小にする重みが求まる。
-\ :ref:`最尤推定と最小二乗法<likelihood>`\ で用いた損失\ :math:`L(\boldsymbol{w})=\frac12(\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})^\top(\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})`\ を重みで微分し、ゼロとおくと次の正規方程式を得る。
+\ :secref:`最尤推定と最小二乗法<likelihood>`\ で用いた損失\ :math:`L(\boldsymbol{w})=\frac12(\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})^\top(\boldsymbol{t}-\boldsymbol{\Phi}\boldsymbol{w})`\ を重みで微分し、ゼロとおくと次の正規方程式を得る。
 
 .. math::
     \boldsymbol{\Phi}^\top\boldsymbol{\Phi}\boldsymbol{w} = \boldsymbol{\Phi}^\top\boldsymbol{t}
@@ -206,4 +206,4 @@
     \boldsymbol{\Phi}^{+} \boldsymbol{t}
 
 さらに計画行列が正方で正則なら、一般化逆行列は通常の逆行列となる。
-観測値を厳密に再現するこの解は、\ :ref:`ガウス過程回帰<gaussian_process>`\ の式\ :eq:`gp2`\ で関数値から重みを求めた形に一致する。
+観測値を厳密に再現するこの解は、\ :secref:`ガウス過程回帰<gaussian_process>`\ の式\ :eq:`gp2`\ で関数値から重みを求めた形に一致する。

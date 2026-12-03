@@ -297,7 +297,7 @@ Mulliken型の重みは、符号が負にもなりうる重なりの項 :math:`\
 `水素原子を並べると電子バンドは生まれるのか <https://example.quloud-platform.quemix.com/hydrogen_chain/band_formation.html>`_
 の有限水素原子鎖（STO-3G基底、原子間隔1.8 Å、Psi4 1.10）では、RKS-PBEのLöwdin結合次数が、
 パラメータを含まない一様な最近接タイト・バインディング模型の値と小数点以下2〜3桁まで
-一致する（:ref:`結合次数<bond_order>`）。そこで、同じ模型で原子ごとのPDOSを計算する。
+一致する（:secref:`結合次数<bond_order>`）。そこで、同じ模型で原子ごとのPDOSを計算する。
 以下の値は模型から求めたもので、Psi4の計算結果ではない。
 
 :math:`N` 原子の開放端の鎖の固有状態は、:ref:`開放端の鎖の定在波<fc-standing-waves>` で

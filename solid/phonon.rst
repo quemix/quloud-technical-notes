@@ -361,7 +361,7 @@ DFPTを使って全分枝を計算し、最も不安定なモードがΓ点に�
 
 この不安定な分枝はΓ点だけでなく、XやMへ向かう方向に平らに広がり、R点へ向かうと急に安定になる。
 逆格子空間では不安定な領域がΓ点で交わる3枚の板状の領域に限られ、実空間ではTiの変位がTi–O–Tiの鎖に沿ってそろう傾向を表す
-（理由は\ :ref:`双極子どうしの相互作用<ferroelectric-instability-origin>`）。これ以外の分枝はすべて安定である。
+（理由は\ :secref:`双極子どうしの相互作用<ferroelectric-instability-origin>`）。これ以外の分枝はすべて安定である。
 
 CohenとKrakauerは線形化補強平面波（LAPW）法の全エネルギー計算で、立方晶BaTiO\ :sub:`3`\ が
 Γ点の極性モードに対して不安定であることを示し、その固有ベクトルを求めた [CohenKrakauer1990]_。
@@ -381,7 +381,7 @@ CohenとKrakauerは線形化補強平面波（LAPW）法の全エネルギー計
 `「二重井戸ポテンシャル Part 1」 <https://example.quloud-platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`_\ でも、
 基準の格子定数の立方晶でTiを中心からずらすとエネルギーが下がる（OpenMX）。したがって、対称性を課して最適化した
 0 Kの立方晶は、極性の変位に対して不安定な鞍点の構造である。この構造の格子定数を有限温度の実験値と比べるときの
-注意は、「\ :ref:`phonon-thermal`\ 」の\ :ref:`事例<phonon-thermal-batio3-example>`\ で扱う。
+注意は、「\ :ref:`phonon-thermal`\ 」の\ :secref:`事例<phonon-thermal-batio3-example>`\ で扱う。
 
 .. _phonon-interpretation-limits:
 

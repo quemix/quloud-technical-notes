@@ -177,7 +177,7 @@ SETTLE [MdcSettle]_ はこの既知の形と質量を使い、剛体水分子の
 
 拘束力の仕事率がゼロでも、原子の位置と拘束力の内積の和 :math:`\sum_i\boldsymbol r_i\cdot\boldsymbol G_i`\ （結合1本なら :math:`-\lambda d^2`）は一般にゼロではない。そのため原子表示の
 \ :ref:`ビリアル圧力<virial-pressure>`\ には拘束力が入る。運動エネルギーから温度を求める際の自由度の補正だけでは、
-圧力に必要なこの力の項は得られない（\ :ref:`圧力と自由度<pressure-degrees-of-freedom>`）。
+圧力に必要なこの力の項は得られない（\ :secref:`圧力と自由度<pressure-degrees-of-freedom>`）。
 
 .. _constrained-vs-stiff:
 

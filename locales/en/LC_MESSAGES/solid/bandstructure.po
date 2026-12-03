@@ -248,9 +248,10 @@ msgid ""
 "近似するときの誤差は、「\\ :ref:`kpoint_sampling`\\ 」で扱う。"
 msgstr ""
 "The replacement by an integral applies to macroscopic crystals because "
-":math:`N` is very large. “\\ :ref:`k-Point Meshes and Integration Error "
-"<kpoint_sampling>`\\ ” discusses the error when a numerical calculation "
-"approximates the integral by a sum over finitely many wave vectors."
+":math:`N` is very large. “\\ :secref:`k-Point Meshes and Integration "
+"Error <kpoint_sampling>`\\ ” discusses the error when a numerical "
+"calculation approximates the integral by a sum over finitely many wave "
+"vectors."
 
 #: ../../solid/bandstructure.rst:106
 msgid "状態数と状態密度（DOS）"

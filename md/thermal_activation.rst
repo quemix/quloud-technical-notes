@@ -5,8 +5,8 @@
 障壁と試行頻度が一定なら、温度が上がると障壁を越える頻度が増える。離れた場所まで拡散できるかは、
 各ホップの速さに加え、経路のつながり方や空孔の割合で決まる。
 
-前提は\ :ref:`平均二乗変位と拡散係数<mean-squared-displacement>`、
-:ref:`統計アンサンブル<statistical-ensembles>`、\ :ref:`調和近似<harmonic-approximation>`\ である。
+前提は\ :secref:`平均二乗変位と拡散係数<mean-squared-displacement>`、
+:secref:`統計アンサンブル<statistical-ensembles>`、\ :secref:`調和近似<harmonic-approximation>`\ である。
 
 学習目標
 --------
@@ -55,7 +55,7 @@
 両者を結ぶ\ :ref:`最小エネルギー経路<minimum-energy-path>`\ が一つの一次の鞍点を通る場合を考え、そのエネルギーを
 :math:`E^\ddagger`\ と書く。鞍点では経路に沿ってどちらへ進んでもエネルギーが下がり、
 経路に垂直な安定方向では上がる。ここを通って移動する際は、出発した極小から
-鞍点までのエネルギー差が\ **移動障壁**\ になる（求め方は\ :ref:`NEB法<neb>`\ の記事にある）。
+鞍点までのエネルギー差が\ **移動障壁**\ になる（求め方は\ :secref:`NEB法<neb>`\ の記事にある）。
 
 .. math::
    :label: thermal-forward-backward-barriers

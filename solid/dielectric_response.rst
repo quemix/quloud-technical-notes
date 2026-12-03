@@ -181,7 +181,7 @@
 \ :ref:`Landau理論<landau-curie-weiss>`\ の分極の二次係数を :math:`a_{\rm L}(T-T_0)` と書けば、
 式\ :eq:`fe-curie-constant`\ の :math:`1/(\varepsilon_0 a_{\rm L})` がこのモードの :math:`S/a_{\rm TO}` に対応する。
 :math:`T_0` は二乗振動数を外挿してゼロになる温度であり、一次転移ではその前に相が変わる。
-またSrTiO\ :sub:`3`\ の量子常誘電状態（\ :ref:`ソフトモードの記事のSrTiO₃の節<sm-octahedral-rotation>`\ ）では、低温で誘電率の増大が飽和する [MullerBurkard1979]_。
+またSrTiO\ :sub:`3`\ の量子常誘電状態（\ :secref:`ソフトモードの記事のSrTiO₃の節<sm-octahedral-rotation>`\ ）では、低温で誘電率の増大が飽和する [MullerBurkard1979]_。
 
 .. _local-field-clausius-mossotti:
 
@@ -212,7 +212,7 @@
 
 これがClausius–Mossottiの関係である。:math:`x` が下から1に近づくと、局所電場が隣の分極を強める効果で
 誘電率が発散する。これを「分極の破局」という。強誘電不安定性の古典的な見方の一つで、実際の多原子結晶では
-近接原子間の力や結合の方向性も効く。立方対称でないサイトでは局所場の係数が1/3からずれる（\ :ref:`強誘電不安定性の起源<ferroelectric-instability-origin>`、[Slater1950]_）。
+近接原子間の力や結合の方向性も効く。立方対称でないサイトでは局所場の係数が1/3からずれる（\ :secref:`強誘電不安定性の起源<ferroelectric-instability-origin>`、[Slater1950]_）。
 
 .. _dielectric-first-principles:
 

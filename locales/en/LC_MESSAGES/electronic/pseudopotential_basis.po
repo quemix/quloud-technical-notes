@@ -37,11 +37,11 @@ msgstr ""
 
 #: ../../electronic/pseudopotential_basis.rst:10
 msgid ""
-"前提は\\ :ref:`Kohn–Sham法<kohn-sham-dft>`\\ と :ref:`逆格子<reciprocal-"
+"前提は\\ :secref:`Kohn–Sham法<kohn-sham-dft>`\\ と :secref:`逆格子<reciprocal-"
 "lattice>`\\ である。この記事では基底の大きさを 決める条件を読み、異なる計算で得たエネルギーを比較する方法を学ぶ。"
 msgstr ""
-"This article assumes familiarity with the \\ :ref:`Kohn–Sham method "
-"<kohn-sham-dft>`\\  and the :ref:`reciprocal lattice <reciprocal-"
+"This article assumes familiarity with the \\ :secref:`Kohn–Sham method "
+"<kohn-sham-dft>`\\  and the :secref:`reciprocal lattice <reciprocal-"
 "lattice>`\\ . It explains how to interpret the settings that determine "
 "basis size and how to compare energies from different calculations."
 
@@ -510,11 +510,11 @@ msgstr "Related Materials"
 
 #: ../../electronic/pseudopotential_basis.rst:216
 msgid ":ref:`kpoint_sampling`"
-msgstr ":ref:`k-Point Meshes and Integration Error <kpoint_sampling>`"
+msgstr ":secref:`k-Point Meshes and Integration Error <kpoint_sampling>`"
 
 #: ../../electronic/pseudopotential_basis.rst:217
 msgid ":ref:`mlip`"
-msgstr ":ref:`Machine-Learning Interatomic Potentials <mlip>`"
+msgstr ":secref:`Machine-Learning Interatomic Potentials <mlip>`"
 
 #: ../../electronic/pseudopotential_basis.rst:220
 msgid "参考文献"

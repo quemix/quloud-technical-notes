@@ -64,7 +64,7 @@
 らせん軸や映進面が原点を通らないときは、その上の点を :math:`\boldsymbol c` として並進部分が :math:`\boldsymbol w=\boldsymbol w_0+(I-W)\boldsymbol c` になる（:math:`\boldsymbol w_0` は原点を通る場合の並進部分）。しかし :math:`W^{\mathsf T}\boldsymbol h=\boldsymbol h` の反射では :math:`\boldsymbol h^{\mathsf T}(I-W)\boldsymbol c=\bigl((I-W^{\mathsf T})\boldsymbol h\bigr)^{\mathsf T}\boldsymbol c=0` なので、消滅条件は軸や面の位置によらない。
 :math:`W=I` とした場合が\ :ref:`中心並進による系統消滅<systematic-absences>`\ であり、ここでの条件はそれを線形部分のある操作へ広げたものである。
 
-\ :ref:`構造因子と回折強度の事例<sf-silicon-salt-example>`\ で消えたSiの200反射は、\ :ref:`空間群<hermann-mauguin-symbols>` :math:`Fd\bar3m` の :math:`d` 映進面による系統消滅の例である。
+\ :secref:`構造因子と回折強度の事例<sf-silicon-salt-example>`\ で消えたSiの200反射は、\ :ref:`空間群<hermann-mauguin-symbols>` :math:`Fd\bar3m` の :math:`d` 映進面による系統消滅の例である。
 :math:`(001)` に平行な映進面の面内並進の :math:`x` 成分は :math:`1/4` である。:math:`h00` 反射はこの面に平行な :math:`hk0` に含まれるので、映進の並進部分は :math:`h00` 反射の位相を :math:`2\pi h/4` だけずらす。
 この位相因子が1になる :math:`h=4m`\ （:math:`m` は整数）の反射だけが残るので、F中心が許す200は消え、400は残る。
 
@@ -150,7 +150,7 @@
   :math:`[001]` と :math:`[00\bar1]` は別の族に属する。
 
 一般に、:math:`[uvw]` と :math:`[\bar u\bar v\bar w]` が同じ族に入るのは、
-反転のように :math:`\boldsymbol u` を :math:`-\boldsymbol u` へ移す操作が点群にあるときに限る（:ref:`反転対称性と自発分極<inversion-and-polarization>`）。
+反転のように :math:`\boldsymbol u` を :math:`-\boldsymbol u` へ移す操作が点群にあるときに限る（:secref:`反転対称性と自発分極<inversion-and-polarization>`）。
 
 方向の族と面の族に同じ指数が並ぶかどうかは、基底にもよる。立方慣用単位胞の直交基底では
 :math:`W` は直交行列で :math:`W^{-\mathsf T}=W` なので、:math:`\langle uvw\rangle` と :math:`\{uvw\}` に同じ指数が並ぶ。

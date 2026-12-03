@@ -729,7 +729,7 @@ msgstr ":ref:`bond_order`"
 
 #: ../../electronic/spin_restriction.rst:286
 msgid ":ref:`tightbinding`"
-msgstr ":ref:`Tight-Binding Approximation <tightbinding>`"
+msgstr ":secref:`Tight-Binding Approximation <tightbinding>`"
 
 #: ../../electronic/spin_restriction.rst:287
 msgid ""

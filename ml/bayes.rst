@@ -380,7 +380,7 @@
     \end{pmatrix}
     :label: bayes19
 
-同時分布の共分散行列\ :math:`\boldsymbol{R}`\ は、\ :ref:`ブロック行列の逆行列の公式<matform_block>`\ で求まる。
+同時分布の共分散行列\ :math:`\boldsymbol{R}`\ は、\ :secref:`ブロック行列の逆行列の公式<matform_block>`\ で求まる。
 
 .. math::
     \boldsymbol{R}
@@ -508,7 +508,7 @@
     \left( \boldsymbol{t}_{\rm new} - \boldsymbol{\Phi}_{\rm new}\boldsymbol{m}_N \right)
     \right)}
 
-最後に\ :ref:`ブロック行列の行列式の公式<matform_blockdet>`\ で係数を整理すると、予測密度は次のガウス分布となる。
+最後に\ :secref:`ブロック行列の行列式の公式<matform_blockdet>`\ で係数を整理すると、予測密度は次のガウス分布となる。
 
 .. math::
     p(\boldsymbol{t}_{\rm new} | \boldsymbol{X}_{\rm new}, \boldsymbol{X}_N, \boldsymbol{t}_N)

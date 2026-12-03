@@ -53,7 +53,7 @@ Cochranは、変位による構造相転移を格子振動の不安定性とし�
 高温で実数になるのは、大きな振幅の熱振動が\ :ref:`非調和項<anharmonicity>`\ を通じて平均的な復元力を変えるためである。
 
 ソフトモードの波数 :math:`\boldsymbol k` によって、低温相の単位胞が決まる。格子ベクトル :math:`\boldsymbol R` だけ離れた胞の変位には
-位相因子 :math:`e^{i\boldsymbol k\cdot\boldsymbol R}` が掛かる（\ :ref:`基準振動とフォノン<ph-normal-modes>`）。Γ点のモードなら、すべての単位胞で
+位相因子 :math:`e^{i\boldsymbol k\cdot\boldsymbol R}` が掛かる（\ :secref:`基準振動とフォノン<ph-normal-modes>`）。Γ点のモードなら、すべての単位胞で
 同じ変位が凍結するので、低温相の単位胞は高温相と同じ大きさで、胞内の原子配置だけが変わる。
 Γ点以外のモードが凍結すると、波数が逆格子ベクトルの有理数倍なら、単位胞が整数倍に大きくなる。:math:`\boldsymbol k\cdot\boldsymbol R` が :math:`\pi` の奇数倍になる並進
 （1次元鎖のゾーン境界、立方晶のX・M・R点）では、その並進で移った胞の変位が逆向きになる。1次元鎖の\ :ref:`Peierls不安定性<peierls-instability>`\ も、周期が2倍になる変形という点で同じ形をしている。
@@ -102,7 +102,7 @@ Cochranは、変位による構造相転移を格子振動の不安定性とし�
    E(Q)=E_0+\frac12\kappa\,Q^2+\frac14\beta\,Q^4+O(Q^6)
 
 と書ける。ここで、:math:`\kappa` は :eq:`ph-mode-energy` の :math:`\omega_{\mathrm s}^2` に等しく、
-:math:`\beta>0` とする。奇数次の項がないのは、:ref:`+Qと−Qの等価性<sm-inversion-equivalence>`\ による。
+:math:`\beta>0` とする。奇数次の項がないのは、:secref:`+Qと−Qの等価性<sm-inversion-equivalence>`\ による。
 
 :math:`\kappa>0` なら極小は :math:`Q=0` だけで、高温相の構造が安定である。:math:`\kappa<0`
 （虚数振動数）なら、:math:`dE/dQ=\kappa Q+\beta Q^3=0` の :math:`Q\ne0` の解として
@@ -365,7 +365,7 @@ BaTiO\ :sub:`3`\ の立方晶相では、Γ点の極性モードがソフトモ�
 
 `計算事例「二重井戸ポテンシャル Part 1」 <https://example.quloud-platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`_\ は、Tiだけを〈001〉方向に動かした断面を、OpenMXと3種類の\ :ref:`機械学習原子間ポテンシャル<mlip>`\ で比べている。Tiだけの変位は固有ベクトルではないが、この断面にも二重井戸が現れる。事例では、小さい変位での負の曲率を
 再現するモデルと、大きい変位での壁をDFTに近く再現するモデルが一致しなかった。これは
-:ref:`二重井戸ポテンシャル<double-well-potential>`\ で述べたとおり、曲率と壁を別々に評価する必要がある例である。
+:secref:`二重井戸ポテンシャル<double-well-potential>`\ で述べたとおり、曲率と壁を別々に評価する必要がある例である。
 事例は、高温の\ :ref:`常誘電相<paraelectric-phase>`\ でも平均構造は立方晶のまま、瞬間的にはTiが中心からずれて局所的な極性をもちうると
 述べている。
 
@@ -376,7 +376,7 @@ BaTiO\ :sub:`3`\ の立方晶相では、Γ点の極性モードがソフトモ�
 X線の散漫散乱から提案されたTiの変位の鎖状の相関 [Comes1968]_ もこの結論と整合し、X線吸収微細構造でも、
 変位型と秩序–無秩序型の成分が共存すると報告されている [Stern2004]_。
 相の順序と転移温度の計算値、揺らぎが鎖状に広がる理由は、「\ :ref:`ferroelectric-origin`\ 」の
-\ :ref:`有限温度の計算<fo-finite-temperature>`\ で扱う。
+\ :secref:`有限温度の計算<fo-finite-temperature>`\ で扱う。
 
 解釈と限界
 ----------

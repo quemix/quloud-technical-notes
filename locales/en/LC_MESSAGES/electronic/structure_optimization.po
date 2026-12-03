@@ -37,14 +37,15 @@ msgstr ""
 
 #: ../../electronic/structure_optimization.rst:11
 msgid ""
-"前提は\\ :ref:`格子ベクトルの独立な成分<lattice-dof>`\\ と :ref:`構造ごとの電子状態計算<kohn-sham-"
-"dft>`\\ である。 単点計算、固定セル緩和、可変セル最適化を使い分け、結果の収束を判断する。"
+"前提は\\ :secref:`格子ベクトルの独立な成分<lattice-dof>`\\ と :secref:`構造ごとの電子状態計算<kohn-"
+"sham-dft>`\\ である。 単点計算、固定セル緩和、可変セル最適化を使い分け、結果の収束を判断する。"
 msgstr ""
-"This article assumes familiarity with the \\ :ref:`independent components"
-" of lattice vectors <lattice-dof>`\\  and with :ref:`electronic structure"
-" calculations for a given structure <kohn-sham-dft>`\\ . It explains when"
-" to use single-point calculations, fixed-cell relaxation, or variable-"
-"cell optimization, and how to judge convergence."
+"This article assumes familiarity with the \\ :secref:`independent "
+"components of lattice vectors <lattice-dof>`\\  and with "
+":secref:`electronic structure calculations for a given structure <kohn-"
+"sham-dft>`\\ . It explains when to use single-point calculations, fixed-"
+"cell relaxation, or variable-cell optimization, and how to judge "
+"convergence."
 
 #: ../../electronic/structure_optimization.rst:16
 msgid "単点計算と固定セル緩和"
@@ -653,11 +654,11 @@ msgstr "Related Materials"
 
 #: ../../electronic/structure_optimization.rst:276
 msgid ":ref:`lattice-dof`"
-msgstr ":ref:`Independent Components of the Lattice Vectors <lattice-dof>`"
+msgstr ":secref:`Independent Components of the Lattice Vectors <lattice-dof>`"
 
 #: ../../electronic/structure_optimization.rst:277
 msgid ":ref:`energy-reference`"
-msgstr ":ref:`Relative Energy per Formula Unit <energy-reference>`"
+msgstr ":secref:`Relative Energy per Formula Unit <energy-reference>`"
 
 #: ../../electronic/structure_optimization.rst:278
 msgid ""

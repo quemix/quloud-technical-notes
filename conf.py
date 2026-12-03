@@ -23,10 +23,11 @@ sys.path.insert(0, os.path.abspath('_ext'))
 # volume_numbering: 図表と式の番号を巻ごとに数え直す（巻をまたいで通し番号にならないようにする）。
 # english_edition: 英語版（locales/en/published.txt の記事）と日本語版を相互にリンクし、未訳の記事は原文への案内にする。
 # partner_links: 英語版で、計算事例へのリンクを計算事例の英語版へ向ける（英語版のあるページだけ）。
+# link_kinds: 文中のキーワードに付けた節へのリンクを、節名を出した参照（:secref: など）と見分けて印を付ける。
 # english_edition.py と partner_links.py は計算事例（quloud-examples）と同じファイルに保つ。
 extensions = [
     'sphinx.ext.mathjax', 'sphinx.ext.githubpages', 'cjk_linebreak', 'volume_numbering',
-    'english_edition', 'partner_links',
+    'english_edition', 'partner_links', 'link_kinds',
 ]
 
 templates_path = ['_templates']
@@ -66,6 +67,26 @@ quloud_partner_sites = {
 }
 html_static_path = ['_static']
 html_css_files = ['custom.css', 'language-switcher.css']
+# 開発用: QULOUD_SHOW_KEYWORD_LINKS=1 で、本文と同じ色のキーワードのリンクに点線の下線を付ける。
+# 公開サイトのビルドでは設定しない。
+if os.environ.get('QULOUD_SHOW_KEYWORD_LINKS'):
+    html_css_files.append('keyword-links-visible.css')
+# 試行中: QULOUD_AUTO_KEYWORD_LINKS=1 で、キーワードのリンクの語に、右の目次の各項目で最初に出てくる箇所にも
+# 同じリンクを付ける（_ext/link_kinds.py）。公開サイトのビルドでは設定しない。
+link_kinds_autolink = bool(os.environ.get('QULOUD_AUTO_KEYWORD_LINKS'))
+# 自動では付けない語。ある文脈で付けたリンクの表示名が、別の場所では一般の意味で出てくるもの。
+link_kinds_autolink_exclude = [
+    '集合', '最適化', '応力', '自由度', '不確かさ', '拡散', '原子座標', '調和振動子',
+    '等価になる', '加熱と冷却でずれうる', '結合長を固定', '化学式単位あたり', '格子と同じ周期',
+    '互いに素な整数', '成分の変換',
+    # 英語版で上の語にあたる表示名。
+    'set', 'optimization', 'stress', 'degrees of freedom', 'uncertainty', 'diffusion',
+    'atomic coordinates', 'harmonic oscillator', 'equivalent', 'can differ between heating and cooling',
+    'Fixing bond lengths', 'per formula unit', 'same periodicity as the lattice', 'coprime integers',
+    'transformation of components', 'form at thermal equilibrium', '熱平衡で生じる',
+    # 英語で別の意味にもなる語（integration domain など）。
+    'domain',
+]
 html_js_files = ['js/language-switcher.js']
 html_title = project
 html_sidebars = {'index': []}
@@ -122,11 +143,6 @@ def localize_navigation(app, env):
                 localize(link)
 
 
-def add_solid_styles(app, pagename, _templatename, _context, _doctree):
-    if pagename.startswith('solid/'):
-        app.add_css_file('solid-links.css')
-
-
 def add_volume_link(app, pagename, _templatename, context, _doctree):
     """Give the sidebar the volume (e.g. 固体物理) that the page belongs to."""
     env = app.env
@@ -145,5 +161,4 @@ def add_volume_link(app, pagename, _templatename, context, _doctree):
 
 def setup(app):
     app.connect('env-updated', localize_navigation)
-    app.connect('html-page-context', add_solid_styles)
     app.connect('html-page-context', add_volume_link)

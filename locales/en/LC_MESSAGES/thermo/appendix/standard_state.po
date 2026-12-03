@@ -31,12 +31,12 @@ msgstr ""
 
 #: ../../thermo/appendix/standard_state.rst:9
 msgid ""
-"純物質の標準状態を定めるときは、温度と相を指定し、圧力は標準圧力の1 barとする。 例えば、\\ :ref:`水の標準生成エンタルピーの例"
+"純物質の標準状態を定めるときは、温度と相を指定し、圧力は標準圧力の1 barとする。 例えば、\\ :secref:`水の標準生成エンタルピーの例"
 "<thermo-standard-formation-enthalpy>`\\ では、水の相を液体とし、298.15 Kでの値を示している。"
 msgstr ""
 "To define the standard state of a pure substance, specify the temperature"
 " and phase and use the standard pressure of 1 bar. In the \\ "
-":ref:`example of the standard enthalpy of formation of water <thermo-"
+":secref:`example of the standard enthalpy of formation of water <thermo-"
 "standard-formation-enthalpy>`\\ , the water is liquid and the enthalpy is"
 " given at 298.15 K."
 

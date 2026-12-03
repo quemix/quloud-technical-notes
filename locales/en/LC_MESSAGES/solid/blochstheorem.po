@@ -424,15 +424,15 @@ msgstr "Related Materials"
 
 #: ../../solid/blochstheorem.rst:177
 msgid ":ref:`brillouinzone`"
-msgstr ":ref:`Brillouin Zone <brillouinzone>`"
+msgstr ":secref:`Brillouin Zone <brillouinzone>`"
 
 #: ../../solid/blochstheorem.rst:178
 msgid ":ref:`periodic_boundary`"
-msgstr ":ref:`Supercells and Band Folding <periodic_boundary>`"
+msgstr ":secref:`Supercells and Band Folding <periodic_boundary>`"
 
 #: ../../solid/blochstheorem.rst:179
 msgid ":ref:`tightbinding`"
-msgstr ":ref:`Tight-Binding Approximation <tightbinding>`"
+msgstr ":secref:`Tight-Binding Approximation <tightbinding>`"
 
 #: ../../solid/blochstheorem.rst:184
 msgid "参考文献"

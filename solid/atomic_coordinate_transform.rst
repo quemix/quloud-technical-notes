@@ -3,7 +3,7 @@
 原子座標の変換と超胞
 ====================
 
-:ref:`格子基底の変換<lt-primitive-basis>`\ では、格子だけを見て胞の辺を取り直した。
+:secref:`格子基底の変換<lt-primitive-basis>`\ では、格子だけを見て胞の辺を取り直した。
 結晶構造を別の胞で表すときは、それに加えて胞内の原子の\ :ref:`分率座標<coordinates>`\ を書き直し、新しい胞に入る原子を数え直す必要がある。
 胞を小さくすると、元の胞では別々に数えていた原子が同じ原子の周期像として重なり、胞を大きくすると、周期像を新たに書き出さなければならない。
 ここでは、格子に各元素の分率座標を加えた構造を出発点に、同じ結晶を別の原点、基本単位胞、超胞で表す。
@@ -58,7 +58,7 @@
 そのため、式\ :eq:`act-origin-shift`\ で全原子を変換して :math:`[0,1)` に折り返したら、同じ元素で座標が一致する原子を1個にまとめる。
 折り返すだけでは、同じ原子を何度も数えてしまう。
 
-NaCl型構造で確かめる。\ :ref:`格子と原子の座標で結晶構造を書く<crystal-structure-coordinates>`\ で見たとおり、立方慣用単位胞には、F中心の4つの格子点 :math:`(0,0,0)`、:math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)` にNa、
+NaCl型構造で確かめる。\ :secref:`格子と原子の座標で結晶構造を書く<crystal-structure-coordinates>`\ で見たとおり、立方慣用単位胞には、F中心の4つの格子点 :math:`(0,0,0)`、:math:`(0,1/2,1/2)`、:math:`(1/2,0,1/2)`、:math:`(1/2,1/2,0)` にNa、
 それぞれから :math:`(1/2,0,0)` だけずれた位置にClがあり、計8原子が入る。
 \ :ref:`FCCの基本単位胞<lt-fcc-cell>`\ への行列 :math:`P_{\rm F}` の逆行列は
 
@@ -85,7 +85,7 @@ Clは :math:`(1/2,0,0)` が :math:`(-1/2,1/2,1/2)` に、:math:`(1/2,1/2,1/2)` �
 ------------
 
 \ :ref:`超胞<lt-supercell>` :math:`A_{\rm sup}=AM`\ （:math:`M` は行列式0でない整数行列、:math:`|\det M|=N`）では、元の胞 :math:`N` 個分の原子を書き出す。
-超胞に入る元の格子点は、\ :ref:`超胞に入る格子点<lt-supercell-points>`\ で求めたとおり、:math:`\mathbb Z^3/M\mathbb Z^3` の剰余類の代表 :math:`\boldsymbol n` に対応する :math:`N` 個の点 :math:`\boldsymbol t_{\boldsymbol n}=M^{-1}\boldsymbol n`\ （式\ :eq:`lt-supercell-points`）である。
+超胞に入る元の格子点は、\ :secref:`超胞に入る格子点<lt-supercell-points>`\ で求めたとおり、:math:`\mathbb Z^3/M\mathbb Z^3` の剰余類の代表 :math:`\boldsymbol n` に対応する :math:`N` 個の点 :math:`\boldsymbol t_{\boldsymbol n}=M^{-1}\boldsymbol n`\ （式\ :eq:`lt-supercell-points`）である。
 この各格子点に単位構造を置くと、元の分率座標 :math:`\boldsymbol s_j` の原子の周期像の、超胞での分率座標は
 
 .. math::

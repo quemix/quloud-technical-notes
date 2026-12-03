@@ -676,13 +676,13 @@ msgstr ""
 " requires both force components to vanish. Thus :math:`\\boldsymbol "
 "F=\\boldsymbol 0`, and the converged point is stationary. However, "
 ":math:`\\boldsymbol F=\\boldsymbol 0` establishes only that the point is "
-"stationary. Use the method in the section \\ :ref:`Verifying the Saddle "
-"Point <saddle-point-check>`\\  to determine whether it is a first-order "
-"saddle point. The springs do not set the position of the stationary "
-"point, so if the climbing image converges sufficiently to the same saddle"
-" point, its energy is independent of the number of images. The other "
-"images are equally spaced on each side of the climbing image, but the "
-"spacing generally differs between the two sides."
+"stationary. Use the method in the section \\ :secref:`Verifying the "
+"Saddle Point <saddle-point-check>`\\  to determine whether it is a first-"
+"order saddle point. The springs do not set the position of the stationary"
+" point, so if the climbing image converges sufficiently to the same "
+"saddle point, its energy is independent of the number of images. The "
+"other images are equally spaced on each side of the climbing image, but "
+"the spacing generally differs between the two sides."
 
 #: ../../electronic/neb.rst:262
 msgid ""
@@ -1295,12 +1295,14 @@ msgstr ":ref:`structure-optimization`"
 
 #: ../../electronic/neb.rst:476
 msgid ":ref:`imaginary-frequency`"
-msgstr ":ref:`Imaginary Frequencies and Dynamical Stability <imaginary-frequency>`"
+msgstr ""
+":secref:`Imaginary Frequencies and Dynamical Stability <imaginary-"
+"frequency>`"
 
 #: ../../electronic/neb.rst:477
 msgid ":ref:`mlip-training-data`"
 msgstr ""
-":ref:`How Training Data Determine the Range of Applicability <mlip-"
+":secref:`How Training Data Determine the Range of Applicability <mlip-"
 "training-data>`"
 
 #: ../../electronic/neb.rst:478

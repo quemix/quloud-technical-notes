@@ -271,7 +271,7 @@ RHFからスピン対称性を破った初期軌道へ
 別のスピン状態を探索するには、例えばサイトごとに符号が交替する場を両スピンに逆向きに加えて初期軌道を作り、場を外してSCFを行う。
 Psi4 1.10.xの ``GUESS_MIX`` （既定はfalse）は、空間対称性を :math:`C_1` としたUHF・UKSで初期の最高占有軌道と最低空軌道を混ぜる。
 
-制限解がスピンを分極させる微小な軌道変化に対しても極小かどうかは、\ :ref:`安定性解析<spin-stability>`\ で調べる。例えば\ :ref:`開放端のHubbard鎖<hubbard-example>`\ では、反発が鎖長ごとのしきい値を超えると、交替する微小なスピン偏りが増幅し、制限解は非制限の空間で極小でなくなる。
+制限解がスピンを分極させる微小な軌道変化に対しても極小かどうかは、\ :ref:`安定性解析<spin-stability>`\ で調べる。例えば\ :secref:`開放端のHubbard鎖<hubbard-example>`\ では、反発が鎖長ごとのしきい値を超えると、交替する微小なスピン偏りが増幅し、制限解は非制限の空間で極小でなくなる。
 `Psi4のSTABILITY_ANALYSIS <https://psicode.org/psi4manual/1.10.x/scf.html#stability-analysis>`__\ では ``CHECK`` が軌道ヘシアンの固有値を調べ、UHFの ``FOLLOW`` は不安定な方向に軌道を回してSCFを再開する。
 `PySCFの安定性解析 <https://pyscf.org/user/scf.html#stability-analysis>`__\ では、軌道の制約を保つ変化に対する不安定性と、制約を緩めたときの不安定性を調べられる。
 

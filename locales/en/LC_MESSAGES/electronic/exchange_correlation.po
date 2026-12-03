@@ -499,14 +499,14 @@ msgstr ""
 #: ../../electronic/exchange_correlation.rst:209
 msgid ""
 "**軌道エネルギー。** Kohn–Sham方程式の固有値の差は、電子を取り去る・加えるエネルギーの差（基本ギャップ）とは "
-"一般に一致せず、LDAやGGAではバンドギャップが小さく出る（\\ :ref:`軌道エネルギーとエネルギーギャップ<orbital-energy-"
-"gap>`）。"
+"一般に一致せず、LDAやGGAではバンドギャップが小さく出る（\\ :secref:`軌道エネルギーとエネルギーギャップ<orbital-"
+"energy-gap>`）。"
 msgstr ""
 "**Orbital energies.** Differences between the eigenvalues of the "
 "Kohn–Sham equations generally differ from the difference between the "
 "energies for removing and adding an electron (the fundamental gap), and "
-"LDA and GGA give band gaps that are too small (\\ :ref:`Orbital Energies "
-"and Energy Gaps <orbital-energy-gap>`)."
+"LDA and GGA give band gaps that are too small (\\ :secref:`Orbital "
+"Energies and Energy Gaps <orbital-energy-gap>`)."
 
 #: ../../electronic/exchange_correlation.rst:213
 msgid "関連資料"

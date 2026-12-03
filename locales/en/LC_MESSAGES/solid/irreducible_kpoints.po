@@ -764,8 +764,8 @@ msgstr ""
 #: ../../solid/irreducible_kpoints.rst:316
 msgid ":ref:`lattice`：格子行列・逆格子行列と分率座標。"
 msgstr ""
-":ref:`Lattices and Unit Cells <lattice>` — The lattice matrix, reciprocal"
-" lattice matrix, and fractional coordinates."
+":secref:`Lattices and Unit Cells <lattice>` — The lattice matrix, "
+"reciprocal lattice matrix, and fractional coordinates."
 
 #: ../../solid/irreducible_kpoints.rst:317
 msgid ""

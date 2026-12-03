@@ -47,7 +47,7 @@
 一般に、格子基底の成分で表した二つのベクトル :math:`A\boldsymbol u,\ A\boldsymbol v` の内積は
 :math:`(A\boldsymbol u)\cdot(A\boldsymbol v)=\boldsymbol u^\top g\boldsymbol v` となる。
 したがって、どちらのベクトルも長さがゼロでなければ、この内積を両者の長さの積で割ることで、なす角の余弦が得られる。
-単位胞内の原子どうしの距離と結合角も同じ式で求まる。その使い方は\ :ref:`原子間距離と結合角<interatomic-distance>`\ で扱う。
+単位胞内の原子どうしの距離と結合角も同じ式で求まる。その使い方は\ :secref:`原子間距離と結合角<interatomic-distance>`\ で扱う。
 
 また、体積の式 :math:`V=\sqrt{\det g}` は、行列式の性質 :math:`\det g=\det(A^\top A)=(\det A)^2` から直接導かれる。
 なお、どの胞の体積が得られるかは :math:`A` の選び方で決まり、慣用単位胞の辺を並べた行列を使えば慣用単位胞の体積が求まる。

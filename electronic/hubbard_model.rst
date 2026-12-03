@@ -146,7 +146,7 @@ Hubbard模型と反強磁性の平均場解
 制限解は :math:`q=1` で、エネルギーは :math:`-2t+U/2` となる。非制限計算では :math:`q` を変えられる。
 :math:`\mathrm dE_{\rm HF}/\mathrm dq=-2t+Uq` より、:math:`U\le2t` では端点 :math:`q=1`、
 :math:`U>2t` では :math:`q=2t/U` が最低となる。後者の全エネルギーは :math:`-2t^2/U` で、
-どちらのスピンが左に偏るかによって等価な二つの解がある。これは\ :ref:`水素分子の解離<spin_restriction>`\ で
+どちらのスピンが左に偏るかによって等価な二つの解がある。これは\ :secref:`水素分子の解離<spin_restriction>`\ で
 制限解から非制限解が分かれるCoulson–Fischer点に対応する [CF1949]_。
 
 .. _superexchange:

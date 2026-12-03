@@ -23,9 +23,9 @@
 
 格子還元と結晶学的標準化は、目的も必要な入力情報も異なる手続きである。Niggli還元は格子の計量のみに基づき、同じ格子をより簡潔な基底で表し直す手続きである。一方、結晶学的標準化は原子配置まで含めて対称性を探索し、選んだ\ :ref:`空間群の設定<space-group-type-number>`\ に沿った標準慣用単位胞または基本単位胞を構成する。
 
-spglibの `standardize_cell <https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.cell.html#spglib.cell.standardize_cell>`_ は ``to_primitive=True`` で基本単位胞、``to_primitive=False``\ （既定値）で標準慣用単位胞を返す。``no_idealize=False``\ （既定値）では、対称性に合わせて格子定数や原子位置が調整されることがある。歪みや緩和後の数値を保持したい場合は ``no_idealize=True`` を検討する。ただしこの指定は理想化を止めるだけであり、対称性探索を止めるものではない。検出される空間群は許容差によって変わりうるので（\ :ref:`BaTiO₃の模型の例<hm-interpretation-limits>`）、入力構造に対して ``symprec`` と ``angle_tolerance`` が適切か、許容差を変えたときに検出対称性が安定するかも確認する。
+spglibの `standardize_cell <https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.cell.html#spglib.cell.standardize_cell>`_ は ``to_primitive=True`` で基本単位胞、``to_primitive=False``\ （既定値）で標準慣用単位胞を返す。``no_idealize=False``\ （既定値）では、対称性に合わせて格子定数や原子位置が調整されることがある。歪みや緩和後の数値を保持したい場合は ``no_idealize=True`` を検討する。ただしこの指定は理想化を止めるだけであり、対称性探索を止めるものではない。検出される空間群は許容差によって変わりうるので（\ :secref:`BaTiO₃の模型の例<hm-interpretation-limits>`）、入力構造に対して ``symprec`` と ``angle_tolerance`` が適切か、許容差を変えたときに検出対称性が安定するかも確認する。
 
-spglibは対称性判定結果に応じて原子順序やCartesianの向きを変える場合があり、標準化結果だけでは物理的同一性を完全に判定できない。spglibのPython APIは格子ベクトルを\ **行**\ として受け取る（\ :ref:`配列規約<lt-array-conventions>`）。
+spglibは対称性判定結果に応じて原子順序やCartesianの向きを変える場合があり、標準化結果だけでは物理的同一性を完全に判定できない。spglibのPython APIは格子ベクトルを\ **行**\ として受け取る（\ :secref:`配列規約<lt-array-conventions>`）。
 
 .. _lt-input-formats:
 

@@ -10,7 +10,7 @@ Landau理論と相転移の次数
 転移温度がずれる理由を説明する。最後に、秩序変数に共役な場への応答から、Curie–Weissの法則を導く。
 
 **前提知識**: :ref:`ソフトモードと構造相転移<soft-mode>`\ （とくに\ :ref:`秩序変数としてのモードの振幅<sm-landau>`\ と
-\ :ref:`+Qと−Qの等価性<sm-inversion-equivalence>`）、
+\ :secref:`+Qと−Qの等価性<sm-inversion-equivalence>`）、
 一定温度では自由エネルギーが最小の状態が実現すること。
 
 **学習目標**:
@@ -136,7 +136,7 @@ Landau理論の基本的な仮定は、2次の係数だけが :math:`a(T-T_0)` �
 冷却では :math:`T_{\mathrm C}` と :math:`T_0` の間、加熱では :math:`T_{\mathrm C}` と :math:`T_1` の間で
 状態が切り替わり、加熱と冷却で転移温度がずれうる（転移温度のヒステリシス）。
 このずれの大きさは、上記の温度範囲の中で、核の生成の起こりやすさや加熱・冷却の速さで決まる。
-なお、分子動力学で加熱と冷却の転移温度を比べるときの注意は、\ :ref:`見かけの転移温度<apparent-transition-temperature>`\ で扱う。
+なお、分子動力学で加熱と冷却の転移温度を比べるときの注意は、\ :secref:`見かけの転移温度<apparent-transition-temperature>`\ で扱う。
 
 .. _landau-curie-weiss:
 
@@ -160,9 +160,9 @@ Landau理論の基本的な仮定は、2次の係数だけが :math:`a(T-T_0)` �
 
 となる。:math:`T_0` に近づくと発散するこの温度依存 :math:`\chi=C/(T-T_0)` を **Curie–Weissの法則**、:math:`C` をCurie定数、
 :math:`T_0` をCurie–Weiss温度と呼ぶ。Curie–Weiss温度は、2次の係数が0になる温度である。強誘電体の常誘電相での観測は
-「\ :ref:`ferroelectricity`\ 」の\ :ref:`常誘電相とキュリー温度<paraelectric-phase>`\ で扱う。2次転移ならこれは転移温度 :math:`T_{\mathrm C}` に等しく、1次転移なら
+「\ :ref:`ferroelectricity`\ 」の\ :secref:`常誘電相とキュリー温度<paraelectric-phase>`\ で扱う。2次転移ならこれは転移温度 :math:`T_{\mathrm C}` に等しく、1次転移なら
 :math:`T_{\mathrm C}` より低い。1次転移では、:math:`\chi` は :math:`T_{\mathrm C}` で有限のまま転移する。
-極性ソフトモードの振動数とCurie–Weissの法則のつながりは、\ :ref:`Lyddane–Sachs–Tellerの関係<polar-soft-mode>`\ で扱った。
+極性ソフトモードの振動数とCurie–Weissの法則のつながりは、\ :secref:`Lyddane–Sachs–Tellerの関係<polar-soft-mode>`\ で扱った。
 
 .. _landau-batio3-example:
 
@@ -192,7 +192,7 @@ Landau理論は、秩序変数の空間的な揺らぎを無視し、平均の�
 実験や計算に合わせて決める現象論的な量である。
 
 秩序変数が複数の成分をもつ場合（立方晶の3方向に縮退した極性モードなど）や、ひずみと結合する場合は、
-対称性が許す項を展開に加える。その例は\ :ref:`二重井戸ポテンシャル<double-well-potential>`\ の式
+対称性が許す項を展開に加える。その例は\ :secref:`二重井戸ポテンシャル<double-well-potential>`\ の式
 :eq:`sm-strain` と :eq:`sm-cubic-quartic` にある。
 
 .. _landau-related:

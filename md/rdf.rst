@@ -8,8 +8,8 @@
 遠くまで続く周期配列は失われても、近接原子の配置が残る場合がある。
 その違いはRDFの近距離と遠距離に現れる。
 
-前提は\ :ref:`分子動力学の軌跡<molecular-dynamics>`\ と
-:ref:`周期境界条件<pbc-allowed-wavevectors>`\ である。
+前提は\ :secref:`分子動力学の軌跡<molecular-dynamics>`\ と
+:secref:`周期境界条件<pbc-allowed-wavevectors>`\ である。
 この記事では、RDFから配位数を求め、距離・方向・多面体のつながりを
 異なる指標で読み解く。
 

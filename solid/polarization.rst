@@ -53,7 +53,7 @@ Berry位相の概要を扱い、最後に正方晶BaTiO\ :sub:`3`\ の分極を�
 正方晶BaTiO\ :sub:`3`\ の :math:`c` 軸方向（:math:`\Omega=a^2c`）では :math:`P_{\mathrm q}=e/a^2\simeq1.0\ \mathrm{C/m^2}=100\ \mu\mathrm{C/cm^2}` で、
 自発分極の実験値 :math:`26\ \mu\mathrm{C/cm^2}` [Wieder1955]_ の約4倍である。計算で分極を求めるときは、反転対称な参照構造から
 原子を少しずつ動かして、同じ枝の上で変化を追う。一度に大きく動かすと、値が量子の分だけ別の枝へ跳んでも区別できないからである。
-この経路の途中の構造は、どれもバンドギャップの開いた絶縁体でなければならない（\ :ref:`Berry位相による分極<fo-berry-phase>`）。
+この経路の途中の構造は、どれもバンドギャップの開いた絶縁体でなければならない（\ :secref:`Berry位相による分極<fo-berry-phase>`）。
 
 .. _polarization-inversion:
 
@@ -147,7 +147,7 @@ Berry位相による分極（概要）
    \boldsymbol P=\frac{e}{\Omega}\Bigl(\sum_\kappa Z_\kappa^{\mathrm{ion}}\boldsymbol r_\kappa-2\sum_n\bar{\boldsymbol r}_n\Bigr)
 
 と書ける（2はスピンの縮退）\ [VanderbiltKingSmith1993]_ [Resta1994]_。Wannier関数の中心は格子ベクトルの分だけ不定なので、
-:eq:`fo-wannier-polarization` も :eq:`fo-polarization-quantum` の整数倍だけ不定となり、1次元の鎖で見た性質と一致する。Born有効電荷は、:eq:`fo-wannier-polarization` を巨視的な電場0・セル固定の条件で原子変位により微分したものにあたり、BaTiO\ :sub:`3`\ でBorn有効電荷が大きくなる物理的意味は、Tiが動くとO 2pのWannier中心が大きく逆向きに動くこととして理解できる（\ :ref:`Ti 3d–O 2pの混成の役割<fo-hybridization>`）。
+:eq:`fo-wannier-polarization` も :eq:`fo-polarization-quantum` の整数倍だけ不定となり、1次元の鎖で見た性質と一致する。Born有効電荷は、:eq:`fo-wannier-polarization` を巨視的な電場0・セル固定の条件で原子変位により微分したものにあたり、BaTiO\ :sub:`3`\ でBorn有効電荷が大きくなる物理的意味は、Tiが動くとO 2pのWannier中心が大きく逆向きに動くこととして理解できる（\ :secref:`Ti 3d–O 2pの混成の役割<fo-hybridization>`）。
 
 Berry位相で分極の差を求めるときは、参照構造から目的の構造まで、途中のどの構造でもバンドギャップが開いている経路をとり、
 その上で分極の枝を連続的に追う。:eq:`fo-wannier-center` は占有バンドと非占有バンドがすべての :math:`\boldsymbol k` で分かれていることを前提にしており、

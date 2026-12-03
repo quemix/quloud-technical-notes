@@ -258,7 +258,7 @@ Bと :math:`-t_2` で結ばれているので、
 .. _id8:
 
 本稿ではホッピングの交替を与えられたものとして扱った。格子が自発的に二量化してこのギャップが開く条件は、
-電子エネルギーの利得と弾性エネルギーの損失の釣り合いで決まり、\ :ref:`Peierls不安定性<peierls-instability>`\ で導く。
+電子エネルギーの利得と弾性エネルギーの損失の釣り合いで決まり、\ :secref:`Peierls不安定性<peierls-instability>`\ で導く。
 
 .. _tb-interpretation-limits:
 

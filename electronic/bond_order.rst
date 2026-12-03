@@ -143,7 +143,7 @@ Hellmann–Feynmanの定理により固有ベクトルの変化はエネルギ�
 最近接の結合次数 :math:`B=2/\pi` はホッピング :math:`t` の大きさによらない。一様な鎖では :math:`t` の大きさを変えても固有ベクトルが変わらないからである。
 
 両端が開いた有限鎖では、固有状態は定在波になる。原子数 :math:`N` が偶数の半充填鎖では、下から :math:`N/2` 個の軌道に電子が2個ずつ入る。
-:ref:`開放端の鎖<fc-standing-waves>`\ で求めた軌道 :math:`j` の原子 :math:`i` での係数 :math:`\phi_j(i)=\sqrt{2/(N+1)}\sin\bigl(ij\pi/(N+1)\bigr)` を使って
+:secref:`開放端の鎖<fc-standing-waves>`\ で求めた軌道 :math:`j` の原子 :math:`i` での係数 :math:`\phi_j(i)=\sqrt{2/(N+1)}\sin\bigl(ij\pi/(N+1)\bigr)` を使って
 
 .. math::
    :label: bo-open-chain
@@ -160,7 +160,7 @@ Hellmann–Feynmanの定理により固有ベクトルの変化はエネルギ�
 ----------
 
 閉殻の単一行列式では、正規直交基底での密度行列が :math:`P^2=2P` を満たす
-（:ref:`Löwdin解析<lowdin>` で見たように :math:`P/2` は射影である）。
+（:secref:`Löwdin解析<lowdin>` で見たように :math:`P/2` は射影である）。
 ここでは行列要素を実数とする。:math:`P_{rs}=P_{sr}` を使って :math:`(r,r)` 成分を書き出すと
 
 .. math::

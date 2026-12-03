@@ -5,8 +5,8 @@
 等方的な三次元系では、長時間での平均二乗変位の傾きを6で割ると拡散係数になる。
 有限の軌跡から傾きを求めるには、短時間の振動が落ち着き、ホップを十分観測できた範囲を選ぶ。
 
-前提は\ :ref:`分子動力学法<molecular-dynamics>`、\ :ref:`平衡化<equilibration>`、
-:ref:`周期境界条件<pbc-allowed-wavevectors>`\ である。
+前提は\ :secref:`分子動力学法<molecular-dynamics>`、\ :secref:`平衡化<equilibration>`、
+:secref:`周期境界条件<pbc-allowed-wavevectors>`\ である。
 
 学習目標
 --------

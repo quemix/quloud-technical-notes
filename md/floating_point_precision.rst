@@ -163,7 +163,7 @@ NVEでのエネルギーの振れとドリフト
 これに対し、円運動で必要な向心方向の補正は :math:`\Delta t^2` に比例して小さくなる。
 同じ位置の不確かさを力に換算すると、刻みを半分にしたときの誤差は4倍になる。
 
-この力が圧力にどう入るかは、\ :ref:`ビリアルと圧力<virial-pressure>`\ の式\ :eq:`gp-virial`\ から分かる。
+この力が圧力にどう入るかは、\ :secref:`ビリアルと圧力<virial-pressure>`\ の式\ :eq:`gp-virial`\ から分かる。
 瞬間圧力 :math:`P` は運動エネルギー :math:`K` と力のビリアル :math:`W` から :math:`3VP=2K+W` で求まる。
 原子1から2への結合ベクトルを :math:`\boldsymbol q`、原子2への拘束力を :math:`\boldsymbol G_2=-\boldsymbol G_1` とすると、
 同じ配置・体積 :math:`V` での力の誤差は圧力に

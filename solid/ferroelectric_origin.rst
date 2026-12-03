@@ -101,7 +101,7 @@ ZhongとVanderbilt、Rabeは、局所的なモードの自己エネルギー、:
 中間で、やや秩序–無秩序型に近いと結論した [Zhong1995]_。揺らぎがΓ点からXの方向に広がることは、上で導いた鎖状の相関の表れで、
 立方晶の\ :ref:`フォノン分散<phonon-batio3-example>`\ で不安定な分枝がXとMの方向へ平らに広がることとも整合する。
 X線の散漫散乱、二体分布関数（PDF）、X線吸収微細構造（XAFS）で調べた局所的なTiの変位と平均構造の違いは、
-「\ :ref:`ferroelectricity`\ 」の\ :ref:`事例<fe-local-average>`\ で扱う。
+「\ :ref:`ferroelectricity`\ 」の\ :secref:`事例<fe-local-average>`\ で扱う。
 
 .. _fo-interpretation-limits:
 

@@ -38,12 +38,13 @@ msgstr ""
 
 #: ../../md/diffusion.rst:8
 msgid ""
-"前提は\\ :ref:`分子動力学法<molecular-dynamics>`、\\ :ref:`平衡化<equilibration>`、 "
-":ref:`周期境界条件<pbc-allowed-wavevectors>`\\ である。"
+"前提は\\ :secref:`分子動力学法<molecular-dynamics>`、\\ "
+":secref:`平衡化<equilibration>`、 :secref:`周期境界条件<pbc-allowed-wavevectors>`\\"
+" である。"
 msgstr ""
-"This article builds on \\ :ref:`molecular dynamics <molecular-dynamics>`,"
-" \\ :ref:`equilibration <equilibration>`, and :ref:`periodic boundary "
-"conditions <pbc-allowed-wavevectors>`\\ ."
+"This article builds on \\ :secref:`molecular dynamics <molecular-"
+"dynamics>`, \\ :secref:`equilibration <equilibration>`, and "
+":secref:`periodic boundary conditions <pbc-allowed-wavevectors>`\\ ."
 
 #: ../../md/diffusion.rst:12
 msgid "学習目標"
@@ -526,7 +527,7 @@ msgstr "Related Materials"
 #: ../../md/diffusion.rst:226
 msgid ":ref:`動径分布関数<radial-distribution-function>`\\ は、同じ時刻の原子対の距離を集計して局所構造を調べる。"
 msgstr ""
-"The :ref:`radial distribution function <radial-distribution-function>`\\"
+"The :secref:`radial distribution function <radial-distribution-function>`\\"
 "  characterizes local structure by counting pair distances at the same "
 "instant."
 
