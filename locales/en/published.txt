@@ -46,7 +46,9 @@ solid/soft_mode
 solid/landau_theory
 md/index
 md/ensembles
+md/stochastic_thermostats
 md/constraints
+md/ab_initio_md
 md/heating_simulation
 md/rdf
 md/vibrational_spectra
@@ -98,6 +100,7 @@ electronic/defects_migration
 electronic/defect_formation
 electronic/neb
 electronic/surface_energy
+electronic/adsorption_energy
 electronic/surfaces
 solid/crystal_properties
 solid/ferroelectricity
