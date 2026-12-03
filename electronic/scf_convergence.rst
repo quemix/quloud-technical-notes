@@ -14,6 +14,7 @@ SCFの収束と密度の混合
 * 自己無撞着計算（SCF）の残差を定義し、密度誤差の各成分が縮む条件を求める。
 * 長波長の密度揺らぎを抑える前処理と、反復の履歴から補正を選ぶ混合法の働きを説明する。
 * エネルギーと力・応力の誤差の次数を区別し、目的の量に必要な収束精度を判断する。
+* 局在基底の初期推定の作り方を説明し、初期値を変えたときの反復回数と到達した解を比較する。
 
 .. _scf-fixed-point:
 
@@ -208,6 +209,132 @@ Quantum ESPRESSOの ``conv_thr`` はSCFによるエネルギー誤差の推定�
 ただし直前の密度をそのまま初期値に使うと時間反転対称性が崩れ、SCF誤差が力に残ると全エネルギーが系統的にずれうる。
 拡張ラグランジアンBOMD [ScfNiklasson]_ は、密度の補助自由度を時間反転対称に時間発展させて初期値を作る。
 
+.. _scf-guess-localized:
+
+Gauss基底などの局在基底でSCFの初期密度と軌道を作る
+--------------------------------------------------
+
+Gauss基底で分子のSCFを始めるには、最初の占有軌道を選ぶか、最初のFock行列を作れる密度を与える。
+同じ電子数から出発しても、反復回数だけでなく、収束する電子状態も変わりうる。
+
+.. _scf-guess-core:
+
+コアハミルトニアンから占有軌道を選ぶ（CORE）
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+電子の運動エネルギーと核からの引力を合わせた一電子行列を :math:`H_0`、基底の重なり行列を :math:`S` とする。
+**コアハミルトニアン初期推定** では、この :math:`H_0` を対角化する。線形独立な実基底で、軌道係数を列に並べた行列を :math:`C`、
+軌道エネルギーの対角行列を :math:`\Lambda` とすると、
+
+.. math::
+   :label: scf-guess-projector
+
+   H_0 C=SC\Lambda,\qquad C^\mathsf{T}SC=I,\qquad
+   P^\sigma=C^\sigma_{\rm occ}(C^\sigma_{\rm occ})^\mathsf{T} .
+
+:math:`C^\sigma_{\rm occ}` は、両スピンに共通の :math:`C` からスピン :math:`\sigma` の電子数だけエネルギーの低い列を取った行列である。
+この節では各スピンの密度行列を :math:`P^\sigma` と書く。コア推定には他の電子による核の遮蔽が入らないため、
+多電子系では軌道が核の近くに偏り、自己無撞着解とは異なる順序で軌道を占めることがある [ScfLehtola2019]_。
+
+.. _scf-guess-atomic:
+
+原子の密度を足すSADと、ポテンシャルを足すSAP
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**原子密度の重ね合わせ** （superposition of atomic densities, SAD）は、孤立原子の密度行列を分子基底の対応する位置に置き、足し合わせる。
+単一の行列式の密度は式\ :eq:`scf-guess-projector`\ より :math:`P^\sigma S P^\sigma=P^\sigma` を満たす。
+原子を別々に解いて足したSAD密度は一般にはこの冪等性をもたないが、電子間相互作用を含む最初のFock行列は作れる [ScfLehtola2019]_。
+それを対角化し、占有軌道から次の密度を組み立てる。
+
+平面波・実空間計算でも原子の電荷密度を足して初期密度を作れる。例えば\ `Quantum ESPRESSO 7.5 <https://www.quantum-espresso.org/Doc/INPUT_PW.html>`__\ の新規SCFでは、
+初期ポテンシャルを原子密度から作る ``startingpot='atomic'`` と、初期波動関数を原子軌道と乱数成分から作る ``startingwfc='atomic+random'`` が既定である。
+
+**原子ポテンシャルの重ね合わせ** （SAP）では、遮蔽を含む原子の有効ポテンシャルを足し、運動エネルギーを加えた一電子行列から軌道を作る。
+Hückel型は原子軌道のエネルギーと重なりから一電子行列を組み立てる。一般化Wolfsberg–Helmholz（GWH）近似では非対角要素を、
+対角エネルギーの平均と軌道の重なりに比例させる [ScfLehtola2019]_。
+
+既知の占有空間があれば、小さな基底での解を大きな基底に射影し、直交化して初期軌道にできる。
+近い構造で保存した軌道を読み込むのも同じ発想である。隣り合う配置から初期値を取るBOMDでの注意点は\ :ref:`scf-initial-guess`\ にある。
+
+* `Psi4 1.10.xのSCFマニュアル <https://psicode.org/psi4manual/1.10.x/scf.html#initial-guess>`__\ では、複数原子の系の既定は ``SAD``、単原子の既定は ``CORE`` である。
+  ``HUCKEL``、``GWH``、``SAP``、保存軌道を読む ``READ`` なども指定できる。
+* `PySCFの分子SCF <https://pyscf.org/user/scf.html#initial-guess>`__\ の既定 ``init_guess='minao'`` は、最小基底の原子軌道を計算基底へ射影して原子密度を組み立てるSADの一種である。
+  ``'atom'``、コア推定の ``'1e'``、``'huckel'``、保存軌道を読む ``'chk'`` なども選べる。
+
+.. _scf-guess-symmetry-breaking:
+
+RHFからスピン対称性を破った初期軌道へ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+閉殻のコア推定とスピン平均したSADは、ともに :math:`P^\alpha=P^\beta` を与える。この密度を\ :ref:`非制限の方程式<spin_restriction>`\ に渡しても、
+式\ :eq:`sr-fock-alpha`\ の二つのFock行列は一致し、同じ占有の選び方で反復する限り両スピンの密度は等しいままである。
+別のスピン状態を探索するには、例えばサイトごとに符号が交替する場を両スピンに逆向きに加えて初期軌道を作り、場を外してSCFを行う。
+Psi4 1.10.xの ``GUESS_MIX`` （既定はfalse）は、空間対称性を :math:`C_1` としたUHF・UKSで初期の最高占有軌道と最低空軌道を混ぜる。
+
+制限解がスピンを分極させる微小な軌道変化に対しても極小かどうかは、\ :ref:`安定性解析<spin-stability>`\ で調べる。例えば\ :ref:`開放端のHubbard鎖<hubbard-example>`\ では、反発が鎖長ごとのしきい値を超えると、交替する微小なスピン偏りが増幅し、制限解は非制限の空間で極小でなくなる。
+`Psi4のSTABILITY_ANALYSIS <https://psicode.org/psi4manual/1.10.x/scf.html#stability-analysis>`__\ では ``CHECK`` が軌道ヘシアンの固有値を調べ、UHFの ``FOLLOW`` は不安定な方向に軌道を回してSCFを再開する。
+`PySCFの安定性解析 <https://pyscf.org/user/scf.html#stability-analysis>`__\ では、軌道の制約を保つ変化に対する不安定性と、制約を緩めたときの不安定性を調べられる。
+
+.. _scf-guess-example:
+
+PPP型の開放鎖で初期の電荷分布を比べる
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+核の遮蔽を省くと電荷はどこに偏るだろうか。等間隔の開いた鎖の各サイトに陽子1個と直交軌道1個を置き、偶数 :math:`N` サイトに両スピンの電子を :math:`N/2` 個ずつ入れる。
+Pariser–Parr–Pople（PPP）型の模型で、電子間反発をサイト番号 :math:`i,j=0,\ldots,N-1` の差で決まるOhno型とする。
+最近接ホッピングの大きさ :math:`t>0` をエネルギーの単位に選ぶと、一電子行列と反発は
+
+.. math::
+   :label: scf-guess-chain-core
+
+   \gamma_{ij}=\frac{4t}{\sqrt{1+4(i-j)^2}},\qquad
+   (H_0)_{ii}=-\sum_{j\ne i}\gamma_{ij},\qquad (H_0)_{i,i\pm1}=-t
+
+となる。他の行列要素はゼロで、同じサイトの陽子による引力は全サイトに共通なのでエネルギーの原点に含めた。
+鎖の中央では両側の陽子が近く、端よりも :math:`(H_0)_{ii}` が低い。コア推定はこの引力だけをホッピングと合わせて占有軌道を選ぶため、中央に電子が集まる。
+
+反復で使う各スピンのFock行列 :math:`H^\sigma` には、電子間反発によるHartree項と同じスピンの交換項が加わる。
+サイト :math:`k` の両スピンを合わせた電子数を :math:`n_k=P^\alpha_{kk}+P^\beta_{kk}` とすると、
+
+.. math::
+   :label: scf-guess-chain-fock
+
+   H^\sigma_{ij}=(H_0)_{ij}+\delta_{ij}\sum_k\gamma_{ik} n_k-\gamma_{ij}P^\sigma_{ij} .
+
+SADに対応する原子密度では、各スピンの対角要素を1/2、非対角要素をゼロとする。全サイトで :math:`n_k=1` なので、
+各サイトの陽子がほかのサイトに及ぼす引力は、その陽子の位置に置いた電子のHartree項と打ち消し合う。ただし最初のFock行列のホッピングからできる占有軌道は隣接サイトに広がり、密度行列には非対角要素が生じる。
+これが次の交換項を変えるため、原子密度からも反復が要る。
+
+:numref:`fig-scf-guess-chain`\ 左の16サイト鎖では、コア推定で中央の1サイトに1.413個の電子が載る。初めて電子間反発を入れて対角化すると、
+同じサイトの出力は0.338個まで下がる。これを入力に35 %混ぜると、次の入力は1.037個となる。図の右では両方の推定に同じ線形混合（式\ :eq:`scf-simple`、:math:`\alpha=0.35`）を使った。
+両スピンの密度行列の全要素で出力と入力の差の最大絶対値が :math:`10^{-9}` 未満になったときに止めると、
+16サイトではコア推定から103回、原子密度から99回の更新で同じ制限解に着いた。
+
+.. figure:: images/scf-guess-chain.svg
+   :name: fig-scf-guess-chain
+   :width: 680px
+   :alt: 左ではコア推定の電子が両端から中央へ偏り、原子密度は各サイト1個。右では両系列とも鎖が長くなると更新回数が増える。
+
+   左は16サイトの初期電子数（両スピンの和）、右は各鎖長で制限解に達するまでの密度行列の更新回数。どちらも丸がコア推定、正方形が原子密度である。
+
+制限解の安定性を調べるため、スピンごとの軌道を変えて全エネルギーを評価する。電子のエネルギーに異なるサイトの陽子間反発を加えると、
+
+.. math::
+   :label: scf-guess-chain-energy
+
+   E=\tfrac12\sum_{\sigma}\mathrm{Tr}\!\left[(H_0+H^\sigma)P^\sigma\right]
+       +\sum_{i<j}\gamma_{ij} .
+
+最初の項では :math:`H^\sigma` を評価する密度と :math:`P^\sigma` をそろえ、電子間相互作用を1組につき1回数える。
+この16サイトの制限解は、非制限の空間では不安定である。収束したFock行列の対角に交互の場 :math:`(-1)^i\,0.0005t` を両スピンで逆符号に加えて初期軌道を作ると、
+場を外した時点ですでにエネルギーが下がる。その軌道から反復すると、スピン密度の符号が交替する解に着く。陽子間反発を含む1サイトあたりのエネルギーは、
+制限解の :math:`-0.62888t` から :math:`-0.67501t` に下がった。解の近くで反復の速さを決めるのは、式\ :eq:`scf-condition`\ で見た誤差の縮小率である。エネルギーの安定性は軌道変化に対して判定する。
+
+`水素鎖のRKS-PBE計算 <https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#rks-pbe>`__\ では、長い鎖でコア推定が反復上限に達し、SADで解が得られた。
+1サイト1軌道の模型では、核近くでの軌道の広がりは固定されている。模型で確かめたのは、遮蔽を省いた初期密度から最初の対角化で大きなサイト間の電荷移動が起きることである。\ `水素鎖の非制限計算 <https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#id7>`__\ でも、スピン状態の探索には初期軌道に交互の場を使っている。
+次の周期セルの例では、初期密度の誤差を波長ごとに分け、混合法によって各成分の減り方がどう変わるかを調べる。
+
+
 .. _scf-example:
 
 説明用の事例：周期セルの密度応答
@@ -237,6 +364,7 @@ Kerkerは :math:`q_0=1`、DIISは直近6組までの残差、Broydenは :math:`H
 表の線形混合の列では、セルを長くすると金属型だけが収束条件を外れる。
 
 .. list-table:: セル長と応答の型を変えたときの更新回数
+   :name: tab-scf-mixing-updates
    :header-rows: 1
 
    * - 応答
@@ -313,6 +441,8 @@ SCFの残差が小さいとは、選んだ計算条件で密度が自己無撞�
 物性値の収束には、それぞれ独立の検討が要る。ハイブリッド汎関数での交換の扱いや、共役勾配法などによる
 軌道の直接最小化では、反復の対象や誤差の測り方も変わる。
 
+.. _scf-related:
+
 関連資料
 --------
 
@@ -320,6 +450,8 @@ SCFの残差が小さいとは、選んだ計算条件で密度が自己無撞�
 * `CuとSiのk点収束 <https://example.quloud-platform.quemix.com/kpoints/kpoint_convergence.html>`_ と
   `計算条件と圧力のばらつき <https://example.quloud-platform.quemix.com/kpoints/reproduction.html>`_
 * `Cuの格子定数 <https://example.quloud-platform.quemix.com/cu_lattice/lattice_constant.html>`_
+
+.. _scf-references:
 
 参考文献
 --------
@@ -344,3 +476,6 @@ SCFの残差が小さいとは、選んだ計算条件で密度が自己無撞�
    *Phys. Rev. Lett.* **100**, 123004 (2008), `doi:10.1103/PhysRevLett.100.123004 <https://doi.org/10.1103/PhysRevLett.100.123004>`__.
 .. [ScfOpenmxMixing] OpenMX developers, “SCF convergence basics,” *OpenMX Ver. 4.0 User's Manual*, Sec. 16.1,
    `https://openmx-square.org/openmx_man4.0/s16_1_scf-convergence-overview.html <https://openmx-square.org/openmx_man4.0/s16_1_scf-convergence-overview.html>`__.
+
+.. [ScfLehtola2019] S. Lehtola, “Assessment of Initial Guesses for Self-Consistent Field Calculations. Superposition of Atomic Potentials: Simple yet Efficient,”
+   *J. Chem. Theory Comput.* **15**, 1593–1604 (2019), `doi:10.1021/acs.jctc.8b01089 <https://doi.org/10.1021/acs.jctc.8b01089>`__.

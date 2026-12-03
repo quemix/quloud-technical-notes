@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:14+0900\n"
+"POT-Creation-Date: 2026-12-03 15:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -235,17 +235,17 @@ msgid ""
 "が全運動エネルギーを正準分布に従って揺らがせる [MdBussi2007]_。"
 msgstr ""
 ":ref:`Even if a thermostat brings the overall temperature to its target "
-"<global-vs-local-thermostat>`, this does not show that individual degrees "
-"of freedom such as translation and rotation have reached thermal "
-"equilibrium. For example, simple velocity rescaling can shift energy from "
-"internal motion into collective translation and rotation, a phenomenon "
+"<global-vs-local-thermostat>`, this does not show that individual degrees"
+" of freedom such as translation and rotation have reached thermal "
+"equilibrium. For example, simple velocity rescaling can shift energy from"
+" internal motion into collective translation and rotation, a phenomenon "
 "called the *flying ice cube* [GasHarvey1998]_. Slow relaxation through "
-"collisions and bias introduced by the thermostat algorithm have different "
-"causes. Examining the center-of-mass velocity distribution and rotational "
-"kinetic energy separately can reveal biases invisible in the overall "
-"temperature. In stochastic velocity rescaling, the "
-":ref:`thermostat<thermostat-barostat>` allows the total kinetic energy to "
-"fluctuate according to the canonical distribution [MdBussi2007]_."
+"collisions and bias introduced by the thermostat algorithm have different"
+" causes. Examining the center-of-mass velocity distribution and "
+"rotational kinetic energy separately can reveal biases invisible in the "
+"overall temperature. In stochastic velocity rescaling, the "
+":ref:`thermostat<thermostat-barostat>` allows the total kinetic energy to"
+" fluctuate according to the canonical distribution [MdBussi2007]_."
 
 #: ../../thermo/gas_pressure.rst:98
 msgid "粒子間の力を含むビリアル圧力"
@@ -569,26 +569,33 @@ msgid ""
 "保存間隔を :math:`\\delta t` とすると、ブロックの時間幅 :math:`b\\delta t` "
 "が相関時間より十分長いとき、ブロック間の相関は小さく、各ブロック平均の分散はほぼ :math:`1/b` に比例する。 ブロック数も "
 ":math:`M=n/b` に減るため、ブロックを長くしてもこの範囲では全体の標準誤差の推定値はほぼ一定になる。 "
-"一方、同じ測定区間でブロックを長くしすぎると、ブロックが数個しか残らず、標準誤差の推定値そのものが大きく揺らぐ。"
+"一方、同じ測定区間でブロックを長くしすぎると、ブロックが数個しか残らず、標準誤差の推定値そのものが大きく揺らぐ。 負の相関も含めた\\ "
+":ref:`積分自己相関時間<integrated-autocorrelation-time>`\\ "
+"は、瞬間値の分散と測定時間から平均の標準誤差を求めるのに使える。二つの平均の差には、その\\ :ref:`共分散の寄与<error-"
+"propagation>`\\ も入る。"
 msgstr ""
 "Let :math:`\\delta t` be the sampling interval. When the block duration "
-":math:`b\\delta t` is much longer than the correlation time, correlations"
-" between blocks are small and the variance of each block mean is roughly "
+":math:`b\\delta t` is much longer than the correlation time, correlations "
+"between blocks are small and the variance of each block mean is roughly "
 "proportional to :math:`1/b`. As the blocks grow longer, their number "
-":math:`M=n/b` also falls, so the estimated overall standard error remains"
-" nearly constant in this range. If blocks are made too long for a fixed "
+":math:`M=n/b` also falls, so the estimated overall standard error remains "
+"nearly constant in this range. If blocks are made too long for a fixed "
 "measurement window, however, only a few remain, and the standard error "
-"estimate itself varies widely."
+"estimate itself varies widely. The \\ :ref:`integrated autocorrelation time "
+"<integrated-autocorrelation-time>`\\ , which includes negative correlations, "
+"gives the standard error of the mean from the variance of the instantaneous "
+"values and the measurement time. A difference between two means also "
+"includes their \\ :ref:`covariance contribution <error-propagation>`\\ ."
 
-#: ../../thermo/gas_pressure.rst:243
+#: ../../thermo/gas_pressure.rst:244
 msgid "説明用の事例"
 msgstr "Worked Examples"
 
-#: ../../thermo/gas_pressure.rst:246
+#: ../../thermo/gas_pressure.rst:247
 msgid "箱の粒子の質量を4倍にする"
 msgstr "Quadrupling the Mass of Particles in a Box"
 
-#: ../../thermo/gas_pressure.rst:248
+#: ../../thermo/gas_pressure.rst:249
 msgid ""
 "一辺25 nmの箱に384個の点粒子を一様に置き、300 KのMaxwell分布から初速度を取る。 "
 "初速度に用いる正規乱数は共通とし、モル質量10と40 g/molを比較した。時間刻み2 psで2万ステップ（40 ns）進め、 "
@@ -612,19 +619,19 @@ msgstr ""
 "sample and the thermal average remains even if the measurement time is "
 "extended."
 
-#: ../../thermo/gas_pressure.rst:255
+#: ../../thermo/gas_pressure.rst:256
 msgid "質量40 g/molの速さ分布は10 g/molより低速に狭く集中し、山が約半分の速さにある。"
 msgstr ""
 "The speed distribution for 40 g/mol is narrower and concentrated at lower"
 " speeds than for 10 g/mol, with its peak at about half the speed."
 
-#: ../../thermo/gas_pressure.rst:261
+#: ../../thermo/gas_pressure.rst:262
 msgid "初速度のヒストグラムと、同じ質量・温度に対する式\\ :eq:`gp-maxwell`\\ の曲線。面積が1になるよう規格化した。"
 msgstr ""
 "Histogram of initial speeds and the curve of Eq. :eq:`gp-maxwell` for the"
 " same mass and temperature, normalized to unit area."
 
-#: ../../thermo/gas_pressure.rst:263
+#: ../../thermo/gas_pressure.rst:264
 msgid ""
 ":numref:`fig-gp-speeds`\\ で分布の山が低速側に移っても、壁に届く運動量流束はほぼ等しい。 "
 "壁との弾性反射だけでは速さは変化しない。図は与えた分布の形を示すもので、この模型で気体が熱平衡に近づいた証拠にはならない。"
@@ -635,11 +642,11 @@ msgstr ""
 "shape of the specified distribution; it is not evidence that the gas "
 "approached thermal equilibrium in this model."
 
-#: ../../thermo/gas_pressure.rst:267
+#: ../../thermo/gas_pressure.rst:268
 msgid "Arの対ポテンシャルの引力を打ち切る"
 msgstr "Truncating the Attractive Tail of the Ar Pair Potential"
 
-#: ../../thermo/gas_pressure.rst:269
+#: ../../thermo/gas_pressure.rst:270
 #, python-brace-format
 msgid ""
 "ArをLennard–Jones（LJ）粒子で表す。距離の尺度 :math:`\\sigma=0.33952\\ \\mathrm{nm}` と "
@@ -651,12 +658,12 @@ msgstr ""
 ":math:`\\epsilon/k=116.79\\ \\mathrm K` are taken from the Ar model of "
 "Vrabec et al. [GasVrabec2001]_."
 
-#: ../../thermo/gas_pressure.rst:272
+#: ../../thermo/gas_pressure.rst:273
 #, python-brace-format
 msgid "u(r)=4\\epsilon\\left[(\\sigma/r)^{12}-(\\sigma/r)^6\\right] ."
 msgstr "u(r)=4\\epsilon\\left[(\\sigma/r)^{12}-(\\sigma/r)^6\\right] ."
 
-#: ../../thermo/gas_pressure.rst:277
+#: ../../thermo/gas_pressure.rst:278
 msgid ""
 "表では、全距離のLJと、:math:`r_c=2.5\\sigma` 未満で "
 ":math:`u(r)-u(r_c)`、それ以遠で0とした模型を比べる。 両方とも式\\ :eq:`gp-b2`\\ "
@@ -670,71 +677,71 @@ msgstr ""
 "infinity to :math:`x=1`. Increasing the number of subintervals from 4096 "
 "to 8192 does not change the digits shown in the table."
 
-#: ../../thermo/gas_pressure.rst:281
+#: ../../thermo/gas_pressure.rst:282
 msgid "Ar模型の第二ビリアル係数（cm³/mol）"
 msgstr "Second Virial Coefficient of the Ar Model (cm³/mol)"
 
-#: ../../thermo/gas_pressure.rst:285
+#: ../../thermo/gas_pressure.rst:286
 msgid "温度 (K)"
 msgstr "Temperature (K)"
 
-#: ../../thermo/gas_pressure.rst:286
+#: ../../thermo/gas_pressure.rst:287
 msgid "全距離のLJ"
 msgstr "Full-range LJ"
 
-#: ../../thermo/gas_pressure.rst:287
+#: ../../thermo/gas_pressure.rst:288
 msgid "打ち切り・シフトあり"
 msgstr "Truncated and shifted"
 
-#: ../../thermo/gas_pressure.rst:288
+#: ../../thermo/gas_pressure.rst:289
 msgid "200"
 msgstr "200"
 
-#: ../../thermo/gas_pressure.rst:289
+#: ../../thermo/gas_pressure.rst:290
 msgid "−44.86"
 msgstr "−44.86"
 
-#: ../../thermo/gas_pressure.rst:290
+#: ../../thermo/gas_pressure.rst:291
 msgid "−29.81"
 msgstr "−29.81"
 
-#: ../../thermo/gas_pressure.rst:291
+#: ../../thermo/gas_pressure.rst:292
 msgid "273.15"
 msgstr "273.15"
 
-#: ../../thermo/gas_pressure.rst:292
+#: ../../thermo/gas_pressure.rst:293
 msgid "−19.61"
 msgstr "−19.61"
 
-#: ../../thermo/gas_pressure.rst:293
+#: ../../thermo/gas_pressure.rst:294
 msgid "−8.75"
 msgstr "−8.75"
 
-#: ../../thermo/gas_pressure.rst:294
+#: ../../thermo/gas_pressure.rst:295
 msgid "400"
 msgstr "400"
 
-#: ../../thermo/gas_pressure.rst:295
+#: ../../thermo/gas_pressure.rst:296
 msgid "0.08"
 msgstr "0.08"
 
-#: ../../thermo/gas_pressure.rst:296
+#: ../../thermo/gas_pressure.rst:297
 msgid "7.42"
 msgstr "7.42"
 
-#: ../../thermo/gas_pressure.rst:297
+#: ../../thermo/gas_pressure.rst:298
 msgid "500"
 msgstr "500"
 
-#: ../../thermo/gas_pressure.rst:298
+#: ../../thermo/gas_pressure.rst:299
 msgid "7.82"
 msgstr "7.82"
 
-#: ../../thermo/gas_pressure.rst:299
+#: ../../thermo/gas_pressure.rst:300
 msgid "13.66"
 msgstr "13.66"
 
-#: ../../thermo/gas_pressure.rst:301
+#: ../../thermo/gas_pressure.rst:302
 msgid ""
 "引力が働く距離を狭めると、同じ温度でも :math:`B_2` は正の側に動く。全距離のLJでは約399 Kで符号が変わる。 273.15 "
 "Kではどちらの模型でも引力の寄与が勝つが、打ち切りとシフトによって負の係数の大きさは半分以下になる。 1 atmの理想モル体積約22.414 "
@@ -752,11 +759,11 @@ msgstr ""
 " the pressure reduction at the same temperature and molar volume is less "
 "than 0.1% of the ideal value. This prediction is first order in density."
 
-#: ../../thermo/gas_pressure.rst:307
+#: ../../thermo/gas_pressure.rst:308
 msgid "相関のある測定値の誤差を読む"
 msgstr "Estimating Error from Correlated Measurements"
 
-#: ../../thermo/gas_pressure.rst:309
+#: ../../thermo/gas_pressure.rst:310
 #, python-brace-format
 msgid ""
 "単位分散の時系列 :math:`X_i=0.9 X_{i-1}+\\sqrt{1-0.9^2}\\,\\xi_i` "
@@ -771,13 +778,13 @@ msgstr ""
 " :eq:`gp-sem` gives a standard error of 0.0120 for the mean over the full"
 " window."
 
-#: ../../thermo/gas_pressure.rst:313
+#: ../../thermo/gas_pressure.rst:314
 msgid "標準誤差の推定値はブロック長1から増加し、数百点では理論値0.012付近にある。"
 msgstr ""
 "The estimated standard error increases from block length 1 and approaches"
 " the theoretical value of 0.012 for blocks of several hundred points."
 
-#: ../../thermo/gas_pressure.rst:319
+#: ../../thermo/gas_pressure.rst:320
 msgid "点は同じ時系列を異なる長さで区切った推定値、破線は自己相関から求めた理論値。横軸は対数目盛である。"
 msgstr ""
 "The points show estimates obtained by partitioning the same time series "
@@ -785,7 +792,7 @@ msgstr ""
 "value obtained from the autocorrelation. The horizontal axis is "
 "logarithmic."
 
-#: ../../thermo/gas_pressure.rst:321
+#: ../../thermo/gas_pressure.rst:322
 msgid ""
 ":numref:`fig-gp-blocks`\\ の左端で全点を独立とみなすと推定値は0.00277にすぎない。 "
 "256点ずつ平均すると0.0117となり、理論値に近づく。実際のMDでは相関時間は熱浴と系に依存する。 "
@@ -799,11 +806,11 @@ msgstr ""
 "sufficiently long blocks, the measurement time is insufficient to "
 "estimate the standard error."
 
-#: ../../thermo/gas_pressure.rst:328
+#: ../../thermo/gas_pressure.rst:329
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../thermo/gas_pressure.rst:330
+#: ../../thermo/gas_pressure.rst:331
 msgid ""
 "ここで用いたのは古典的な点粒子と剛体分子である。水素分子などで回転や振動の準位間隔が :math:`kT` と同程度以上なら、 "
 "内部自由度のエネルギーを古典的な等分配で見積もることには限界がある。"
@@ -813,7 +820,7 @@ msgstr ""
 "comparable to or greater than :math:`kT`, classical equipartition has "
 "limited applicability to the energy in the internal degrees of freedom."
 
-#: ../../thermo/gas_pressure.rst:333
+#: ../../thermo/gas_pressure.rst:334
 msgid ""
 "第二ビリアル係数から分かるのは低密度極限の傾きである。密度が高くなって三体以上の配置が効くと、二体だけでは圧力を予測できない。 "
 "また短距離の力場で打ち切り以遠の引力を近似的に戻すのが分散力の長距離補正である。補正の有無、ポテンシャルのシフト、 "
@@ -828,7 +835,7 @@ msgstr ""
 "potential is shifted, and the particle count and total-momentum "
 "constraint."
 
-#: ../../thermo/gas_pressure.rst:337
+#: ../../thermo/gas_pressure.rst:338
 msgid ""
 "液体や固体では運動と力の両方が圧力の揺らぎに寄与する。大きな\\ :ref:`体積弾性率<bulk-modulus>`\\ をもつ物質では、 "
 "平均体積のわずかな差が、大きな圧力差につながる。測定時間を延ばして圧力の統計誤差を小さくしても、力場や体積の選択による差は残る。"
@@ -840,11 +847,11 @@ msgstr ""
 "statistical error in pressure but does not eliminate differences caused "
 "by the choice of force field or volume."
 
-#: ../../thermo/gas_pressure.rst:341
+#: ../../thermo/gas_pressure.rst:342
 msgid "関連資料"
 msgstr "Related Resources"
 
-#: ../../thermo/gas_pressure.rst:343
+#: ../../thermo/gas_pressure.rst:344
 msgid ""
 ":ref:`温度の計算<temperature>`、:ref:`平衡化と測定区間<equilibration>`、:ref:`状態方程式"
 "<equation-of-state>`"
@@ -853,7 +860,7 @@ msgstr ""
 "Production Window<equilibration>`, :ref:`Equation of State<equation-of-"
 "state>`"
 
-#: ../../thermo/gas_pressure.rst:344
+#: ../../thermo/gas_pressure.rst:345
 msgid ""
 "`気体1 molはなぜ22.4 Lなのか？ <https://example.quloud-"
 "platform.quemix.com/gas_laws/argon_molar_volume.html>`__"
@@ -861,7 +868,7 @@ msgstr ""
 "`Why Is 1 mol of Gas About 22.4 L? <https://example.quloud-"
 "platform.quemix.com/gas_laws/argon_molar_volume.html>`__"
 
-#: ../../thermo/gas_pressure.rst:345
+#: ../../thermo/gas_pressure.rst:346
 msgid ""
 "`気体の種類が違っても、1 molの体積はほぼ同じ？ <https://example.quloud-"
 "platform.quemix.com/gas_laws/five_gases_avogadro.html>`__"
@@ -870,11 +877,11 @@ msgstr ""
 "<https://example.quloud-"
 "platform.quemix.com/gas_laws/five_gases_avogadro.html>`__"
 
-#: ../../thermo/gas_pressure.rst:348
+#: ../../thermo/gas_pressure.rst:349
 msgid "参考文献"
 msgstr "References"
 
-#: ../../thermo/gas_pressure.rst:350
+#: ../../thermo/gas_pressure.rst:351
 msgid ""
 "M\\. P. Allen and D. J. Tildesley, *Computer Simulation of Liquids*, 2nd "
 "ed. [RdfAllenTildesley2017]_."
@@ -882,7 +889,7 @@ msgstr ""
 "M\\. P. Allen and D. J. Tildesley, *Computer Simulation of Liquids*, 2nd "
 "ed. [RdfAllenTildesley2017]_."
 
-#: ../../thermo/gas_pressure.rst:352
+#: ../../thermo/gas_pressure.rst:353
 msgid ""
 "J. C. Maxwell, “Illustrations of the dynamical theory of gases. Part I,” "
 "*Philosophical Magazine* **19**, 19–32 (1860), "
@@ -894,7 +901,7 @@ msgstr ""
 "`doi:10.1080/14786446008642818 "
 "<https://doi.org/10.1080/14786446008642818>`__."
 
-#: ../../thermo/gas_pressure.rst:354
+#: ../../thermo/gas_pressure.rst:355
 #, python-format
 msgid ""
 "S. C. Harvey, R. K.-Z. Tan and T. E. Cheatham III, “The flying ice cube: "
@@ -911,7 +918,7 @@ msgstr ""
 "<https://doi.org/10.1002/(SICI)1096-987X(199805)19:7%3C726::AID-"
 "JCC4%3E3.0.CO;2-S>`__."
 
-#: ../../thermo/gas_pressure.rst:356
+#: ../../thermo/gas_pressure.rst:357
 msgid ""
 "A. P. Thompson, S. J. Plimpton and W. Mattson, “General formulation of "
 "pressure and stress tensor for arbitrary many-body interaction potentials"
@@ -923,7 +930,7 @@ msgstr ""
 " under periodic boundary conditions,” *J. Chem. Phys.* **131**, 154107 "
 "(2009), `doi:10.1063/1.3245303 <https://doi.org/10.1063/1.3245303>`__."
 
-#: ../../thermo/gas_pressure.rst:358
+#: ../../thermo/gas_pressure.rst:359
 msgid ""
 "J. Vrabec, J. Stoll and H. Hasse, “A set of molecular models for "
 "symmetric quadrupolar fluids,” *J. Phys. Chem. B* **105**, 12126–12133 "

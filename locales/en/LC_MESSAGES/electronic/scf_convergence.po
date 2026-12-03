@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:14+0900\n"
+"POT-Creation-Date: 2026-12-03 15:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -71,11 +71,18 @@ msgstr ""
 "stress errors, and judge how tightly to converge the calculation for the "
 "quantity of interest."
 
-#: ../../electronic/scf_convergence.rst:21
+#: ../../electronic/scf_convergence.rst:17
+msgid "局在基底の初期推定の作り方を説明し、初期値を変えたときの反復回数と到達した解を比較する。"
+msgstr ""
+"Explain how initial guesses are built for localized basis sets, and compare "
+"the number of iterations and the solution reached when the starting point "
+"changes."
+
+#: ../../electronic/scf_convergence.rst:22
 msgid "入力密度、出力密度、残差"
 msgstr "Input Density, Output Density, and Residual"
 
-#: ../../electronic/scf_convergence.rst:23
+#: ../../electronic/scf_convergence.rst:24
 msgid ""
 "イオンの位置、セル、電子数を固定する。入力密度 :math:`n` からKohn–Sham方程式を一度解いて 出力密度を作る操作を "
 ":math:`F` と書く。反復 :math:`i` で計算できる差が残差 :math:`R_i` である。"
@@ -86,12 +93,12 @@ msgstr ""
 ":math:`i`, the difference between output and input is the residual "
 ":math:`R_i`."
 
-#: ../../electronic/scf_convergence.rst:26
+#: ../../electronic/scf_convergence.rst:27
 #, python-brace-format
 msgid "n_{\\rm out}=F[n_i],\\qquad R_i=F[n_i]-n_i,\\qquad F[n_*]=n_* ."
 msgstr "n_{\\rm out}=F[n_i],\\qquad R_i=F[n_i]-n_i,\\qquad F[n_*]=n_* ."
 
-#: ../../electronic/scf_convergence.rst:31
+#: ../../electronic/scf_convergence.rst:32
 msgid ""
 "求めたい密度 :math:`n_*` はこの写像の不動点である。誤差 :math:`e_i=n_i-n_*` は解を知らないと測れないが、 "
 "残差は出力と入力だけで測れる。どちらの密度も同じ数の電子を含むため、残差の空間積分はゼロになる。"
@@ -101,7 +108,7 @@ msgstr ""
 "output and input alone give the residual. Both densities contain the same"
 " number of electrons, so the spatial integral of the residual is zero."
 
-#: ../../electronic/scf_convergence.rst:34
+#: ../../electronic/scf_convergence.rst:35
 #, python-brace-format
 msgid ""
 "ここでは（Hartree）原子単位を使い、クーロン核は波数表示で :math:`4\\pi/G^2` "
@@ -118,7 +125,7 @@ msgstr ""
 "response :math:`\\chi_0` maps this potential change to a change in the "
 "output density. To first order near the solution,"
 
-#: ../../electronic/scf_convergence.rst:39
+#: ../../electronic/scf_convergence.rst:40
 #, python-brace-format
 msgid ""
 "\\delta n_{\\rm out}=\\chi_0 K\\delta n,\\qquad\n"
@@ -127,7 +134,7 @@ msgstr ""
 "\\delta n_{\\rm out}=\\chi_0 K\\delta n,\\qquad\n"
 "R_i\\simeq -D e_i,\\qquad D=I-\\chi_0 K ."
 
-#: ../../electronic/scf_convergence.rst:45
+#: ../../electronic/scf_convergence.rst:46
 msgid ""
 ":math:`I` は恒等演算子である。Hartree項だけを残してクーロン核を :math:`v` とすると、 ポテンシャルに作用する誘電行列は"
 " :math:`\\varepsilon=I-v\\chi_0` となる（乱雑位相近似）。 密度に作用する :math:`D` "
@@ -140,11 +147,11 @@ msgstr ""
 "appear in reverse order. In a homogeneous system the two matrices give "
 "the same scalar at each wave number."
 
-#: ../../electronic/scf_convergence.rst:52
+#: ../../electronic/scf_convergence.rst:53
 msgid "線形混合で誤差が縮む条件"
 msgstr "When Linear Mixing Reduces the Error"
 
-#: ../../electronic/scf_convergence.rst:54
+#: ../../electronic/scf_convergence.rst:55
 msgid ""
 "残差の一定割合 :math:`\\alpha` を入力に戻す方法を **線形混合** という。 式\\ :eq:`scf-response`\\ "
 "を代入すると、誤差の更新は"
@@ -153,12 +160,12 @@ msgstr ""
 "called **linear mixing**. Substituting Equation :eq:`scf-response` gives "
 "the error update"
 
-#: ../../electronic/scf_convergence.rst:57
+#: ../../electronic/scf_convergence.rst:58
 #, python-brace-format
 msgid "n_{i+1}=n_i+\\alpha R_i,\\qquad e_{i+1}\\simeq(I-\\alpha D)e_i"
 msgstr "n_{i+1}=n_i+\\alpha R_i,\\qquad e_{i+1}\\simeq(I-\\alpha D)e_i"
 
-#: ../../electronic/scf_convergence.rst:62
+#: ../../electronic/scf_convergence.rst:63
 #, python-brace-format
 msgid ""
 "となる。:math:`D` が対角化でき、その固有値がすべて実数で正とする。:math:`\\chi_0` が負の半定値で :math:`K` "
@@ -178,7 +185,7 @@ msgstr ""
 " the component does not decay. All components decay if and only if "
 ":math:`0<\\alpha<2/\\lambda_{\\max}`."
 
-#: ../../electronic/scf_convergence.rst:67
+#: ../../electronic/scf_convergence.rst:68
 #, python-brace-format
 msgid ""
 "最大と最小の固有値の成分が同じ絶対値で縮むように選ぶと、1回あたりの縮小率の最大値 "
@@ -191,7 +198,7 @@ msgstr ""
 ":math:`\\max_\\lambda|1-\\alpha\\lambda|`. Solving "
 ":math:`1-\\alpha\\lambda_{\\min}=-(1-\\alpha\\lambda_{\\max})` gives"
 
-#: ../../electronic/scf_convergence.rst:70
+#: ../../electronic/scf_convergence.rst:71
 msgid ""
 "\\alpha_{\\rm opt}=\\frac{2}{\\lambda_{\\max}+\\lambda_{\\min}},\\qquad\n"
 "\\rho_{\\rm opt}=\\frac{\\kappa-1}{\\kappa+1},\\quad\n"
@@ -201,7 +208,7 @@ msgstr ""
 "\\rho_{\\rm opt}=\\frac{\\kappa-1}{\\kappa+1},\\quad\n"
 "\\kappa=\\frac{\\lambda_{\\max}}{\\lambda_{\\min}} ."
 
-#: ../../electronic/scf_convergence.rst:77
+#: ../../electronic/scf_convergence.rst:78
 #, python-brace-format
 msgid ""
 ":math:`\\rho_{\\rm opt}` は、このとき最も遅い成分が1回の更新で縮む割合である。 固有値の比 "
@@ -216,11 +223,11 @@ msgstr ""
 "guarantee of convergence when the initial density is far from the "
 "solution."
 
-#: ../../electronic/scf_convergence.rst:84
+#: ../../electronic/scf_convergence.rst:85
 msgid "電荷のスロッシングとKerker型の前処理"
 msgstr "Charge Sloshing and Kerker Preconditioning"
 
-#: ../../electronic/scf_convergence.rst:86
+#: ../../electronic/scf_convergence.rst:87
 #, python-brace-format
 msgid ""
 "金属のセルの片側に電子がわずかに偏ると、長距離のHartreeポテンシャルが次の反復で電子を反対側に押し戻す。 "
@@ -240,7 +247,7 @@ msgstr ""
 "(:math:`k_{\\rm TF}^2=4\\pi g(E_{\\rm F})`, where :math:`g(E_{\\rm F})` "
 "is the density of states per unit volume at the Fermi level), we obtain"
 
-#: ../../electronic/scf_convergence.rst:91
+#: ../../electronic/scf_convergence.rst:92
 msgid ""
 "v(G)=\\frac{4\\pi}{G^2},\\quad \\chi_0(G)\\simeq-\\frac{k_{\\rm "
 "TF}^2}{4\\pi},\n"
@@ -250,7 +257,7 @@ msgstr ""
 "TF}^2}{4\\pi},\n"
 "\\qquad D(G)\\simeq 1+\\frac{k_{\\rm TF}^2}{G^2} ."
 
-#: ../../electronic/scf_convergence.rst:97
+#: ../../electronic/scf_convergence.rst:98
 msgid ""
 "長さ :math:`L` の方向の最小波数は :math:`2\\pi/L` である。セルを2倍にすると、その成分の :math:`D-1` "
 "は4倍になる。 一方、ギャップのある一様な絶縁体を模した長波長応答 :math:`\\chi_0(G)\\propto-G^2` "
@@ -262,13 +269,13 @@ msgstr ""
 ":math:`\\chi_0(G)\\propto-G^2`, modeling a homogeneous insulator with a "
 "gap, has no such divergence."
 
-#: ../../electronic/scf_convergence.rst:100
+#: ../../electronic/scf_convergence.rst:101
 msgid "Kerker型の前処理 [ScfKerker]_ は、混合前の残差を波数ごとに重み付けする。"
 msgstr ""
 "Kerker preconditioning [ScfKerker]_ weights the residual at each wave "
 "number before mixing."
 
-#: ../../electronic/scf_convergence.rst:102
+#: ../../electronic/scf_convergence.rst:103
 #, python-brace-format
 msgid ""
 "n_{i+1}(G)=n_i(G)+\\alpha P(G)R_i(G),\\qquad\n"
@@ -277,7 +284,7 @@ msgstr ""
 "n_{i+1}(G)=n_i(G)+\\alpha P(G)R_i(G),\\qquad\n"
 "P(G)=\\frac{G^2}{G^2+q_0^2} ."
 
-#: ../../electronic/scf_convergence.rst:108
+#: ../../electronic/scf_convergence.rst:109
 #, python-brace-format
 msgid ""
 ":math:`q_0` はどの波長から補正を抑えるかを決める逆長さである。 上の金属模型では :math:`q_0=k_{\\rm TF}` "
@@ -290,11 +297,11 @@ msgstr ""
 "by the same factor at every wavelength. The :math:`G=0` component fixes "
 "the electron number and is held constant from the outset."
 
-#: ../../electronic/scf_convergence.rst:115
+#: ../../electronic/scf_convergence.rst:116
 msgid "Pulay混合で過去の残差を打ち消す"
 msgstr "Canceling Past Residuals with Pulay Mixing"
 
-#: ../../electronic/scf_convergence.rst:117
+#: ../../electronic/scf_convergence.rst:118
 msgid ""
 "複数の方向の誤差が混じると、一つの残差からは解の方向を決めにくい。 PulayのDIIS（direct inversion in the "
 "iterative subspace） [ScfPulay]_ を密度混合に用いると、 "
@@ -307,7 +314,7 @@ msgstr ""
 "input. Anderson presented the same idea earlier as Anderson mixing "
 "[ScfAnderson]_."
 
-#: ../../electronic/scf_convergence.rst:121
+#: ../../electronic/scf_convergence.rst:122
 #, python-brace-format
 msgid ""
 "履歴にある入力を :math:`n_j`、残差を :math:`R_j` とする。係数 :math:`c_j` の和を1に保てば、 "
@@ -321,7 +328,7 @@ msgstr ""
 "products by :math:`B_{jk}=\\langle R_j,R_k\\rangle`. Adding a constraint "
 "term to half the squared norm of the combined residual gives"
 
-#: ../../electronic/scf_convergence.rst:126
+#: ../../electronic/scf_convergence.rst:127
 #, python-brace-format
 msgid ""
 "\\mathcal L=\\tfrac12 c^{\\mathsf T}Bc-\\eta(\\boldsymbol 1^{\\mathsf "
@@ -330,7 +337,7 @@ msgstr ""
 "\\mathcal L=\\tfrac12 c^{\\mathsf T}Bc-\\eta(\\boldsymbol 1^{\\mathsf "
 "T}c-1)"
 
-#: ../../electronic/scf_convergence.rst:131
+#: ../../electronic/scf_convergence.rst:132
 msgid ""
 "である。:math:`\\boldsymbol 1` は全成分が1の列ベクトル、:math:`\\eta` はLagrange乗数である。 "
 ":math:`c` と :math:`\\eta` で微分すると、求める係数と次の入力は"
@@ -340,7 +347,7 @@ msgstr ""
 ":math:`\\eta` gives the following equations for the coefficients and the "
 "next input."
 
-#: ../../electronic/scf_convergence.rst:134
+#: ../../electronic/scf_convergence.rst:135
 #, python-brace-format
 msgid ""
 "Bc=\\eta\\boldsymbol 1,\\qquad \\boldsymbol 1^{\\mathsf T}c=1,\\qquad\n"
@@ -349,7 +356,7 @@ msgstr ""
 "Bc=\\eta\\boldsymbol 1,\\qquad \\boldsymbol 1^{\\mathsf T}c=1,\\qquad\n"
 "n_{i+1}=\\sum_j c_j(n_j+\\alpha R_j)"
 
-#: ../../electronic/scf_convergence.rst:140
+#: ../../electronic/scf_convergence.rst:141
 msgid ""
 "となる。似た残差だけが履歴に残ると係数を決めにくくなるため、履歴の長さや線形従属の扱いも反復に効く。 この混合法と、不完全な基底による\\ "
 ":ref:`Pulay応力<pulay-stress>`\\ は、同じ人名を含む別の概念である。"
@@ -360,11 +367,11 @@ msgstr ""
 ":ref:`Pulay stress <pulay-stress>` from an incomplete basis set are "
 "distinct concepts that bear Pulay's name."
 
-#: ../../electronic/scf_convergence.rst:146
+#: ../../electronic/scf_convergence.rst:147
 msgid "Broyden混合で密度の応答を見積もる"
 msgstr "Estimating the Density Response with Broyden Mixing"
 
-#: ../../electronic/scf_convergence.rst:148
+#: ../../electronic/scf_convergence.rst:149
 #, python-brace-format
 msgid ""
 "Broyden法 [ScfBroyden]_ は残差の変化を使ってヤコビ行列の近似を更新する。例えば :math:`D=-\\partial "
@@ -380,11 +387,11 @@ msgstr ""
 "matrix to satisfy :math:`H_{i+1}s_i=y_i`. One rank-one correction that "
 "meets this condition gives"
 
-#: ../../electronic/scf_convergence.rst:153
+#: ../../electronic/scf_convergence.rst:154
 msgid "H_{i+1}=H_i+\\frac{(y_i-H_i s_i)s_i^{\\mathsf T}}{s_i^{\\mathsf T}s_i} ."
 msgstr "H_{i+1}=H_i+\\frac{(y_i-H_i s_i)s_i^{\\mathsf T}}{s_i^{\\mathsf T}s_i} ."
 
-#: ../../electronic/scf_convergence.rst:158
+#: ../../electronic/scf_convergence.rst:159
 msgid ""
 "この補正を加えると、更新後の行列は、直前の密度変化から二つの反復の残差の差を再現する。電子状態計算向けにはJohnsonの改良法 "
 "[ScfJohnson]_ もある。 計算事例で使うQuantum "
@@ -406,11 +413,11 @@ msgstr ""
 "Pulay-type method (RMM-DIIS) with a Kerker-weighted metric "
 "[ScfOpenmxMixing]_."
 
-#: ../../electronic/scf_convergence.rst:166
+#: ../../electronic/scf_convergence.rst:167
 msgid "フェルミ準位付近の占有の振動"
 msgstr "Occupation Oscillations Near the Fermi Level"
 
-#: ../../electronic/scf_convergence.rst:168
+#: ../../electronic/scf_convergence.rst:169
 msgid ""
 "金属では、二つの準位が反復のたびにフェルミ準位をまたぐと、電子の占有先が交代する。 "
 "このような入れ替わりは密度を不連続に変え、解の近くで写像を線形化する根拠を失わせる。 \\ :ref:`スメアリング<smearing>`\\ "
@@ -423,11 +430,11 @@ msgstr ""
 "continuously as the levels move. Increasing the width smooths the map, "
 "but it also changes the calculated occupation distribution and energy."
 
-#: ../../electronic/scf_convergence.rst:176
+#: ../../electronic/scf_convergence.rst:177
 msgid "エネルギーと力・応力の収束判定"
 msgstr "Convergence Criteria for Energy, Forces, and Stress"
 
-#: ../../electronic/scf_convergence.rst:178
+#: ../../electronic/scf_convergence.rst:179
 msgid ""
 "自己無撞着な基底状態では、電子数を保つ密度変化に対してエネルギーが停留する [DftHohenberg1964]_ "
 "[DftKohnSham1965]_。 微分可能なエネルギー汎関数を固定構造・固定基底で展開すると、一次項は化学ポテンシャル "
@@ -442,11 +449,11 @@ msgstr ""
 ":math:`\\mu\\int e_i\\,d\\boldsymbol r=0`. Writing the second variation "
 "as :math:`A` gives"
 
-#: ../../electronic/scf_convergence.rst:182
+#: ../../electronic/scf_convergence.rst:183
 msgid "E[n_*+e_i]-E[n_*]=\\tfrac12\\langle e_i,A e_i\\rangle+O(\\|e_i\\|^3)."
 msgstr "E[n_*+e_i]-E[n_*]=\\tfrac12\\langle e_i,A e_i\\rangle+O(\\|e_i\\|^3)."
 
-#: ../../electronic/scf_convergence.rst:187
+#: ../../electronic/scf_convergence.rst:188
 msgid ""
 "入力密度から一度だけ軌道を解いて評価するHarris–Foulkesエネルギーも、自己無撞着点近傍で一次の誤差が消える [ScfHarris]_ "
 "[ScfFoulkes]_。ただし、連続する2回のエネルギー差は、真の解とのエネルギー差とは異なる。 Quantum ESPRESSOの "
@@ -460,7 +467,7 @@ msgstr ""
 "the estimated SCF energy error for the entire cell, in Ry "
 "[BasisQeInput]_."
 
-#: ../../electronic/scf_convergence.rst:191
+#: ../../electronic/scf_convergence.rst:192
 #, python-brace-format
 msgid ""
 "一方、イオン座標を :math:`X` とすると、イオンに働くHellmann–Feynman力には :math:`-\\int "
@@ -484,11 +491,11 @@ msgstr ""
 "and check whether the resulting changes in forces or stress are below the"
 " force or stress threshold used to judge relaxation."
 
-#: ../../electronic/scf_convergence.rst:201
+#: ../../electronic/scf_convergence.rst:202
 msgid "初期密度と複数の自己無撞着解"
 msgstr "Initial Densities and Multiple Self-Consistent Solutions"
 
-#: ../../electronic/scf_convergence.rst:203
+#: ../../electronic/scf_convergence.rst:204
 msgid ""
 "孤立原子の密度の重ね合わせは初期値の一例である。電子数が等しくても、初期のスピン配置が異なれば 別の不動点に達しうる。\\ "
 ":ref:`スピン非制限計算<spin_restriction>`\\ や\\ :ref:`Hubbard模型の平均場<hubbard-mean-"
@@ -501,7 +508,7 @@ msgstr ""
 "the Hubbard model <hubbard-mean-field>`, a small residual alone cannot "
 "establish whether the solution has the lowest energy."
 
-#: ../../electronic/scf_convergence.rst:207
+#: ../../electronic/scf_convergence.rst:208
 msgid ""
 ":ref:`Born–Oppenheimer分子動力学（BOMD）<ab-initio-md>`\\ "
 "では、直前のイオン配置で求めた密度や軌道を次の初期値に使える。 "
@@ -512,15 +519,392 @@ msgstr ""
 "density or orbitals from the previous ion configuration can provide the "
 "next initial guess. However, using the previous density directly breaks "
 "time-reversal symmetry. If SCF errors persist in the forces, the total "
-"energy can drift systematically. Extended Lagrangian BOMD [ScfNiklasson]_ "
-"constructs the initial guess by propagating auxiliary density degrees of "
-"freedom in a time-reversal symmetric manner."
+"energy can drift systematically. Extended Lagrangian BOMD [ScfNiklasson]_"
+" constructs the initial guess by propagating auxiliary density degrees of"
+" freedom in a time-reversal symmetric manner."
 
-#: ../../electronic/scf_convergence.rst:214
+#: ../../electronic/scf_convergence.rst:215
+msgid "Gauss基底などの局在基底でSCFの初期密度と軌道を作る"
+msgstr ""
+"Building Initial SCF Densities and Orbitals in Gaussian and Other Localized "
+"Basis Sets"
+
+#: ../../electronic/scf_convergence.rst:217
+msgid ""
+"Gauss基底で分子のSCFを始めるには、最初の占有軌道を選ぶか、最初のFock行列を作れる密度を与える。 "
+"同じ電子数から出発しても、反復回数だけでなく、収束する電子状態も変わりうる。"
+msgstr ""
+"To start an SCF calculation for a molecule in a Gaussian basis set, you "
+"either choose the first occupied orbitals or supply a density from which "
+"the first Fock matrix can be built. Even with the same number of electrons, "
+"the starting point can change not only the number of iterations but also "
+"the electronic state the calculation converges to."
+
+#: ../../electronic/scf_convergence.rst:223
+msgid "コアハミルトニアンから占有軌道を選ぶ（CORE）"
+msgstr "Choosing Occupied Orbitals from the Core Hamiltonian (CORE)"
+
+#: ../../electronic/scf_convergence.rst:225
+msgid ""
+"電子の運動エネルギーと核からの引力を合わせた一電子行列を :math:`H_0`、基底の重なり行列を :math:`S` とする。 "
+"**コアハミルトニアン初期推定** では、この :math:`H_0` を対角化する。線形独立な実基底で、軌道係数を列に並べた行列を "
+":math:`C`、 軌道エネルギーの対角行列を :math:`\\Lambda` とすると、"
+msgstr ""
+"Let :math:`H_0` be the one-electron matrix that combines the kinetic energy "
+"of the electrons and their attraction to the nuclei, and let :math:`S` be "
+"the overlap matrix of the basis. The **core Hamiltonian initial guess** "
+"diagonalizes this :math:`H_0`. For a linearly independent real basis, let "
+":math:`C` be the matrix whose columns hold the orbital coefficients and "
+":math:`\\Lambda` the diagonal matrix of orbital energies. Then"
+
+#: ../../electronic/scf_convergence.rst:229
+#, python-brace-format
+msgid ""
+"H_0 C=SC\\Lambda,\\qquad C^\\mathsf{T}SC=I,\\qquad\n"
+"P^\\sigma=C^\\sigma_{\\rm occ}(C^\\sigma_{\\rm occ})^\\mathsf{T} ."
+msgstr ""
+"H_0 C=SC\\Lambda,\\qquad C^\\mathsf{T}SC=I,\\qquad\n"
+"P^\\sigma=C^\\sigma_{\\rm occ}(C^\\sigma_{\\rm occ})^\\mathsf{T} ."
+
+#: ../../electronic/scf_convergence.rst:235
+#, python-brace-format
+msgid ""
+":math:`C^\\sigma_{\\rm occ}` は、両スピンに共通の :math:`C` からスピン :math:`\\sigma` "
+"の電子数だけエネルギーの低い列を取った行列である。 この節では各スピンの密度行列を :math:`P^\\sigma` "
+"と書く。コア推定には他の電子による核の遮蔽が入らないため、 多電子系では軌道が核の近くに偏り、自己無撞着解とは異なる順序で軌道を占めることがある "
+"[ScfLehtola2019]_。"
+msgstr ""
+":math:`C^\\sigma_{\\rm occ}` is the matrix made of the lowest-energy columns "
+"of :math:`C`, which is shared by both spins, with as many columns as there "
+"are electrons of spin :math:`\\sigma`. In this section, the density matrix "
+"of each spin is written :math:`P^\\sigma`. Because the core guess omits the "
+"screening of the nuclei by the other electrons, in many-electron systems "
+"the orbitals are pulled too close to the nuclei and may be occupied in a "
+"different order from the self-consistent solution [ScfLehtola2019]_."
+
+#: ../../electronic/scf_convergence.rst:242
+msgid "原子の密度を足すSADと、ポテンシャルを足すSAP"
+msgstr ""
+"SAD, Which Sums Atomic Densities, and SAP, Which Sums Atomic Potentials"
+
+#: ../../electronic/scf_convergence.rst:244
+msgid ""
+"**原子密度の重ね合わせ** （superposition of atomic densities, "
+"SAD）は、孤立原子の密度行列を分子基底の対応する位置に置き、足し合わせる。 単一の行列式の密度は式\\ :eq:`scf-guess-"
+"projector`\\ より :math:`P^\\sigma S P^\\sigma=P^\\sigma` を満たす。 "
+"原子を別々に解いて足したSAD密度は一般にはこの冪等性をもたないが、電子間相互作用を含む最初のFock行列は作れる "
+"[ScfLehtola2019]_。 それを対角化し、占有軌道から次の密度を組み立てる。"
+msgstr ""
+"The **superposition of atomic densities** (SAD) places the density matrix "
+"of each isolated atom at the corresponding position in the molecular basis "
+"and adds them up. By Equation \\ :eq:`scf-guess-projector`\\ , the density of "
+"a single determinant satisfies :math:`P^\\sigma S P^\\sigma=P^\\sigma`. A SAD "
+"density, obtained by solving the atoms separately and adding the results, "
+"generally lacks this idempotency, but it can still be used to build a first "
+"Fock matrix that includes electron–electron interactions [ScfLehtola2019]_. "
+"That matrix is diagonalized, and the next density is assembled from its "
+"occupied orbitals."
+
+#: ../../electronic/scf_convergence.rst:249
+msgid ""
+"平面波・実空間計算でも原子の電荷密度を足して初期密度を作れる。例えば\\ `Quantum ESPRESSO 7.5 <https://www"
+".quantum-espresso.org/Doc/INPUT_PW.html>`__\\ の新規SCFでは、 初期ポテンシャルを原子密度から作る"
+" ``startingpot='atomic'`` と、初期波動関数を原子軌道と乱数成分から作る "
+"``startingwfc='atomic+random'`` が既定である。"
+msgstr ""
+"Plane-wave and real-space calculations can also build an initial density by "
+"adding atomic charge densities. For example, for a new SCF calculation in \\ "
+"`Quantum ESPRESSO 7.5 "
+"<https://www.quantum-espresso.org/Doc/INPUT_PW.html>`__\\ , the defaults are "
+"``startingpot='atomic'``, which builds the initial potential from atomic "
+"densities, and ``startingwfc='atomic+random'``, which builds the initial "
+"wave functions from atomic orbitals plus a random component."
+
+#: ../../electronic/scf_convergence.rst:252
+msgid ""
+"**原子ポテンシャルの重ね合わせ** （SAP）では、遮蔽を含む原子の有効ポテンシャルを足し、運動エネルギーを加えた一電子行列から軌道を作る。 "
+"Hückel型は原子軌道のエネルギーと重なりから一電子行列を組み立てる。一般化Wolfsberg–Helmholz（GWH）近似では非対角要素を、"
+" 対角エネルギーの平均と軌道の重なりに比例させる [ScfLehtola2019]_。"
+msgstr ""
+"In the **superposition of atomic potentials** (SAP), the screened effective "
+"potentials of the atoms are added, and the orbitals are obtained from the "
+"one-electron matrix formed by adding the kinetic energy to this sum. A "
+"Hückel-type guess assembles the one-electron matrix from atomic orbital "
+"energies and overlaps. In the generalized Wolfsberg–Helmholz (GWH) "
+"approximation, each off-diagonal element is proportional to the mean of the "
+"corresponding diagonal energies and to the orbital overlap "
+"[ScfLehtola2019]_."
+
+#: ../../electronic/scf_convergence.rst:256
+msgid ""
+"既知の占有空間があれば、小さな基底での解を大きな基底に射影し、直交化して初期軌道にできる。 "
+"近い構造で保存した軌道を読み込むのも同じ発想である。隣り合う配置から初期値を取るBOMDでの注意点は\\ :ref:`scf-initial-"
+"guess`\\ にある。"
+msgstr ""
+"If an occupied space is already known, a solution in a small basis can be "
+"projected onto a larger basis and orthogonalized to serve as the initial "
+"orbitals. Reading orbitals saved for a nearby structure follows the same "
+"idea. For caveats in BOMD, where the starting point is taken from the "
+"preceding configuration, see \\ :ref:`scf-initial-guess`\\ ."
+
+#: ../../electronic/scf_convergence.rst:259
+msgid ""
+"`Psi4 1.10.xのSCFマニュアル <https://psicode.org/psi4manual/1.10.x/scf.html"
+"#initial-guess>`__\\ では、複数原子の系の既定は ``SAD``、単原子の既定は ``CORE`` である。 "
+"``HUCKEL``、``GWH``、``SAP``、保存軌道を読む ``READ`` なども指定できる。"
+msgstr ""
+"In the `SCF manual of Psi4 1.10.x "
+"<https://psicode.org/psi4manual/1.10.x/scf.html#initial-guess>`__\\ , the "
+"default is ``SAD`` for systems with more than one atom and ``CORE`` for a "
+"single atom. Other options include ``HUCKEL``, ``GWH``, ``SAP``, and "
+"``READ``, which reads saved orbitals."
+
+#: ../../electronic/scf_convergence.rst:261
+msgid ""
+"`PySCFの分子SCF <https://pyscf.org/user/scf.html#initial-guess>`__\\ の既定 "
+"``init_guess='minao'`` は、最小基底の原子軌道を計算基底へ射影して原子密度を組み立てるSADの一種である。 "
+"``'atom'``、コア推定の ``'1e'``、``'huckel'``、保存軌道を読む ``'chk'`` なども選べる。"
+msgstr ""
+"The default for `molecular SCF in PySCF "
+"<https://pyscf.org/user/scf.html#initial-guess>`__\\ , "
+"``init_guess='minao'``, is a form of SAD that builds atomic densities by "
+"projecting minimal-basis atomic orbitals onto the computational basis. "
+"Other choices include ``'atom'``, the core guess ``'1e'``, ``'huckel'``, "
+"and ``'chk'``, which reads saved orbitals."
+
+#: ../../electronic/scf_convergence.rst:267
+msgid "RHFからスピン対称性を破った初期軌道へ"
+msgstr "From RHF to Initial Orbitals with Broken Spin Symmetry"
+
+#: ../../electronic/scf_convergence.rst:269
+msgid ""
+"閉殻のコア推定とスピン平均したSADは、ともに :math:`P^\\alpha=P^\\beta` を与える。この密度を\\ "
+":ref:`非制限の方程式<spin_restriction>`\\ に渡しても、 式\\ :eq:`sr-fock-alpha`\\ "
+"の二つのFock行列は一致し、同じ占有の選び方で反復する限り両スピンの密度は等しいままである。 "
+"別のスピン状態を探索するには、例えばサイトごとに符号が交替する場を両スピンに逆向きに加えて初期軌道を作り、場を外してSCFを行う。 Psi4 "
+"1.10.xの ``GUESS_MIX`` （既定はfalse）は、空間対称性を :math:`C_1` "
+"としたUHF・UKSで初期の最高占有軌道と最低空軌道を混ぜる。"
+msgstr ""
+"A closed-shell core guess and a spin-averaged SAD both give "
+":math:`P^\\alpha=P^\\beta`. Even if this density is passed to the \\ "
+":ref:`unrestricted equations <spin_restriction>`\\ , the two Fock matrices "
+"in Equation \\ :eq:`sr-fock-alpha`\\  coincide, and the densities of the two "
+"spins stay equal as long as the iterations choose the occupied orbitals by "
+"the same rule. To search for a different spin state, one can, for example, "
+"build initial orbitals with a field whose sign alternates from site to site "
+"and is opposite for the two spins, then remove the field and run the SCF. "
+"In Psi4 1.10.x, ``GUESS_MIX`` (default false) mixes the initial highest "
+"occupied and lowest unoccupied orbitals in UHF and UKS calculations with "
+"the spatial symmetry set to :math:`C_1`."
+
+#: ../../electronic/scf_convergence.rst:274
+msgid ""
+"制限解がスピンを分極させる微小な軌道変化に対しても極小かどうかは、\\ :ref:`安定性解析<spin-stability>`\\ "
+"で調べる。例えば\\ :ref:`開放端のHubbard鎖<hubbard-example>`\\ "
+"では、反発が鎖長ごとのしきい値を超えると、交替する微小なスピン偏りが増幅し、制限解は非制限の空間で極小でなくなる。 "
+"`Psi4のSTABILITY_ANALYSIS <https://psicode.org/psi4manual/1.10.x/scf.html"
+"#stability-analysis>`__\\ では ``CHECK`` が軌道ヘシアンの固有値を調べ、UHFの ``FOLLOW`` "
+"は不安定な方向に軌道を回してSCFを再開する。 `PySCFの安定性解析 <https://pyscf.org/user/scf.html"
+"#stability-analysis>`__\\ では、軌道の制約を保つ変化に対する不安定性と、制約を緩めたときの不安定性を調べられる。"
+msgstr ""
+"Whether the restricted solution is also a minimum with respect to small "
+"orbital changes that cause spin polarization is checked by \\ "
+":ref:`stability analysis <spin-stability>`\\ . In the \\ :ref:`open-ended "
+"Hubbard chain <hubbard-example>`\\ , for example, once the repulsion exceeds "
+"a threshold that depends on the chain length, a small alternating spin "
+"imbalance grows, and the restricted solution is no longer a minimum in the "
+"unrestricted space. In `STABILITY_ANALYSIS in Psi4 "
+"<https://psicode.org/psi4manual/1.10.x/scf.html#stability-analysis>`__\\ , "
+"``CHECK`` examines the eigenvalues of the orbital Hessian, and ``FOLLOW`` "
+"for UHF rotates the orbitals along an unstable direction and restarts the "
+"SCF. `Stability analysis in PySCF "
+"<https://pyscf.org/user/scf.html#stability-analysis>`__\\  can detect both "
+"instabilities with respect to changes that keep the orbital constraints and "
+"instabilities that appear when the constraints are relaxed."
+
+#: ../../electronic/scf_convergence.rst:281
+msgid "PPP型の開放鎖で初期の電荷分布を比べる"
+msgstr "Comparing Initial Charge Distributions in an Open PPP Chain"
+
+#: ../../electronic/scf_convergence.rst:283
+msgid ""
+"核の遮蔽を省くと電荷はどこに偏るだろうか。等間隔の開いた鎖の各サイトに陽子1個と直交軌道1個を置き、偶数 :math:`N` "
+"サイトに両スピンの電子を :math:`N/2` 個ずつ入れる。 Pariser–Parr–Pople（PPP）型の模型で、電子間反発をサイト番号"
+" :math:`i,j=0,\\ldots,N-1` の差で決まるOhno型とする。 最近接ホッピングの大きさ :math:`t>0` "
+"をエネルギーの単位に選ぶと、一電子行列と反発は"
+msgstr ""
+"Where does the charge accumulate when the screening of the nuclei is "
+"omitted? Place one proton and one orthogonal orbital at each site of an "
+"evenly spaced open chain, and put :math:`N/2` electrons of each spin on an "
+"even number :math:`N` of sites. In this Pariser–Parr–Pople (PPP) model, the "
+"electron–electron repulsion takes the Ohno form, which depends on the "
+"difference of the site indices :math:`i,j=0,\\ldots,N-1`. Taking the "
+"magnitude :math:`t>0` of the nearest-neighbor hopping as the unit of "
+"energy, the one-electron matrix and the repulsion are"
+
+#: ../../electronic/scf_convergence.rst:287
+msgid ""
+"\\gamma_{ij}=\\frac{4t}{\\sqrt{1+4(i-j)^2}},\\qquad\n"
+"(H_0)_{ii}=-\\sum_{j\\ne i}\\gamma_{ij},\\qquad (H_0)_{i,i\\pm1}=-t"
+msgstr ""
+"\\gamma_{ij}=\\frac{4t}{\\sqrt{1+4(i-j)^2}},\\qquad\n"
+"(H_0)_{ii}=-\\sum_{j\\ne i}\\gamma_{ij},\\qquad (H_0)_{i,i\\pm1}=-t"
+
+#: ../../electronic/scf_convergence.rst:293
+#, python-brace-format
+msgid ""
+"となる。他の行列要素はゼロで、同じサイトの陽子による引力は全サイトに共通なのでエネルギーの原点に含めた。 鎖の中央では両側の陽子が近く、端よりも "
+":math:`(H_0)_{ii}` が低い。コア推定はこの引力だけをホッピングと合わせて占有軌道を選ぶため、中央に電子が集まる。"
+msgstr ""
+"All other matrix elements are zero. The attraction to the proton on the "
+"same site is the same for every site, so it is absorbed into the zero of "
+"energy. Near the center of the chain, protons on both sides are close, so "
+":math:`(H_0)_{ii}` is lower than at the ends. The core guess chooses the "
+"occupied orbitals from this attraction and the hopping alone, so the "
+"electrons gather at the center."
+
+#: ../../electronic/scf_convergence.rst:296
+#, python-brace-format
+msgid ""
+"反復で使う各スピンのFock行列 :math:`H^\\sigma` には、電子間反発によるHartree項と同じスピンの交換項が加わる。 サイト"
+" :math:`k` の両スピンを合わせた電子数を :math:`n_k=P^\\alpha_{kk}+P^\\beta_{kk}` とすると、"
+msgstr ""
+"In the iterations, the Fock matrix :math:`H^\\sigma` of each spin also "
+"contains a Hartree term from the electron–electron repulsion and an "
+"exchange term within the same spin. With "
+":math:`n_k=P^\\alpha_{kk}+P^\\beta_{kk}` the number of electrons of both "
+"spins on site :math:`k`,"
+
+#: ../../electronic/scf_convergence.rst:299
+#, python-brace-format
+msgid ""
+"H^\\sigma_{ij}=(H_0)_{ij}+\\delta_{ij}\\sum_k\\gamma_{ik} "
+"n_k-\\gamma_{ij}P^\\sigma_{ij} ."
+msgstr ""
+"H^\\sigma_{ij}=(H_0)_{ij}+\\delta_{ij}\\sum_k\\gamma_{ik} "
+"n_k-\\gamma_{ij}P^\\sigma_{ij} ."
+
+#: ../../electronic/scf_convergence.rst:304
+msgid ""
+"SADに対応する原子密度では、各スピンの対角要素を1/2、非対角要素をゼロとする。全サイトで :math:`n_k=1` なので、 "
+"各サイトの陽子がほかのサイトに及ぼす引力は、その陽子の位置に置いた電子のHartree項と打ち消し合う。ただし最初のFock行列のホッピングからできる占有軌道は隣接サイトに広がり、密度行列には非対角要素が生じる。"
+" これが次の交換項を変えるため、原子密度からも反復が要る。"
+msgstr ""
+"In the atomic densities corresponding to SAD, the diagonal elements for "
+"each spin are 1/2 and the off-diagonal elements are zero. Because "
+":math:`n_k=1` on every site, the attraction that each proton exerts on the "
+"other sites cancels the Hartree term of the electron placed at that "
+"proton's position. The hopping in the first Fock matrix, however, produces "
+"occupied orbitals that spread over neighboring sites, so off-diagonal "
+"elements appear in the density matrix. They change the exchange term in the "
+"next step, so iterations are needed even from the atomic densities."
+
+#: ../../electronic/scf_convergence.rst:308
+#, python-brace-format
+msgid ""
+":numref:`fig-scf-guess-chain`\\ "
+"左の16サイト鎖では、コア推定で中央の1サイトに1.413個の電子が載る。初めて電子間反発を入れて対角化すると、 "
+"同じサイトの出力は0.338個まで下がる。これを入力に35 %混ぜると、次の入力は1.037個となる。図の右では両方の推定に同じ線形混合（式\\ "
+":eq:`scf-simple`、:math:`\\alpha=0.35`）を使った。 両スピンの密度行列の全要素で出力と入力の差の最大絶対値が "
+":math:`10^{-9}` 未満になったときに止めると、 16サイトではコア推定から103回、原子密度から99回の更新で同じ制限解に着いた。"
+msgstr ""
+"In the 16-site chain on the left of :numref:`fig-scf-guess-chain`\\ , the "
+"core guess puts 1.413 electrons on a central site. When the "
+"electron–electron repulsion is included in the first diagonalization, the "
+"output on the same site falls to 0.338 electrons. Mixing 35% of this into "
+"the input gives 1.037 electrons for the next input. On the right of the "
+"figure, both guesses use the same linear mixing (Equation \\ "
+":eq:`scf-simple`, :math:`\\alpha=0.35`). Stopping when the largest absolute "
+"difference between output and input over all elements of the density matrix "
+"of each spin fell below :math:`10^{-9}`, the 16-site chain reached the same "
+"restricted solution after 103 updates from the core guess and 99 updates "
+"from the atomic densities."
+
+#: ../../electronic/scf_convergence.rst:313
+msgid "左ではコア推定の電子が両端から中央へ偏り、原子密度は各サイト1個。右では両系列とも鎖が長くなると更新回数が増える。"
+msgstr ""
+"On the left, the core guess shifts electrons from both ends toward the "
+"center, while the atomic densities put one electron on each site. On the "
+"right, the number of updates grows with chain length for both guesses."
+
+#: ../../electronic/scf_convergence.rst:318
+msgid "左は16サイトの初期電子数（両スピンの和）、右は各鎖長で制限解に達するまでの密度行列の更新回数。どちらも丸がコア推定、正方形が原子密度である。"
+msgstr ""
+"Left: initial number of electrons on each site (sum of both spins) for 16 "
+"sites. Right: number of density matrix updates needed to reach the "
+"restricted solution for each chain length. In both panels, circles show the "
+"core guess and squares the atomic densities."
+
+#: ../../electronic/scf_convergence.rst:320
+msgid "制限解の安定性を調べるため、スピンごとの軌道を変えて全エネルギーを評価する。電子のエネルギーに異なるサイトの陽子間反発を加えると、"
+msgstr ""
+"To examine the stability of the restricted solution, vary the orbitals of "
+"each spin and evaluate the total energy. Adding the repulsion between "
+"protons on different sites to the electronic energy gives"
+
+#: ../../electronic/scf_convergence.rst:322
+#, python-brace-format
+msgid ""
+"E=\\tfrac12\\sum_{\\sigma}\\mathrm{Tr}\\!\\left[(H_0+H^\\sigma)P^\\sigma\\right]"
+"\n"
+"    +\\sum_{i<j}\\gamma_{ij} ."
+msgstr ""
+"E=\\tfrac12\\sum_{\\sigma}\\mathrm{Tr}\\!\\left[(H_0+H^\\sigma)P^\\sigma\\right]\n"
+"    +\\sum_{i<j}\\gamma_{ij} ."
+
+#: ../../electronic/scf_convergence.rst:328
+msgid ""
+"最初の項では :math:`H^\\sigma` を評価する密度と :math:`P^\\sigma` "
+"をそろえ、電子間相互作用を1組につき1回数える。 この16サイトの制限解は、非制限の空間では不安定である。収束したFock行列の対角に交互の場 "
+":math:`(-1)^i\\,0.0005t` を両スピンで逆符号に加えて初期軌道を作ると、 "
+"場を外した時点ですでにエネルギーが下がる。その軌道から反復すると、スピン密度の符号が交替する解に着く。陽子間反発を含む1サイトあたりのエネルギーは、"
+" 制限解の :math:`-0.62888t` から :math:`-0.67501t` に下がった。解の近くで反復の速さを決めるのは、式\\ "
+":eq:`scf-condition`\\ で見た誤差の縮小率である。エネルギーの安定性は軌道変化に対して判定する。"
+msgstr ""
+"In the first term, :math:`H^\\sigma` is evaluated with the same density as "
+":math:`P^\\sigma`, so each electron–electron interaction is counted once per "
+"pair. This 16-site restricted solution is unstable in the unrestricted "
+"space. If initial orbitals are built by adding an alternating field "
+":math:`(-1)^i\\,0.0005t` to the diagonal of the converged Fock matrix, with "
+"opposite signs for the two spins, the energy is already lower once the "
+"field is removed. Iterating from these orbitals leads to a solution in "
+"which the sign of the spin density alternates. The energy per site, "
+"including the proton–proton repulsion, fell from :math:`-0.62888t` for the "
+"restricted solution to :math:`-0.67501t`. Near a solution, the speed of the "
+"iterations is set by the error reduction factor discussed with Equation \\ "
+":eq:`scf-condition`\\ . Energetic stability, by contrast, is judged with "
+"respect to orbital changes."
+
+#: ../../electronic/scf_convergence.rst:333
+msgid ""
+"`水素鎖のRKS-PBE計算 <https://example.quloud-"
+"platform.quemix.com/hydrogen_chain/reproduction.html#rks-pbe>`__\\ "
+"では、長い鎖でコア推定が反復上限に達し、SADで解が得られた。 "
+"1サイト1軌道の模型では、核近くでの軌道の広がりは固定されている。模型で確かめたのは、遮蔽を省いた初期密度から最初の対角化で大きなサイト間の電荷移動が起きることである。\\"
+" `水素鎖の非制限計算 <https://example.quloud-"
+"platform.quemix.com/hydrogen_chain/reproduction.html#id7>`__\\ "
+"でも、スピン状態の探索には初期軌道に交互の場を使っている。 "
+"次の周期セルの例では、初期密度の誤差を波長ごとに分け、混合法によって各成分の減り方がどう変わるかを調べる。"
+msgstr ""
+"In the `RKS-PBE calculations of hydrogen chains "
+"<https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#rks-pbe>`__\\ "
+", the core guess reached the iteration limit for long chains, and SAD gave "
+"a solution. In a model with one orbital per site, the extent of the "
+"orbitals near the nuclei is fixed. What the model confirms is that, from an "
+"initial density without screening, the first diagonalization causes a large "
+"charge transfer between sites. The \\ `unrestricted calculations of hydrogen "
+"chains "
+"<https://example.quloud-platform.quemix.com/hydrogen_chain/reproduction.html#id7>`__\\ "
+" also use an alternating field in the initial orbitals to search for spin "
+"states. The next example, a periodic cell, separates the error in the "
+"initial density by wavelength and examines how the decay of each component "
+"depends on the mixing method."
+
+#: ../../electronic/scf_convergence.rst:341
 msgid "説明用の事例：周期セルの密度応答"
 msgstr "Worked Example: Density Response in a Periodic Cell"
 
-#: ../../electronic/scf_convergence.rst:216
+#: ../../electronic/scf_convergence.rst:343
 msgid ""
 "長波長成分の働きだけを取り出すため、1方向に並ぶ密度の余弦成分を使う。長さとエネルギーを模型単位で測り、 "
 ":math:`m=1,\\ldots,L/2`、:math:`G_m=2\\pi m/L` とする。各成分の振幅 :math:`x_m` に強さ "
@@ -533,7 +917,7 @@ msgstr ""
 "with weight :math:`b_m=1/m`. We solve for the stationary point of the "
 "following energy by setting the residual to zero."
 
-#: ../../electronic/scf_convergence.rst:220
+#: ../../electronic/scf_convergence.rst:347
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -546,7 +930,7 @@ msgstr ""
 "R_m&=h b_m-D_m x_m,\\qquad x_{*,m}=h b_m/D_m .\n"
 "\\end{aligned}"
 
-#: ../../electronic/scf_convergence.rst:228
+#: ../../electronic/scf_convergence.rst:355
 #, python-brace-format
 msgid ""
 "金属型は :math:`D_m=1+1/G_m^2`、絶縁体型は :math:`D_m=1+1/(1+G_m^2)` とした。 "
@@ -574,137 +958,137 @@ msgstr ""
 "independent of :math:`L`. In this model the residual is the negative "
 "energy gradient :math:`-\\partial E/\\partial x_m`."
 
-#: ../../electronic/scf_convergence.rst:237
+#: ../../electronic/scf_convergence.rst:364
 msgid "表の線形混合の列では、セルを長くすると金属型だけが収束条件を外れる。"
 msgstr ""
 "In the linear mixing column of the table, only the metal-like response "
 "fails the convergence condition as the cell grows longer."
 
-#: ../../electronic/scf_convergence.rst:239
+#: ../../electronic/scf_convergence.rst:366
 msgid "セル長と応答の型を変えたときの更新回数"
 msgstr "Number of updates for different cell lengths and response types."
 
-#: ../../electronic/scf_convergence.rst:242
+#: ../../electronic/scf_convergence.rst:370
 msgid "応答"
 msgstr "Response"
 
-#: ../../electronic/scf_convergence.rst:243
+#: ../../electronic/scf_convergence.rst:371
 msgid ":math:`L`"
 msgstr ":math:`L`"
 
-#: ../../electronic/scf_convergence.rst:244
+#: ../../electronic/scf_convergence.rst:372
 msgid "線形"
 msgstr "Linear mixing"
 
-#: ../../electronic/scf_convergence.rst:245
+#: ../../electronic/scf_convergence.rst:373
 msgid "Kerker"
 msgstr "Kerker"
 
-#: ../../electronic/scf_convergence.rst:246
+#: ../../electronic/scf_convergence.rst:374
 msgid "DIIS"
 msgstr "DIIS"
 
-#: ../../electronic/scf_convergence.rst:247
+#: ../../electronic/scf_convergence.rst:375
 msgid "Broyden"
 msgstr "Broyden"
 
-#: ../../electronic/scf_convergence.rst:248
-#: ../../electronic/scf_convergence.rst:254
-#: ../../electronic/scf_convergence.rst:260
+#: ../../electronic/scf_convergence.rst:376
+#: ../../electronic/scf_convergence.rst:382
+#: ../../electronic/scf_convergence.rst:388
 msgid "金属型"
 msgstr "Metal-like"
 
-#: ../../electronic/scf_convergence.rst:249
-#: ../../electronic/scf_convergence.rst:253
-#: ../../electronic/scf_convergence.rst:267
-#: ../../electronic/scf_convergence.rst:271
+#: ../../electronic/scf_convergence.rst:377
+#: ../../electronic/scf_convergence.rst:381
+#: ../../electronic/scf_convergence.rst:395
+#: ../../electronic/scf_convergence.rst:399
 msgid "8"
 msgstr "8"
 
-#: ../../electronic/scf_convergence.rst:250
-#: ../../electronic/scf_convergence.rst:268
+#: ../../electronic/scf_convergence.rst:378
+#: ../../electronic/scf_convergence.rst:396
 msgid "30"
 msgstr "30"
 
-#: ../../electronic/scf_convergence.rst:251
-#: ../../electronic/scf_convergence.rst:257
-#: ../../electronic/scf_convergence.rst:263
+#: ../../electronic/scf_convergence.rst:379
+#: ../../electronic/scf_convergence.rst:385
+#: ../../electronic/scf_convergence.rst:391
 msgid "37"
 msgstr "37"
 
-#: ../../electronic/scf_convergence.rst:252
-#: ../../electronic/scf_convergence.rst:270
+#: ../../electronic/scf_convergence.rst:380
+#: ../../electronic/scf_convergence.rst:398
 msgid "5"
 msgstr "5"
 
-#: ../../electronic/scf_convergence.rst:255
-#: ../../electronic/scf_convergence.rst:273
+#: ../../electronic/scf_convergence.rst:383
+#: ../../electronic/scf_convergence.rst:401
 msgid "16"
 msgstr "16"
 
-#: ../../electronic/scf_convergence.rst:256
-#: ../../electronic/scf_convergence.rst:262
+#: ../../electronic/scf_convergence.rst:384
+#: ../../electronic/scf_convergence.rst:390
 msgid "発散"
 msgstr "Diverges"
 
-#: ../../electronic/scf_convergence.rst:258
-#: ../../electronic/scf_convergence.rst:282
+#: ../../electronic/scf_convergence.rst:386
+#: ../../electronic/scf_convergence.rst:410
 msgid "12"
 msgstr "12"
 
-#: ../../electronic/scf_convergence.rst:259
-#: ../../electronic/scf_convergence.rst:283
+#: ../../electronic/scf_convergence.rst:387
+#: ../../electronic/scf_convergence.rst:411
 msgid "14"
 msgstr "14"
 
-#: ../../electronic/scf_convergence.rst:261
-#: ../../electronic/scf_convergence.rst:279
+#: ../../electronic/scf_convergence.rst:389
+#: ../../electronic/scf_convergence.rst:407
 msgid "32"
 msgstr "32"
 
-#: ../../electronic/scf_convergence.rst:264
+#: ../../electronic/scf_convergence.rst:392
 msgid "22"
 msgstr "22"
 
-#: ../../electronic/scf_convergence.rst:265
+#: ../../electronic/scf_convergence.rst:393
 msgid "17"
 msgstr "17"
 
-#: ../../electronic/scf_convergence.rst:266
-#: ../../electronic/scf_convergence.rst:272
-#: ../../electronic/scf_convergence.rst:278
+#: ../../electronic/scf_convergence.rst:394
+#: ../../electronic/scf_convergence.rst:400
+#: ../../electronic/scf_convergence.rst:406
 msgid "絶縁体型"
 msgstr "Insulator-like"
 
-#: ../../electronic/scf_convergence.rst:269
+#: ../../electronic/scf_convergence.rst:397
 msgid "65"
 msgstr "65"
 
-#: ../../electronic/scf_convergence.rst:274
+#: ../../electronic/scf_convergence.rst:402
 msgid "29"
 msgstr "29"
 
-#: ../../electronic/scf_convergence.rst:275
+#: ../../electronic/scf_convergence.rst:403
 msgid "174"
 msgstr "174"
 
-#: ../../electronic/scf_convergence.rst:276
+#: ../../electronic/scf_convergence.rst:404
 msgid "9"
 msgstr "9"
 
-#: ../../electronic/scf_convergence.rst:277
+#: ../../electronic/scf_convergence.rst:405
 msgid "13"
 msgstr "13"
 
-#: ../../electronic/scf_convergence.rst:280
+#: ../../electronic/scf_convergence.rst:408
 msgid "28"
 msgstr "28"
 
-#: ../../electronic/scf_convergence.rst:281
+#: ../../electronic/scf_convergence.rst:409
 msgid "615"
 msgstr "615"
 
-#: ../../electronic/scf_convergence.rst:285
+#: ../../electronic/scf_convergence.rst:413
 msgid ""
 "金属型の :math:`L=16` では :math:`D_1=7.48` で、線形混合は最長波長の誤差を毎回約 :math:`-1.99` "
 "倍する。 \\ :numref:`fig-scf-mixing-errors`\\ の左で、この系列だけが右上がりになる。 "
@@ -718,7 +1102,7 @@ msgstr ""
 " table shows that with the same Kerker factor the insulator-like case at "
 ":math:`L=32` takes 615 updates."
 
-#: ../../electronic/scf_convergence.rst:290
+#: ../../electronic/scf_convergence.rst:418
 msgid "金属型で線形混合の残差が増大し、他の3法では減衰する。密度誤差の方向を固定すると共役な力とエネルギーの誤差は異なる傾きを示す。"
 msgstr ""
 "For the metal-like response, the residual grows with linear mixing and "
@@ -726,7 +1110,7 @@ msgstr ""
 "direction, the errors in conjugate force and energy have different "
 "slopes."
 
-#: ../../electronic/scf_convergence.rst:295
+#: ../../electronic/scf_convergence.rst:423
 msgid "左は金属型（:math:`L=16`）で4法により密度を更新したときの相対残差（水平線は停止閾値）。右は密度を解から一定方向にずらしたときのエネルギーと共役な力の絶対誤差。"
 msgstr ""
 "The left panel shows the relative residual as four methods update the "
@@ -735,7 +1119,7 @@ msgstr ""
 "in energy and conjugate force when the density is displaced from the "
 "solution in a fixed direction."
 
-#: ../../electronic/scf_convergence.rst:297
+#: ../../electronic/scf_convergence.rst:425
 #, python-brace-format
 msgid ""
 "外場に共役な力は :math:`-\\partial E/\\partial h=\\sum_m b_m x_m` "
@@ -752,11 +1136,11 @@ msgstr ""
 ":math:`|t\\sum_m b_m x_{*,m}|`. On a log-log plot against relative "
 "residual, the energy error has slope 2 and the force error has slope 1."
 
-#: ../../electronic/scf_convergence.rst:305
+#: ../../electronic/scf_convergence.rst:433
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../electronic/scf_convergence.rst:307
+#: ../../electronic/scf_convergence.rst:435
 msgid ""
 "この小さな模型は1方向の線形応答を指定している。実際の3次元結晶の反復回数や最適な混合割合は、 "
 "密度の非線形な応答、構造、占有、基底、初期値、前処理によって変わる。極端に近づいた原子や縮退した占有、 "
@@ -770,7 +1154,7 @@ msgstr ""
 "occupations, or competing magnetic solutions, reducing the mixing "
 "fraction alone will not resolve it."
 
-#: ../../electronic/scf_convergence.rst:311
+#: ../../electronic/scf_convergence.rst:439
 msgid ""
 "SCFの残差が小さいとは、選んだ計算条件で密度が自己無撞着になったという意味である。 \\ "
 ":ref:`k点サンプリング<kpoint_sampling>`、\\ :ref:`基底の打ち切り<basis-set-"
@@ -786,15 +1170,15 @@ msgstr ""
 " change when treating exchange in hybrid functionals or minimizing "
 "directly over orbitals, for example by the conjugate gradient method."
 
-#: ../../electronic/scf_convergence.rst:317
+#: ../../electronic/scf_convergence.rst:447
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../electronic/scf_convergence.rst:319
+#: ../../electronic/scf_convergence.rst:449
 msgid ":ref:`structure-optimization`"
 msgstr ":ref:`structure-optimization`"
 
-#: ../../electronic/scf_convergence.rst:320
+#: ../../electronic/scf_convergence.rst:450
 msgid ""
 "`CuとSiのk点収束 <https://example.quloud-"
 "platform.quemix.com/kpoints/kpoint_convergence.html>`_ と `計算条件と圧力のばらつき "
@@ -806,7 +1190,7 @@ msgstr ""
 "Conditions and Reproduction Procedure <https://example.quloud-"
 "platform.quemix.com/kpoints/reproduction.html>`_ (pressure variations)."
 
-#: ../../electronic/scf_convergence.rst:322
+#: ../../electronic/scf_convergence.rst:452
 msgid ""
 "`Cuの格子定数 <https://example.quloud-"
 "platform.quemix.com/cu_lattice/lattice_constant.html>`_"
@@ -815,11 +1199,11 @@ msgstr ""
 "<https://example.quloud-"
 "platform.quemix.com/cu_lattice/lattice_constant.html>`_"
 
-#: ../../electronic/scf_convergence.rst:325
+#: ../../electronic/scf_convergence.rst:457
 msgid "参考文献"
 msgstr "References"
 
-#: ../../electronic/scf_convergence.rst:327
+#: ../../electronic/scf_convergence.rst:459
 msgid ""
 "DFTK developers, `Self-consistent field methods "
 "<https://docs.dftk.org/stable/guide/self_consistent_field/>`_."
@@ -827,7 +1211,7 @@ msgstr ""
 "DFTK developers, `Self-consistent field methods "
 "<https://docs.dftk.org/stable/guide/self_consistent_field/>`_."
 
-#: ../../electronic/scf_convergence.rst:329
+#: ../../electronic/scf_convergence.rst:461
 msgid ""
 "G. P. Kerker, “Efficient iteration scheme for self-consistent "
 "pseudopotential calculations,” *Phys. Rev. B* **23**, 3082–3084 (1981), "
@@ -839,7 +1223,7 @@ msgstr ""
 "`doi:10.1103/PhysRevB.23.3082 "
 "<https://doi.org/10.1103/PhysRevB.23.3082>`__."
 
-#: ../../electronic/scf_convergence.rst:331
+#: ../../electronic/scf_convergence.rst:463
 msgid ""
 "P. Pulay, “Convergence acceleration of iterative sequences. The case of "
 "SCF iteration,” *Chem. Phys. Lett.* **73**, 393–398 (1980), "
@@ -851,7 +1235,7 @@ msgstr ""
 "`doi:10.1016/0009-2614(80)80396-4 "
 "<https://doi.org/10.1016/0009-2614(80)80396-4>`__."
 
-#: ../../electronic/scf_convergence.rst:333
+#: ../../electronic/scf_convergence.rst:465
 msgid ""
 "D. G. Anderson, “Iterative procedures for nonlinear integral equations,” "
 "*J. ACM* **12**, 547–560 (1965), `doi:10.1145/321296.321305 "
@@ -861,7 +1245,7 @@ msgstr ""
 "*J. ACM* **12**, 547–560 (1965), `doi:10.1145/321296.321305 "
 "<https://doi.org/10.1145/321296.321305>`__."
 
-#: ../../electronic/scf_convergence.rst:335
+#: ../../electronic/scf_convergence.rst:467
 msgid ""
 "C. G. Broyden, “A class of methods for solving nonlinear simultaneous "
 "equations,” *Math. Comp.* **19**, 577–593 (1965), "
@@ -873,7 +1257,7 @@ msgstr ""
 "`doi:10.1090/S0025-5718-1965-0198670-6 "
 "<https://doi.org/10.1090/S0025-5718-1965-0198670-6>`__."
 
-#: ../../electronic/scf_convergence.rst:337
+#: ../../electronic/scf_convergence.rst:469
 msgid ""
 "D. D. Johnson, “Modified Broyden's method for accelerating convergence in"
 " self-consistent calculations,” *Phys. Rev. B* **38**, 12807–12813 "
@@ -885,7 +1269,7 @@ msgstr ""
 "(1988), `doi:10.1103/PhysRevB.38.12807 "
 "<https://doi.org/10.1103/PhysRevB.38.12807>`__."
 
-#: ../../electronic/scf_convergence.rst:339
+#: ../../electronic/scf_convergence.rst:471
 msgid ""
 "J. Harris, “Simplified method for calculating the energy of weakly "
 "interacting fragments,” *Phys. Rev. B* **31**, 1770–1779 (1985), "
@@ -897,7 +1281,7 @@ msgstr ""
 "`doi:10.1103/PhysRevB.31.1770 "
 "<https://doi.org/10.1103/PhysRevB.31.1770>`__."
 
-#: ../../electronic/scf_convergence.rst:341
+#: ../../electronic/scf_convergence.rst:473
 msgid ""
 "W. M. C. Foulkes and R. Haydock, “Tight-binding models and density-"
 "functional theory,” *Phys. Rev. B* **39**, 12520–12536 (1989), "
@@ -909,7 +1293,7 @@ msgstr ""
 "`doi:10.1103/PhysRevB.39.12520 "
 "<https://doi.org/10.1103/PhysRevB.39.12520>`__."
 
-#: ../../electronic/scf_convergence.rst:343
+#: ../../electronic/scf_convergence.rst:475
 msgid ""
 "A. M. N. Niklasson, “Extended Born–Oppenheimer molecular dynamics,” "
 "*Phys. Rev. Lett.* **100**, 123004 (2008), "
@@ -921,7 +1305,7 @@ msgstr ""
 "`doi:10.1103/PhysRevLett.100.123004 "
 "<https://doi.org/10.1103/PhysRevLett.100.123004>`__."
 
-#: ../../electronic/scf_convergence.rst:345
+#: ../../electronic/scf_convergence.rst:477
 msgid ""
 "OpenMX developers, “SCF convergence basics,” *OpenMX Ver. 4.0 User's "
 "Manual*, Sec. 16.1, `https://openmx-square.org/openmx_man4.0/s16_1_scf-"
@@ -932,4 +1316,17 @@ msgstr ""
 "Manual*, Sec. 16.1, `https://openmx-square.org/openmx_man4.0/s16_1_scf-"
 "convergence-overview.html <https://openmx-square.org/openmx_man4.0"
 "/s16_1_scf-convergence-overview.html>`__."
+
+#: ../../electronic/scf_convergence.rst:480
+msgid ""
+"S. Lehtola, “Assessment of Initial Guesses for Self-Consistent Field "
+"Calculations. Superposition of Atomic Potentials: Simple yet Efficient,” "
+"*J. Chem. Theory Comput.* **15**, 1593–1604 (2019), "
+"`doi:10.1021/acs.jctc.8b01089 "
+"<https://doi.org/10.1021/acs.jctc.8b01089>`__."
+msgstr ""
+"S. Lehtola, “Assessment of Initial Guesses for Self-Consistent Field "
+"Calculations. Superposition of Atomic Potentials: Simple yet Efficient,” "
+"*J. Chem. Theory Comput.* **15**, 1593–1604 (2019), "
+"`doi:10.1021/acs.jctc.8b01089 <https://doi.org/10.1021/acs.jctc.8b01089>`__."
 

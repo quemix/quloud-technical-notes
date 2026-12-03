@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 13:10+0900\n"
+"POT-Creation-Date: 2026-12-03 15:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -574,12 +574,13 @@ msgstr ""
 "Random seeds allow the initial velocities and the thermostat's random "
 "sequence to be reproduced. GROMACS 2026.2 distinguishes ``gen-seed`` for "
 "generating initial velocities from ``ld-seed`` for the thermal noise in "
-"stochastic dynamics (SD) and Brownian dynamics (BD), as well as the random "
-"numbers in V-rescale. For either parameter, the default value -1 tells "
-"``gmx grompp`` to choose a pseudorandom seed and print its value in the "
-"output. Even with the same seed, changes in parallelism or arithmetic "
-"precision can change the force summation order or roundoff errors, and "
-":ref:`individual trajectories may differ <trajectory-reproducibility>`."
+"stochastic dynamics (SD) and Brownian dynamics (BD), as well as the "
+"random numbers in V-rescale. For either parameter, the default value -1 "
+"tells ``gmx grompp`` to choose a pseudorandom seed and print its value in"
+" the output. Even with the same seed, changes in parallelism or "
+"arithmetic precision can change the force summation order or roundoff "
+"errors, and :ref:`individual trajectories may differ <trajectory-"
+"reproducibility>`."
 
 #: ../../md/stochastic_thermostats.rst:237
 msgid ""
@@ -608,25 +609,27 @@ msgid ""
 "同じ井戸に閉じ込められた短い軌跡をシードだけ変えても、訪れていない配置から来る偏りは見えない。 "
 "初期構造に複数の長寿命状態があるときは、そこからの緩和も考える。1本の長い軌跡では、 相関時間より長い区間ごとに\\ :ref:`ブロック平均"
 "<block-average>`\\ を求め、区間を長くしたときに誤差の推定が安定するかを見る。 "
-"隣り合ったフレームを全部独立とみなすと、正の相関が残る観測量の標準誤差を小さく見積もる。"
+"隣り合ったフレームを全部独立とみなすと、正の相関が残る観測量の標準誤差を小さく見積もる。 軌跡の数が少ないと、\\ "
+":ref:`独立な軌跡から求める信頼区間<replica-errors>`\\ は1標準誤差に比べて広くなる。"
 msgstr ""
 "Changing only the seeds for short trajectories trapped in the same well "
 "cannot reveal bias from configurations they never visit. If there are "
-"several long-lived initial states, account for relaxation from those "
-"states as well. For a single long trajectory, apply \\ :ref:`block "
-"averaging <block-average>`\\  over intervals longer than the correlation "
-"time and check whether the estimated error stabilizes as the interval "
-"length grows. Treating every successive frame as independent "
-"underestimates the standard error for an observable that retains positive"
-" correlations."
+"several long-lived initial states, account for relaxation from those states "
+"as well. For a single long trajectory, apply \\ :ref:`block averaging "
+"<block-average>`\\  over intervals longer than the correlation time and "
+"check whether the estimated error stabilizes as the interval length grows. "
+"Treating every successive frame as independent underestimates the standard "
+"error for an observable that retains positive correlations. With only a few "
+"trajectories, \\ :ref:`confidence intervals from independent trajectories "
+"<replica-errors>`\\  are wide compared with one standard error."
 
-#: ../../md/stochastic_thermostats.rst:255
+#: ../../md/stochastic_thermostats.rst:256
 msgid "説明用の事例：二つの粒子群の温度と自由粒子の拡散"
 msgstr ""
 "Worked Example: Temperatures of Two Particle Groups and Diffusion of Free"
 " Particles"
 
-#: ../../md/stochastic_thermostats.rst:257
+#: ../../md/stochastic_thermostats.rst:258
 #, python-brace-format
 msgid ""
 "A、Bそれぞれ32個の独立な一次元速度をもつ自由粒子群を作る。以下は :math:`k_{\\rm B}=T=m=1` の模型単位である。 "
@@ -647,7 +650,7 @@ msgstr ""
 "the local thermostat. Both equal one, so we can compare energy sharing at"
 " the same relaxation time."
 
-#: ../../md/stochastic_thermostats.rst:263
+#: ../../md/stochastic_thermostats.rst:264
 #, python-brace-format
 msgid ""
 "局所浴は\\ :eq:`st-ou-step`\\ で進める。全体浴では、エネルギーを正に保つ\\ :eq:`st-bussi-k`\\ "
@@ -664,7 +667,7 @@ msgstr ""
 "for the :math:`f-1` perpendicular components. Let :math:`S` be the sum of"
 " the squares of the latter draws. Then"
 
-#: ../../md/stochastic_thermostats.rst:267
+#: ../../md/stochastic_thermostats.rst:268
 #, python-brace-format
 msgid ""
 "\\begin{aligned}\n"
@@ -679,7 +682,7 @@ msgstr ""
 "S\\sim\\chi^2_{f-1}.\n"
 "\\end{aligned}"
 
-#: ../../md/stochastic_thermostats.rst:276
+#: ../../md/stochastic_thermostats.rst:277
 #, python-brace-format
 msgid ""
 "これは\\ :eq:`st-bussi-k`\\ の有限時間の解で、Bussiらの付録の解と同じである [MdBussi2007]_。 倍率 "
@@ -716,7 +719,7 @@ msgstr ""
 " is exactly nine at every instant on every trajectory. With the local "
 "thermostat both groups approach the same temperature."
 
-#: ../../md/stochastic_thermostats.rst:286
+#: ../../md/stochastic_thermostats.rst:287
 msgid ""
 "拡散の計算では、温度差を付けず、初めから平衡速度分布に従う一次元粒子1024個を各軌跡に用いた。 各粒子の速度を\\ :eq:`st-ou-"
 "step`\\ で更新し、刻み :math:`0.05/\\gamma` の台形則で変位を積算する。 時刻 :math:`10/\\gamma` "
@@ -741,7 +744,7 @@ msgstr ""
 "at these friction coefficients. Even at fixed bath temperature, friction "
 "changes how far particles spread in a given time."
 
-#: ../../md/stochastic_thermostats.rst:294
+#: ../../md/stochastic_thermostats.rst:295
 msgid "共通の速度スケーリングでは二群の温度差が残る。局所浴では差が消え、自由粒子の拡散係数は摩擦が強いほど小さい。"
 msgstr ""
 "With a common velocity scale factor, the temperature difference between "
@@ -749,7 +752,7 @@ msgstr ""
 " diffusion coefficient of the free particles decreases as friction "
 "increases."
 
-#: ../../md/stochastic_thermostats.rst:298
+#: ../../md/stochastic_thermostats.rst:299
 msgid ""
 "左は2群の瞬間温度を128本で平均した時系列、右は自由粒子の平均二乗変位から推定した拡散係数と理論曲線。 "
 "左の破線は全体浴、実線は局所浴である。右の各点は1024粒子ずつの独立な16本の平均、誤差棒はその標準誤差を示す。"
@@ -762,7 +765,7 @@ msgstr ""
 "over 16 independent trajectories of 1024 particles each, and the error "
 "bars show the standard error."
 
-#: ../../md/stochastic_thermostats.rst:301
+#: ../../md/stochastic_thermostats.rst:302
 msgid ""
 "標準誤差の比較には、同じ自由粒子で :math:`\\gamma=1` とし、平衡から始めて刻み0.05で :math:`v^2` を測った。 "
 "長さ100の独立な16本から得た平均と標準誤差は :math:`0.943\\pm0.031` だった。 "
@@ -781,11 +784,11 @@ msgstr ""
 "independent information at the same rate while the particle retains "
 "memory of its previous velocity."
 
-#: ../../md/stochastic_thermostats.rst:310
+#: ../../md/stochastic_thermostats.rst:311
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../md/stochastic_thermostats.rst:312
+#: ../../md/stochastic_thermostats.rst:313
 msgid ""
 "二群の模型では衝突が全くないため、共通の倍率を掛けたときの温度比の保存を厳密に示せる。 "
 "実際の希薄気体の温度差は、衝突頻度、計算時間、分子内部の自由度にも依存する。 "
@@ -819,11 +822,11 @@ msgstr ""
 "the thermostat removed after equilibration helps establish how much of "
 "the observed time correlation comes from the thermostat."
 
-#: ../../md/stochastic_thermostats.rst:322
+#: ../../md/stochastic_thermostats.rst:323
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../md/stochastic_thermostats.rst:324
+#: ../../md/stochastic_thermostats.rst:325
 msgid ""
 ":ref:`並進と回転への熱の分配<translational-rotational-"
 "equilibration>`、:ref:`平均二乗変位と拡散係数<einstein-relation>`"
@@ -832,7 +835,7 @@ msgstr ""
 "<translational-rotational-equilibration>` and :ref:`Mean Squared "
 "Displacement and the Diffusion Coefficient <einstein-relation>`"
 
-#: ../../md/stochastic_thermostats.rst:325
+#: ../../md/stochastic_thermostats.rst:326
 msgid ""
 "`標準状態の気体の温度制御 <https://example.quloud-"
 "platform.quemix.com/gas_laws/five_gases_avogadro.html#gas-five-"
@@ -852,11 +855,11 @@ msgstr ""
 "platform.quemix.com/gas_laws/reproduction.html>`__\\  cover the monatomic"
 " gas measurements and the conditions for independent runs."
 
-#: ../../md/stochastic_thermostats.rst:329
+#: ../../md/stochastic_thermostats.rst:330
 msgid "参考文献"
 msgstr "References"
 
-#: ../../md/stochastic_thermostats.rst:331
+#: ../../md/stochastic_thermostats.rst:332
 msgid ""
 "GROMACS development team, *GROMACS 2026.2 Manual*, `Stochastic dynamics "
 "<https://manual.gromacs.org/2026.2/reference-manual/algorithms"
@@ -876,7 +879,7 @@ msgstr ""
 "<https://manual.gromacs.org/2026.2/user-guide/managing-"
 "simulations.html>`__."
 
-#: ../../md/stochastic_thermostats.rst:332
+#: ../../md/stochastic_thermostats.rst:333
 msgid ""
 "確率的速度スケーリングの原論文 [MdBussi2007]_、Langevin方程式の分割積分 "
 "[MdLeimkuhler2013]_、GROMACSの確率的動力学の積分法 [StGoga2012]_。"
@@ -885,7 +888,7 @@ msgstr ""
 " integrators for the Langevin equation [MdLeimkuhler2013]_, and the "
 "stochastic dynamics integrator in GROMACS [StGoga2012]_."
 
-#: ../../md/stochastic_thermostats.rst:334
+#: ../../md/stochastic_thermostats.rst:335
 msgid ""
 "J\\. E. Basconi and M. R. Shirts, “Effects of temperature control "
 "algorithms on transport properties and kinetics in molecular dynamics "
@@ -897,7 +900,7 @@ msgstr ""
 "simulations,” *J. Chem. Theory Comput.* **9**, 2887–2899 (2013). "
 "https://doi.org/10.1021/ct400109a"
 
-#: ../../md/stochastic_thermostats.rst:336
+#: ../../md/stochastic_thermostats.rst:337
 msgid ""
 "N\\. Goga, A. J. Rzepiela, A. H. de Vries, S. J. Marrink and H. J. C. "
 "Berendsen, “Efficient algorithms for Langevin and DPD dynamics,” *J. "

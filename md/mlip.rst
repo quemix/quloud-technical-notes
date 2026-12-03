@@ -72,6 +72,87 @@ MLIPが出すエネルギーの基準は、参照計算の出力や学習時の�
 依存する。異なるモデルの全エネルギーの表示値を直接引くと、その基準の差も入る。
 比較には\ :ref:`化学式単位あたりの相対エネルギー<energy-reference>`\ を使う。
 
+.. _mlip-pretrained:
+
+汎用の学習済みモデルと参照DFTの選び方
+-------------------------------------
+
+同じ材料の同じ配置でも、参照DFTの条件を変えるとエネルギーや力が変わる。
+複数の参照条件をまとめて学習する **多忠実度** のモデルでは、どの条件を模倣するかも入力の一つになる。
+ここで区別する条件には、同じ汎関数でも擬ポテンシャルの版や選択などが異なる場合もある。配布資料では、学習した配置の範囲と、出力の基準を選ぶタスク（モード）を対応づけて読む。
+
+.. _mlip-pretrained-data:
+
+Materials Projectの緩和構造とOMat24の非平衡構造
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MPtrjはMaterials Projectで得た静的計算と構造緩和の途中の配置を含む。
+CHGNetの原著 [MlipDeng2023]_ によると1,580,395配置があり、PBEと、一部の化合物にオンサイト反発を加えたPBE+Uが混在する。
+`MPtrjの配布データ <https://figshare.com/articles/dataset/23713842>`__\ には、VASPの全エネルギーと、Materials Projectの補正を施したエネルギーの両方がある。
+どちらを学習するかはモデルによる。CHGNetは補正後の原子あたりのエネルギーと、力・応力・原子ごとの磁気モーメントを学習した。
+MACE-MP-0 [MlipBatatia2025]_ もMPtrjを使ったモデルである。
+
+OMat24 [MlipBarrosoLuque2026]_ は、結晶を平衡位置からずらした配置や高温軌跡上の配置を含む、1億1000万件を超す無機材料のDFT計算からなる。
+こちらもPBEとPBE+Uを使うが、擬ポテンシャルの版などがMPtrjと異なる。
+同じ「PBE系」という表示だけから全エネルギーの基準が等しいとは判断できない。
+
+.. _mlip-task-selection:
+
+SevenNetとUMAでタスクを指定する意味
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* SevenNet [MlipPark2024]_ は、NequIP系の等変グラフニューラルネットワークを空間分割で並列計算するためのモデルと実装である。
+  多忠実度学習 [MlipKim2025]_ を使う ``7net-mf-ompa`` は、MPtrj、Alexandriaから抽出したsAlex、OMat24を一緒に学習している。
+  `SevenNetの配布資料 <https://sevennet.readthedocs.io/en/latest/user_guide/pretrained.html#sevennet-mf-ompa>`__\ の ``modal`` は、
+  ``mpa`` ならMPtrjとsAlex、``omat24`` ならOMat24に対応する出力を選ぶ。
+* FairChemのUMAは、無機材料、分子、触媒表面などの参照計算を一つのモデルで学習した。\ `配布名 <https://huggingface.co/facebook/UMA>`__\ の ``uma-s-1p1`` は小型（small）の第1.1版である [MlipWood2025]_。
+  このモデルの ``task_name`` が ``omat`` なら、参照は無機材料のOMat24で、分散補正を加えないPBEまたはPBE+Uを使う。
+  ``omol`` の参照は分子の\ `OMol25 <https://arxiv.org/abs/2505.08762>`__\ で、ωB97M-V/def2-TZVPDによる1億件を超す計算がある。
+  この汎関数はVV10の非局所相関で分散を含む。触媒表面を扱う ``oc20`` の参照はOC20で、分散補正を加えないRPBEを使う。
+
+同じOMat24の参照条件を選ぶ指定も、SevenNetでは ``omat24``、UMAでは ``omat`` と異なる。参照条件が同じでも、モデルが違えば予測するエネルギー面は異なる。
+二つの相のエネルギー差を求めるなら、一つのモデルと一つのタスクで両相を計算する。
+タスクをまたぐと、一方の相だけに別の\ :ref:`エネルギーの基準<energy-reference>`\ と別のエネルギー面が入る。
+目的のDFTと比較するときは、汎関数、擬ポテンシャル、どの化合物のどの元素にどの :math:`U` を使うか、Materials Projectのエネルギー補正の有無をそろえる。
+分散の扱いも比較に効く。例えば ``omol`` にD3を足すと、参照がすでに含む分散を二重に数えうる。
+分散補正のない ``omat`` の予測にD3を足した場合は、比較するDFTにも同じD3を加えるか、モデル側だけに加えたことを明記する。
+
+.. _mlip-softening:
+
+CHGNetなどで観測されたエネルギー面の軟化
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dengら [MlipDeng2025]_ は、Materials Projectのデータで学習した三つのモデルをDFTと比べた。M3GNetの学習データはMPF、CHGNetとMACE-MP-0はMPtrjである。
+Materials Projectに合わせたVASPの参照計算に比べ、高エネルギー配置での力の大きさ、表面エネルギーや点欠陥のエネルギー、移動障壁を過小評価する傾向があった。
+フォノンの比較では、非解析的補正を除いたPhononDBのPBEsol計算を参照に用い、最高振動数が低い側に偏った。安定な振動の振動数の二乗は、質量重み付きのエネルギー曲率に対応する。
+著者らはこの傾向をエネルギー面の **軟化** と呼び、平衡付近に偏った学習データとの関係と、少数の高エネルギー配置による微調整で力の予測が改善する例を示した。
+
+平衡付近に偏った標本と正則化が重なると係数が事前分布の平均へ縮む例を、無次元の変位 :math:`x` に対する模型 :math:`E=x^2+x^4` で見る。
+二次項を既知として :math:`x^2+a x^4` をエネルギーに当てはめ、残差二乗和に罰則 :math:`0.01a^2` を加える\ :ref:`リッジ回帰<map>`\ を使う。
+最小点は :math:`a=S/(S+0.01)`、:math:`S=\sum_i x_i^8` である。原点近くの5点（0、±0.2、±0.4）では
+雑音のないデータだけなら :math:`a=1` と決まる。しかし :math:`S\simeq0.00132` は罰則の係数0.01より小さく、係数はガウス事前分布の平均0に引き戻されて0.116に縮む。大変位側の±1を足すと0.995になる。
+学習に使わなかった :math:`x=1.2` のエネルギーは1.681から3.503へ、真値3.514に近づく。
+同じ点の曲率 :math:`2+12ax^2` は4.01から19.19へ変わる（真値19.28）。二次項を与えたので原点の曲率は構成上2に固定される。
+この模型が示すのは大変位側の過小評価であり、平衡付近のフォノンの軟化は表せない。実際の汎用モデルでこの罰則が働くかは分からない。Dengらは軟化の原因に学習データの偏りを挙げている。
+
+`BaTiO₃の二重井戸 <https://example.quloud-platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`__\ では、各手法の基準格子定数でCHGNetの井戸がOpenMXより浅い。
+格子を広げるとSevenNetとFairChemの井戸はOpenMXより深くなり、CHGNetの深さがOpenMXに最も近くなる。
+`Li₃PO₄の空孔形成エネルギー <https://example.quloud-platform.quemix.com/li3po4/vacancy-formation.html>`__\ もOpenMXとの比較で、取り除くLiの化学ポテンシャルに依存する。
+OpenMXの計算条件は各モデルの参照DFTと異なるため、この差をDengらが測った軟化の例とは判定できない。
+
+Matbench Discovery [MlipRiebesell2025]_ は結晶の安定性の判定を主に評価し、総合点にはフォノンから求める格子熱伝導率の誤差も入る。
+点欠陥、表面、移動障壁が目的なら、その性質を直接比較する必要がある。
+
+.. _mlip-provenance:
+
+チェックポイント・タスク・D3の有無を記録する理由
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`BaTiO₃の相転移の比較 <https://example.quloud-platform.quemix.com/BaTiO3/phase_transition.html>`__\ は、UMAについてチェックポイントと無機材料タスクを併記している。
+再現には、学習済みの重みを特定するモデル名と版、タスク、追加の分散補正の有無、計算ソフトの版を残す。
+これで同じ設定のエネルギー面を呼び出し、その上で目的の性質を検証できる。
+
+
 .. _mlip-validation:
 
 調べたい性質ごとに検証する
@@ -204,11 +285,15 @@ Tiだけを :math:`[001]` 方向に動かした。事例の入力例に示され
   :ref:`部分動径分布関数<radial-distribution-function>`\ で原子種ごとの局所配位を
   比べる。密度や配位の差が出れば、結晶の精度だけでは表せないモデル差を見つけられる。
 
+.. _mlip-related:
+
 関連資料
 --------
 
 * :ref:`apparent-transition-temperature`
 * `BaTiO₃の二重井戸ポテンシャルの比較 <https://example.quloud-platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`__
+
+.. _mlip-references:
 
 参考文献
 --------
@@ -221,3 +306,19 @@ Tiだけを :math:`[001]` 方向に動かした。事例の入力例に示され
 .. [MlipBatatia2022] I. Batatia, D. P. Kovács, G. Simm, C. Ortner, and G. Csányi,
    *Adv. Neural Inf. Process. Syst.* **35**, 11423–11436 (2022).
    `doi:10.52202/068431-0830 <https://doi.org/10.52202/068431-0830>`_.
+.. [MlipDeng2023] B. Deng et al., *Nat. Mach. Intell.* **5**, 1031–1041 (2023).
+   `doi:10.1038/s42256-023-00716-3 <https://doi.org/10.1038/s42256-023-00716-3>`__.
+.. [MlipBarrosoLuque2026] L. Barroso-Luque et al., *Nat. Comput. Sci.* **6**, 642–652 (2026).
+   `doi:10.1038/s43588-026-00996-w <https://doi.org/10.1038/s43588-026-00996-w>`__.
+.. [MlipPark2024] Y. Park et al., *J. Chem. Theory Comput.* **20**, 4857–4868 (2024).
+   `doi:10.1021/acs.jctc.4c00190 <https://doi.org/10.1021/acs.jctc.4c00190>`__.
+.. [MlipKim2025] J. Kim et al., *J. Am. Chem. Soc.* **147**, 1042–1054 (2025).
+   `doi:10.1021/jacs.4c14455 <https://doi.org/10.1021/jacs.4c14455>`__.
+.. [MlipWood2025] B. M. Wood et al., *Adv. Neural Inf. Process. Syst.* **38**, 143528–143564 (2025).
+   `doi:10.52202/085713-4310 <https://doi.org/10.52202/085713-4310>`__.
+.. [MlipBatatia2025] I. Batatia et al., *J. Chem. Phys.* **163**, 184110 (2025).
+   `doi:10.1063/5.0297006 <https://doi.org/10.1063/5.0297006>`__.
+.. [MlipDeng2025] B. Deng et al., *npj Comput. Mater.* **11**, 9 (2025).
+   `doi:10.1038/s41524-024-01500-6 <https://doi.org/10.1038/s41524-024-01500-6>`__.
+.. [MlipRiebesell2025] J. Riebesell et al., *Nat. Mach. Intell.* **7**, 836–847 (2025).
+   `doi:10.1038/s42256-025-01055-1 <https://doi.org/10.1038/s42256-025-01055-1>`__.

@@ -326,6 +326,21 @@
             "#id12": "#tb-related",
             "#id14": "#tb-references",
         },
+        // 2026-12-03 に汎用の学習済みモデルの節を加える前の mlip.html
+        "mlip": {
+            "#id9": "#mlip-validation",
+            "#id10": "#mlip-interpretation-limits",
+            "#id11": "#mlip-related",
+            "#id12": "#mlip-references",
+        },
+        // 2026-12-03 に局在基底の初期推定の節を加える前の scf_convergence.html
+        "scf_convergence": {
+            "#id19": "#scf-example",
+            "#id20": "#scf-limits",
+            "#id21": "#scf-related",
+            "#id23": "#scf-references",
+            "#id24": "#tab-scf-mixing-updates",
+        },
     };
 
     const page = window.location.pathname.split("/").pop().replace(/\.html$/, "");

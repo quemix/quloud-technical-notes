@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:09+0900\n"
+"POT-Creation-Date: 2026-12-03 15:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -176,10 +176,258 @@ msgstr ""
 "energies per formula unit <energy-reference>`\\ ."
 
 #: ../../md/mlip.rst:78
+msgid "汎用の学習済みモデルと参照DFTの選び方"
+msgstr "Universal Pretrained Models and the Choice of Reference DFT"
+
+#: ../../md/mlip.rst:80
+msgid ""
+"同じ材料の同じ配置でも、参照DFTの条件を変えるとエネルギーや力が変わる。 複数の参照条件をまとめて学習する **多忠実度** "
+"のモデルでは、どの条件を模倣するかも入力の一つになる。 "
+"ここで区別する条件には、同じ汎関数でも擬ポテンシャルの版や選択などが異なる場合もある。配布資料では、学習した配置の範囲と、出力の基準を選ぶタスク（モード）を対応づけて読む。"
+msgstr ""
+"Even for the same configuration of the same material, changing the "
+"conditions of the reference DFT changes the energies and forces. In a "
+"**multi-fidelity** model trained on several sets of reference conditions "
+"together, which conditions to imitate is also one of the inputs. The "
+"conditions distinguished here can differ even with the same functional, for "
+"example in the version or choice of pseudopotentials. When reading the "
+"documentation of a released model, match the range of configurations used "
+"in training with the task (mode) that selects the reference for the output."
+
+#: ../../md/mlip.rst:87
+msgid "Materials Projectの緩和構造とOMat24の非平衡構造"
+msgstr ""
+"Relaxation Structures from the Materials Project and Nonequilibrium "
+"Structures in OMat24"
+
+#: ../../md/mlip.rst:89
+msgid ""
+"MPtrjはMaterials Projectで得た静的計算と構造緩和の途中の配置を含む。 CHGNetの原著 [MlipDeng2023]_ "
+"によると1,580,395配置があり、PBEと、一部の化合物にオンサイト反発を加えたPBE+Uが混在する。 `MPtrjの配布データ "
+"<https://figshare.com/articles/dataset/23713842>`__\\ "
+"には、VASPの全エネルギーと、Materials Projectの補正を施したエネルギーの両方がある。 "
+"どちらを学習するかはモデルによる。CHGNetは補正後の原子あたりのエネルギーと、力・応力・原子ごとの磁気モーメントを学習した。 MACE-"
+"MP-0 [MlipBatatia2025]_ もMPtrjを使ったモデルである。"
+msgstr ""
+"MPtrj contains configurations from static calculations and from "
+"intermediate steps of structural relaxations in the Materials Project. "
+"According to the original CHGNet paper [MlipDeng2023]_, it has 1,580,395 "
+"configurations and mixes PBE with PBE+U, which adds an on-site repulsion "
+"for some compounds. The `distributed MPtrj data "
+"<https://figshare.com/articles/dataset/23713842>`__\\  include both the VASP "
+"total energies and the energies with the Materials Project corrections "
+"applied. Which of the two a model learns depends on the model. CHGNet "
+"learned the corrected energy per atom together with forces, stresses, and "
+"per-atom magnetic moments. MACE-MP-0 [MlipBatatia2025]_ is another model "
+"trained on MPtrj."
+
+#: ../../md/mlip.rst:95
+msgid ""
+"OMat24 [MlipBarrosoLuque2026]_ "
+"は、結晶を平衡位置からずらした配置や高温軌跡上の配置を含む、1億1000万件を超す無機材料のDFT計算からなる。 "
+"こちらもPBEとPBE+Uを使うが、擬ポテンシャルの版などがMPtrjと異なる。 "
+"同じ「PBE系」という表示だけから全エネルギーの基準が等しいとは判断できない。"
+msgstr ""
+"OMat24 [MlipBarrosoLuque2026]_ consists of more than 110 million DFT "
+"calculations on inorganic materials, including crystals displaced from "
+"equilibrium and configurations along high-temperature trajectories. It also "
+"uses PBE and PBE+U, but differs from MPtrj in details such as "
+"pseudopotential versions. A label such as “PBE-based” alone does not show "
+"that the total energies share the same reference."
+
+#: ../../md/mlip.rst:102
+msgid "SevenNetとUMAでタスクを指定する意味"
+msgstr "What Specifying a Task Means in SevenNet and UMA"
+
+#: ../../md/mlip.rst:104
+msgid ""
+"SevenNet [MlipPark2024]_ "
+"は、NequIP系の等変グラフニューラルネットワークを空間分割で並列計算するためのモデルと実装である。 多忠実度学習 [MlipKim2025]_"
+" を使う ``7net-mf-ompa`` は、MPtrj、Alexandriaから抽出したsAlex、OMat24を一緒に学習している。 "
+"`SevenNetの配布資料 "
+"<https://sevennet.readthedocs.io/en/latest/user_guide/pretrained.html"
+"#sevennet-mf-ompa>`__\\ の ``modal`` は、 ``mpa`` ならMPtrjとsAlex、``omat24`` "
+"ならOMat24に対応する出力を選ぶ。"
+msgstr ""
+"SevenNet [MlipPark2024]_ is a model and implementation for running "
+"NequIP-style equivariant graph neural networks in parallel with spatial "
+"decomposition. ``7net-mf-ompa``, which uses multi-fidelity training "
+"[MlipKim2025]_, is trained jointly on MPtrj, sAlex (extracted from "
+"Alexandria), and OMat24. In the `SevenNet documentation "
+"<https://sevennet.readthedocs.io/en/latest/user_guide/pretrained.html#sevennet-mf-ompa>`__\\ "
+", ``modal`` selects the output corresponding to MPtrj and sAlex for ``mpa`` "
+"and to OMat24 for ``omat24``."
+
+#: ../../md/mlip.rst:108
+msgid ""
+"FairChemのUMAは、無機材料、分子、触媒表面などの参照計算を一つのモデルで学習した。\\ `配布名 "
+"<https://huggingface.co/facebook/UMA>`__\\ の ``uma-s-1p1`` "
+"は小型（small）の第1.1版である [MlipWood2025]_。 このモデルの ``task_name`` が ``omat`` "
+"なら、参照は無機材料のOMat24で、分散補正を加えないPBEまたはPBE+Uを使う。 ``omol`` の参照は分子の\\ `OMol25 "
+"<https://arxiv.org/abs/2505.08762>`__\\ "
+"で、ωB97M-V/def2-TZVPDによる1億件を超す計算がある。 この汎関数はVV10の非局所相関で分散を含む。触媒表面を扱う "
+"``oc20`` の参照はOC20で、分散補正を加えないRPBEを使う。"
+msgstr ""
+"UMA in FairChem is a single model trained on reference calculations for "
+"inorganic materials, molecules, catalyst surfaces, and other systems. "
+"``uma-s-1p1``, one of the \\ `released model names "
+"<https://huggingface.co/facebook/UMA>`__\\ , is version 1.1 of the small "
+"model [MlipWood2025]_. When the ``task_name`` of this model is ``omat``, "
+"the reference is OMat24 for inorganic materials, which uses PBE or PBE+U "
+"without a dispersion correction. The reference for ``omol`` is \\ `OMol25 "
+"<https://arxiv.org/abs/2505.08762>`__\\  for molecules, with more than 100 "
+"million calculations at the ωB97M-V/def2-TZVPD level. This functional "
+"includes dispersion through VV10 nonlocal correlation. The reference for "
+"``oc20``, which covers catalyst surfaces, is OC20, which uses RPBE without "
+"a dispersion correction."
+
+#: ../../md/mlip.rst:113
+msgid ""
+"同じOMat24の参照条件を選ぶ指定も、SevenNetでは ``omat24``、UMAでは ``omat`` "
+"と異なる。参照条件が同じでも、モデルが違えば予測するエネルギー面は異なる。 "
+"二つの相のエネルギー差を求めるなら、一つのモデルと一つのタスクで両相を計算する。 タスクをまたぐと、一方の相だけに別の\\ "
+":ref:`エネルギーの基準<energy-reference>`\\ と別のエネルギー面が入る。 "
+"目的のDFTと比較するときは、汎関数、擬ポテンシャル、どの化合物のどの元素にどの :math:`U` を使うか、Materials "
+"Projectのエネルギー補正の有無をそろえる。 分散の扱いも比較に効く。例えば ``omol`` "
+"にD3を足すと、参照がすでに含む分散を二重に数えうる。 分散補正のない ``omat`` "
+"の予測にD3を足した場合は、比較するDFTにも同じD3を加えるか、モデル側だけに加えたことを明記する。"
+msgstr ""
+"Even the setting that selects the same OMat24 reference conditions differs: "
+"``omat24`` in SevenNet and ``omat`` in UMA. With the same reference "
+"conditions, different models still predict different energy surfaces. To "
+"obtain the energy difference between two phases, compute both phases with "
+"one model and one task. Mixing tasks introduces a different \\ :ref:`energy "
+"reference <energy-reference>`\\  and a different energy surface for only one "
+"of the phases. When comparing with a target DFT calculation, match the "
+"functional, the pseudopotentials, which :math:`U` is applied to which "
+"element in which compounds, and whether the Materials Project energy "
+"corrections are applied. The treatment of dispersion also affects the "
+"comparison. Adding D3 to ``omol``, for example, can double-count dispersion "
+"already included in the reference. If D3 is added to predictions from "
+"``omat``, which has no dispersion correction, either add the same D3 to the "
+"DFT used for comparison or state clearly that it was added only on the "
+"model side."
+
+#: ../../md/mlip.rst:123
+msgid "CHGNetなどで観測されたエネルギー面の軟化"
+msgstr "Softening of the Energy Surface Observed in CHGNet and Other Models"
+
+#: ../../md/mlip.rst:125
+msgid ""
+"Dengら [MlipDeng2025]_ は、Materials "
+"Projectのデータで学習した三つのモデルをDFTと比べた。M3GNetの学習データはMPF、CHGNetとMACE-MP-"
+"0はMPtrjである。 Materials "
+"Projectに合わせたVASPの参照計算に比べ、高エネルギー配置での力の大きさ、表面エネルギーや点欠陥のエネルギー、移動障壁を過小評価する傾向があった。"
+" "
+"フォノンの比較では、非解析的補正を除いたPhononDBのPBEsol計算を参照に用い、最高振動数が低い側に偏った。安定な振動の振動数の二乗は、質量重み付きのエネルギー曲率に対応する。"
+" 著者らはこの傾向をエネルギー面の **軟化** "
+"と呼び、平衡付近に偏った学習データとの関係と、少数の高エネルギー配置による微調整で力の予測が改善する例を示した。"
+msgstr ""
+"Deng et al. [MlipDeng2025]_ compared three models trained on Materials "
+"Project data with DFT. M3GNet was trained on MPF, and CHGNet and MACE-MP-0 "
+"on MPtrj. Compared with VASP reference calculations matched to the "
+"Materials Project settings, the models tended to underestimate force "
+"magnitudes in high-energy configurations, surface and point-defect "
+"energies, and migration barriers. In the phonon comparison, which used "
+"PhononDB PBEsol calculations without the nonanalytical correction as the "
+"reference, the highest frequencies were biased low. The squared frequency "
+"of a stable vibration corresponds to the mass-weighted curvature of the "
+"energy. The authors called this trend **softening** of the energy surface, "
+"related it to training data concentrated near equilibrium, and showed "
+"examples in which fine-tuning on a small number of high-energy "
+"configurations improved the force predictions."
+
+#: ../../md/mlip.rst:130
+msgid ""
+"平衡付近に偏った標本と正則化が重なると係数が事前分布の平均へ縮む例を、無次元の変位 :math:`x` に対する模型 "
+":math:`E=x^2+x^4` で見る。 二次項を既知として :math:`x^2+a x^4` をエネルギーに当てはめ、残差二乗和に罰則 "
+":math:`0.01a^2` を加える\\ :ref:`リッジ回帰<map>`\\ を使う。 最小点は "
+":math:`a=S/(S+0.01)`、:math:`S=\\sum_i x_i^8` である。原点近くの5点（0、±0.2、±0.4）では "
+"雑音のないデータだけなら :math:`a=1` と決まる。しかし :math:`S\\simeq0.00132` "
+"は罰則の係数0.01より小さく、係数はガウス事前分布の平均0に引き戻されて0.116に縮む。大変位側の±1を足すと0.995になる。 "
+"学習に使わなかった :math:`x=1.2` のエネルギーは1.681から3.503へ、真値3.514に近づく。 同じ点の曲率 "
+":math:`2+12ax^2` は4.01から19.19へ変わる（真値19.28）。二次項を与えたので原点の曲率は構成上2に固定される。 "
+"この模型が示すのは大変位側の過小評価であり、平衡付近のフォノンの軟化は表せない。実際の汎用モデルでこの罰則が働くかは分からない。Dengらは軟化の原因に学習データの偏りを挙げている。"
+msgstr ""
+"Consider the model :math:`E=x^2+x^4` for a dimensionless displacement "
+":math:`x` as an example in which samples concentrated near equilibrium, "
+"combined with regularization, shrink a coefficient toward the mean of the "
+"prior distribution. Treating the quadratic term as known, fit :math:`x^2+a "
+"x^4` to the energies with \\ :ref:`ridge regression <map>`\\ , which adds a "
+"penalty :math:`0.01a^2` to the sum of squared residuals. The minimum is at "
+":math:`a=S/(S+0.01)` with :math:`S=\\sum_i x_i^8`. With five points near the "
+"origin (0, ±0.2, ±0.4), noise-free data alone would fix :math:`a=1`. "
+"However, :math:`S\\simeq0.00132` is smaller than the penalty coefficient "
+"0.01, so the coefficient is pulled back toward the Gaussian prior mean of 0 "
+"and shrinks to 0.116. Adding ±1 on the large-displacement side gives 0.995. "
+"The energy at :math:`x=1.2`, which was not used in training, moves from "
+"1.681 to 3.503, closer to the true value 3.514. The curvature "
+":math:`2+12ax^2` at the same point changes from 4.01 to 19.19 (true value "
+"19.28). Because the quadratic term was given, the curvature at the origin "
+"is fixed at 2 by construction. This model shows underestimation on the "
+"large-displacement side and cannot represent phonon softening near "
+"equilibrium. Whether such a penalty acts in actual universal models is "
+"unknown. Deng et al. attribute the softening to bias in the training data."
+
+#: ../../md/mlip.rst:138
+msgid ""
+"`BaTiO₃の二重井戸 <https://example.quloud-platform.quemix.com/BaTiO3/total-"
+"energy-DFT-MLIP.html>`__\\ では、各手法の基準格子定数でCHGNetの井戸がOpenMXより浅い。 "
+"格子を広げるとSevenNetとFairChemの井戸はOpenMXより深くなり、CHGNetの深さがOpenMXに最も近くなる。 "
+"`Li₃PO₄の空孔形成エネルギー <https://example.quloud-platform.quemix.com/li3po4"
+"/vacancy-formation.html>`__\\ もOpenMXとの比較で、取り除くLiの化学ポテンシャルに依存する。 "
+"OpenMXの計算条件は各モデルの参照DFTと異なるため、この差をDengらが測った軟化の例とは判定できない。"
+msgstr ""
+"In the `BaTiO₃ double well "
+"<https://example.quloud-platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`__\\ "
+", the CHGNet well is shallower than the OpenMX well at each method's "
+"reference lattice constant. When the lattice is expanded, the SevenNet and "
+"FairChem wells become deeper than the OpenMX well, and the CHGNet depth "
+"comes closest to OpenMX. The `vacancy formation energy in Li₃PO₄ "
+"<https://example.quloud-platform.quemix.com/li3po4/vacancy-formation.html>`__\\ "
+" is also a comparison with OpenMX and depends on the chemical potential of "
+"the removed Li. Because the OpenMX calculation conditions differ from the "
+"reference DFT of each model, these differences cannot be identified as "
+"examples of the softening that Deng et al. measured."
+
+#: ../../md/mlip.rst:143
+msgid ""
+"Matbench Discovery [MlipRiebesell2025]_ "
+"は結晶の安定性の判定を主に評価し、総合点にはフォノンから求める格子熱伝導率の誤差も入る。 "
+"点欠陥、表面、移動障壁が目的なら、その性質を直接比較する必要がある。"
+msgstr ""
+"Matbench Discovery [MlipRiebesell2025]_ mainly evaluates the classification "
+"of crystal stability, and its combined score also includes the error in the "
+"lattice thermal conductivity obtained from phonons. If point defects, "
+"surfaces, or migration barriers are the target, those properties must be "
+"compared directly."
+
+#: ../../md/mlip.rst:149
+msgid "チェックポイント・タスク・D3の有無を記録する理由"
+msgstr "Why to Record the Checkpoint, the Task, and Whether D3 Is Added"
+
+#: ../../md/mlip.rst:151
+msgid ""
+"`BaTiO₃の相転移の比較 <https://example.quloud-"
+"platform.quemix.com/BaTiO3/phase_transition.html>`__\\ "
+"は、UMAについてチェックポイントと無機材料タスクを併記している。 "
+"再現には、学習済みの重みを特定するモデル名と版、タスク、追加の分散補正の有無、計算ソフトの版を残す。 "
+"これで同じ設定のエネルギー面を呼び出し、その上で目的の性質を検証できる。"
+msgstr ""
+"The `comparison of BaTiO₃ phase transitions "
+"<https://example.quloud-platform.quemix.com/BaTiO3/phase_transition.html>`__\\ "
+" lists both the checkpoint and the inorganic-materials task for UMA. For "
+"reproducibility, record the model name and version that identify the "
+"trained weights, the task, whether an additional dispersion correction was "
+"used, and the version of the calculation software. This makes it possible "
+"to call up the energy surface with the same settings and then validate the "
+"target property on it."
+
+#: ../../md/mlip.rst:159
 msgid "調べたい性質ごとに検証する"
 msgstr "Validating the Properties of Interest"
 
-#: ../../md/mlip.rst:80
+#: ../../md/mlip.rst:161
 msgid ""
 "参照データの一部を学習に使わず、モデルが見ていない構造でエネルギー・力・ "
 "応力の誤差を求める。同じ軌跡の近い時刻のフレームは似ているため、ランダムに 振り分けるだけでは、未知の相やひずみに対する性能を見積もりにくい。 "
@@ -192,7 +440,7 @@ msgstr ""
 "validation data from other trajectories or phases lets you assess "
 "predictions closer to the intended use."
 
-#: ../../md/mlip.rst:85
+#: ../../md/mlip.rst:166
 msgid ""
 "力の誤差を全原子で平均した値だけでは、似た相どうしの小さなエネルギー差や、 変位の方向によるエネルギー曲線の違いを捉えたかどうかは分からない。 "
 "相転移を目的とする場合は、用途に対応する量で検証する。"
@@ -203,49 +451,49 @@ msgstr ""
 "For a phase transition study, validate the model using quantities "
 "relevant to the transition."
 
-#: ../../md/mlip.rst:93
+#: ../../md/mlip.rst:174
 msgid "検証する量"
 msgstr "Validation quantity"
 
-#: ../../md/mlip.rst:94
+#: ../../md/mlip.rst:175
 msgid "分かること"
 msgstr "What it reveals"
 
-#: ../../md/mlip.rst:95
+#: ../../md/mlip.rst:176
 msgid "0 Kの相対エネルギー"
 msgstr "Relative energies at 0 K"
 
-#: ../../md/mlip.rst:96
+#: ../../md/mlip.rst:177
 msgid "各相の静的な安定性の順序とその差を捉えたか。"
 msgstr ""
 "Whether the model captures the static stability ranking of the phases and"
 " the energy differences between them."
 
-#: ../../md/mlip.rst:97
+#: ../../md/mlip.rst:178
 msgid "小変位・大変位でのエネルギー曲線"
 msgstr "Energy curves at small and large displacements"
 
-#: ../../md/mlip.rst:98
+#: ../../md/mlip.rst:179
 msgid "平衡付近の曲率と、大きな変形に対するエネルギー上昇を捉えたか。"
 msgstr ""
 "Whether the model captures the curvature near equilibrium and the energy "
 "increase at large deformations."
 
-#: ../../md/mlip.rst:99
+#: ../../md/mlip.rst:180
 msgid "昇温時に現れる相と見かけの転移温度"
 msgstr "Phases observed during heating and apparent transition temperatures"
 
-#: ../../md/mlip.rst:100
+#: ../../md/mlip.rst:181
 msgid "指定したセル・時間・温度条件で構造変化を再現したか。"
 msgstr ""
 "Whether the model reproduces structural changes under the specified cell,"
 " time, and temperature conditions."
 
-#: ../../md/mlip.rst:105
+#: ../../md/mlip.rst:186
 msgid "説明用の事例：BaTiO₃で三つの検証量を比べる"
 msgstr "Worked Example: Comparing Three Validation Quantities for BaTiO₃"
 
-#: ../../md/mlip.rst:107
+#: ../../md/mlip.rst:188
 msgid ""
 "BaTiO₃では、あるMLIPが静的な相の順位を再現しても、昇温軌跡に同じ相が "
 "現れるとは限らない。CHGNetの公開事例を使い、静的な順位、一つの変位に 沿ったエネルギー、昇温時の構造変化を順に比べる。"
@@ -256,7 +504,7 @@ msgstr ""
 "ranking, energy along one displacement, and structural changes during "
 "heating."
 
-#: ../../md/mlip.rst:111
+#: ../../md/mlip.rst:192
 msgid ""
 "**静的なエネルギー順位。** `BaTiO₃の安定基底状態 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/stability.html>`__ では、各相で最適化した格子を固定し、原子を緩和して0 "
@@ -274,7 +522,7 @@ msgstr ""
 "these conditions, the model ranked the rhombohedral phase lowest among "
 "the four structures."
 
-#: ../../md/mlip.rst:117
+#: ../../md/mlip.rst:198
 msgid ""
 "**変位に沿ったエネルギー。** `二重井戸ポテンシャル Part 1 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`__ "
@@ -296,7 +544,7 @@ msgstr ""
 "27% as deep as the OpenMX well. This ratio also reflects the difference "
 "between the lattice constants used by the two methods."
 
-#: ../../md/mlip.rst:125
+#: ../../md/mlip.rst:206
 msgid ""
 "井戸の深さと、中心付近の力の変化は独立に調べる。変位を :math:`x`、 小さい変位幅を :math:`\\Delta x` とする。:eq"
 ":`mlip-energy-derivatives`\\ で 力は負の一次微分なので、曲率は力の傾きからも得られる。"
@@ -307,7 +555,7 @@ msgstr ""
 "derivatives`\\ , the force is the negative first derivative of energy, so"
 " the curvature can also be found from the slope of the force:"
 
-#: ../../md/mlip.rst:129
+#: ../../md/mlip.rst:210
 #, python-brace-format
 msgid ""
 "\\begin{gathered}\n"
@@ -326,7 +574,7 @@ msgstr ""
 "    \\simeq-\\frac{F_x(+\\Delta x)-F_x(-\\Delta x)}{2\\Delta x}.\n"
 "\\end{gathered}"
 
-#: ../../md/mlip.rst:139
+#: ../../md/mlip.rst:220
 msgid ""
 "中心近くの変位点を追加すれば、小変位で力が戻す向きか、さらに押し出す向きかを "
 "判定できる。大きい変位点を追加すれば、井戸の外側でエネルギーが増える様子を 調べられる。極小の深さの比だけから曲率の比を求めることはできない。"
@@ -337,7 +585,7 @@ msgstr ""
 "wells. The ratio of well depths alone cannot determine the ratio of "
 "curvatures."
 
-#: ../../md/mlip.rst:143
+#: ../../md/mlip.rst:224
 msgid ""
 "二つの曲線の形がなぜ独立に変わるかを、無次元の変位 :math:`u` と 無次元のエネルギー :math:`w_1,w_2` "
 "で示す。第一の曲線に、中心と 極小ではゼロになる非負の項を足して第二の曲線を得る。"
@@ -347,7 +595,7 @@ msgstr ""
 ":math:`w_1,w_2`. Add a nonnegative term that vanishes at the center and "
 "at the minima of the first curve to obtain the second curve:"
 
-#: ../../md/mlip.rst:147
+#: ../../md/mlip.rst:228
 msgid ""
 "w_1(u)=-2u^2+u^4,\\qquad\n"
 "w_2(u)=w_1(u)+u^2(u^2-1)^2."
@@ -355,7 +603,7 @@ msgstr ""
 "w_1(u)=-2u^2+u^4,\\qquad\n"
 "w_2(u)=w_1(u)+u^2(u^2-1)^2."
 
-#: ../../md/mlip.rst:153
+#: ../../md/mlip.rst:234
 msgid ""
 "両曲線は :math:`u=0` で0、:math:`u=\\pm1` で :math:`-1` になる。 "
 "追加項は他の点でエネルギーを下げないので、極小の位置と深さはそのままである。 中心付近では追加項の主要部は :math:`u^2` "
@@ -372,7 +620,7 @@ msgstr ""
 "Equation :eq:`mlip-energy-curvature`\\  with :math:`\\Delta u=0.01` also "
 "gives curvatures of about −4.000 and −2.000, respectively."
 
-#: ../../md/mlip.rst:160
+#: ../../md/mlip.rst:241
 msgid ""
 "井戸の外側の :math:`u=2` では、第一の曲線は8、第二の曲線は44である。 "
 "中心の曲率、極小の深さ、大変位での壁は、変位曲線の別々の性質を表す。 ここでの関数は読み方を示す模型である。"
@@ -383,7 +631,7 @@ msgstr ""
 "displacement curves. These functions are an illustrative model for "
 "interpreting those properties."
 
-#: ../../md/mlip.rst:164
+#: ../../md/mlip.rst:245
 msgid ""
 ":numref:`fig-mlip-two-wells`\\ の左の拡大図では、中心付近の二つの曲線は "
 "曲がり方が違うが、両側の極小では重なる。右では変位の範囲を広げており、 井戸の外側では差がさらに大きくなる。実際のモデル比較でも、用途に応じて "
@@ -397,13 +645,13 @@ msgstr ""
 "as appropriate for the application to determine which features the models"
 " reproduce."
 
-#: ../../md/mlip.rst:169
+#: ../../md/mlip.rst:250
 msgid "中心の曲率と大変位でのエネルギーが違う二つの曲線が、同じ位置と深さの極小をもつ。"
 msgstr ""
 "Two curves with different curvature at the center and different energies "
 "at large displacements have minima at the same positions and depths."
 
-#: ../../md/mlip.rst:174
+#: ../../md/mlip.rst:255
 msgid "同じ深さの二重井戸。実線は第一の曲線、破線は第二の曲線。 左は中心付近、右は広い変位域を示す。丸印は両曲線に共通する極小。"
 msgstr ""
 "Double wells of equal depth. The solid line is the first curve, and the "
@@ -411,7 +659,7 @@ msgstr ""
 " center, and the right panel shows a wider displacement range. The "
 "circles mark the minima shared by both curves."
 
-#: ../../md/mlip.rst:177
+#: ../../md/mlip.rst:258
 msgid ""
 "**昇温時の構造変化。** `BaTiO₃の構造相転移 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/phase_transition.html>`__ では、Quloud "
@@ -432,11 +680,11 @@ msgstr ""
 "trajectory, finite-temperature fluctuations, relaxation times, and the "
 "model's forces and stresses influence the structural transitions."
 
-#: ../../md/mlip.rst:187
+#: ../../md/mlip.rst:268
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../md/mlip.rst:189
+#: ../../md/mlip.rst:270
 msgid ""
 "**参照と用途。** 参照DFTに近いエネルギー・力・応力は、学習したエネルギー面の "
 "再現性を示す。実験と比較するときは参照DFTの近似、有限温度の計算条件、 模型の適用範囲も差に含まれる。"
@@ -448,7 +696,7 @@ msgstr ""
 "finite-temperature calculation conditions, and the model's range of "
 "applicability."
 
-#: ../../md/mlip.rst:192
+#: ../../md/mlip.rst:273
 msgid ""
 "**小さい差の精度。** 全体で平均した学習誤差は、小さな相エネルギー差や特定方向の "
 "力の誤差を隠すことがある。相の順位なら同じ条件の相対エネルギー、歪みに対する 応答なら応力や弾性の変化を調べると、用途に関係する誤差が見える。 "
@@ -466,7 +714,7 @@ msgstr ""
 "configuration fixed removes the differences in atomic configuration that "
 "arise when the structures are relaxed separately."
 
-#: ../../md/mlip.rst:198
+#: ../../md/mlip.rst:279
 msgid ""
 "**昇温時の比較。** モデルの差を調べるには、セルサイズ、昇温速度、保持時間、 "
 "初期条件、判定法をそろえる。見かけの転移温度はこの比較の結果として扱い、 "
@@ -478,7 +726,7 @@ msgstr ""
 "outcome of this comparison. Finding the equilibrium boundary requires the"
 " free energy or a sufficiently relaxed distribution at each temperature."
 
-#: ../../md/mlip.rst:201
+#: ../../md/mlip.rst:282
 msgid ""
 "**構造の適用範囲。** `Li₃PO₄の大規模構造とRDF <https://example.quloud-"
 "platform.quemix.com/li3po4/large-structure-rdf.html>`__ "
@@ -493,15 +741,15 @@ msgstr ""
 "lattice constants. Differences in density or coordination can reveal "
 "differences between models that crystal accuracy alone does not capture."
 
-#: ../../md/mlip.rst:208
+#: ../../md/mlip.rst:291
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../md/mlip.rst:210
+#: ../../md/mlip.rst:293
 msgid ":ref:`apparent-transition-temperature`"
 msgstr ":ref:`apparent-transition-temperature`"
 
-#: ../../md/mlip.rst:211
+#: ../../md/mlip.rst:294
 msgid ""
 "`BaTiO₃の二重井戸ポテンシャルの比較 <https://example.quloud-platform.quemix.com/BaTiO3"
 "/total-energy-DFT-MLIP.html>`__"
@@ -509,11 +757,11 @@ msgstr ""
 "`Comparison of BaTiO₃ Double-Well Potentials <https://example.quloud-"
 "platform.quemix.com/BaTiO3/total-energy-DFT-MLIP.html>`__"
 
-#: ../../md/mlip.rst:214
+#: ../../md/mlip.rst:299
 msgid "参考文献"
 msgstr "References"
 
-#: ../../md/mlip.rst:216
+#: ../../md/mlip.rst:301
 msgid ""
 "J. Behler and M. Parrinello, *Phys. Rev. Lett.* **98**, 146401 (2007). "
 "`doi:10.1103/PhysRevLett.98.146401 "
@@ -523,7 +771,7 @@ msgstr ""
 "`doi:10.1103/PhysRevLett.98.146401 "
 "<https://doi.org/10.1103/PhysRevLett.98.146401>`_."
 
-#: ../../md/mlip.rst:219
+#: ../../md/mlip.rst:304
 msgid ""
 "R. Drautz, *Phys. Rev. B* **99**, 014104 (2019). "
 "`doi:10.1103/PhysRevB.99.014104 "
@@ -533,7 +781,7 @@ msgstr ""
 "`doi:10.1103/PhysRevB.99.014104 "
 "<https://doi.org/10.1103/PhysRevB.99.014104>`_."
 
-#: ../../md/mlip.rst:221
+#: ../../md/mlip.rst:306
 msgid ""
 "I. Batatia, D. P. Kovács, G. Simm, C. Ortner, and G. Csányi, *Adv. Neural"
 " Inf. Process. Syst.* **35**, 11423–11436 (2022). "
@@ -542,4 +790,78 @@ msgstr ""
 "I. Batatia, D. P. Kovács, G. Simm, C. Ortner, and G. Csányi, *Adv. Neural"
 " Inf. Process. Syst.* **35**, 11423–11436 (2022). "
 "`doi:10.52202/068431-0830 <https://doi.org/10.52202/068431-0830>`_."
+
+#: ../../md/mlip.rst:309
+msgid ""
+"B. Deng et al., *Nat. Mach. Intell.* **5**, 1031–1041 (2023). "
+"`doi:10.1038/s42256-023-00716-3 "
+"<https://doi.org/10.1038/s42256-023-00716-3>`__."
+msgstr ""
+"B. Deng et al., *Nat. Mach. Intell.* **5**, 1031–1041 (2023). "
+"`doi:10.1038/s42256-023-00716-3 "
+"<https://doi.org/10.1038/s42256-023-00716-3>`__."
+
+#: ../../md/mlip.rst:311
+msgid ""
+"L. Barroso-Luque et al., *Nat. Comput. Sci.* **6**, 642–652 (2026). "
+"`doi:10.1038/s43588-026-00996-w "
+"<https://doi.org/10.1038/s43588-026-00996-w>`__."
+msgstr ""
+"L. Barroso-Luque et al., *Nat. Comput. Sci.* **6**, 642–652 (2026). "
+"`doi:10.1038/s43588-026-00996-w "
+"<https://doi.org/10.1038/s43588-026-00996-w>`__."
+
+#: ../../md/mlip.rst:313
+msgid ""
+"Y. Park et al., *J. Chem. Theory Comput.* **20**, 4857–4868 (2024). "
+"`doi:10.1021/acs.jctc.4c00190 "
+"<https://doi.org/10.1021/acs.jctc.4c00190>`__."
+msgstr ""
+"Y. Park et al., *J. Chem. Theory Comput.* **20**, 4857–4868 (2024). "
+"`doi:10.1021/acs.jctc.4c00190 <https://doi.org/10.1021/acs.jctc.4c00190>`__."
+
+#: ../../md/mlip.rst:315
+msgid ""
+"J. Kim et al., *J. Am. Chem. Soc.* **147**, 1042–1054 (2025). "
+"`doi:10.1021/jacs.4c14455 <https://doi.org/10.1021/jacs.4c14455>`__."
+msgstr ""
+"J. Kim et al., *J. Am. Chem. Soc.* **147**, 1042–1054 (2025). "
+"`doi:10.1021/jacs.4c14455 <https://doi.org/10.1021/jacs.4c14455>`__."
+
+#: ../../md/mlip.rst:317
+msgid ""
+"B. M. Wood et al., *Adv. Neural Inf. Process. Syst.* **38**, "
+"143528–143564 (2025). `doi:10.52202/085713-4310 "
+"<https://doi.org/10.52202/085713-4310>`__."
+msgstr ""
+"B. M. Wood et al., *Adv. Neural Inf. Process. Syst.* **38**, 143528–143564 "
+"(2025). `doi:10.52202/085713-4310 <https://doi.org/10.52202/085713-4310>`__."
+
+#: ../../md/mlip.rst:319
+msgid ""
+"I. Batatia et al., *J. Chem. Phys.* **163**, 184110 (2025). "
+"`doi:10.1063/5.0297006 <https://doi.org/10.1063/5.0297006>`__."
+msgstr ""
+"I. Batatia et al., *J. Chem. Phys.* **163**, 184110 (2025). "
+"`doi:10.1063/5.0297006 <https://doi.org/10.1063/5.0297006>`__."
+
+#: ../../md/mlip.rst:321
+msgid ""
+"B. Deng et al., *npj Comput. Mater.* **11**, 9 (2025). "
+"`doi:10.1038/s41524-024-01500-6 "
+"<https://doi.org/10.1038/s41524-024-01500-6>`__."
+msgstr ""
+"B. Deng et al., *npj Comput. Mater.* **11**, 9 (2025). "
+"`doi:10.1038/s41524-024-01500-6 "
+"<https://doi.org/10.1038/s41524-024-01500-6>`__."
+
+#: ../../md/mlip.rst:323
+msgid ""
+"J. Riebesell et al., *Nat. Mach. Intell.* **7**, 836–847 (2025). "
+"`doi:10.1038/s42256-025-01055-1 "
+"<https://doi.org/10.1038/s42256-025-01055-1>`__."
+msgstr ""
+"J. Riebesell et al., *Nat. Mach. Intell.* **7**, 836–847 (2025). "
+"`doi:10.1038/s42256-025-01055-1 "
+"<https://doi.org/10.1038/s42256-025-01055-1>`__."
 

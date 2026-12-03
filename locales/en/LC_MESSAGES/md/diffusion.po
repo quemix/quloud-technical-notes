@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 13:09+0900\n"
+"POT-Creation-Date: 2026-12-03 15:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -476,19 +476,22 @@ msgid ""
 "**傾きの不確かさ。**\\ 隣り合うラグで使う軌跡は重なり、MSDの点どうしは相関する。 "
 "各点が独立と仮定した直線回帰の標準誤差は、この相関を取りこぼす [DiffMcCluskey2025]_。 "
 "独立に平衡化した複数の軌跡からそれぞれの傾きを求めると、その散らばりで有限の観測時間による "
-"不確かさを評価できる。構造、ポテンシャル、セルサイズなどの選択による差は、同じ計算条件内の ばらつきとは別に扱う。"
+"不確かさを評価できる。構造、ポテンシャル、セルサイズなどの選択による差は、同じ計算条件内の ばらつきとは別に扱う。 同じ軌跡から得た点の\\ "
+":ref:`共分散を傾きに伝播する方法<error-propagation>`\\ でも、点どうしの対応を保てる。"
 msgstr ""
 "**Uncertainty in the slope.**\\  The parts of the trajectory used at "
 "neighboring lag times overlap, so the MSD points are correlated. The "
 "standard error from a linear regression that assumes independent points "
 "misses this correlation [DiffMcCluskey2025]_. If you obtain a slope from "
-"each of several trajectories after independent equilibration, their "
-"scatter can be used to estimate the uncertainty due to finite observation"
-" time. Treat differences due to choices such as structure, potential, or "
-"cell size separately from the scatter under the same calculation "
-"conditions."
+"each of several trajectories after independent equilibration, their scatter "
+"can be used to estimate the uncertainty due to finite observation time. "
+"Treat differences due to choices such as structure, potential, or cell size "
+"separately from the scatter under the same calculation conditions. For "
+"points from the same trajectory, \\ :ref:`propagating their covariances to "
+"the slope <error-propagation>`\\  also keeps track of how the points are "
+"related."
 
-#: ../../md/diffusion.rst:212
+#: ../../md/diffusion.rst:213
 #, python-brace-format
 msgid ""
 "**空孔の割合と組成。**\\ イオンが占められる位置のうち、空いているものを空孔と呼ぶ。 "
@@ -516,18 +519,18 @@ msgstr ""
 "model can affect the difference in diffusion coefficients, so match the "
 "composition and preparation conditions to isolate the effect of size."
 
-#: ../../md/diffusion.rst:223
+#: ../../md/diffusion.rst:224
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../md/diffusion.rst:225
+#: ../../md/diffusion.rst:226
 msgid ":ref:`動径分布関数<radial-distribution-function>`\\ は、同じ時刻の原子対の距離を集計して局所構造を調べる。"
 msgstr ""
 "The :ref:`radial distribution function <radial-distribution-function>`\\"
 "  characterizes local structure by counting pair distances at the same "
 "instant."
 
-#: ../../md/diffusion.rst:226
+#: ../../md/diffusion.rst:227
 msgid ""
 "`Liの平均二乗変位 <https://example.quloud-platform.quemix.com/li3po4/lithium-"
 "msd.html>`__ と `大規模モデルのLi拡散係数 <https://example.quloud-"
@@ -540,11 +543,11 @@ msgstr ""
 "platform.quemix.com/li3po4/large-model-diffusivity.html>`__ compare "
 "Li₃PO₄ MD trajectories with experiments [RdfLiPhosphate]_."
 
-#: ../../md/diffusion.rst:231
+#: ../../md/diffusion.rst:232
 msgid "参考文献"
 msgstr "References"
 
-#: ../../md/diffusion.rst:233
+#: ../../md/diffusion.rst:234
 msgid ""
 "A. R. McCluskey, S. W. Coles, and B. J. Morgan, “Accurate Estimation of "
 "Diffusion Coefficients and their Uncertainties from Computer Simulation,”"
@@ -558,7 +561,7 @@ msgstr ""
 "`doi:10.1021/acs.jctc.4c01249 "
 "<https://doi.org/10.1021/acs.jctc.4c01249>`__."
 
-#: ../../md/diffusion.rst:237
+#: ../../md/diffusion.rst:238
 msgid ""
 "N. Kuwata, X. Lu, T. Miyazaki, Y. Iwai, T. Tanabe, and J. Kawamura, "
 "“Lithium diffusion coefficient in amorphous lithium phosphate thin films "
@@ -574,7 +577,7 @@ msgstr ""
 "`doi:10.1016/j.ssi.2016.06.015 "
 "<https://doi.org/10.1016/j.ssi.2016.06.015>`__."
 
-#: ../../md/diffusion.rst:241
+#: ../../md/diffusion.rst:242
 msgid ""
 "J. D. Howard and N. A. W. Holzwarth, “Analysis of the statistical and "
 "convergence properties of ionic transport coefficients with application "

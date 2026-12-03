@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Quloud Technical Notes 2025.8.25\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 13:10+0900\n"
+"POT-Creation-Date: 2026-12-03 15:24+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -143,13 +143,14 @@ msgid ""
 "実験値や参照計算に合わせる。関数を評価するだけなので計算量は一般に小さい。 適用範囲は、関数の形とパラメータを調整した構造や組成で決まる。 "
 "点電荷が周期像から受ける力は、\\ :ref:`Ewald和やPME<long-range-electrostatics>`\\ で評価できる。"
 msgstr ""
-"With an **empirical potential**, you specify a function of quantities such "
-"as interatomic distances and bond angles and fit its parameters to "
-"experimental values or reference calculations. Evaluating the function is "
-"generally inexpensive. Its range of applicability depends on the functional "
-"form and the structures and compositions used to fit the parameters. The "
-"forces that point charges receive from periodic images can be evaluated "
-"with :ref:`Ewald summation or PME <long-range-electrostatics>`."
+"With an **empirical potential**, you specify a function of quantities "
+"such as interatomic distances and bond angles and fit its parameters to "
+"experimental values or reference calculations. Evaluating the function is"
+" generally inexpensive. Its range of applicability depends on the "
+"functional form and the structures and compositions used to fit the "
+"parameters. The forces that point charges receive from periodic images "
+"can be evaluated with :ref:`Ewald summation or PME <long-range-"
+"electrostatics>`."
 
 #: ../../md/ensembles.rst:67
 msgid ""
@@ -401,15 +402,19 @@ msgstr "Equilibration and the Production Period"
 #: ../../md/ensembles.rst:169
 msgid ""
 "初期条件の影響を減らすため、計算の始めに平衡化の区間を設ける。温度が先に 安定しても、密度や結晶の変形の緩和にはさらに時間がかかる場合がある。 "
-"測定の開始時刻を決める際は、目的の量について平均や揺らぎが時間とともに 系統的に変わっていないかを見る。"
+"測定の開始時刻を決める際は、目的の量について平均や揺らぎが時間とともに 系統的に変わっていないかを見る。 過渡を捨てて失う標本との兼ね合いは、\\"
+" :ref:`測定開始時刻と有効標本数<equilibration-detection>`\\ の関係から評価できる。"
 msgstr ""
-"Begin with an equilibration period to reduce the influence of the initial"
-" conditions. Even after the temperature stabilizes, the density or "
-"crystal deformation may take longer to relax. To decide when to begin the"
-" production period, check whether the mean or fluctuations of the "
-"quantity of interest are still changing systematically over time."
+"Begin with an equilibration period to reduce the influence of the initial "
+"conditions. Even after the temperature stabilizes, the density or crystal "
+"deformation may take longer to relax. To decide when to begin the "
+"production period, check whether the mean or fluctuations of the quantity "
+"of interest are still changing systematically over time. The trade-off "
+"against the samples lost by discarding the transient can be assessed from "
+"the relation between \\ :ref:`the start of the production period and the "
+"effective sample size <equilibration-detection>`\\ ."
 
-#: ../../md/ensembles.rst:174
+#: ../../md/ensembles.rst:175
 msgid ""
 "平衡化後も時刻が近い観測値は互いに似通う。多数のフレームを保存しても、 独立な観測の数は同じ割合で増えない。軌跡をブロックに分け、ブロックの "
 "長さを延ばしながら平均のばらつきを評価すると、時刻間の相関を無視して 不確かさを小さく見積もることを避けられる "
@@ -422,11 +427,11 @@ msgstr ""
 "increase the block length. This helps avoid underestimating uncertainty "
 "by ignoring correlations between times [MdFlyvbjerg1989]_."
 
-#: ../../md/ensembles.rst:182
+#: ../../md/ensembles.rst:183
 msgid "計算事例での使い分け"
 msgstr "Choosing a Method in the Calculation Examples"
 
-#: ../../md/ensembles.rst:184
+#: ../../md/ensembles.rst:185
 msgid ""
 "`気体のモル体積 <https://example.quloud-"
 "platform.quemix.com/gas_laws/argon_molar_volume.html>`__ では、温度と体積を指定して\\ "
@@ -437,7 +442,7 @@ msgstr ""
 " and volume are specified to obtain the :ref:`average pressure <gas-"
 "pressure>`. Under NVT, with a thermostat, the pressure is the response."
 
-#: ../../md/ensembles.rst:186
+#: ../../md/ensembles.rst:187
 msgid ""
 "`CO₂の赤外スペクトル <https://example.quloud-"
 "platform.quemix.com/co2_ir/ir_spectrum.html>`__ では、熱浴を外したNVEの軌跡から\\ "
@@ -451,7 +456,7 @@ msgstr ""
 "motion and lets us examine how the energy supplied through initial "
 "velocities appears as vibrations."
 
-#: ../../md/ensembles.rst:189
+#: ../../md/ensembles.rst:190
 msgid ""
 "`BaTiO₃の構造相転移 <https://example.quloud-"
 "platform.quemix.com/BaTiO3/phase_transition.html>`__ "
@@ -465,11 +470,11 @@ msgstr ""
 "temperature changes over time. Evaluating equilibrium at each temperature"
 " requires accounting for the hold time and structural relaxation."
 
-#: ../../md/ensembles.rst:197
+#: ../../md/ensembles.rst:198
 msgid "説明用の事例：時間刻みと振動子"
 msgstr "Worked Example: Time Step and a Harmonic Oscillator"
 
-#: ../../md/ensembles.rst:199
+#: ../../md/ensembles.rst:200
 #, python-brace-format
 msgid ""
 "時間刻みを選ぶ目安は、追いたい最速の振動を1周期あたり何回更新できるかである。 1次元調和振動子 :math:`m\\ddot "
@@ -483,7 +488,7 @@ msgstr ""
 "using Equation \\ :eq:`md-velocity-verlet`\\ . Let :math:`\\tau_{\\rm "
 "osc}=2\\pi/\\omega` be the exact period."
 
-#: ../../md/ensembles.rst:204
+#: ../../md/ensembles.rst:205
 msgid ""
 ":math:`h=\\omega\\Delta t`、:math:`X=x/x_0`、:math:`W=v/(\\omega x_0)` "
 "とおく。半ステップの速度を位置の式へ代入し、更新後の位置を使って速度を求めると、 次の時刻の :math:`(X',W')` は"
@@ -493,7 +498,7 @@ msgstr ""
 " using the updated position to calculate the velocity gives the next "
 "state :math:`(X',W')`:"
 
-#: ../../md/ensembles.rst:208
+#: ../../md/ensembles.rst:209
 msgid ""
 "X'=(1-h^2/2)X+hW,\\qquad\n"
 "W'=(1-h^2/2)W-h(1-h^2/4)X"
@@ -501,7 +506,7 @@ msgstr ""
 "X'=(1-h^2/2)X+hW,\\qquad\n"
 "W'=(1-h^2/2)W-h(1-h^2/4)X"
 
-#: ../../md/ensembles.rst:214
+#: ../../md/ensembles.rst:215
 msgid ""
 "である。この更新で :math:`W^2+(1-h^2/4)X^2` は保存される。 :math:`0<h<2` "
 "では軌道が有界で、1ステップあたりの位相の進みは :math:`\\arccos(1-h^2/2)` になる。全エネルギーを初期値 "
@@ -515,61 +520,61 @@ msgstr ""
 "conditions, :math:`(E-E_0)/E_0=(h^2/4)(X^2-1)`. The amplitude of the "
 "total energy fluctuations is proportional to the square of the time step."
 
-#: ../../md/ensembles.rst:221
+#: ../../md/ensembles.rst:222
 msgid "厳密な周期を分割して10周期ぶん積分した結果"
 msgstr ""
 "Results of integrating over 10 exact periods with different numbers of "
 "steps per period."
 
-#: ../../md/ensembles.rst:226
+#: ../../md/ensembles.rst:227
 msgid "1周期の刻み数"
 msgstr "Steps per period"
 
-#: ../../md/ensembles.rst:227
+#: ../../md/ensembles.rst:228
 msgid "全エネルギーの最大相対偏差"
 msgstr "Maximum relative deviation in total energy"
 
-#: ../../md/ensembles.rst:228
+#: ../../md/ensembles.rst:229
 msgid "数値的な周期／厳密な周期"
 msgstr "Numerical period / exact period"
 
-#: ../../md/ensembles.rst:229
+#: ../../md/ensembles.rst:230
 msgid "50"
 msgstr "50"
 
-#: ../../md/ensembles.rst:230
+#: ../../md/ensembles.rst:231
 msgid "0.395%"
 msgstr "0.395%"
 
-#: ../../md/ensembles.rst:231
+#: ../../md/ensembles.rst:232
 msgid "0.9993"
 msgstr "0.9993"
 
-#: ../../md/ensembles.rst:232
+#: ../../md/ensembles.rst:233
 msgid "20"
 msgstr "20"
 
-#: ../../md/ensembles.rst:233
+#: ../../md/ensembles.rst:234
 msgid "2.467%"
 msgstr "2.467%"
 
-#: ../../md/ensembles.rst:234
+#: ../../md/ensembles.rst:235
 msgid "0.9959"
 msgstr "0.9959"
 
-#: ../../md/ensembles.rst:235
+#: ../../md/ensembles.rst:236
 msgid "10"
 msgstr "10"
 
-#: ../../md/ensembles.rst:236
+#: ../../md/ensembles.rst:237
 msgid "9.868%"
 msgstr "9.868%"
 
-#: ../../md/ensembles.rst:237
+#: ../../md/ensembles.rst:238
 msgid "0.9831"
 msgstr "0.9831"
 
-#: ../../md/ensembles.rst:239
+#: ../../md/ensembles.rst:240
 msgid ""
 "この振動子では1周期を20分割しても、エネルギーは最大約2.5%ずれる。 :numref:`fig-md-verlet-step`\\ "
 "では、刻みが粗いと変動幅が広がる。 数値的な周期も短くなるため、変動幅に加えて、観測したい振動数の変化も 刻み選びの手がかりになる。"
@@ -580,24 +585,24 @@ msgstr ""
 "consider both the amplitude of the deviations and the change in the "
 "frequency of interest when choosing the time step."
 
-#: ../../md/ensembles.rst:244
+#: ../../md/ensembles.rst:245
 msgid "周期を50、20、10分割したときの相対エネルギーの時系列。10分割が最も大きく変動する。"
 msgstr ""
 "Relative energy deviation over time for 50, 20, and 10 steps per period. "
 "The fluctuations are largest with 10 steps per period."
 
-#: ../../md/ensembles.rst:249
+#: ../../md/ensembles.rst:250
 msgid "はじめの3周期での全エネルギーのずれ。横軸は厳密な周期で割った時刻。 実線、破線、一点鎖線は1周期あたり50、20、10ステップを表す。"
 msgstr ""
 "Deviation in total energy over the first three periods. The horizontal "
 "axis gives time divided by the exact period. The solid, dashed, and dash-"
 "dot lines show 50, 20, and 10 steps per period, respectively."
 
-#: ../../md/ensembles.rst:255
+#: ../../md/ensembles.rst:256
 msgid "説明用の事例：粒子数による温度の揺らぎ"
 msgstr "Worked Example: Temperature Fluctuations and Particle Count"
 
-#: ../../md/ensembles.rst:257
+#: ../../md/ensembles.rst:258
 #, python-brace-format
 msgid ""
 "正準分布では、温度制御が適切でも、小さい系ほど瞬間の温度が大きく揺らぐ。 独立な二次形式の運動自由度が :math:`f` "
@@ -612,7 +617,7 @@ msgstr ""
 "variances, convert to temperature using Equation :eq:`md-kinetic-"
 "temperature`\\ , and divide the resulting standard deviation by the mean:"
 
-#: ../../md/ensembles.rst:262
+#: ../../md/ensembles.rst:263
 msgid ""
 "\\frac{\\operatorname{SD}(T_{\\rm kin})}{T}\n"
 "=\\frac{\\sqrt{f(k_{\\rm B}T)^2/2}}{f k_{\\rm B}T/2}\n"
@@ -622,7 +627,7 @@ msgstr ""
 "=\\frac{\\sqrt{f(k_{\\rm B}T)^2/2}}{f k_{\\rm B}T/2}\n"
 "=\\sqrt{\\frac{2}{f}}."
 
-#: ../../md/ensembles.rst:269
+#: ../../md/ensembles.rst:270
 msgid ""
 "3次元で重心運動だけを除くなら :math:`f=3N-3` となる。:math:`N=32,256,2048` "
 "に対する相対標準偏差は、順に14.66%、5.11%、1.80%である。 全自由度を数える場合の導出は\\ "
@@ -636,11 +641,11 @@ msgstr ""
 "mean temperature depends on correlations between times as well as on the "
 "instantaneous temperature fluctuations."
 
-#: ../../md/ensembles.rst:277
+#: ../../md/ensembles.rst:278
 msgid "解釈と限界"
 msgstr "Interpretation and Limitations"
 
-#: ../../md/ensembles.rst:279
+#: ../../md/ensembles.rst:280
 msgid ""
 "**刻みの収束。** 調和振動子の変動幅は一つの振動と積分法から得た目安である。 実際の系は速い衝突や\\ :ref:`拘束<md-"
 "constraints>`、電子状態の数値誤差も含む。刻みを半分にして、 エネルギーの一方向のずれと、目的の振動数や圧力の両方が変わるかを見る。"
@@ -653,7 +658,7 @@ msgstr ""
 "changes in both the one-directional energy drift and the observable of "
 "interest, such as frequency or pressure."
 
-#: ../../md/ensembles.rst:282
+#: ../../md/ensembles.rst:283
 msgid ""
 "**平衡分布と時間相関。** 正準分布を再現するサーモスタットでも、摩擦や 温度調整は軌跡の時間相関を変えうる。振動スペクトルと平衡平均では、 "
 "同じ温度制御が適切かを別々に判断する。"
@@ -664,7 +669,7 @@ msgstr ""
 "trajectory. Assess separately whether the same thermostat is suitable for"
 " vibrational spectra and for equilibrium averages."
 
-#: ../../md/ensembles.rst:285
+#: ../../md/ensembles.rst:286
 msgid ""
 "**観測時間。** 温度の揺らぎが理論値に近い場合でも、相の切り替わりなど 遅い過程を観測できたかは別に評価する。初期構造を変えた軌跡を比べると、"
 " 一つの構造にとどまったために平均が安定して見える場合を見分けられる。"
@@ -675,23 +680,23 @@ msgstr ""
 "start from different structures can reveal when an average appears stable"
 " because the system stayed in a single structure."
 
-#: ../../md/ensembles.rst:292
+#: ../../md/ensembles.rst:293
 msgid "関連資料"
 msgstr "Related Materials"
 
-#: ../../md/ensembles.rst:294
+#: ../../md/ensembles.rst:295
 msgid ":ref:`temperature`"
 msgstr ":ref:`temperature`"
 
-#: ../../md/ensembles.rst:295
+#: ../../md/ensembles.rst:296
 msgid ":ref:`周期境界条件<pbc-allowed-wavevectors>`"
 msgstr ":ref:`Periodic Boundary Conditions <pbc-allowed-wavevectors>`"
 
-#: ../../md/ensembles.rst:300
+#: ../../md/ensembles.rst:301
 msgid "参考文献"
 msgstr "References"
 
-#: ../../md/ensembles.rst:302
+#: ../../md/ensembles.rst:303
 msgid ""
 "W. C. Swope et al., *J. Chem. Phys.* **76**, 637–649 (1982). "
 "`doi:10.1063/1.442716 <https://doi.org/10.1063/1.442716>`_."
@@ -699,7 +704,7 @@ msgstr ""
 "W. C. Swope et al., *J. Chem. Phys.* **76**, 637–649 (1982). "
 "`doi:10.1063/1.442716 <https://doi.org/10.1063/1.442716>`_."
 
-#: ../../md/ensembles.rst:304
+#: ../../md/ensembles.rst:305
 msgid ""
 "H. C. Andersen, *J. Chem. Phys.* **72**, 2384–2393 (1980). "
 "`doi:10.1063/1.439486 <https://doi.org/10.1063/1.439486>`_."
@@ -707,7 +712,7 @@ msgstr ""
 "H. C. Andersen, *J. Chem. Phys.* **72**, 2384–2393 (1980). "
 "`doi:10.1063/1.439486 <https://doi.org/10.1063/1.439486>`_."
 
-#: ../../md/ensembles.rst:306
+#: ../../md/ensembles.rst:307
 msgid ""
 "G. Bussi, D. Donadio, and M. Parrinello, *J. Chem. Phys.* **126**, 014101"
 " (2007). `doi:10.1063/1.2408420 <https://doi.org/10.1063/1.2408420>`_."
@@ -715,7 +720,7 @@ msgstr ""
 "G. Bussi, D. Donadio, and M. Parrinello, *J. Chem. Phys.* **126**, 014101"
 " (2007). `doi:10.1063/1.2408420 <https://doi.org/10.1063/1.2408420>`_."
 
-#: ../../md/ensembles.rst:308
+#: ../../md/ensembles.rst:309
 msgid ""
 "H. J. C. Berendsen, J. P. M. Postma, W. F. van Gunsteren, A. DiNola, and "
 "J. R. Haak, *J. Chem. Phys.* **81**, 3684–3690 (1984). "
@@ -725,7 +730,7 @@ msgstr ""
 "J. R. Haak, *J. Chem. Phys.* **81**, 3684–3690 (1984). "
 "`doi:10.1063/1.448118 <https://doi.org/10.1063/1.448118>`_."
 
-#: ../../md/ensembles.rst:311
+#: ../../md/ensembles.rst:312
 msgid ""
 "B. Leimkuhler and C. Matthews, *Appl. Math. Res. Express* **2013**, 34–56"
 " (2013). `doi:10.1093/amrx/abs010 "
@@ -735,7 +740,7 @@ msgstr ""
 " (2013). `doi:10.1093/amrx/abs010 "
 "<https://doi.org/10.1093/amrx/abs010>`_."
 
-#: ../../md/ensembles.rst:314
+#: ../../md/ensembles.rst:315
 msgid ""
 "W. G. Hoover, *Phys. Rev. A* **31**, 1695–1697 (1985). "
 "`doi:10.1103/PhysRevA.31.1695 "
@@ -745,7 +750,7 @@ msgstr ""
 "`doi:10.1103/PhysRevA.31.1695 "
 "<https://doi.org/10.1103/PhysRevA.31.1695>`_."
 
-#: ../../md/ensembles.rst:316
+#: ../../md/ensembles.rst:317
 msgid ""
 "M. Parrinello and A. Rahman, *J. Appl. Phys.* **52**, 7182–7190 (1981). "
 "`doi:10.1063/1.328693 <https://doi.org/10.1063/1.328693>`_."
@@ -753,7 +758,7 @@ msgstr ""
 "M. Parrinello and A. Rahman, *J. Appl. Phys.* **52**, 7182–7190 (1981). "
 "`doi:10.1063/1.328693 <https://doi.org/10.1063/1.328693>`_."
 
-#: ../../md/ensembles.rst:318
+#: ../../md/ensembles.rst:319
 msgid ""
 "H. Flyvbjerg and H. G. Petersen, *J. Chem. Phys.* **91**, 461–466 (1989)."
 " `doi:10.1063/1.457480 <https://doi.org/10.1063/1.457480>`_."
@@ -761,7 +766,7 @@ msgstr ""
 "H. Flyvbjerg and H. G. Petersen, *J. Chem. Phys.* **91**, 461–466 (1989)."
 " `doi:10.1063/1.457480 <https://doi.org/10.1063/1.457480>`_."
 
-#: ../../md/ensembles.rst:320
+#: ../../md/ensembles.rst:321
 msgid ""
 "R. Car and M. Parrinello, “Unified Approach for Molecular Dynamics and "
 "Density-Functional Theory,” *Phys. Rev. Lett.* **55**, 2471–2474 (1985). "
