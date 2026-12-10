@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'Quloud Technical Notes'
-copyright = '2026, Quemix inc'
+copyright = '2026, Quemix Inc'
 author = 'Jun-Ichi Iwata'
 version = '2025.8.25'
 
@@ -66,7 +66,7 @@ quloud_partner_sites = {
     quloud_examples_baseurl: quloud_examples_baseurl + 'en/published.json',
 }
 html_static_path = ['_static']
-html_css_files = ['custom.css', 'language-switcher.css']
+html_css_files = ['quemix-brand.css', 'custom.css', 'language-switcher.css']
 # 試し用: QULOUD_PLAIN_KEYWORD_LINKS=1 で、文中のキーワードのリンクを本文と同じ色にする（ホバーでリンクの色）。
 # 既定（公開サイト）は、どのリンクも下線なしのリンクの色。
 if os.environ.get('QULOUD_PLAIN_KEYWORD_LINKS'):
@@ -91,10 +91,21 @@ link_kinds_autolink_exclude = [
     # 英語で別の意味にもなる語（integration domain など）。
     'domain',
 ]
+# Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html、計算事例と共通）のサイトごとの値。
+html_context = {
+    'quemix_utm_source': 'quloud-technical-notes',
+    'quemix_card_text': (
+        'Quloud is a cloud platform for running first-principles calculations and molecular dynamics.'
+        if language == 'en' else
+        'Quloudは、第一原理計算や分子動力学をクラウドで実行できる計算プラットフォームです。'
+    ),
+}
 html_js_files = ['js/language-switcher.js']
 html_title = project
 html_sidebars = {'index': []}
 html_theme_options = {
+    'navbar_center': ['navbar-nav', 'quloud-navbar-link'],
+    'article_footer_items': ['quloud-card-top'],
     'navbar_end': ['theme-switcher', 'language-switcher', 'navbar-icon-links'],
     'navigation_depth': 2,
     'search_bar_text': 'Search Technical Notes' if language == 'en' else '技術ノートを検索',
@@ -110,9 +121,9 @@ html_theme_options = {
     ],
     # Five volumes plus the external link; the default (5) would hide one under "More".
     'header_links_before_dropdown': 6,
-    # Same footer as quloud-examples: copyright only, without the Sphinx/theme credits.
+    # Same footer as quloud-examples: copyright and a link to the Quemix website, without the Sphinx/theme credits.
     'footer_start': ['copyright'],
-    'footer_end': [],
+    'footer_end': ['quloud-footer'],
 }
 
 

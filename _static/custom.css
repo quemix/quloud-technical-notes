@@ -25,6 +25,128 @@
     font-weight: 700;
 }
 
+/* 巻の一覧（.book-list）のカードにそろえて、トップ末尾のQuloudの案内カード（quloud-card-top.html）の枠・角・背景・余白・文字を決める。
+   カードの上は一覧の行の間隔（1rem）だけあける。一覧（ul）の下の余白が既に1remあるので、カード自身の上の余白は付けず、
+   テーマが本文末尾（.bd-footer-article）の上に付ける余白（幅1200px以上で2rem強、992〜1199pxで3.5rem強）も打ち消す。 */
+.bd-footer-article:has(.quloud-card) {
+    margin-top: 0;
+}
+
+.bd-footer-article .quloud-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--pst-color-border);
+    border-radius: 0.5rem;
+    background: var(--pst-color-surface);
+}
+
+.bd-footer-article .quloud-card > p {
+    margin: 0;
+}
+
+.bd-footer-article .quloud-card > p:first-child {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+/* 本文（.bd-article）の外にあるので、テーマの本文のリンクの規則（上の .bd-article a）が効かない。一覧のカードの題と同じく下線を付けない */
+.bd-footer-article .quloud-card__link,
+.bd-footer-article .quloud-card__link:hover,
+.bd-footer-article .quloud-card__link:focus-visible {
+    text-decoration: none;
+}
+
+/* ヘッダーのナビの「Quloud」（quloud-navbar-link.html、計算事例と共通の部品）を、テーマが「計算事例」などの項目に付ける見た目
+   （.bd-header ul.navbar-nav > li.nav-item > .nav-link）にそろえる。li の左右の余白2pxも自分の余白で補い、
+   ナビの項目どうしの間隔（本文字間16px）と同じにする（中央の列の column-gap は0にする） */
+.bd-header .navbar-header-items__center {
+    column-gap: 0;
+}
+
+.bd-header .quloud-navbar-link {
+    position: relative;
+    margin-inline: 2px;
+    padding: 0.25rem 6px;
+    color: var(--pst-color-text-muted);
+}
+
+.bd-header .quloud-navbar-link:hover {
+    color: var(--pst-color-secondary);
+    text-decoration: none;
+}
+
+.bd-header .quloud-navbar-link::before {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    bottom: calc(max(3px, 0.1875rem, 0.12em) * -1);
+    margin: max(3px, 0.1875rem, 0.12em) 0;
+}
+
+.bd-header .quloud-navbar-link:hover::before {
+    border-bottom: max(3px, 0.1875rem, 0.12em) solid var(--pst-color-secondary);
+}
+
+/* モバイルのドロワー（左サイドバーの上部）では、テーマがナビの項目（ul.navbar-nav li a）に付ける見た目（上下の余白・色・ホバーの下線）にそろえ、
+   「計算事例」のすぐ下に同じ間隔で並べる */
+.bd-sidebar-primary .quloud-navbar-link {
+    display: flex;
+    align-items: center;
+    padding-block: 0.25rem;
+    color: var(--pst-color-text-muted);
+}
+
+.bd-sidebar-primary .quloud-navbar-link:hover {
+    color: var(--pst-color-link-hover);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
+    text-underline-offset: 0.1578em;
+}
+
+/* ヘッダーの項目が多い（巻が6つと計算事例とQuloud）ので、960px以上でも足りない幅では、あふれず項目の間で折り返す。
+   ヘッダー左（ロゴとサイト名）は、幅が足りれば右のナビゲーションと同じ行に並べ（基準幅18rem、足りなければサイト名が省略記号で縮む）、
+   足りなければ右が次の行へ回る。右の中では、ナビの項目（巻・計算事例・Quloud）と右端の検索・ボタンを1列に並べて折り返す
+   （中央の列の入れ子は display: contents で外す）。これで項目名が割れず、Quloud は幅によらず「計算事例」のすぐ右に付く。 */
+@media (min-width: 960px) {
+    .bd-header .bd-header__inner {
+        flex-wrap: wrap;
+    }
+
+    .bd-header .navbar-header-items__start {
+        flex: 0 1 14rem;
+    }
+
+    .bd-header .navbar-header-items {
+        flex: 1 1 0;
+        min-width: 40rem;
+        align-items: center;
+        column-gap: 0;
+    }
+
+    .bd-header .navbar-header-items__center,
+    .bd-header .navbar-header-items__center > .navbar-item,
+    .bd-header .navbar-header-items__center nav,
+    .bd-header .navbar-header-items__center ul.navbar-nav {
+        display: contents;
+    }
+
+    .bd-header .navbar-header-items__end {
+        margin-left: auto;
+        padding-left: 1rem;
+    }
+}
+
+/* 英語版は language-switcher.css が右側を折り返さない設定（html[lang="en"] の min-inline-size:0 と nowrap）にしているので、このサイトでは折り返せるようにする */
+@media (min-width: 960px) {
+    html[lang="en"] #pst-header.bd-header .navbar-header-items {
+        flex-wrap: wrap;
+    }
+}
+
 /* Make room for both settings buttons at typical laptop widths. */
 @media (max-width: 1399.98px) {
     #pst-header .search-button__kbd-shortcut {
