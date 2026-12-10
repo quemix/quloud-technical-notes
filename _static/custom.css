@@ -108,16 +108,12 @@
 }
 
 /* ヘッダーの項目が多い（巻が6つと計算事例とQuloud）ので、960px以上でも足りない幅では、あふれず項目の間で折り返す。
-   ヘッダー左（ロゴとサイト名）は、幅が足りれば右のナビゲーションと同じ行に並べ（基準幅18rem、足りなければサイト名が省略記号で縮む）、
-   足りなければ右が次の行へ回る。右の中では、ナビの項目（巻・計算事例・Quloud）と右端の検索・ボタンを1列に並べて折り返す
+   ヘッダー左（ロゴとサイト名）は共有CSSの既定のまま中身の幅（サイト名は全文）にし、右のナビゲーションが同じ行に40rem以上
+   残れば同じ行に並べ、残らなければ右が次の行へ回る。検索ボタンは全幅で虫眼鏡だけにして（共有CSSは1280px未満だけ）、幅を節約する。右の中では、ナビの項目（巻・計算事例・Quloud）と右端の検索・ボタンを1列に並べて折り返す
    （中央の列の入れ子は display: contents で外す）。これで項目名が割れず、Quloud は幅によらず「計算事例」のすぐ右に付く。 */
 @media (min-width: 960px) {
     .bd-header .bd-header__inner {
         flex-wrap: wrap;
-    }
-
-    .bd-header .navbar-header-items__start {
-        flex: 0 1 14rem;
     }
 
     .bd-header .navbar-header-items {
@@ -137,6 +133,11 @@
     .bd-header .navbar-header-items__end {
         margin-left: auto;
         padding-left: 1rem;
+    }
+
+    /* ボタンの aria-label と title はそのまま */
+    .bd-header .search-button-field > :not(svg, i) {
+        display: none;
     }
 }
 
