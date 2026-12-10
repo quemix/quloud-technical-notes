@@ -24,10 +24,11 @@ sys.path.insert(0, os.path.abspath('_ext'))
 # english_edition: 英語版（locales/en/published.txt の記事）と日本語版を相互にリンクし、未訳の記事は原文への案内にする。
 # partner_links: 英語版で、計算事例へのリンクを計算事例の英語版へ向ける（英語版のあるページだけ）。
 # link_kinds: 文中のキーワードに付けた節へのリンクを、節名を出した参照（:secref: など）と見分けて印を付ける。
+# quemix_card: トップの一覧（book-list）の最後に Quloud の案内カードを入れる（計算事例と共通）。
 # english_edition.py と partner_links.py は計算事例（quloud-examples）と同じファイルに保つ。
 extensions = [
     'sphinx.ext.mathjax', 'sphinx.ext.githubpages', 'cjk_linebreak', 'volume_numbering',
-    'english_edition', 'partner_links', 'link_kinds',
+    'english_edition', 'partner_links', 'link_kinds', 'quemix_card',
 ]
 
 templates_path = ['_templates']
@@ -91,7 +92,7 @@ link_kinds_autolink_exclude = [
     # 英語で別の意味にもなる語（integration domain など）。
     'domain',
 ]
-# Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html・quemix-logo.html など、計算事例と共通）のサイトごとの値。
+# Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html・quemix-logo.html・_ext/quemix_card.py など、計算事例と共通）のサイトごとの値。
 html_context = {
     'quemix_utm_source': 'quloud-technical-notes',
     'quemix_card_text': (
@@ -105,7 +106,6 @@ html_title = project
 html_sidebars = {'index': []}
 html_theme_options = {
     'navbar_center': ['navbar-nav', 'quloud-navbar-link'],
-    'article_footer_items': ['quloud-card-top'],
     'navbar_end': ['theme-switcher', 'language-switcher', 'navbar-icon-links', 'quemix-logo'],
     'navigation_depth': 2,
     'search_bar_text': 'Search Technical Notes' if language == 'en' else '技術ノートを検索',

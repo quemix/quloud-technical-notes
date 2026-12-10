@@ -95,6 +95,7 @@
   "Peierls不安定性": "Peierls Instability",
   "Pulay応力": "Pulay Stress",
   "Pulay混合で過去の残差を打ち消す": "Canceling Past Residuals with Pulay Mixing",
+  "Quloudは、第一原理計算や分子動力学をクラウドで実行できる計算プラットフォームです。": "Quloud is a cloud platform for running first-principles calculations and molecular dynamics.",
   "RATTLE型の拘束": "RATTLE-Type Constraints",
   "RHFからスピン対称性を破った初期軌道へ": "From RHF to Initial Orbitals with Broken Spin Symmetry",
   "R格子の六方軸表示": "Hexagonal Setting of the R Lattice",
