@@ -106,7 +106,7 @@ html_sidebars = {'index': []}
 html_theme_options = {
     'navbar_center': ['navbar-nav', 'quloud-navbar-link'],
     'article_footer_items': ['quloud-card-top'],
-    'navbar_end': ['theme-switcher', 'language-switcher', 'navbar-icon-links'],
+    'navbar_end': ['theme-switcher', 'language-switcher', 'navbar-icon-links', 'quemix-logo'],
     'navigation_depth': 2,
     'search_bar_text': 'Search Technical Notes' if language == 'en' else '技術ノートを検索',
     'secondary_sidebar_items': ['page-toc'],
