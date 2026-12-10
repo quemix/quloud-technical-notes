@@ -123,6 +123,7 @@
         column-gap: 0;
     }
 
+    /* display: contents は、古い Safari（17.4 より前）や Chromium で、リストとランドマークの意味（アクセシビリティ上の役割）を落とすことがある。現行のブラウザでは保たれるので、この折り返しの実装のために許容する。 */
     .bd-header .navbar-header-items__center,
     .bd-header .navbar-header-items__center > .navbar-item,
     .bd-header .navbar-header-items__center nav,
