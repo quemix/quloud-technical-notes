@@ -6,6 +6,7 @@
     list-style: none;
 }
 
+/* 巻の一覧のカード。トップの一覧の最後に足す Quloud の案内カード（li.quloud-card。_ext/quemix_card.py）にも同じ規則が効く */
 .book-list > ul > li {
     display: flex;
     flex-direction: column;
@@ -24,8 +25,6 @@
     font-size: 1.125rem;
     font-weight: 700;
 }
-
-/* Quloudの案内カード（li.quloud-card。_ext/quemix_card.py が一覧の最後に足す）には、上の一覧（.book-list）の項目と同じ規則が効く */
 
 /* ヘッダーのナビの「Quloud」（quloud-navbar-link.html、計算事例と共通の部品）を、テーマが「計算事例」などの項目に付ける見た目
    （.bd-header ul.navbar-nav > li.nav-item > .nav-link）にそろえる。li の左右の余白2pxも自分の余白で補い、
