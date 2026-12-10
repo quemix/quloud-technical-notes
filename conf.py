@@ -91,7 +91,7 @@ link_kinds_autolink_exclude = [
     # 英語で別の意味にもなる語（integration domain など）。
     'domain',
 ]
-# Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html、計算事例と共通）のサイトごとの値。
+# Quemix のロゴと、Quloud 製品ページ・Quemix 公式サイトへの動線（_templates/quemix-macros.html・quemix-logo.html など、計算事例と共通）のサイトごとの値。
 html_context = {
     'quemix_utm_source': 'quloud-technical-notes',
     'quemix_card_text': (
